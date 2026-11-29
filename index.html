@@ -235,7 +235,7 @@
             </div>
             <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">Belajar SKD CPNS Terarah &amp; Siap CAT BKN</h1>
             <p class="mt-1.5 text-blue-100 text-xs sm:text-sm leading-relaxed">
-              <span data-count="modules">26</span> modul pemula, <span data-count="questions">444</span> soal (<span data-count="figural">33</span> Figural SVG), <span data-count="flashcards">60</span> flashcard, dan Full Marathon 110 Soal bertimer.
+              <span data-count="modules">26</span> modul pemula, <span data-count="questions">444</span> soal (<span data-count="figural">43</span> Figural SVG), <span data-count="flashcards">60</span> flashcard, dan Full Marathon 110 Soal bertimer.
             </p>
             <div class="mt-4 flex flex-wrap items-center gap-2">
               <button id="heroBeginnerBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-blue-800 hover:bg-blue-50 font-bold text-xs sm:text-sm whitespace-nowrap shadow transition">
@@ -473,17 +473,13 @@
                     <tbody class="divide-y divide-slate-100 text-slate-700">
                       <tr>
                         <td class="py-2 font-medium">Cumlaude &amp; Diaspora</td>
-                        <td class="py-2 text-center font-bold text-slate-900">85</td>
-                        <td class="py-2 text-center font-bold text-blue-700">311</td>
+                        <td class="py-2 text-center font-bold text-slate-900">≥ 85</td>
+                        <td class="py-2 text-center font-bold text-blue-700">≥ 311</td>
                       </tr>
                       <tr>
                         <td class="py-2 font-medium">Penyandang Disabilitas &amp; Putra/Putri Papua</td>
-                        <td class="py-2 text-center font-bold text-slate-900">60</td>
-                        <td class="py-2 text-center font-bold text-blue-700">286</td>
-                      </tr>
-                      <tr>
-                        <td class="py-2 font-medium">Pelamar Kalimantan</td>
-                        <td colspan="2" class="py-2 text-center text-slate-600">Ikuti ambang batas formasi yang dilamar (Umum: TIU 80, Kumulatif 311). Cek pengumuman resmi instansi.</td>
+                        <td class="py-2 text-center font-bold text-slate-900">≥ 60</td>
+                        <td class="py-2 text-center font-bold text-blue-700">≥ 286</td>
                       </tr>
                     </tbody>
                   </table>
@@ -493,7 +489,7 @@
 
             <div class="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-start gap-2">
               <i data-lucide="info" class="w-4 h-4 text-blue-500 shrink-0 mt-0.5"></i>
-              <span>Waktu SKD 100 menit (130 menit khusus pelamar disabilitas sensorik netra sesuai ketentuan resmi). Nilai salah/kosong = 0.</span>
+              <span>Mengacu Lampiran II KepmenPANRB 674/2026. Kategori <strong>Olahragawan Berprestasi</strong> mengikuti ambang batas tersendiri sesuai pengumuman instansi/Kepmen. Waktu SKD 100 menit (130 menit khusus pelamar disabilitas sensorik netra). Nilai salah/kosong = 0.</span>
             </div>
           </div>
         </details>
@@ -636,15 +632,24 @@
             </div>
 
             <div class="space-y-3" id="catPackageGroup">
-              <button type="button" data-cat-pkg="marathon" class="cat-pkg-btn w-full p-4 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <div class="font-extrabold text-sm text-blue-950 flex flex-wrap items-center gap-2">
-                    <span>🏆 Full Marathon CAT BKN — 110 Soal · 100 Menit</span>
-                    <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">FORMAT ASLI BKN</span>
+              <div class="space-y-2">
+                <button type="button" data-cat-pkg="marathon" class="cat-pkg-btn w-full p-4 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold text-sm text-blue-950 flex flex-wrap items-center gap-2">
+                      <span>🏆 Full Marathon CAT — 110 Soal · <span id="marathonDurTitleLabel">100 Menit</span></span>
+                      <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">110 SOAL · BOBOT &amp; DURASI BKN</span>
+                    </div>
+                    <div class="text-xs text-blue-700 mt-1">30 TWK + 35 TIU + 45 TKP dari <span data-count="questions">444</span> bank soal (desain latihan internal: target 9–10 Figural &amp; 25–26 Verbal/Numerik) · Skor asli 0–550!</div>
                   </div>
-                  <div class="text-xs text-blue-700 mt-1">30 TWK + 35 TIU (9–10 Figural SVG + 25–26 Verbal/Numerik) + 45 TKP dari <span data-count="questions">444</span> bank soal · Skor asli 0–550!</div>
+                </button>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span class="text-xs font-semibold text-slate-600">Durasi Full Marathon:</span>
+                  <div class="flex flex-wrap items-center gap-1.5" id="marathonDurationGroup">
+                    <button type="button" data-marathon-min="100" aria-pressed="true" class="marathon-dur-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition">100 Menit (Umum)</button>
+                    <button type="button" data-marathon-min="130" aria-pressed="false" class="marathon-dur-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">130 Menit (Disabilitas Sensorik Netra)</button>
+                  </div>
                 </div>
-              </button>
+              </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <button type="button" data-cat-pkg="paket14" class="cat-pkg-btn p-3.5 rounded-xl border border-slate-200 hover:border-blue-300 bg-white text-left transition">
@@ -816,7 +821,7 @@
                 <div class="flex items-center gap-2.5">
                   <i data-lucide="shapes" class="w-5 h-5 shrink-0"></i>
                   <div>
-                    <div class="font-bold text-sm">Latihan Khusus Figural SVG (<span data-count="figural">33</span>)</div>
+                    <div class="font-bold text-sm">Latihan Khusus Figural SVG (<span data-count="figural">43</span>)</div>
                     <div class="text-xs opacity-80">Serial gambar, analogi, kubus &amp; spasial TIU</div>
                   </div>
                 </div>
@@ -1015,7 +1020,7 @@
           <div class="flex flex-wrap items-center gap-1.5" id="explorerStatusTabs">
             <button type="button" data-exp-status="ALL" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white">Semua Status</button>
             <button type="button" data-exp-status="HOTS" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Khusus HOTS</button>
-            <button type="button" data-exp-status="FIGURAL" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Figural SVG (<span data-count="figural">33</span>)</button>
+            <button type="button" data-exp-status="FIGURAL" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Figural SVG (<span data-count="figural">43</span>)</button>
             <button type="button" data-exp-status="BOOKMARK" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Bookmark</button>
             <button type="button" data-exp-status="ERROR" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Pernah Salah</button>
             <button type="button" data-exp-status="NOTED" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Ada Catatan</button>
@@ -1059,11 +1064,11 @@
 
         <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex flex-wrap gap-1.5" id="materialCategoryTabs">
-            <button type="button" data-mat-cat="ALL" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Semua (26)</button>
-            <button type="button" data-mat-cat="DASAR" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Dasar (3)</button>
-            <button type="button" data-mat-cat="TWK" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TWK (10)</button>
-            <button type="button" data-mat-cat="TIU" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU (7)</button>
-            <button type="button" data-mat-cat="TKP" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TKP (6)</button>
+            <button type="button" data-mat-cat="ALL" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Semua (<span data-count="matAll">26</span>)</button>
+            <button type="button" data-mat-cat="DASAR" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Dasar (<span data-count="matDasar">3</span>)</button>
+            <button type="button" data-mat-cat="TWK" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TWK (<span data-count="matTwk">10</span>)</button>
+            <button type="button" data-mat-cat="TIU" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU (<span data-count="matTiu">7</span>)</button>
+            <button type="button" data-mat-cat="TKP" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TKP (<span data-count="matTkp">6</span>)</button>
           </div>
           <div class="relative sm:w-64">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>

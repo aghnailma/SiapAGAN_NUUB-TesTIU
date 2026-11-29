@@ -238,21 +238,44 @@ function tryResumeSavedSession() {
   const mode = saved.mode === 'cat' ? 'cat' : 'practice';
   const durationSec = mode === 'cat' ? Math.max(0, Number(saved.durationSec) || 0) : 0;
   const now = Date.now();
-  const remainingFromEnd = saved.endTime ? Math.max(0, Math.ceil((Number(saved.endTime) - now) / 1000)) : 0;
+  const hasEndTime = mode === 'cat' && Number.isFinite(Number(saved.endTime)) && Number(saved.endTime) > 0;
+  const remainingFromEnd = hasEndTime ? Math.max(0, Math.ceil((Number(saved.endTime) - now) / 1000)) : 0;
   const remainingSaved = Math.max(0, Number(saved.remainingSeconds) || 0);
+  const expiredWhileAway = hasEndTime && remainingFromEnd <= 0;
   const remainingSec = mode === 'cat'
-    ? (remainingFromEnd > 0 ? remainingFromEnd : remainingSaved)
+    ? (hasEndTime ? remainingFromEnd : remainingSaved)
     : 0;
-  const expiredWhileAway = mode === 'cat' && Boolean(saved.endTime) && remainingFromEnd <= 0;
   const answeredCount = Object.keys(cleanAnswers).length;
   const safeLabel = String(saved.label || 'Sesi Latihan').slice(0, 120);
   const currentIndex = Math.min(questions.length - 1, Math.max(0, Number(saved.currentIndex) || 0));
 
-  const timeNote = mode === 'cat'
-    ? (expiredWhileAway
-      ? ` Waktu awal sudah lewat saat tab ditutup; jika dilanjutkan, sisa waktu saat tersimpan (${formatTime(remainingSec)}) akan dipulihkan.`
-      : ` Sisa waktu: ${formatTime(remainingSec)}.`)
-    : '';
+  if (expiredWhileAway) {
+    const expiredElapsed = durationSec > 0 ? durationSec : Math.max(0, Number(saved.elapsedSeconds) || 0);
+    appState.session = {
+      mode,
+      subtest: typeof saved.subtest === 'string' ? saved.subtest : 'ALL',
+      customOptions: saved.customOptions && typeof saved.customOptions === 'object' ? saved.customOptions : {},
+      label: safeLabel,
+      questions,
+      currentIndex,
+      answers: cleanAnswers,
+      flagged: cleanFlagged,
+      questionTimes: cleanTimes,
+      questionEnteredAt: now,
+      durationSec,
+      startedAt: now - expiredElapsed * 1000,
+      endTime: Number(saved.endTime),
+      remainingSeconds: 0,
+      elapsedSeconds: expiredElapsed,
+      finished: false
+    };
+    doSwitchView('practice');
+    finishSession();
+    showToast('Waktu simulasi CAT telah habis saat tab ditinggalkan. Sesi diselesaikan otomatis berdasarkan jawaban tersimpan.');
+    return;
+  }
+
+  const timeNote = mode === 'cat' ? ` Sisa waktu: ${formatTime(remainingSec)}.` : '';
 
   openModal({
     title: 'Lanjutkan Sesi Sebelumnya?',
@@ -261,7 +284,12 @@ function tryResumeSavedSession() {
     cancelText: 'Hapus Sesi',
     onConfirm: () => {
       const resumeNow = Date.now();
-      const restoredEndTime = mode === 'cat' ? resumeNow + remainingSec * 1000 : null;
+      const restoredEndTime = mode === 'cat'
+        ? (hasEndTime ? Number(saved.endTime) : resumeNow + remainingSec * 1000)
+        : null;
+      const liveRemaining = mode === 'cat'
+        ? Math.max(0, Math.ceil((restoredEndTime - resumeNow) / 1000))
+        : 0;
       const restoredElapsed = Math.max(0, Number(saved.elapsedSeconds) || 0);
       appState.session = {
         mode,
@@ -277,11 +305,16 @@ function tryResumeSavedSession() {
         durationSec,
         startedAt: resumeNow - restoredElapsed * 1000,
         endTime: restoredEndTime,
-        remainingSeconds: remainingSec,
+        remainingSeconds: liveRemaining,
         elapsedSeconds: restoredElapsed,
         finished: false
       };
       doSwitchView('practice');
+      if (mode === 'cat' && liveRemaining <= 0) {
+        finishSession();
+        showToast('Waktu simulasi CAT habis. Sesi diselesaikan otomatis.');
+        return;
+      }
       document.getElementById('runnerModeBadge').textContent = safeLabel;
       startCatTimer();
       showPracticeSubView('runner');
@@ -312,6 +345,7 @@ const appState = {
   prefs: persisted.prefs,
   chartMode: 'compare',
   selectedCatPackage: 'marathon',
+  selectedMarathonMinutes: 100,
   selectedPracticeSubtest: 'TWK',
   selectedLevel: 'ALL',
   session: null,
@@ -321,6 +355,8 @@ const appState = {
   expSub: 'ALL',
   expStatus: 'ALL',
   expQuery: '',
+  expPageSize: 20,
+  expLimit: 20,
   expActiveRecall: false,
   expRevealedIds: {},
   // Materials & flashcards
@@ -349,9 +385,14 @@ function updateDynamicCounts() {
     twk: QUESTION_BANK.filter((q) => q.subtest === 'TWK').length,
     tiu: QUESTION_BANK.filter((q) => q.subtest === 'TIU').length,
     tkp: QUESTION_BANK.filter((q) => q.subtest === 'TKP').length,
-    figural: QUESTION_BANK.filter((q) => q.aspect.split('·')[0].trim() === 'Figural').length,
+    figural: QUESTION_BANK.filter((q) => isFiguralQuestion(q)).length,
     flashcards: FLASHCARDS_DATA.length,
     modules: MATERIALS_DATA.length,
+    matAll: MATERIALS_DATA.length,
+    matDasar: MATERIALS_DATA.filter((m) => m.cat === 'DASAR').length,
+    matTwk: MATERIALS_DATA.filter((m) => m.cat === 'TWK').length,
+    matTiu: MATERIALS_DATA.filter((m) => m.cat === 'TIU').length,
+    matTkp: MATERIALS_DATA.filter((m) => m.cat === 'TKP').length,
     ebook: OFFLINE_EBOOK_CHAPTERS.length,
     glossary: GLOSSARY_TERMS.length,
     packages: new Set(QUESTION_BANK.filter((q) => /^paket\d+$/.test(q.pkg)).map((q) => q.pkg)).size
@@ -391,8 +432,8 @@ function applyPreferences() {
     const on = appState.prefs.soundFx !== false;
     sndBtn.textContent = on ? 'ON' : 'OFF';
     sndBtn.className = on
-      ? 'px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold transition'
-      : 'px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-500 text-xs font-semibold transition';
+      ? 'px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition'
+      : 'px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold transition';
   }
   if (window.lucide) lucide.createIcons();
 }
@@ -1156,9 +1197,12 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
   if (mode === 'cat') {
     const pkg = customOptions.pkg || appState.selectedCatPackage || 'marathon';
     if (pkg === 'marathon') {
+      const mins = Number(customOptions.marathonMinutes || appState.selectedMarathonMinutes) === 130 ? 130 : 100;
       questions = selectFullMarathonQuestions(QUESTION_BANK);
-      catDurationSec = 100 * 60;
-      sessionLabel = 'Full Marathon CAT BKN (110 Soal · 100 Mnt)';
+      catDurationSec = mins * 60;
+      sessionLabel = mins === 130
+        ? 'Full Marathon CAT (110 Soal · 130 Mnt Disabilitas Netra)'
+        : 'Full Marathon CAT (110 Soal · 100 Mnt)';
     } else if (pkg === 'readiness') {
       questions = [
         ...shuffleArray(QUESTION_BANK.filter((q) => q.subtest === 'TWK')).slice(0, 5),
@@ -1872,13 +1916,18 @@ function renderExplorer() {
     if (appState.expStatus === 'ERROR' && !appState.errorBank.includes(q.id)) return false;
     if (appState.expStatus === 'NOTED' && !(appState.questionNotes[q.id] || '').trim()) return false;
     if (qTerm) {
-      const blob = `${q.text} ${q.aspect} ${q.source} ${q.explanation} ${q.options.join(' ')} ${appState.questionNotes[q.id] || ''}`.toLowerCase();
+      const blob = `${q.text} ${q.aspect} ${q.source || ''} ${q.explanation} ${q.options.join(' ')} ${appState.questionNotes[q.id] || ''}`.toLowerCase();
       if (!blob.includes(qTerm)) return false;
     }
     return true;
   });
 
-  document.getElementById('explorerResultCount').textContent = `Menampilkan ${filtered.length} dari ${QUESTION_BANK.length} soal`;
+  const visible = filtered.slice(0, appState.expLimit);
+  const remaining = Math.max(0, filtered.length - visible.length);
+
+  document.getElementById('explorerResultCount').textContent = filtered.length === QUESTION_BANK.length
+    ? `Menampilkan ${visible.length} dari ${filtered.length} soal`
+    : `Menampilkan ${visible.length} dari ${filtered.length} soal cocok (total ${QUESTION_BANK.length})`;
   document.getElementById('explorerRevealAllLabel').textContent = appState.expActiveRecall
     ? 'Active Recall Aktif (Tampilkan Semua Kunci)'
     : 'Mode Active Recall (Sembunyikan Kunci)';
@@ -1889,7 +1938,7 @@ function renderExplorer() {
     return;
   }
 
-  listEl.innerHTML = filtered.map((q, idx) => {
+  const cardsHtml = visible.map((q, idx) => {
     const isBm = appState.bookmarks.includes(q.id);
     const isErr = appState.errorBank.includes(q.id);
     const noteVal = appState.questionNotes[q.id] || '';
@@ -1923,7 +1972,7 @@ function renderExplorer() {
             <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${q.aspect}</span>
             ${q.level === 'HOTS' ? '<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">HOTS</span>' : ''}
             ${isErr ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Pernah Salah</span>' : ''}
-            <span class="text-[11px] text-slate-400 hidden sm:inline">· ${q.source}</span>
+            <span class="text-[11px] text-slate-400 hidden sm:inline">· ${q.source || 'Bank Soal SiapASN'}</span>
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" data-q-bm="${q.id}" class="q-bm-btn px-2 py-1 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition ${isBm ? 'bg-blue-50 text-blue-700 border-blue-300' : 'border-slate-200 text-slate-600 hover:bg-slate-100'}">
@@ -1957,6 +2006,16 @@ function renderExplorer() {
     `;
   }).join('');
 
+  const loadMoreHtml = remaining > 0
+    ? `<div class="pt-2 flex justify-center">
+        <button id="explorerLoadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-bold shadow-sm transition inline-flex items-center gap-2">
+          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          <span>Muat ${Math.min(appState.expPageSize, remaining)} Soal Berikutnya (sisa ${remaining} soal)</span>
+        </button>
+      </div>`
+    : '';
+
+  listEl.innerHTML = cardsHtml + loadMoreHtml;
   if (window.lucide) lucide.createIcons();
 }
 
@@ -2610,7 +2669,7 @@ function setMaterialMode(mode) {
   document.getElementById('materials-video-pane').classList.toggle('hidden', mode !== 'video');
 
   const activeCls = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition';
-  const idleCls = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+  const idleCls = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition';
   document.getElementById('matModePathBtn').className = mode === 'path' ? activeCls : idleCls;
   document.getElementById('matModeListBtn').className = mode === 'list' ? activeCls : idleCls;
   document.getElementById('matModeFlashBtn').className = mode === 'flash' ? activeCls : idleCls;
@@ -3153,11 +3212,30 @@ function bindEvents() {
     btn.addEventListener('click', () => {
       appState.selectedCatPackage = btn.getAttribute('data-cat-pkg');
       document.querySelectorAll('.cat-pkg-btn').forEach((b) => {
+        const isMarathon = b.getAttribute('data-cat-pkg') === 'marathon';
         const active = b.getAttribute('data-cat-pkg') === appState.selectedCatPackage;
+        const pad = isMarathon ? 'w-full p-4' : 'p-3.5';
         b.className = active
-          ? 'cat-pkg-btn w-full p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition flex items-center justify-between gap-2'
-          : 'cat-pkg-btn w-full p-3 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-left transition flex items-center justify-between gap-2';
+          ? `cat-pkg-btn ${pad} rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition flex flex-col sm:flex-row sm:items-center justify-between gap-2`
+          : `cat-pkg-btn ${pad} rounded-xl border border-slate-200 hover:border-blue-300 bg-white text-left transition`;
       });
+    });
+  });
+
+  // Full Marathon duration selector (100 min Umum vs 130 min Disabilitas Sensorik Netra)
+  document.querySelectorAll('.marathon-dur-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mins = Number(btn.getAttribute('data-marathon-min')) === 130 ? 130 : 100;
+      appState.selectedMarathonMinutes = mins;
+      document.querySelectorAll('.marathon-dur-btn').forEach((b) => {
+        const active = Number(b.getAttribute('data-marathon-min')) === mins;
+        b.setAttribute('aria-pressed', String(active));
+        b.className = active
+          ? 'marathon-dur-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition'
+          : 'marathon-dur-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition';
+      });
+      const lbl = document.getElementById('marathonDurTitleLabel');
+      if (lbl) lbl.textContent = mins === 130 ? '130 Menit (Disabilitas Netra)' : '100 Menit';
     });
   });
 
@@ -3338,6 +3416,7 @@ function bindEvents() {
   document.querySelectorAll('.exp-sub-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       appState.expSub = btn.getAttribute('data-exp-sub');
+      appState.expLimit = appState.expPageSize;
       document.querySelectorAll('.exp-sub-btn').forEach((b) => {
         const active = b.getAttribute('data-exp-sub') === appState.expSub;
         b.className = active
@@ -3350,6 +3429,7 @@ function bindEvents() {
   document.querySelectorAll('.exp-status-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       appState.expStatus = btn.getAttribute('data-exp-status');
+      appState.expLimit = appState.expPageSize;
       document.querySelectorAll('.exp-status-btn').forEach((b) => {
         const active = b.getAttribute('data-exp-status') === appState.expStatus;
         b.className = active
@@ -3361,9 +3441,18 @@ function bindEvents() {
   });
   document.getElementById('explorerSearchInput').addEventListener('input', (e) => {
     appState.expQuery = e.target.value;
+    appState.expLimit = appState.expPageSize;
     renderExplorer();
   });
-  document.getElementById('explorerList').addEventListener('click', (e) => handleSharedQuestionClick(e, renderExplorer));
+  document.getElementById('explorerList').addEventListener('click', (e) => {
+    const loadMoreBtn = e.target.closest('#explorerLoadMoreBtn');
+    if (loadMoreBtn) {
+      appState.expLimit += appState.expPageSize;
+      renderExplorer();
+      return;
+    }
+    handleSharedQuestionClick(e, renderExplorer);
+  });
   document.getElementById('explorerList').addEventListener('input', (e) => {
     const inp = e.target.closest('.q-note-input');
     if (!inp) return;
@@ -3469,7 +3558,7 @@ function bindEvents() {
       const active = b.getAttribute('data-setup-tab') === tab;
       b.className = active
         ? 'setup-tab-btn setup-tab-active px-3.5 py-2 rounded-lg text-xs font-bold transition'
-        : 'setup-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        : 'setup-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition';
     });
   }
   document.querySelectorAll('.setup-tab-btn').forEach((btn) => {

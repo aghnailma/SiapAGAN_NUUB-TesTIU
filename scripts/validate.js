@@ -70,7 +70,7 @@ questions.forEach((q) => {
   else counts[q.subtest] += 1;
   if (!/^(paket\d+|figural)$/.test(q.pkg || '')) fail(id, `pkg tidak valid: ${q.pkg}`);
   if (!LEVELS.includes(q.level)) fail(id, `level tidak valid: ${q.level}`);
-  ['aspect', 'text', 'explanation'].forEach((f) => {
+  ['aspect', 'text', 'explanation', 'source'].forEach((f) => {
     if (typeof q[f] !== 'string' || !q[f].trim()) fail(id, `${f} wajib string tidak kosong`);
   });
 
@@ -110,6 +110,9 @@ questions.forEach((q) => {
     } else {
       if (!/role="img"/.test(q.visualSvg)) fail(id, 'visualSvg wajib memiliki role="img"');
       if (!/aria-label="[^"]{10,}"/.test(q.visualSvg)) fail(id, 'visualSvg wajib memiliki aria-label deskriptif');
+      if (/<(script|foreignObject|iframe|image)\b|javascript:|on[a-z]+\s*=/i.test(q.visualSvg)) {
+        fail(id, 'visualSvg mengandung tag/atribut berbahaya');
+      }
     }
   }
 
@@ -248,10 +251,13 @@ let tkp5LongestTotal = 0;
 let tkp5StrictlyLongest = 0;
 const tkpLenSum = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
 const tkpBiasByPkg = {};
+const tkpPos5Counts = [0, 0, 0, 0, 0];
 
 tkpQuestions.forEach((q) => {
   if (!tkpBiasByPkg[q.pkg]) tkpBiasByPkg[q.pkg] = { total: 0, s5Longest: 0 };
   tkpBiasByPkg[q.pkg].total += 1;
+  const pos5 = q.weights.indexOf(5);
+  if (pos5 >= 0 && pos5 < 5) tkpPos5Counts[pos5] += 1;
 
   const lengths = q.options.map((o, i) => ({ w: q.weights[i], len: o.length }));
   lengths.forEach((item) => {
@@ -273,6 +279,18 @@ tkpQuestions.forEach((q) => {
 const tkpBiasPct = tkpQuestions.length > 0
   ? ((tkp5LongestTotal / tkpQuestions.length) * 100).toFixed(1)
   : '0.0';
+const tkpPos5Pcts = tkpPos5Counts.map((c) => (tkpQuestions.length ? (c / tkpQuestions.length) * 100 : 0));
+const tkpMaxSinglePosPct = Math.max(...tkpPos5Pcts);
+const tkpAbPct = tkpPos5Pcts[0] + tkpPos5Pcts[1];
+if (tkpMaxSinglePosPct > 40) {
+  fail('TKP-pos5', `distribusi skor 5 menumpuk >40% di satu huruf (${tkpPos5Counts.join('/')})`);
+}
+if (tkpAbPct > 60) {
+  fail('TKP-pos5', `distribusi skor 5 menumpuk >60% di A/B (${tkpAbPct.toFixed(1)}%)`);
+}
+const tkpPosSummary = ['A', 'B', 'C', 'D', 'E']
+  .map((ltr, i) => `${ltr}=${tkpPos5Counts[i]} (${tkpPos5Pcts[i].toFixed(1)}%)`)
+  .join(', ');
 const tkpAvgSummary = [1, 2, 3, 4, 5]
   .map((w) => `S${w}=${Math.round(tkpLenSum[w] / (tkpQuestions.length || 1))}`)
   .join(', ');
@@ -284,6 +302,7 @@ console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${cou
 console.log(`Paket dicek     : ${pkgs.length}`);
 console.log(`Skor ${questions.length} soal   : asli ${allOriginal.pct}% | teracak ${allShuffled.pct}%`);
 console.log(`Simulasi CAT    : ${marathonOk}/${MARATHON_RUNS} sesi Marathon = 550/550 (100%) | Figural TIU: ${minFiguralInMarathon}–${maxFiguralInMarathon}/35`);
+console.log(`Posisi Skor5 TKP: ${tkpPosSummary}`);
 console.log(`Bias Panjang TKP: ${tkp5LongestTotal}/${tkpQuestions.length} (${tkpBiasPct}%) opsi skor 5 terpanjang [ketat: ${tkp5StrictlyLongest}/${tkpQuestions.length}]`);
 console.log(`Rata2 Karakter  : ${tkpAvgSummary}`);
 console.log('Per Paket (S5 terpanjang):');
