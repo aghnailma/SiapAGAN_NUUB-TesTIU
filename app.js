@@ -20,6 +20,11 @@ async function fetchJson(url) {
 }
 
 async function loadAppData() {
+  if (window.location && window.location.protocol === 'file:') {
+    const err = new Error('Aplikasi dibuka langsung melalui protokol file:// sehingga browser memblokir pemuatan berkas JSON lokal.');
+    err.isFileProtocol = true;
+    throw err;
+  }
   const [questions, modules, flashcards] = await Promise.all([
     fetchJson('./data/questions.json'),
     fetchJson('./data/modules.json'),
@@ -40,15 +45,32 @@ async function loadAppData() {
 }
 
 function showDataLoadError(err) {
+  const isFile = Boolean((err && err.isFileProtocol) || (window.location && window.location.protocol === 'file:'));
   const box = document.createElement('div');
+  box.id = 'dataLoadErrorBanner';
   box.setAttribute('role', 'alert');
-  box.className = 'm-4 p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-sm';
-  const title = document.createElement('strong');
-  title.textContent = 'Data aplikasi gagal dimuat. ';
-  const msg = document.createElement('span');
-  msg.textContent = `${err && err.message ? err.message : err}. Jika membuka file langsung (file://), jalankan lewat server lokal (mis. "npx serve") atau akses lewat GitHub Pages.`;
-  box.append(title, msg);
-  document.body.prepend(box);
+  box.className = 'max-w-3xl mx-auto my-6 p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-sm shadow-sm space-y-2';
+
+  const heading = document.createElement('div');
+  heading.className = 'font-extrabold text-base text-rose-900';
+  heading.textContent = isFile
+    ? 'Tidak Dapat Memuat Data Melalui Protokol file://'
+    : 'Data Aplikasi Gagal Dimuat';
+
+  const detail = document.createElement('p');
+  detail.className = 'leading-relaxed';
+  detail.textContent = isFile
+    ? 'Browser modern memblokir permintaan fetch() ke ./data/questions.json jika index.html dibuka langsung dari file manager (file://).'
+    : `Terjadi kendala saat mengambil data JSON: ${err && err.message ? err.message : String(err)}.`;
+
+  const hint = document.createElement('p');
+  hint.className = 'text-xs sm:text-sm text-rose-900 bg-white/80 rounded-xl p-3 border border-rose-200 leading-relaxed';
+  hint.textContent = 'Cara menjalankan: buka terminal di folder proyek lalu jalankan "npx serve ." atau "python -m http.server 8080", kemudian akses http://localhost:8080 — atau buka versi live di GitHub Pages.';
+
+  box.append(heading, detail, hint);
+  const mainEl = document.querySelector('main');
+  if (mainEl) mainEl.prepend(box);
+  else document.body.prepend(box);
 }
 
 // =========================================================================
@@ -313,7 +335,8 @@ const appState = {
   flashFlipped: false,
   dashboardChart: null,
   modalConfirmAction: null,
-  modalCancelAction: null
+  modalCancelAction: null,
+  lastModalTrigger: null
 };
 
 // =========================================================================
@@ -323,6 +346,9 @@ const appState = {
 function updateDynamicCounts() {
   const counts = {
     questions: QUESTION_BANK.length,
+    twk: QUESTION_BANK.filter((q) => q.subtest === 'TWK').length,
+    tiu: QUESTION_BANK.filter((q) => q.subtest === 'TIU').length,
+    tkp: QUESTION_BANK.filter((q) => q.subtest === 'TKP').length,
     flashcards: FLASHCARDS_DATA.length,
     modules: MATERIALS_DATA.length,
     ebook: OFFLINE_EBOOK_CHAPTERS.length,
@@ -479,8 +505,44 @@ function showToast(message) {
   }, 2800);
 }
 
+function getModalFocusableElements(modal) {
+  return Array.from(
+    modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+  ).filter((el) => el.offsetParent !== null);
+}
+
+function handleModalKeydown(e) {
+  const modal = document.getElementById('appModal');
+  if (!modal || modal.classList.contains('hidden')) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    const fn = appState.modalCancelAction;
+    closeModal();
+    if (typeof fn === 'function') fn();
+    return;
+  }
+  if (e.key === 'Tab') {
+    const focusables = getModalFocusableElements(modal);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !modal.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+}
+
 function openModal({ title, body, confirmText = 'Ya, Lanjutkan', cancelText = 'Batal', danger = false, onConfirm, onCancel = null }) {
   const modal = document.getElementById('appModal');
+  if (modal.classList.contains('hidden')) {
+    appState.lastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
   document.getElementById('modalTitle').textContent = title;
   document.getElementById('modalBody').textContent = body;
   const confirmBtn = document.getElementById('modalConfirmBtn');
@@ -493,12 +555,24 @@ function openModal({ title, body, confirmText = 'Ya, Lanjutkan', cancelText = 'B
   appState.modalConfirmAction = onConfirm;
   appState.modalCancelAction = onCancel;
   modal.classList.remove('hidden');
+  document.addEventListener('keydown', handleModalKeydown);
+  const focusTarget = confirmBtn || document.getElementById('modalDialogPanel');
+  if (focusTarget) {
+    requestAnimationFrame(() => focusTarget.focus());
+  }
 }
 
 function closeModal() {
-  document.getElementById('appModal').classList.add('hidden');
+  const modal = document.getElementById('appModal');
+  modal.classList.add('hidden');
+  document.removeEventListener('keydown', handleModalKeydown);
   appState.modalConfirmAction = null;
   appState.modalCancelAction = null;
+  const trigger = appState.lastModalTrigger;
+  appState.lastModalTrigger = null;
+  if (trigger && trigger.isConnected && typeof trigger.focus === 'function') {
+    trigger.focus();
+  }
 }
 
 function switchView(viewName) {
@@ -1044,7 +1118,7 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
         paket9: 'Tryout CAT Paket 9 (Arsip Bab 26)',
         paket8: 'Tryout CAT Paket 8 (Arsip Bab 24)',
         paket7: 'Tryout CAT Paket 7 (Pendalaman Dua Arsip)',
-        paket6: 'Tryout CAT Paket 6 (Master FR 2026)',
+        paket6: 'Tryout CAT Paket 6 (Latihan Prediksi HOTS)',
         paket5: 'Tryout CAT Paket 5 (Lanjutan 2026)',
         paket4: 'Tryout CAT Paket 4 (Variasi & Trik 2026)',
         paket3: 'Tryout CAT Paket 3 (Arsip 2026)',
@@ -1954,7 +2028,7 @@ function renderHomeBeginnerCard() {
   if (bar) bar.style.width = `${pct}%`;
 
   if (done >= total) {
-    if (titleEl) titleEl.textContent = 'Selamat! Seluruh 19 Modul Jalur Pemula Sudah Selesai';
+    if (titleEl) titleEl.textContent = `Selamat! Seluruh ${total} Modul Jalur Pemula Sudah Selesai`;
     if (descEl) descEl.textContent = 'Anda siap menguji kecepatan dan ketepatan di Mini Tryout CAT Paket 1, Paket 2 HOTS, dan Paket 3 (2026).';
     if (btnLabel) btnLabel.textContent = 'Ulangi dari Modul 1';
     if (heroLabel) heroLabel.textContent = 'Buka Jalur Belajar (Selesai)';

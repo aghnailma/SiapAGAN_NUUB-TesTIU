@@ -234,9 +234,23 @@ body.dark-mode .text-rose-600 {
 body.dark-mode .text-white {
   color: #ffffff !important;
 }
-/* Preserve crisp white background inside figural SVG boxes so strokes stay crystal clear */
-body.dark-mode svg.bg-white {
+/* Preserve crisp light canvas inside figural visual containers in Dark Mode */
+.figural-visual {
+  border-radius: 0.75rem;
+}
+body.dark-mode svg.bg-white,
+body.dark-mode svg.figural-visual,
+body.dark-mode .figural-visual svg {
+  background-color: #ffffff !important;
+  border-radius: 0.75rem;
+}
+body.dark-mode div.figural-visual {
   background-color: #f8fafc !important;
+  border-color: #64748b !important;
+  color: #0f172a !important;
+}
+body.dark-mode div.figural-visual span {
+  color: #334155 !important;
 }
 /* v6 UI/UX Polish: Font scaling in Module Reader & Refined Dark Mode */
 html { scroll-behavior: smooth; }
@@ -367,7 +381,27 @@ body.dark-mode .setup-tab-active {
   background-color: #2563eb !important;
   color: #ffffff !important;
 }
-/* v13 Print Friendly & Google Sites Embed Polish */
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .flashcard-inner {
+    transition: none !important;
+  }
+  .open-module-btn:hover {
+    transform: none !important;
+  }
+}
+
+/* v13 Print Friendly Polish */
 @media print {
   header, footer, #settingsPopover, #toast { display: none !important; }
   body { background: #ffffff !important; color: #0f172a !important; }
