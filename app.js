@@ -415,20 +415,26 @@ function updateDynamicCounts() {
 }
 
 function applyPreferences() {
-  document.body.classList.toggle('dark-mode', Boolean(appState.prefs.darkMode));
+  const isDark = Boolean(appState.prefs.darkMode);
+  document.body.classList.toggle('dark-mode', isDark);
   const scale = Number(appState.prefs.fontScale) || 0;
   document.body.classList.toggle('font-lg', scale === 1);
   document.body.classList.toggle('font-xl', scale === 2);
 
-  const fontBtn = document.getElementById('fontSizeToggleBtn');
-  if (fontBtn) fontBtn.textContent = scale === 0 ? 'A' : scale === 1 ? 'A+' : 'A++';
+  // Sync segmented Tema control (Terang | Gelap)
+  document.querySelectorAll('#themeSegmentedGroup [data-theme-opt]').forEach((btn) => {
+    const active = (btn.getAttribute('data-theme-opt') === 'dark') === isDark;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
 
-  const darkBtn = document.getElementById('darkModeToggleBtn');
-  if (darkBtn) {
-    darkBtn.innerHTML = appState.prefs.darkMode
-      ? '<i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>'
-      : '<i data-lucide="moon" class="w-4 h-4"></i>';
-  }
+  // Sync segmented Ukuran Teks control (A | A+ | A++)
+  document.querySelectorAll('#fontScaleGroup [data-font-scale]').forEach((btn) => {
+    const active = Number(btn.getAttribute('data-font-scale')) === scale;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
   const targetInput = document.getElementById('calcPersonalTarget');
   if (targetInput && appState.prefs.targetScore) {
     targetInput.value = String(appState.prefs.targetScore);
@@ -441,10 +447,11 @@ function applyPreferences() {
   const sndBtn = document.getElementById('soundToggleBtn');
   if (sndBtn) {
     const on = appState.prefs.soundFx !== false;
-    sndBtn.textContent = on ? 'ON' : 'OFF';
-    sndBtn.className = on
-      ? 'px-2.5 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition'
-      : 'px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold transition';
+    sndBtn.setAttribute('aria-checked', String(on));
+  }
+  const zenBtn = document.getElementById('zenToggleBtn');
+  if (zenBtn) {
+    zenBtn.setAttribute('aria-checked', String(document.body.classList.contains('zen-mode')));
   }
   if (window.lucide) lucide.createIcons();
 }
@@ -516,11 +523,7 @@ function updateKeywordToggleUI() {
   document.body.classList.toggle('kw-off', !on);
   const btn = document.getElementById('kwToggleBtn');
   if (!btn) return;
-  btn.className = on
-    ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 text-xs font-bold transition'
-    : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-100 text-xs font-semibold transition';
-  btn.innerHTML = `<i data-lucide="highlighter" class="w-3.5 h-3.5"></i><span>${on ? 'ON' : 'OFF'}</span>`;
-  if (window.lucide) lucide.createIcons();
+  btn.setAttribute('aria-checked', String(on));
 }
 
 function speakText(text) {
@@ -1877,26 +1880,33 @@ function renderResultsView(res) {
   }
 
   const isMini = res.kind === 'mini';
-  document.getElementById('resultScoreCards').innerHTML = cards.map((c) => isMini ? `
-    <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-      <div class="font-extrabold text-sm text-slate-900">${c.name}</div>
-      <div class="mt-2 text-2xl font-extrabold text-slate-900">${c.pctSub}% <span class="text-xs font-medium text-slate-500">capaian</span></div>
-      <div class="text-xs text-slate-600 mt-1">Mentah: ${c.raw}</div>
-      <div class="text-[11px] text-slate-500 mt-0.5">${c.detail}</div>
+  document.getElementById('resultScoreCards').innerHTML = cards.map((c) => {
+    const subMod = `result-score-card--${c.name.toLowerCase()}`;
+    const subBadgeMod = `result-score-badge--${c.name.toLowerCase()}`;
+    return isMini ? `
+    <div class="result-score-card ${subMod}">
+      <div class="flex items-center justify-between gap-2">
+        <span class="result-score-title">${c.name}</span>
+        <span class="result-score-badge ${subBadgeMod}">Latihan</span>
+      </div>
+      <div class="result-score-main">${c.pctSub}% <span class="result-score-unit">capaian</span></div>
+      <div class="result-score-meta">Mentah: ${c.raw}</div>
+      <div class="result-score-sub">${c.detail}</div>
     </div>
   ` : `
-    <div class="rounded-xl border p-4 ${c.pass ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'}">
-      <div class="flex items-center justify-between">
-        <span class="font-extrabold text-sm text-slate-900">${c.name}</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${c.pass ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+    <div class="result-score-card ${subMod} ${c.pass ? 'result-score-card--pass' : 'result-score-card--fail'}">
+      <div class="flex items-center justify-between gap-2">
+        <span class="result-score-title">${c.name}</span>
+        <span class="result-score-badge ${c.pass ? 'result-score-badge--pass' : 'result-score-badge--fail'}">
           ${c.pass ? 'Lulus PG' : 'Di Bawah PG'}
         </span>
       </div>
-      <div class="mt-2 text-2xl font-extrabold text-slate-900">${c.proj} <span class="text-xs font-medium text-slate-500">(Proyeksi)</span></div>
-      <div class="text-xs text-slate-600 mt-1">Ambang batas: <strong>${c.pg}</strong> · Mentah: ${c.raw}</div>
-      <div class="text-[11px] text-slate-500 mt-0.5">${c.detail}</div>
+      <div class="result-score-main">${c.proj} <span class="result-score-unit">(Proyeksi)</span></div>
+      <div class="result-score-meta">Ambang batas: <strong>${c.pg}</strong> · Mentah: ${c.raw}</div>
+      <div class="result-score-sub">${c.detail}</div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 
   const timeParts = ['TWK', 'TIU', 'TKP'].filter((k) => res.stats[k].count > 0).map((k) => {
     const avg = Math.round(res.stats[k].totalSec / res.stats[k].count);
@@ -2166,11 +2176,11 @@ function buildExplorerCardHtml(q, idx, animate = false) {
   }).join('');
 
   const understoodBtnCls = isUnderstood
-    ? 'q-understood-btn px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
-    : 'q-understood-btn px-2.5 py-1 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 border-slate-200 text-slate-600 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700';
+    ? 'q-understood-btn exp-action-btn exp-understood-btn is-understood px-2.5 py-1'
+    : 'q-understood-btn exp-action-btn exp-understood-btn px-2.5 py-1';
 
   const masterErrBtn = isErr
-    ? `<button type="button" data-q-master-err="${q.id}" class="q-master-err-btn px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold inline-flex items-center gap-1" title="Hapus dari daftar Pernah Salah & tandai dikuasai">
+    ? `<button type="button" data-q-master-err="${q.id}" class="q-master-err-btn exp-action-btn exp-master-err-btn px-2 py-1 text-[11px]" title="Hapus dari daftar Pernah Salah & tandai dikuasai">
         <i data-lucide="check" class="w-3 h-3"></i>
         <span>Dikuasai</span>
       </button>`
@@ -2193,12 +2203,12 @@ function buildExplorerCardHtml(q, idx, animate = false) {
             <span>${isUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>
           </button>
           ${masterErrBtn}
-          <button type="button" data-q-bm="${q.id}" class="q-bm-btn px-2 py-1 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition ${isBm ? 'bg-blue-50 text-blue-700 border-blue-300' : 'border-slate-200 text-slate-600 hover:bg-slate-100'}">
+          <button type="button" data-q-bm="${q.id}" class="q-bm-btn exp-action-btn exp-bm-btn px-2 py-1 ${isBm ? 'is-bookmarked' : ''}">
             <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
             <span>${isBm ? 'Tersimpan' : 'Simpan'}</span>
           </button>
-          <button type="button" data-q-speak="${q.id}" class="q-speak-btn p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100" title="Baca Soal & Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
-          <button type="button" data-q-copy="${q.id}" class="q-copy-btn p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+          <button type="button" data-q-speak="${q.id}" class="q-speak-btn exp-action-btn p-1.5" title="Baca Soal & Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+          <button type="button" data-q-copy="${q.id}" class="q-copy-btn exp-action-btn p-1.5" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
         </div>
       </div>
 
@@ -2936,16 +2946,17 @@ function updatePomoUI() {
   const m = String(Math.floor(pomoState.seconds / 60)).padStart(2, '0');
   const s = String(pomoState.seconds % 60).padStart(2, '0');
   lbl.textContent = `${pomoState.isBreak ? 'Ist ' : ''}${m}:${s}`;
-  btn.classList.toggle('border-blue-500', pomoState.running && !pomoState.isBreak);
-  btn.classList.toggle('bg-blue-50', pomoState.running && !pomoState.isBreak);
-  btn.classList.toggle('border-emerald-500', pomoState.running && pomoState.isBreak);
-  btn.classList.toggle('bg-emerald-50', pomoState.running && pomoState.isBreak);
+  btn.classList.toggle('is-pomo-focus', pomoState.running && !pomoState.isBreak);
+  btn.classList.toggle('is-pomo-break', pomoState.running && pomoState.isBreak);
+  btn.innerHTML = `<i data-lucide="${pomoState.running ? 'pause' : 'play'}" class="w-3.5 h-3.5"></i>`;
+  btn.setAttribute('aria-label', pomoState.running ? 'Jeda Timer Pomodoro' : 'Mulai Timer Pomodoro');
   const livePill = document.getElementById('pomoHeaderLivePill');
   const liveTxt = document.getElementById('pomoHeaderLiveText');
   if (livePill && liveTxt) {
     livePill.classList.toggle('hidden', !pomoState.running);
     liveTxt.textContent = lbl.textContent;
   }
+  if (window.lucide) lucide.createIcons();
 }
 function togglePomodoro() {
   if (pomoState.running) {
@@ -3244,21 +3255,34 @@ function handleSharedQuestionClick(e, reRenderCallback) {
 }
 
 function bindEvents() {
-  // Comfort controls (Dark Mode & 3-Step Font Size)
-  document.getElementById('darkModeToggleBtn').addEventListener('click', () => {
-    appState.prefs.darkMode = !appState.prefs.darkMode;
-    savePersistedState();
-    applyPreferences();
-    if (appState.currentView === 'dashboard') renderDashboard();
-  });
+  // Comfort controls: Segmented Tema (Terang | Gelap) & Segmented Ukuran Teks (A | A+ | A++)
+  const themeGroup = document.getElementById('themeSegmentedGroup');
+  if (themeGroup) {
+    themeGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-theme-opt]');
+      if (!btn) return;
+      const nextDark = btn.getAttribute('data-theme-opt') === 'dark';
+      if (Boolean(appState.prefs.darkMode) === nextDark) return;
+      appState.prefs.darkMode = nextDark;
+      savePersistedState();
+      applyPreferences();
+      if (appState.currentView === 'dashboard') renderDashboard();
+    });
+  }
 
-  document.getElementById('fontSizeToggleBtn').addEventListener('click', () => {
-    appState.prefs.fontScale = ((Number(appState.prefs.fontScale) || 0) + 1) % 3;
-    savePersistedState();
-    applyPreferences();
-    const labels = ['Normal', 'Besar', 'Ekstra Besar'];
-    showToast(`Ukuran teks diatur ke: ${labels[appState.prefs.fontScale]}.`);
-  });
+  const fontGroup = document.getElementById('fontScaleGroup');
+  if (fontGroup) {
+    fontGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-font-scale]');
+      if (!btn) return;
+      const nextScale = Number(btn.getAttribute('data-font-scale')) || 0;
+      appState.prefs.fontScale = nextScale;
+      savePersistedState();
+      applyPreferences();
+      const labels = ['Normal', 'Besar', 'Ekstra Besar'];
+      showToast(`Ukuran teks diatur ke: ${labels[appState.prefs.fontScale]}.`);
+    });
+  }
 
   // Chart Mode Toggle
   document.querySelectorAll('.chart-mode-btn').forEach((btn) => {
@@ -3880,9 +3904,7 @@ function bindEvents() {
         renderExplorer();
       } else {
         understoodBtn.setAttribute('aria-pressed', String(nowUnderstood));
-        understoodBtn.className = nowUnderstood
-          ? 'q-understood-btn px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
-          : 'q-understood-btn px-2.5 py-1 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 border-slate-200 text-slate-600 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700';
+        understoodBtn.classList.toggle('is-understood', nowUnderstood);
         understoodBtn.innerHTML = `<i data-lucide="${nowUnderstood ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i><span>${nowUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>`;
         const card = understoodBtn.closest('article');
         if (card) {
@@ -4024,7 +4046,7 @@ function bindEvents() {
       showToast(appState.prefs.highlightKeywords ? 'Sorot Kata Kunci AKTIF pada pembahasan & trik.' : 'Sorot Kata Kunci dimatikan (teks polos).');
     });
   }
-  // v10: Practice Setup 3-Tab Switcher
+  // v10: Practice Setup 3-Tab Switcher (Full-Width Underline Tab Bar seragam dengan Materi)
   function setPracticeSetupTab(tab) {
     ['quick', 'tryout', 'custom'].forEach((t) => {
       const pane = document.getElementById(`setup-pane-${t}`);
@@ -4032,9 +4054,8 @@ function bindEvents() {
     });
     document.querySelectorAll('.setup-tab-btn').forEach((b) => {
       const active = b.getAttribute('data-setup-tab') === tab;
-      b.className = active
-        ? 'setup-tab-btn setup-tab-active px-3.5 py-2 rounded-lg text-xs font-bold transition'
-        : 'setup-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition';
+      b.classList.toggle('mat-underline-tab-active', active);
+      b.setAttribute('aria-selected', String(active));
     });
   }
   document.querySelectorAll('.setup-tab-btn').forEach((btn) => {
@@ -4094,19 +4115,13 @@ function bindEvents() {
     }
   });
 
-  // v10: Zen Focus Mode Toggle
+  // v10: Zen Focus Mode Toggle (Modern Toggle Switch)
   const zenBtn = document.getElementById('zenToggleBtn');
   if (zenBtn) {
     zenBtn.addEventListener('click', () => {
       const active = document.body.classList.toggle('zen-mode');
-      zenBtn.innerHTML = active
-        ? '<i data-lucide="minimize-2" class="w-3.5 h-3.5"></i><span>ON</span>'
-        : '<i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span>OFF</span>';
-      zenBtn.classList.toggle('bg-blue-50', active);
-      zenBtn.classList.toggle('border-blue-400', active);
-      zenBtn.classList.toggle('text-blue-800', active);
+      zenBtn.setAttribute('aria-checked', String(active));
       showToast(active ? 'Mode Fokus AKTIF — navigasi disembunyikan agar layar lebih lega.' : 'Mode Fokus dimatikan.');
-      if (window.lucide) lucide.createIcons();
     });
   }
 
