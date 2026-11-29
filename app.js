@@ -1140,7 +1140,7 @@ function renderDashboardChart(catSessions) {
   const ctx = document.getElementById('dashboardChart');
   if (!ctx || typeof Chart === 'undefined') return;
 
-  const isDark = Boolean(appState.prefs.darkMode);
+  const isDark = document.body.classList.contains('dark-mode');
   const gridCol = isDark ? '#242038' : '#c5cfdd';
   const tickCol = isDark ? '#d4d1e2' : '#4b5b73';
 
@@ -2003,8 +2003,9 @@ function renderReviewList() {
       `;
     }).join('');
 
+    const hasNote = Boolean(noteVal.trim());
     return `
-      <div class="rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3">
+      <div class="rounded-xl border border-slate-200 p-4 sm:p-5 space-y-3 print-avoid-break">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-extrabold text-sm text-slate-900">No. ${idx + 1}</span>
@@ -2014,9 +2015,9 @@ function renderReviewList() {
           </div>
           <div class="flex items-center gap-1.5">
             ${badge}
-            <button type="button" data-q-bm="${q.id}" class="q-bm-btn p-1.5 rounded-lg border border-slate-200 text-xs ${isBm ? 'bg-blue-50 text-blue-700 border-blue-300' : 'text-slate-500 hover:bg-slate-100'}" title="Simpan Bookmark"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i></button>
-            <button type="button" data-q-speak="${q.id}" class="q-speak-btn p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100" title="Baca Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
-            <button type="button" data-q-copy="${q.id}" class="q-copy-btn p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+            <button type="button" data-q-bm="${q.id}" class="q-bm-btn no-print p-1.5 rounded-lg border border-slate-200 text-xs ${isBm ? 'bg-blue-50 text-blue-700 border-blue-300' : 'text-slate-500 hover:bg-slate-100'}" title="Simpan Bookmark"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i></button>
+            <button type="button" data-q-speak="${q.id}" class="q-speak-btn no-print p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100" title="Baca Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+            <button type="button" data-q-copy="${q.id}" class="q-copy-btn no-print p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
           </div>
         </div>
         <p class="text-sm font-medium text-slate-800 leading-relaxed whitespace-pre-line">${q.text}</p>
@@ -2027,9 +2028,10 @@ function renderReviewList() {
           ${q.trick ? `<div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick, { maxMarks: 4 })}</div>` : ''}
           ${renderTkpRankStrip(q)}
         </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-500 mb-1">Catatan Pribadi Anda untuk Soal Ini:</label>
-          <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Tulis pengingat, rumus, atau trik pribadi..." class="q-note-input w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <div class="q-note-wrap ${hasNote ? 'has-note' : ''}">
+          <label class="no-print block text-[11px] font-semibold text-slate-500 mb-1">Catatan Pribadi Anda untuk Soal Ini:</label>
+          <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Tulis pengingat, rumus, atau trik pribadi..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <div class="q-note-print text-xs text-slate-700"><strong>Catatan Pribadi:</strong> <span class="q-note-print-text">${escapeHtml(noteVal)}</span></div>
         </div>
       </div>
     `;
@@ -2201,8 +2203,9 @@ function buildExplorerCardHtml(q, idx, animate = false) {
       </button>`
     : '';
 
+  const hasNote = Boolean(noteVal.trim());
   return `
-    <article data-exp-qid="${q.id}" class="${animate ? 'anim-feedback-reveal ' : ''}bg-white rounded-2xl border ${isUnderstood ? 'border-emerald-200' : 'border-slate-200'} p-5 shadow-sm space-y-3">
+    <article data-exp-qid="${q.id}" class="${animate ? 'anim-feedback-reveal ' : ''}bg-white rounded-2xl border ${isUnderstood ? 'border-emerald-200' : 'border-slate-200'} p-5 shadow-sm space-y-3 print-avoid-break">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="font-extrabold text-xs text-slate-500">#${idx + 1}</span>
@@ -2212,7 +2215,7 @@ function buildExplorerCardHtml(q, idx, animate = false) {
           ${isErr ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Pernah Salah</span>' : ''}
           <span class="text-[11px] text-slate-400 hidden sm:inline">· ${q.source || 'Bank Soal SiapASN'}</span>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1.5 no-print">
           <button type="button" data-q-understood="${q.id}" class="${understoodBtnCls}" aria-pressed="${isUnderstood}">
             <i data-lucide="${isUnderstood ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
             <span>${isUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>
@@ -2238,13 +2241,14 @@ function buildExplorerCardHtml(q, idx, animate = false) {
           ${renderTkpRankStrip(q)}
         </div>
       ` : `
-        <button type="button" data-reveal-id="${q.id}" class="reveal-single-btn w-full py-2.5 rounded-xl border border-dashed border-blue-300 bg-blue-50/40 hover:bg-blue-50 text-blue-700 text-xs font-bold transition">
+        <button type="button" data-reveal-id="${q.id}" class="reveal-single-btn no-print w-full py-2.5 rounded-xl border border-dashed border-blue-300 bg-blue-50/40 hover:bg-blue-50 text-blue-700 text-xs font-bold transition">
           Tampilkan Kunci Jawaban & Pembahasan
         </button>
       `}
 
-      <div>
-        <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini (tersimpan otomatis)..." class="q-note-input w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <div class="q-note-wrap ${hasNote ? 'has-note' : ''}">
+        <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini (tersimpan otomatis)..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <div class="q-note-print text-xs text-slate-700"><strong>Catatan Pribadi:</strong> <span class="q-note-print-text">${escapeHtml(noteVal)}</span></div>
       </div>
     </article>
   `;
@@ -3832,11 +3836,22 @@ function bindEvents() {
       renderReviewList();
     });
   });
+  // Live-sync personal notes to print-static containers as the user types
+  function syncSingleNotePrint(inp) {
+    const wrap = inp.closest('.q-note-wrap');
+    if (!wrap) return;
+    const trimmed = (inp.value || '').trim();
+    wrap.classList.toggle('has-note', Boolean(trimmed));
+    const txt = wrap.querySelector('.q-note-print-text');
+    if (txt) txt.textContent = trimmed;
+  }
+
   document.getElementById('reviewList').addEventListener('click', (e) => handleSharedQuestionClick(e, renderReviewList));
   document.getElementById('reviewList').addEventListener('input', (e) => {
     const inp = e.target.closest('.q-note-input');
     if (!inp) return;
     appState.questionNotes[inp.getAttribute('data-q-note')] = inp.value;
+    syncSingleNotePrint(inp);
     savePersistedState();
   });
 
@@ -3991,6 +4006,7 @@ function bindEvents() {
     const inp = e.target.closest('.q-note-input');
     if (!inp) return;
     appState.questionNotes[inp.getAttribute('data-q-note')] = inp.value;
+    syncSingleNotePrint(inp);
     savePersistedState();
   });
 
@@ -4042,11 +4058,71 @@ function bindEvents() {
       showToast(appState.prefs.soundFx ? 'Efek suara umpan balik AKTIF.' : 'Efek suara dimatikan.');
     });
   }
+  // Automatic Light-Mode Print / PDF Export Management (Ctrl+P & #printCheatBtn)
+  let wasDarkBeforePrint = false;
+  let isPrintModeActive = false;
+
+  function syncAllPrintNotes() {
+    document.querySelectorAll('.q-note-input').forEach((inp) => syncSingleNotePrint(inp));
+  }
+
+  function enterPrintMode() {
+    if (isPrintModeActive) return;
+    isPrintModeActive = true;
+    wasDarkBeforePrint = document.body.classList.contains('dark-mode');
+    if (wasDarkBeforePrint) {
+      document.body.classList.remove('dark-mode');
+    }
+    document.body.classList.add('is-printing');
+    syncAllPrintNotes();
+    if (wasDarkBeforePrint && appState.currentView === 'dashboard') {
+      const catSessions = appState.history.filter((h) => h.kind === 'cat').reverse();
+      renderDashboardChart(catSessions);
+    }
+  }
+
+  function exitPrintMode() {
+    if (!isPrintModeActive) return;
+    isPrintModeActive = false;
+    document.body.classList.remove('is-printing');
+    const shouldRestoreDark = wasDarkBeforePrint || Boolean(appState.prefs.darkMode);
+    if (shouldRestoreDark) {
+      document.body.classList.add('dark-mode');
+    }
+    wasDarkBeforePrint = false;
+    if (appState.currentView === 'dashboard') {
+      const catSessions = appState.history.filter((h) => h.kind === 'cat').reverse();
+      renderDashboardChart(catSessions);
+    }
+  }
+
+  window.addEventListener('beforeprint', enterPrintMode);
+  window.addEventListener('afterprint', exitPrintMode);
+  if (typeof window.matchMedia === 'function') {
+    const printMql = window.matchMedia('print');
+    const onPrintMediaChange = (e) => {
+      if (e.matches) enterPrintMode();
+      else exitPrintMode();
+    };
+    if (typeof printMql.addEventListener === 'function') {
+      printMql.addEventListener('change', onPrintMediaChange);
+    } else if (typeof printMql.addListener === 'function') {
+      printMql.addListener(onPrintMediaChange);
+    }
+  }
+
   const printCheatBtn = document.getElementById('printCheatBtn');
   if (printCheatBtn) {
     printCheatBtn.addEventListener('click', () => {
       toggleSettingsPopover(false);
-      window.print();
+      enterPrintMode();
+      requestAnimationFrame(() => {
+        window.print();
+        setTimeout(() => {
+          const inPrint = typeof window.matchMedia === 'function' && window.matchMedia('print').matches;
+          if (!inPrint && isPrintModeActive) exitPrintMode();
+        }, 300);
+      });
     });
   }
   const glossIn = document.getElementById('glossarySearchInput');

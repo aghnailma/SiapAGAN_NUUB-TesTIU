@@ -236,6 +236,10 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Print-Only Document Header (Hidden on screen, crisp on PDF/Print) -->
+    <div class="print-only-header" aria-hidden="true">
+      <div class="print-header-title">SiapASN — Ringkasan &amp; Pembahasan SKD CPNS 2026 · Buatan Aghna Ilma</div>
+    </div>
     <!-- ==================== VIEW 1: DASHBOARD ==================== -->
     <section id="view-dashboard" class="space-y-4 sm:space-y-6">
       <!-- Focused Slim Hero Header -->
@@ -536,7 +540,7 @@
             <p class="text-sm text-slate-600 mt-1">Pilih alur sesuai waktu luang Anda hari ini: cek kesiapan 10 menit, tryout CAT BKN, atau latihan topik spesifik.</p>
           </div>
           <!-- Full-Width Underline Tab Bar (1-Row Scrollable, Identical to Materi) -->
-          <div class="underline-tab-bar" role="tablist" aria-label="Mode Simulasi CAT & Latihan">
+          <div class="underline-tab-bar no-print" role="tablist" aria-label="Mode Simulasi CAT & Latihan">
             <div class="flex items-center gap-1 overflow-x-auto no-scrollbar -mb-px" id="practiceSetupTabs">
               <button type="button" data-setup-tab="quick" role="tab" aria-selected="true" class="setup-tab-btn mat-underline-tab mat-underline-tab-active inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap shrink-0">
                 <i data-lucide="gauge" class="w-4 h-4 shrink-0"></i>
@@ -1185,7 +1189,7 @@
               <h2 id="resultTitle" class="text-2xl font-extrabold text-slate-900">Hasil Evaluasi Simulasi</h2>
               <p id="resultSubtitle" class="text-sm text-slate-600 mt-1"></p>
             </div>
-            <div class="flex flex-wrap gap-2.5">
+            <div class="flex flex-wrap gap-2.5 no-print">
               <button id="retrySessionBtn" type="button" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition flex items-center gap-1.5">
                 <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                 <span>Ulangi Sesi</span>
@@ -1207,7 +1211,7 @@
               <h3 class="font-bold text-slate-900 text-lg">Pembahasan Lengkap Soal</h3>
               <p class="text-xs text-slate-500">Dilengkapi waktu pengerjaan, tombol salin, baca suara, bookmark, dan catatan pribadi per soal.</p>
             </div>
-            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200" id="reviewFilterGroup">
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 no-print" id="reviewFilterGroup">
               <button type="button" data-review-filter="all" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm">Semua</button>
               <button type="button" data-review-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">Perlu Diperbaiki</button>
               <button type="button" data-review-filter="flagged" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">Ditandai Ragu</button>
@@ -1227,14 +1231,14 @@
             <h1 class="text-2xl font-extrabold text-slate-900">Bank Soal &amp; Pembahasan Interaktif</h1>
             <p class="text-sm text-slate-600 mt-1">Pelajari seluruh <span data-count="questions">600</span> soal (TWK, TIU, TKP) dengan mode active recall, tanda dipahami, catatan pribadi, dan baca suara.</p>
           </div>
-          <button id="explorerToggleRevealAllBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-xs transition self-start shrink-0">
+          <button id="explorerToggleRevealAllBtn" type="button" class="no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-xs transition self-start shrink-0">
             <i data-lucide="eye" class="w-4 h-4 text-blue-600"></i>
             <span id="explorerRevealAllLabel">Mode Active Recall (Sembunyikan Kunci)</span>
           </button>
         </div>
 
         <!-- Baris 1: Full-Width Underline Tab Bar Subtes (Seragam dengan Materi & Simulasi CAT) -->
-        <div class="underline-tab-bar" role="tablist" aria-label="Filter Subtes Bank Pembahasan">
+        <div class="underline-tab-bar no-print" role="tablist" aria-label="Filter Subtes Bank Pembahasan">
           <div class="flex items-center gap-1 overflow-x-auto no-scrollbar -mb-px" id="explorerSubtestTabs">
             <button type="button" data-exp-sub="ALL" role="tab" aria-selected="true" class="exp-sub-btn mat-underline-tab mat-underline-tab-active inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap shrink-0">
               <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
@@ -1261,7 +1265,7 @@
       </div>
 
       <!-- Baris 2: Toolbar Ringkas (Cari + Status Progres + Chip Cepat Khusus) & Progres Bar Dipahami -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
+      <div id="explorerFilterCard" class="no-print bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
         <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
           <div class="relative flex-1 min-w-0">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -1327,13 +1331,13 @@
       </div>
 
       <!-- Contextual Filter Banner (Pernah Salah / Figural Bergambar) -->
-      <div id="explorerContextBanner" class="hidden"></div>
+      <div id="explorerContextBanner" class="hidden no-print"></div>
 
       <!-- Questions Explorer List -->
       <div id="explorerList" class="space-y-4"></div>
 
       <!-- Infinite Scroll Sentinel + Refresh Loader + Fallback Button -->
-      <div id="explorerSentinel" class="hidden py-4 flex flex-col items-center justify-center gap-2.5">
+      <div id="explorerSentinel" class="hidden no-print py-4 flex flex-col items-center justify-center gap-2.5">
         <div id="explorerLoaderRow" class="hidden items-center gap-2 text-xs font-semibold text-slate-500">
           <span class="explorer-spinner" aria-hidden="true"></span>
           <span>Memuat soal berikutnya...</span>
@@ -1353,7 +1357,7 @@
           <p class="text-sm text-slate-600 mt-1">Belajar berurutan dari Modul 1–<span data-count="modules">30</span> lengkap dengan kuis latihan langsung &amp; pembahasan setelah setiap materi.</p>
         </div>
         <!-- Full-Width Underline Tab Bar (1-Row Scrollable on Mobile) -->
-        <div class="underline-tab-bar" role="tablist" aria-label="Navigasi Materi SKD">
+        <div class="underline-tab-bar no-print" role="tablist" aria-label="Navigasi Materi SKD">
           <div class="flex items-center gap-1 overflow-x-auto no-scrollbar -mb-px">
             <button id="matModePathBtn" type="button" role="tab" aria-selected="true" class="mat-underline-tab mat-underline-tab-active inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap shrink-0">
               <i data-lucide="footprints" class="w-4 h-4 shrink-0"></i>
@@ -1396,7 +1400,7 @@
         <!-- Subtest Mastery Progress Strip -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="materialMasteryStrip"></div>
 
-        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="no-print flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex flex-wrap gap-1.5" id="materialCategoryTabs">
             <button type="button" data-mat-cat="ALL" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Semua (<span data-count="matAll">30</span>)</button>
             <button type="button" data-mat-cat="DASAR" class="mat-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Dasar (<span data-count="matDasar">3</span>)</button>
@@ -1684,7 +1688,7 @@
             <h2 class="font-extrabold text-slate-900 text-base">Ringkasan E-Book (Disarikan dari Seluruh Arsip &amp; E-Book CPNS)</h2>
             <p class="text-xs text-slate-600 mt-0.5"><span data-count="ebook">10</span> bab pendalaman + Kamus <span data-count="glossary">30</span> Istilah (TWK, TIU, TKP, dan Alur Seleksi) tersimpan langsung di data aplikasi ini—bisa dibaca dan didengarkan dengan Baca Suara.</p>
           </div>
-          <div class="flex flex-wrap gap-1.5" id="videoCatGroup">
+          <div class="flex flex-wrap gap-1.5 no-print" id="videoCatGroup">
             <button type="button" data-vid-cat="ALL" class="vid-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Semua (<span data-count="ebook">10</span> Bab)</button>
             <button type="button" data-vid-cat="TWK" class="vid-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TWK</button>
             <button type="button" data-vid-cat="TIU" class="vid-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU</button>
@@ -1699,7 +1703,7 @@
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold mb-1">LITERASI CEPAT · <span data-count="glossary">30</span> ISTILAH KUNCI</span>
               <h3 class="font-extrabold text-slate-900 text-base">Kamus Istilah Wajib SKD CPNS (Cari Instan)</h3>
             </div>
-            <div class="relative sm:w-64">
+            <div class="relative sm:w-64 no-print">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
               <input id="glossarySearchInput" type="text" placeholder="Cari istilah (mis. Grasi, Modulo)..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>

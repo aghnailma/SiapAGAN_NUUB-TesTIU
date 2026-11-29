@@ -2002,8 +2002,307 @@ body.dark-mode div.figural-visual span {
   }
 }
 
+/* Print-Only Elements (Hidden on screen) */
+.print-only-header,
+.q-note-print {
+  display: none;
+}
+
+/* ==================== 14. PROFESSIONAL HIGH-CONTRAST PRINT / PDF EXPORT ==================== */
+@page {
+  margin: 12mm;
+}
+
 @media print {
-  header, footer, #settingsPopover, #toast, #backToTopBtn { display: none !important; }
-  body { background: #ffffff !important; color: #0f172a !important; }
-  .shadow-sm, .shadow-md, .shadow-xl { box-shadow: none !important; }
+  html,
+  body,
+  body.dark-mode {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    transition: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Compact Print Document Header */
+  .print-only-header {
+    display: block !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 14px !important;
+    border-bottom: 1.5px solid #cbd5e1 !important;
+  }
+  .print-header-title {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+    color: #334155 !important;
+  }
+
+  /* Hide All Interactive / Non-Print UI Chrome */
+  .no-print,
+  header,
+  footer,
+  #settingsPopover,
+  #appModal,
+  #toast,
+  #backToTopBtn,
+  #mobileNav,
+  #explorerSentinel,
+  #explorerFilterCard,
+  #explorerContextBanner,
+  #explorerToggleRevealAllBtn,
+  .underline-tab-bar,
+  .q-note-input,
+  .exp-action-btn,
+  .q-bm-btn,
+  .q-speak-btn,
+  .q-copy-btn,
+  .q-understood-btn,
+  .q-master-err-btn,
+  .speak-mat-btn,
+  .toggle-studied-btn,
+  .speak-eb-btn,
+  #readerSpeakBtn,
+  #resetModuleQuizBtn,
+  #readerMoreDrillBtn,
+  #readerToggleDoneBtn,
+  #backToRoadmapBtn,
+  #retrySessionBtn,
+  #backToSetupBtn,
+  #reviewFilterGroup {
+    display: none !important;
+  }
+
+  /* Show personal notes ONLY if non-empty, as clean static text */
+  .q-note-wrap:not(.has-note) {
+    display: none !important;
+  }
+  .q-note-wrap.has-note .q-note-print {
+    display: block !important;
+    padding: 6px 10px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+    font-size: 11px !important;
+  }
+
+  /* Pure White Surfaces & Crisp Thin Borders */
+  body .bg-white,
+  body .bg-slate-50,
+  body .bg-slate-50\/40,
+  body .bg-slate-50\/50,
+  body .bg-slate-50\/60,
+  body .bg-slate-100,
+  body .bg-slate-200,
+  body .result-score-card,
+  body.dark-mode .bg-white,
+  body.dark-mode .bg-slate-50,
+  body.dark-mode .bg-slate-100,
+  body.dark-mode .result-score-card {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+  body .border-slate-200,
+  body .border-slate-100,
+  body .border-slate-300,
+  body.dark-mode .border-slate-200,
+  body.dark-mode .border-slate-100,
+  body.dark-mode .border-slate-300 {
+    border-color: #cbd5e1 !important;
+  }
+  .shadow-xs,
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg,
+  .shadow-xl {
+    box-shadow: none !important;
+  }
+
+  /* Sharp Ink Text Hierarchy (Zero Faded Text) */
+  h1, h2, h3, h4, p, li, td, th, strong,
+  body .text-slate-900,
+  body .text-slate-800,
+  body .text-slate-700,
+  body .text-slate-600,
+  body .result-score-title,
+  body .result-score-main,
+  body .result-score-meta,
+  body.dark-mode .text-slate-900,
+  body.dark-mode .text-slate-800,
+  body.dark-mode .text-slate-700,
+  body.dark-mode .text-slate-600,
+  body.dark-mode .result-score-title,
+  body.dark-mode .result-score-main,
+  body.dark-mode .result-score-meta {
+    color: #0f172a !important;
+  }
+  body .text-slate-500,
+  body .text-slate-400,
+  body .result-score-sub,
+  body .result-score-unit,
+  body.dark-mode .text-slate-500,
+  body.dark-mode .text-slate-400,
+  body.dark-mode .result-score-sub,
+  body.dark-mode .result-score-unit {
+    color: #334155 !important;
+  }
+
+  /* Ink-Saving Clear Badges, Explanations & Correct Answer Highlight */
+  body .bg-blue-50,
+  body .bg-blue-50\/70,
+  body .bg-blue-100,
+  body.dark-mode .bg-blue-50,
+  body.dark-mode .bg-blue-50\/70,
+  body.dark-mode .bg-blue-100 {
+    background-color: #f8fafc !important;
+    border-color: #94a3b8 !important;
+  }
+  body .text-blue-950,
+  body .text-blue-900,
+  body .text-blue-800,
+  body .text-blue-700,
+  body .text-blue-600,
+  body.dark-mode .text-blue-950,
+  body.dark-mode .text-blue-900,
+  body.dark-mode .text-blue-800,
+  body.dark-mode .text-blue-700,
+  body.dark-mode .text-blue-600 {
+    color: #1e3a8a !important;
+  }
+  body .bg-indigo-50,
+  body .bg-indigo-100,
+  body.dark-mode .bg-indigo-50,
+  body.dark-mode .bg-indigo-100 {
+    background-color: #f5f3ff !important;
+    border-color: #a5b4fc !important;
+  }
+  body .text-indigo-900,
+  body .text-indigo-800,
+  body .text-indigo-700,
+  body.dark-mode .text-indigo-900,
+  body.dark-mode .text-indigo-800,
+  body.dark-mode .text-indigo-700 {
+    color: #312e81 !important;
+  }
+  body .bg-emerald-50,
+  body .bg-emerald-50\/50,
+  body .bg-emerald-100,
+  body .bg-emerald-200,
+  body.dark-mode .bg-emerald-50,
+  body.dark-mode .bg-emerald-100,
+  body.dark-mode .bg-emerald-200 {
+    background-color: #f0fdf4 !important;
+    border-color: #059669 !important;
+  }
+  body .text-emerald-950,
+  body .text-emerald-900,
+  body .text-emerald-800,
+  body .text-emerald-700,
+  body .text-emerald-600,
+  body.dark-mode .text-emerald-950,
+  body.dark-mode .text-emerald-900,
+  body.dark-mode .text-emerald-800,
+  body.dark-mode .text-emerald-700,
+  body.dark-mode .text-emerald-600 {
+    color: #064e3b !important;
+  }
+  body .bg-amber-50,
+  body .bg-amber-100,
+  body.dark-mode .bg-amber-50,
+  body.dark-mode .bg-amber-100 {
+    background-color: #fffbeb !important;
+    border-color: #d97706 !important;
+  }
+  body .text-amber-950,
+  body .text-amber-900,
+  body .text-amber-800,
+  body .text-amber-700,
+  body.dark-mode .text-amber-950,
+  body.dark-mode .text-amber-900,
+  body.dark-mode .text-amber-800,
+  body.dark-mode .text-amber-700 {
+    color: #78350f !important;
+  }
+  body .bg-rose-50,
+  body .bg-rose-50\/50,
+  body .bg-rose-100,
+  body.dark-mode .bg-rose-50,
+  body.dark-mode .bg-rose-100 {
+    background-color: #fff1f2 !important;
+    border-color: #e11d48 !important;
+  }
+  body .text-rose-950,
+  body .text-rose-900,
+  body .text-rose-800,
+  body .text-rose-700,
+  body .text-rose-600,
+  body.dark-mode .text-rose-950,
+  body.dark-mode .text-rose-900,
+  body.dark-mode .text-rose-800,
+  body.dark-mode .text-rose-700,
+  body.dark-mode .text-rose-600 {
+    color: #881337 !important;
+  }
+
+  /* Print Keyword Highlights (Sharp Ink + Subtle Ink-Saving Tint) */
+  .kw-mark,
+  body.dark-mode .kw-mark {
+    background-color: #fef9c3 !important;
+    color: #0f172a !important;
+    border-bottom: 1.5px solid #b45309 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .kw-warn,
+  body.dark-mode .kw-warn {
+    background-color: #ffe4e6 !important;
+    color: #881337 !important;
+    border-bottom: 1.5px solid #be123c !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .kw-good,
+  body.dark-mode .kw-good {
+    background-color: #ecfdf5 !important;
+    color: #064e3b !important;
+    border-bottom: 1.5px solid #047857 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Sharp Unclipped Figural SVGs */
+  svg.figural-visual,
+  .figural-visual svg,
+  body.dark-mode svg.figural-visual,
+  body.dark-mode .figural-visual svg {
+    background-color: #ffffff !important;
+    max-width: 100% !important;
+    height: auto !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Anti-Split Page Break Protection */
+  .print-avoid-break,
+  #explorerList > article,
+  #reviewList > div,
+  #materialsGrid > article,
+  #materials-cheat-pane .bg-white,
+  #youtubeVideosGrid > article,
+  #glossaryGrid > div,
+  #resultScoreCards > div,
+  #materials-cheat-pane tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
 }
