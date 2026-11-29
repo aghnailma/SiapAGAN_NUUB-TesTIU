@@ -356,6 +356,7 @@ const appState = {
   reviewFilter: 'all',
   // Explorer state
   expSub: 'ALL',
+  expProgress: 'ALL',
   expStatus: 'ALL',
   expFiguralCat: 'ALL',
   expQuery: '',
@@ -1140,8 +1141,8 @@ function renderDashboardChart(catSessions) {
   if (!ctx || typeof Chart === 'undefined') return;
 
   const isDark = Boolean(appState.prefs.darkMode);
-  const gridCol = isDark ? '#334155' : '#f1f5f9';
-  const tickCol = isDark ? '#e2e8f0' : '#475569';
+  const gridCol = isDark ? '#242038' : '#c5cfdd';
+  const tickCol = isDark ? '#d4d1e2' : '#4b5b73';
 
   const titleEl = document.getElementById('chartTitle');
   const subtitle = document.getElementById('chartSubtitle');
@@ -1172,17 +1173,17 @@ function renderDashboardChart(catSessions) {
           {
             label: 'Skor Proyeksi SKD',
             data: scores,
-            borderColor: '#3b82f6',
-            backgroundColor: 'rgba(59, 130, 246, 0.16)',
+            borderColor: isDark ? '#a78bfa' : '#2563eb',
+            backgroundColor: isDark ? 'rgba(167, 139, 250, 0.18)' : 'rgba(37, 99, 235, 0.16)',
             fill: true,
             tension: 0.3,
             pointRadius: 5,
-            pointBackgroundColor: '#3b82f6'
+            pointBackgroundColor: isDark ? '#c4b5fd' : '#2563eb'
           },
           {
             label: `Target Pribadi (${targetVal})`,
             data: labels.map(() => targetVal),
-            borderColor: '#10b981',
+            borderColor: '#34d399',
             borderDash: [6, 4],
             pointRadius: 0,
             fill: false
@@ -1190,7 +1191,7 @@ function renderDashboardChart(catSessions) {
           {
             label: 'Kumulatif Minimal (311)',
             data: labels.map(() => 311),
-            borderColor: '#f59e0b',
+            borderColor: '#fbbf24',
             borderDash: [4, 4],
             pointRadius: 0,
             fill: false
@@ -1224,16 +1225,16 @@ function renderDashboardChart(catSessions) {
     {
       label: 'Passing Grade Umum',
       data: [65, 80, 166],
-      backgroundColor: 'rgba(245, 158, 11, 0.85)',
-      borderColor: 'rgb(217, 119, 6)',
+      backgroundColor: isDark ? 'rgba(251, 191, 36, 0.78)' : 'rgba(217, 119, 6, 0.82)',
+      borderColor: isDark ? '#fbbf24' : '#b45309',
       borderWidth: 1,
       borderRadius: 6
     },
     {
       label: 'Skor Maksimal SKD',
       data: [150, 175, 225],
-      backgroundColor: isDark ? 'rgba(100, 116, 139, 0.55)' : 'rgba(226, 232, 240, 0.9)',
-      borderColor: isDark ? 'rgb(148, 163, 184)' : 'rgb(148, 163, 184)',
+      backgroundColor: isDark ? 'rgba(67, 58, 102, 0.58)' : 'rgba(188, 199, 215, 0.9)',
+      borderColor: isDark ? '#433a66' : '#94a3b8',
       borderWidth: 1,
       borderRadius: 6
     }
@@ -1243,8 +1244,8 @@ function renderDashboardChart(catSessions) {
     datasets.unshift({
       label: 'Skor Proyeksi Terakhir Anda',
       data: [latestCat.projTwk, latestCat.projTiu, latestCat.projTkp],
-      backgroundColor: 'rgba(59, 130, 246, 0.9)',
-      borderColor: 'rgb(37, 99, 235)',
+      backgroundColor: isDark ? 'rgba(167, 139, 250, 0.88)' : 'rgba(37, 99, 235, 0.9)',
+      borderColor: isDark ? '#c4b5fd' : '#1d4ed8',
       borderWidth: 1,
       borderRadius: 6
     });
@@ -2055,8 +2056,8 @@ function getExplorerFilteredQuestions() {
 
   return QUESTION_BANK.filter((q) => {
     if (appState.expSub !== 'ALL' && q.subtest !== appState.expSub) return false;
-    if (appState.expStatus === 'UNREAD' && understoodSet.has(q.id)) return false;
-    if (appState.expStatus === 'READ' && !understoodSet.has(q.id)) return false;
+    if (appState.expProgress === 'UNREAD' && understoodSet.has(q.id)) return false;
+    if (appState.expProgress === 'READ' && !understoodSet.has(q.id)) return false;
     if (appState.expStatus === 'HOTS' && q.level !== 'HOTS') return false;
     if (appState.expStatus === 'FIGURAL') {
       if (!isFiguralQuestion(q)) return false;
@@ -2083,18 +2084,32 @@ function updateExplorerProgressAndCounts() {
   const unreadScope = Math.max(0, totalScope - readScope);
   const pct = totalScope > 0 ? Math.round((readScope / totalScope) * 100) : 0;
 
-  const unreadEl = document.getElementById('expCountUnread');
-  const readEl = document.getElementById('expCountRead');
-  if (unreadEl) unreadEl.textContent = String(unreadScope);
-  if (readEl) readEl.textContent = String(readScope);
+  const progSelect = document.getElementById('explorerProgressSelect');
+  if (progSelect) {
+    const optUnread = progSelect.querySelector('option[value="UNREAD"]');
+    const optRead = progSelect.querySelector('option[value="READ"]');
+    if (optUnread) optUnread.textContent = `Belum Dipahami (${unreadScope})`;
+    if (optRead) optRead.textContent = `Sudah Dipahami (${readScope})`;
+    progSelect.value = appState.expProgress || 'ALL';
+  }
 
+  const titleEl = document.getElementById('explorerUnderstoodTitle');
   const labelEl = document.getElementById('explorerUnderstoodLabel');
   const pctEl = document.getElementById('explorerUnderstoodPct');
+  const labelMob = document.getElementById('explorerUnderstoodLabelMobile');
+  const pctMob = document.getElementById('explorerUnderstoodPctMobile');
   const barEl = document.getElementById('explorerUnderstoodBar');
+  const trackEl = document.getElementById('explorerProgressTrack');
   const scopePrefix = appState.expSub === 'ALL' ? '' : ` (${appState.expSub})`;
-  if (labelEl) labelEl.textContent = `Dipahami${scopePrefix}: ${readScope} / ${totalScope} soal`;
-  if (pctEl) pctEl.textContent = `(${pct}%)`;
+  if (titleEl) titleEl.textContent = `Dipahami${scopePrefix}`;
+  const countText = `${readScope} / ${totalScope} soal`;
+  const pctText = `(${pct}%)`;
+  if (labelEl) labelEl.textContent = countText;
+  if (pctEl) pctEl.textContent = pctText;
+  if (labelMob) labelMob.textContent = countText;
+  if (pctMob) pctMob.textContent = pctText;
   if (barEl) barEl.style.width = `${pct}%`;
+  if (trackEl) trackEl.setAttribute('aria-valuenow', String(pct));
 }
 
 function renderExplorerContextBanner() {
@@ -2601,7 +2616,7 @@ function renderLearningPath() {
 
   // Tahap 4: Evaluasi Simulasi CAT Penuh
   htmlParts += `
-    <div class="rounded-2xl bg-gradient-to-r from-slate-900 to-blue-950 text-white p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="path-cta-banner rounded-2xl bg-gradient-to-r from-slate-900 to-blue-950 text-white p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1">
         <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-blue-200 text-xs font-bold">Tahap 4 · Uji Kecepatan &amp; Ketepatan</span>
         <h2 class="text-base sm:text-lg font-extrabold">Siap Uji Kemampuan di Simulasi CAT SKD?</h2>
@@ -3616,37 +3631,32 @@ function bindEvents() {
     if (typeof fn === 'function') fn();
   });
 
-  // CAT Package selector
-  document.querySelectorAll('.cat-pkg-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      appState.selectedCatPackage = btn.getAttribute('data-cat-pkg');
-      document.querySelectorAll('.cat-pkg-btn').forEach((b) => {
-        const isMarathon = b.getAttribute('data-cat-pkg') === 'marathon';
-        const active = b.getAttribute('data-cat-pkg') === appState.selectedCatPackage;
-        const pad = isMarathon ? 'w-full p-4' : 'p-3.5';
-        b.className = active
-          ? `cat-pkg-btn ${pad} rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition flex flex-col sm:flex-row sm:items-center justify-between gap-2`
-          : `cat-pkg-btn ${pad} rounded-xl border border-slate-200 hover:border-blue-300 bg-white text-left transition`;
-      });
-    });
-  });
+  // Tryout CAT: Direct 1-click launch for Full Marathon, Paket Acak, and 20 Regular Packages
+  const catPkgGroup = document.getElementById('catPackageGroup');
+  if (catPkgGroup) {
+    catPkgGroup.addEventListener('click', (e) => {
+      const durBtn = e.target.closest('.marathon-dur-btn');
+      if (durBtn) {
+        const mins = Number(durBtn.getAttribute('data-marathon-min')) === 130 ? 130 : 100;
+        appState.selectedMarathonMinutes = mins;
+        catPkgGroup.querySelectorAll('.marathon-dur-btn').forEach((b) => {
+          const active = Number(b.getAttribute('data-marathon-min')) === mins;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('is-active', active);
+        });
+        const lbl = document.getElementById('marathonDurTitleLabel');
+        if (lbl) lbl.textContent = mins === 130 ? '130 Menit (Disabilitas Netra)' : '100 Menit';
+        return;
+      }
 
-  // Full Marathon duration selector (100 min Umum vs 130 min Disabilitas Sensorik Netra)
-  document.querySelectorAll('.marathon-dur-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mins = Number(btn.getAttribute('data-marathon-min')) === 130 ? 130 : 100;
-      appState.selectedMarathonMinutes = mins;
-      document.querySelectorAll('.marathon-dur-btn').forEach((b) => {
-        const active = Number(b.getAttribute('data-marathon-min')) === mins;
-        b.setAttribute('aria-pressed', String(active));
-        b.className = active
-          ? 'marathon-dur-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition'
-          : 'marathon-dur-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition';
-      });
-      const lbl = document.getElementById('marathonDurTitleLabel');
-      if (lbl) lbl.textContent = mins === 130 ? '130 Menit (Disabilitas Netra)' : '100 Menit';
+      const startBtn = e.target.closest('[data-start-cat], [data-cat-pkg]');
+      if (!startBtn) return;
+      const pkg = startBtn.getAttribute('data-start-cat') || startBtn.getAttribute('data-cat-pkg');
+      if (!pkg) return;
+      appState.selectedCatPackage = pkg;
+      startSession('cat', 'ALL', { pkg });
     });
-  });
+  }
 
   // Practice setup controls (Event Delegation + Semantic State)
   const subtestGroup = document.getElementById('practiceSubtestGroup');
@@ -3679,7 +3689,10 @@ function bindEvents() {
     countSelect.addEventListener('change', updateCustomPracticeMatchCount);
   }
 
-  document.getElementById('startCatBtn').addEventListener('click', () => startSession('cat', 'ALL', { pkg: appState.selectedCatPackage }));
+  const startCatBtn = document.getElementById('startCatBtn');
+  if (startCatBtn) {
+    startCatBtn.addEventListener('click', () => startSession('cat', 'ALL', { pkg: appState.selectedCatPackage }));
+  }
   document.getElementById('startPracticeBtn').addEventListener('click', () => {
     const topicVal = topicSelect ? topicSelect.value : 'ALL';
     const countVal = countSelect ? countSelect.value : '10';
@@ -3833,33 +3846,49 @@ function bindEvents() {
     appState.expRevealedIds = {};
     renderExplorer();
   });
-  document.querySelectorAll('.exp-sub-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      appState.expSub = btn.getAttribute('data-exp-sub');
+  // Explorer Subtes Underline Tab Bar
+  const expSubTabs = document.getElementById('explorerSubtestTabs');
+  if (expSubTabs) {
+    expSubTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.exp-sub-btn');
+      if (!btn) return;
+      appState.expSub = btn.getAttribute('data-exp-sub') || 'ALL';
       appState.expLimit = appState.expPageSize;
-      document.querySelectorAll('.exp-sub-btn').forEach((b) => {
+      expSubTabs.querySelectorAll('.exp-sub-btn').forEach((b) => {
         const active = b.getAttribute('data-exp-sub') === appState.expSub;
-        b.className = active
-          ? 'exp-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white'
-          : 'exp-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        b.classList.toggle('mat-underline-tab-active', active);
+        b.setAttribute('aria-selected', String(active));
       });
       renderExplorer();
     });
-  });
-  document.querySelectorAll('.exp-status-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      appState.expStatus = btn.getAttribute('data-exp-status');
+  }
+  // Explorer Progress Filter Dropdown (Semua Progres / Belum Dipahami / Sudah Dipahami)
+  const expProgressSel = document.getElementById('explorerProgressSelect');
+  if (expProgressSel) {
+    expProgressSel.addEventListener('change', () => {
+      appState.expProgress = expProgressSel.value || 'ALL';
+      appState.expLimit = appState.expPageSize;
+      renderExplorer();
+    });
+  }
+  // Explorer Quick Special Filter Chips (toggleable: click active chip again to reset to ALL)
+  const expStatusTabs = document.getElementById('explorerStatusTabs');
+  if (expStatusTabs) {
+    expStatusTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.exp-status-btn');
+      if (!btn) return;
+      const val = btn.getAttribute('data-exp-status') || 'ALL';
+      appState.expStatus = appState.expStatus === val ? 'ALL' : val;
       appState.expFiguralCat = 'ALL';
       appState.expLimit = appState.expPageSize;
-      document.querySelectorAll('.exp-status-btn').forEach((b) => {
+      expStatusTabs.querySelectorAll('.exp-status-btn').forEach((b) => {
         const active = b.getAttribute('data-exp-status') === appState.expStatus;
-        b.className = active
-          ? 'exp-status-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white'
-          : 'exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
       });
       renderExplorer();
     });
-  });
+  }
   document.getElementById('explorerSearchInput').addEventListener('input', (e) => {
     appState.expQuery = e.target.value;
     appState.expLimit = appState.expPageSize;
@@ -3900,7 +3929,7 @@ function bindEvents() {
       else appState.understoodQuestions.splice(idx, 1);
       savePersistedState();
       updateExplorerProgressAndCounts();
-      if (appState.expStatus === 'UNREAD' || appState.expStatus === 'READ') {
+      if (appState.expProgress === 'UNREAD' || appState.expProgress === 'READ') {
         renderExplorer();
       } else {
         understoodBtn.setAttribute('aria-pressed', String(nowUnderstood));

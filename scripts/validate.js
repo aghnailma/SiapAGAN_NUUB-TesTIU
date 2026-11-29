@@ -41,7 +41,7 @@ const EXPECTED_TOTAL = 600;
 const EXPECTED_SUBTESTS = { TWK: 200, TIU: 200, TKP: 200 };
 const EXPECTED_PACKAGES = 20;
 const SUBTESTS = ['TWK', 'TIU', 'TKP'];
-const LEVELS = ['Standar', 'Sedang', 'HOTS'];
+const LEVELS = ['Standar', 'HOTS'];
 
 const TKP_OFFICIAL_ASPECTS = new Set([
   'Pelayanan Publik',
@@ -59,6 +59,7 @@ if (!Array.isArray(questions) || questions.length !== EXPECTED_TOTAL) {
 const seenIds = new Set();
 const seenTexts = new Set();
 const counts = { TWK: 0, TIU: 0, TKP: 0 };
+const levelCounts = { Standar: 0, HOTS: 0 };
 const letterRef = /\b(opsi|pilihan|jawaban|option|kalimat)\s+\(?[A-E]\b|(?<![A-Za-z])\([A-E]\)/i;
 const junkText = /No Subtes|Kunci Pembahasan Singkat|Urutan Skor \(5 → 1\)|Rasionalisasi Indikator TKP/i;
 
@@ -74,7 +75,8 @@ questions.forEach((q) => {
   if (!SUBTESTS.includes(q.subtest)) fail(id, `subtest tidak valid: ${q.subtest}`);
   else counts[q.subtest] += 1;
   if (!/^paket\d+$/.test(q.pkg || '')) fail(id, `pkg tidak valid (harus paket1..paket${EXPECTED_PACKAGES}): ${q.pkg}`);
-  if (!LEVELS.includes(q.level)) fail(id, `level tidak valid: ${q.level}`);
+  if (!LEVELS.includes(q.level)) fail(id, `level tidak valid (hanya boleh Standar atau HOTS): ${q.level}`);
+  else levelCounts[q.level] += 1;
   ['aspect', 'text', 'explanation', 'source'].forEach((f) => {
     if (typeof q[f] !== 'string' || !q[f].trim()) fail(id, `${f} wajib string tidak kosong`);
   });
@@ -153,6 +155,9 @@ questions.forEach((q) => {
 ['TWK', 'TIU', 'TKP'].forEach((s) => {
   if (counts[s] !== EXPECTED_SUBTESTS[s]) fail('questions.json', `jumlah ${s} = ${counts[s]}, seharusnya ${EXPECTED_SUBTESTS[s]}`);
 });
+if (levelCounts.Standar + levelCounts.HOTS !== questions.length) {
+  fail('questions.json', `Standar (${levelCounts.Standar}) + HOTS (${levelCounts.HOTS}) !== ${questions.length}`);
+}
 
 // Koreksi spesifik
 const byId = Object.fromEntries(questions.map((q) => [q.id, q]));
@@ -367,6 +372,7 @@ const tkpAvgSummary = [1, 2, 3, 4, 5]
 const figuralTotal = questions.filter((q) => core.isFiguralQuestion(q)).length;
 const figuralSvg = questions.filter((q) => Boolean(q.visualSvg)).length;
 console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU} [Figural ${figuralTotal}: ${figuralSvg} SVG + ${figuralTotal - figuralSvg} teks], TKP ${counts.TKP})`);
+console.log(`Level soal      : Standar ${levelCounts.Standar} + HOTS ${levelCounts.HOTS} = ${levelCounts.Standar + levelCounts.HOTS}`);
 console.log(`Paket dicek     : ${pkgs.length} paket seragam @ 30 soal (10 TWK, 10 TIU, 10 TKP)`);
 console.log(`Konten ekstra   : ${mods.length} modul (${moduleQuizzesOk}/${mods.length} kuis modul 100%) | ${flashcardsJson.length} flashcard | ${glossaryList.length} istilah kunci`);
 console.log(`Skor ${questions.length} soal   : asli ${allOriginal.pct}% | teracak ${allShuffled.pct}%`);
