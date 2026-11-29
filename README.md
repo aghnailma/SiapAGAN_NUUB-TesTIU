@@ -3,10 +3,10 @@
 Aplikasi web statis untuk belajar mandiri dan simulasi CAT SKD CPNS 2026 (TWK, TIU, TKP) yang dirancang ringan, gratis, tanpa login, dan siap di-deploy ke **GitHub Pages**.
 
 ## Fitur Utama
-- **444 Soal Terkurasi** (`140 TWK`, `164 TIU` termasuk `33 Figural SVG`, `140 TKP`; `14` paket latihan + mode **Full Marathon 110 Soal · 100/130 Menit**, Mini Tryout, Sprint 54 Detik, Tes Kesiapan Awal) dengan pengacakan urutan opsi per sesi.
-- **Jalur Belajar Pemula (26 Modul)** berurutan dilengkapi ringkasan materi, trik cepat, dan kuis latihan langsung berpembahasan.
-- **Bank Pembahasan Lengkap** dengan pagination ringan, mode *active recall*, pencarian, filter subtes & Figural, catatan pribadi, bookmark, dan baca suara (TTS).
-- **60 Flashcard Hafalan**, **10 Bab E-Book Ringkas**, dan **24 Istilah Kunci SKD**.
+- **474 Soal Terkurasi** (`150 TWK`, `174 TIU` termasuk `35 Figural Bergambar SVG` + `10 Figural Teks`, `150 TKP`; `15` paket latihan + mode **Full Marathon 110 Soal · 100/130 Menit**, Mini Tryout, Sprint 54 Detik, Tes Kesiapan Awal) dengan pengacakan urutan opsi per sesi.
+- **Jalur Belajar Pemula & Pendalaman (30 Modul)** berurutan dilengkapi ringkasan materi, trik cepat, dan kuis latihan langsung berpembahasan.
+- **Bank Pembahasan Lengkap** dengan infinite scroll ringan, status *Sudah Dipahami*, mode *active recall*, pencarian, filter subtes & Figural Bergambar, catatan pribadi, bookmark, dan baca suara (TTS).
+- **75 Flashcard Hafalan**, **10 Bab E-Book Ringkas**, dan **24 Istilah Kunci SKD**.
 - **Kalkulator & Passing Grade SKD** mengacu pada **KepmenPANRB Nomor 674 Tahun 2026**.
 - **Stabilitas & Privasi**: timer berbasis timestamp (auto-submit bila waktu habis), autosave sesi ujian ke `localStorage`, serta ekspor/impor backup JSON tervalidasi.
 
@@ -18,11 +18,11 @@ Aplikasi web statis untuk belajar mandiri dan simulasi CAT SKD CPNS 2026 (TWK, T
 ├── app.js                # Logika aplikasi (memuat data JSON via fetch relatif)
 ├── .nojekyll             # Mencegah pemrosesan Jekyll di GitHub Pages
 ├── data/
-│   ├── questions.json    # 444 soal SKD (TWK 140, TIU 164, TKP 140)
-│   ├── modules.json      # 26 modul, 3 tahap belajar, 10 bab e-book, 24 glosarium
-│   └── flashcards.json   # 60 kartu flashcard
+│   ├── questions.json    # 474 soal SKD (TWK 150, TIU 174, TKP 150)
+│   ├── modules.json      # 30 modul, 3 tahap belajar, 10 bab e-book, 24 glosarium
+│   └── flashcards.json   # 75 kartu flashcard
 └── scripts/
-    └── validate.js       # Validasi skema 444 soal & simulasi skor 550 / 100%
+    └── validate.js       # Validasi skema 474 soal & simulasi skor 550 / 100%
 ```
 
 ## Cara Menjalankan Secara Lokal
@@ -39,7 +39,7 @@ python -m http.server 8080
 Kemudian buka `http://localhost:8080` (atau port yang ditampilkan `serve`) di browser.
 
 ## Validasi Bank Soal
-Untuk memastikan skema seluruh 444 soal valid dan simulasi kunci benar menghasilkan skor maksimal (`550 / 100%`):
+Untuk memastikan skema seluruh 474 soal valid dan simulasi kunci benar menghasilkan skor maksimal (`550 / 100%`):
 
 ```bash
 node scripts/validate.js

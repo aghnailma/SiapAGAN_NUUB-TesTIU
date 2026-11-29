@@ -358,5 +358,95 @@
     "cat": "TKP",
     "front": "Apa ciri utama jawaban Skor 5 pada aspek Profesionalisme terkait target kerja yang selesai lebih cepat?",
     "back": "Melakukan quality check hasil kerja, merapikan dokumentasi, dan proaktif menawarkan bantuan kepada rekan tim yang masih mengejar tenggat."
+  },
+  {
+    "id": "fc-61",
+    "cat": "TWK",
+    "front": "Apa perbedaan inti antara Nasionalisme, Patriotisme, Bela Negara, dan Integritas dalam studi kasus TWK?",
+    "back": "Nasionalisme = kebanggaan/identitas bangsa terbuka; Patriotisme = rela berkorban; Bela Negara = menangkal ancaman (militer/nirmiliter) sesuai profesi; Integritas = jujur & patuh kode etik/hukum."
+  },
+  {
+    "id": "fc-62",
+    "cat": "TWK",
+    "front": "Apa tindakan wajib ASN saat mengetahui ada konflik kepentingan keluarga dalam tim evaluasi pengadaan?",
+    "back": "Melakukan deklarasi tertulis kepada ketua panitia/pimpinan (disclosure) dan menarik diri (recusal) dari proses evaluasi paket tersebut."
+  },
+  {
+    "id": "fc-63",
+    "cat": "TWK",
+    "front": "Berapa batas waktu pelaporan gratifikasi ke KPK menurut Pasal 12C UU Tipikor agar penerima bebas dari sangkaan suap?",
+    "back": "Paling lambat 30 hari kerja sejak tanggal gratifikasi diterima."
+  },
+  {
+    "id": "fc-64",
+    "cat": "TWK",
+    "front": "Sebutkan 6 urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat!",
+    "back": "Politik luar negeri, Pertahanan, Keamanan, Yustisi (peradilan), Moneter & fiskal nasional, serta Agama."
+  },
+  {
+    "id": "fc-65",
+    "cat": "TWK",
+    "front": "Bedakan kewenangan pengujian peraturan (judicial review) antara Mahkamah Konstitusi (MK) dan Mahkamah Agung (MA)!",
+    "back": "MK (Pasal 24C) menguji Undang-Undang terhadap UUD 1945; MA (Pasal 24A) menguji peraturan di bawah UU (PP, Perpres, Permen, Perda) terhadap UU."
+  },
+  {
+    "id": "fc-66",
+    "cat": "TWK",
+    "front": "Mengapa kalimat \"Dalam rapat kemarin membahas strategi digitalisasi\" tidak efektif?",
+    "back": "Kehilangan Subjek karena kata depan \"Dalam\" mengubah frasa awal menjadi Keterangan. Perbaikan baku: \"Rapat kemarin membahas strategi digitalisasi.\""
+  },
+  {
+    "id": "fc-67",
+    "cat": "TWK",
+    "front": "Bagaimana rumus baku kalimat Pasif Persona untuk pelaku orang pertama/kedua (saya, kami, kita, Anda)?",
+    "back": "[Objek] + [Aspek: sudah/telah/akan] + [Pelaku] + [Verba dasar tanpa me-/di-]. Contoh baku: \"Dokumen itu telah kami verifikasi.\""
+  },
+  {
+    "id": "fc-68",
+    "cat": "TWK",
+    "front": "Bagaimana penulisan kata baku & gabungan kata berkonfiks sesuai EYD V: analisa/analisis, resiko/risiko, dipertanggung jawabkan?",
+    "back": "Baku: \"analisis\", \"risiko\", \"sekadar\", \"andal\"; gabungan kata berawalan dan berakhiran ditulis serangkai: \"dipertanggungjawabkan\"."
+  },
+  {
+    "id": "fc-69",
+    "cat": "TIU",
+    "front": "Dari premis \"Jika P maka Q\" dan fakta \"¬Q\", kesimpulan apa yang sah dan apa dua sesat pikir yang wajib dihindari?",
+    "back": "Kesimpulan sah: \"¬P\" (Modus Tollens). Sesat pikir yang TIDAK SAH: Konvers (Q → P) dan Invers (¬P → ¬Q)."
+  },
+  {
+    "id": "fc-70",
+    "cat": "TIU",
+    "front": "Apa negasi logis dari pernyataan \"Semua peserta lulus SKD\" dan \"Jika P maka Q\"?",
+    "back": "Negasi \"Semua A adalah B\" = \"Sebagian A bukan B\"; Negasi \"P → Q\" = \"P dan ¬Q\"."
+  },
+  {
+    "id": "fc-71",
+    "cat": "TIU",
+    "front": "Titik angka kritis apa saja yang wajib diuji pada soal Perbandingan Kuantitatif (P vs Q) bervariabel x?",
+    "back": "Uji bilangan positif (>1), titik batas (1 dan 0 jika diperbolehkan), pecahan (1/2), dan bilangan negatif (−2). Jika hasilnya berubah, pilih \"Tidak dapat ditentukan\"."
+  },
+  {
+    "id": "fc-72",
+    "cat": "TIU",
+    "front": "Trik cepat membandingkan bilangan berpangkat besar seperti 2³⁰ vs 3²⁰?",
+    "back": "Samakan eksponennya dengan FPB pangkat (10): 2³⁰ = (2³)¹⁰ = 8¹⁰ dan 3²⁰ = (3²)¹⁰ = 9¹⁰, sehingga langsung terlihat 2³⁰ < 3²⁰."
+  },
+  {
+    "id": "fc-73",
+    "cat": "TKP",
+    "front": "Apa ciri halus pengecoh Skor 4 pada soal TKP dilema pelayanan publik vs Skor 5?",
+    "back": "Skor 4 sering tampak sopan tetapi masih berkompromi dengan SOP (mis. menerima berkas kenalan dulu) atau hanya mengarahkan dari jauh, sedangkan Skor 5 adil, santun, dan mendampingi hingga tuntas."
+  },
+  {
+    "id": "fc-74",
+    "cat": "TKP",
+    "front": "Bagaimana membedakan Skor 5 vs Skor 4 pada dilema dua tenggat mendesak atau kekeliruan laporan kerja?",
+    "back": "Skor 5 memprioritaskan tenggat paling mendesak/mengakui salah secara proaktif + komunikatif ke pimpinan disertai koreksi, sedangkan Skor 4 mengerjakannya diam-diam tanpa komunikasi risiko."
+  },
+  {
+    "id": "fc-75",
+    "cat": "TKP",
+    "front": "Apa prinsip Skor 5 dalam dilema TIK (keamanan data vs kecepatan) dan Anti-Radikalisme di grup kantor?",
+    "back": "TIK: tolak situs pihak ketiga tidak aman + beri solusi aplikasi luring/resmi. Anti-Radikalisme: ingatkan santun + laporkan lewat kanal resmi instansi (bukan diam atau main hakim sendiri)."
   }
 ]

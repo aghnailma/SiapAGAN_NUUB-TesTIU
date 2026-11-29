@@ -780,6 +780,103 @@
         "p7-twk-5",
         "p7-twk-6"
       ]
+    },
+    {
+      "id": "mat-twk-9",
+      "order": 27,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "9 mnt",
+      "drillTopic": "Nasionalisme",
+      "title": "TWK Penalaran: Bedakan Nasionalisme, Patriotisme, Bela Negara & Integritas",
+      "summary": "Pendalaman HOTS studi kasus TWK: cara membedakan 4 konsep yang paling sering tertukar dalam soal penalaran konteks ASN modern.",
+      "points": [
+        "Nasionalisme = rasa cinta dan kebanggaan sebagai bagian dari bangsa Indonesia secara terbuka (contoh: memperkuat TKDN sambil bekerja sama setara, melestarikan budaya tanpa merendahkan bangsa lain).",
+        "Patriotisme = sikap rela berkorban jiwa, raga, waktu, atau kenyamanan pribadi demi kejayaan dan keselamatan bangsa (fokus pada unsur pengorbanan nyata).",
+        "Bela Negara = tekad, sikap, dan tindakan terpadu menjaga kedaulatan negara dari ancaman militer maupun nirmiliter/siber sesuai profesi masing-masing (contoh: ASN mengamankan data publik dan menangkal hoaks).",
+        "Integritas = keselarasan pikiran, ucapan, dan tindakan dengan kode etik serta hukum (contoh: deklarasi dan penarikan diri saat muncul konflik kepentingan, melaporkan gratifikasi ke KPK maksimal 30 hari kerja)."
+      ],
+      "example": "Kasus Jebakan: ASN menolak gratifikasi atau mundur dari tim tender milik kerabatnya → jawab INTEGRITAS (bukan Bela Negara). ASN mengamankan pusat data negara dari serangan siber → jawab BELA NEGARA nirmiliter.",
+      "tip": "Tanya 1 hal pada stimulus kasus: fokusnya kebanggaan/identitas (Nasionalisme), pengorbanan (Patriotisme), menangkal ancaman negara (Bela Negara), atau kejujuran/kepatuhan etik (Integritas)?",
+      "quizIds": [
+        "p15-twk-1",
+        "p15-twk-2",
+        "p15-twk-3",
+        "p15-twk-4",
+        "p15-twk-7"
+      ]
+    },
+    {
+      "id": "mat-twk-10",
+      "order": 28,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "8 mnt",
+      "drillTopic": "Bahasa Negara",
+      "title": "TWK Bahasa Negara: Bedah Cepat Kalimat Efektif, Subjek Hilang & Pasif Persona",
+      "summary": "Trik cepat mengenali jebakan kalimat naskah dinas pada TWK Bahasa Indonesia: subjek hilang akibat preposisi, pasif persona baku, inti paragraf, dan EYD V.",
+      "points": [
+        "Jebakan Subjek Hilang: kata depan (di, dalam, pada, bagi, untuk, menurut) di awal kalimat mengubah frasa menjadi Keterangan, bukan Subjek! Contoh salah: \"Dalam rapat membahas...\" → Benar: \"Rapat membahas...\".",
+        "Jebakan Pleonasme Transitif: verba aktif transitif (membahas, membicarakan, menjelaskan) langsung diikuti objek tanpa kata \"tentang/mengenai\".",
+        "Rumus Pasif Persona (Pelaku saya/kami/kita/Anda): [Objek] + [Aspek: sudah/telah/akan] + [Pelaku] + [Verba dasar]. Contoh baku: \"Dokumen itu sudah kami verifikasi\" (BUKAN \"diverifikasi oleh kami\" dan BUKAN \"kami sudah verifikasi\").",
+        "EYD V & Kata Baku Sering Keluar: analisis (bukan analisa), risiko (bukan resiko), sekadar (bukan sekedar), andal (bukan handal), serta gabungan kata berkonfiks ditulis serangkai (dipertanggungjawabkan, menandatangani)."
+      ],
+      "example": "Cek cepat: \"Laporan itu telah diverifikasi oleh kami\" SALAH karena pelaku orang pertama (\"kami\") wajib memakai pola pasif persona → \"Laporan itu telah kami verifikasi\".",
+      "tip": "Saat soal menanyakan kalimat efektif, langsung coret opsi yang diawali \"Dalam/Bagi/Untuk...\" tanpa koma diikuti verba aktif me-, serta coret opsi yang menyisipkan \"yang\" tepat sebelum predikat tunggal!",
+      "quizIds": [
+        "p15-twk-8",
+        "p15-twk-9",
+        "p15-twk-10"
+      ]
+    },
+    {
+      "id": "mat-tiu-6",
+      "order": 29,
+      "stage": 2,
+      "cat": "TIU",
+      "duration": "9 mnt",
+      "drillTopic": "Verbal",
+      "title": "TIU Logika & Jebakan Kuantitatif: Modus Tollens, Negasi & Uji Angka Cepat",
+      "summary": "Strategi menghindari sesat pikir logika dan jebakan perbandingan kuantitatif (P vs Q) yang sering menjatuhkan skor TIU peserta HOTS.",
+      "points": [
+        "Modus Tollens & Kontraposisi: dari \"Jika P maka Q\" dan fakta \"¬Q\", kesimpulan mutlaknya adalah \"¬P\". Hati-hati sesat pikir konvers (dari Q menyimpulkan P) dan invers (dari ¬P menyimpulkan ¬Q) — keduanya TIDAK SAH!",
+        "Ekuivalensi Negasi Kuantor: negasi \"Semua A adalah B\" adalah \"Sebagian A bukan B\" (BUKAN \"Semua A bukan B\"); negasi \"P → Q\" adalah \"P dan ¬Q\".",
+        "Jebakan Perbandingan Kuantitatif (P vs Q): jangan hanya menguji 1 angka positif (misal x = 2)! Selalu uji 4 titik kritis: angka positif besar (2), titik batas (1 dan 0), pecahan (1/2), dan bilangan negatif (−2).",
+        "Perbandingan Pangkat Besar: samakan eksponen memakai FPB pangkat, misalnya 2³⁰ vs 3²⁰ → (2³)¹⁰ = 8¹⁰ vs (3²)¹⁰ = 9¹⁰ sehingga langsung terlihat 2³⁰ < 3²⁰ tanpa menghitung angka jutaan."
+      ],
+      "example": "Jebakan Klasik: P = x² + 1 dan Q = 2x untuk x ≠ 0. Jangan langsung jawab P > Q! Uji x = 1 → P = 2 dan Q = 2 (P = Q), sedangkan x = 2 → P = 5 > Q = 4. Jawabannya: hubungan P dan Q tidak dapat ditentukan.",
+      "tip": "Jika dua titik uji berbeda menghasilkan hubungan berbeda (misal satu kali \">\" dan satu kali \"=\" atau \"<\"), langsung pilih \"Tidak dapat ditentukan\" dalam 5 detik!",
+      "quizIds": [
+        "p15-tiu-1",
+        "p15-tiu-2",
+        "p15-tiu-5",
+        "p15-tiu-6"
+      ]
+    },
+    {
+      "id": "mat-tkp-7",
+      "order": 30,
+      "stage": 3,
+      "cat": "TKP",
+      "duration": "8 mnt",
+      "drillTopic": "Pelayanan Publik",
+      "title": "TKP Tingkat Lanjut: Membedakan Opsi Skor 5 vs Skor 4 pada Dilema ASN",
+      "summary": "Cara jitu membedah dua opsi terbaik (Skor 5 vs Skor 4) pada soal TKP dilema etis tanpa terjebak panjang kalimat.",
+      "points": [
+        "Jangan menebak dari panjang kalimat: opsi skor 4 sering dibuat panjang, sopan, dan tampak masuk akal, tetapi menyimpan celah substansi (menunda, pasif, kurang transparan, atau melempar tanggung jawab).",
+        "Rumus Pembeda Skor 5 vs Skor 4 di Pelayanan Publik: Skor 5 teguh pada SOP/keadilan + santun + memberi solusi tuntas; Skor 4 sering berkompromi tipis demi \"enak hati\" atau hanya memberi arahan jarak jauh tanpa mendampingi.",
+        "Rumus Pembeda Skor 5 vs Skor 4 di Profesionalisme: Skor 5 proaktif komunikatif (lapor jujur sebelum rapat, beri linimasa prioritas); Skor 4 bekerja sendiri secara diam-diam tanpa koordinasi risiko.",
+        "Rumus Pembeda Skor 5 vs Skor 4 di TIK & Anti-Radikalisme: Skor 5 menggabungkan kepatuhan aturan/keamanan dengan solusi konstruktif & kanal resmi; Skor 4 menghindari masalah (manual/diam-diam keluar grup) tanpa penyelesaian sistemik."
+      ],
+      "example": "Dilema Antrean Kenalan Atasan: Skor 4 (\"terima berkas dulu lalu proses belakangan agar atasan tidak tersinggung\") masih membuka celah perlakuan khusus. Skor 5 menolak santun + menjelaskan SOP antrean + mengarahkan ambil nomor.",
+      "tip": "Saat bingung antara 2 opsi terbaik, uji dengan 3 kata: (1) Adil/Taat SOP? (2) Proaktif & Komunikatif? (3) Tuntas sampai akar? Yang memenuhi ketiganya adalah Skor 5!",
+      "quizIds": [
+        "p15-tkp-1",
+        "p15-tkp-2",
+        "p15-tkp-4",
+        "p15-tkp-5",
+        "p15-tkp-10"
+      ]
     }
   ],
   "ebookChapters": [

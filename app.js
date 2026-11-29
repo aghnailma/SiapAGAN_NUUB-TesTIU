@@ -1241,6 +1241,7 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
         ...QUESTION_BANK.filter((q) => q.pkg === pkg && q.subtest === 'TKP')
       ];
       const pkgNames = {
+        paket15: 'Tryout CAT Paket 15 (Penalaran HOTS Terpadu)',
         paket14: 'Tryout CAT Paket 14 (Ekstra HOTS IV)',
         paket13: 'Tryout CAT Paket 13 (Ekstra HOTS III)',
         paket12: 'Tryout CAT Paket 12 (Ekstra HOTS II)',

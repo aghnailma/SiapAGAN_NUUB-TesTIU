@@ -9008,5 +9008,637 @@
     "correctIndex": 1,
     "trick": "Petakan baris demi baris dari Depan ke Belakang: baris Depan terisi penuh (3 kotak), baris Tengah hanya kolom kiri (1 kotak), dan baris Belakang terisi kolom kiri serta tengah (2 kotak). Tinggi tumpukan tidak mengubah bentuk tampak atas!",
     "explanation": "Proyeksi tampak atas hanya menampilkan petak alas yang terisi balok (tidak terpengaruh tinggi tumpukan 2 kubus di pojok kiri-belakang). Dari sisi Depan (bawah) ke Belakang (atas): baris Depan terisi 3 petak penuh, baris Tengah hanya terisi 1 petak di kiri, dan baris Belakang terisi 2 petak di kiri serta tengah. Pola yang tepat adalah Gambar (2)."
+  },
+  {
+    "id": "p15-twk-1",
+    "pkg": "paket15",
+    "subtest": "TWK",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Pilar Negara · Implementasi Pancasila",
+    "text": "Pemerintah daerah melakukan pemutakhiran data penerima subsidi energi secara berkala agar bantuan tepat sasaran kepada keluarga prasejahtera sekaligus mengurangi beban fiskal dari kelompok mampu. Kebijakan tersebut paling tepat mencerminkan pengamalan Pancasila terutama sila ke-...",
+    "options": [
+      "Sila ke-2 karena menekankan empati dan bantuan kemanusiaan tanpa membedakan latar belakang ekonomi",
+      "Sila ke-3 karena menumbuhkan solidaritas sosial seluruh warga daerah tanpa sekat golongan",
+      "Sila ke-4 karena data penerima subsidi harus selalu diputuskan melalui musyawarah tingkat desa",
+      "Sila ke-5 karena mewujudkan pemerataan kesejahteraan dan keseimbangan hak sosial-ekonomi secara proporsional",
+      "Sila ke-1 karena mendorong rasa syukur dan kepedulian sosial berdasarkan nilai ketuhanan"
+    ],
+    "correctIndex": 3,
+    "trick": "Bedakan Sila ke-2 (martabat manusia/kemanusiaan universal) vs Sila ke-5 (keadilan distributif, pemerataan akses ekonomi, subsidi tepat sasaran).",
+    "explanation": "Pemutakhiran data subsidi agar tepat sasaran bagi kelompok rentan dan adil secara fiskal adalah wujud keadilan distributif dan pemerataan kesejahteraan dalam Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia). Pengecoh Sila ke-2 kurang tepat karena Sila ke-2 menitikberatkan penghormatan harkat dan kemanusiaan universal, bukan distribusi proporsional sumber daya ekonomi."
+  },
+  {
+    "id": "p15-twk-2",
+    "pkg": "paket15",
+    "subtest": "TWK",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Integritas · Konflik Kepentingan ASN",
+    "text": "Rendra ditunjuk menjadi anggota panitia evaluasi pengadaan sistem informasi instansi. Saat membuka dokumen penawaran, ia mendapati salah satu perusahaan peserta dimiliki oleh adik kandungnya. Sikap berintegritas yang paling tepat dilakukan Rendra adalah...",
+    "options": [
+      "Tetap menilai seluruh peserta secara objektif tanpa memberi tahu panitia lain agar proses tidak terhambat",
+      "Melaporkan adanya benturan kepentingan secara tertulis kepada ketua panitia dan mengajukan pengunduran diri dari evaluasi paket tersebut",
+      "Menyarankan adiknya menarik dokumen penawaran secara diam-diam agar tidak menimbulkan kecurigaan",
+      "Memberikan nilai yang sedikit lebih rendah kepada perusahaan adiknya guna membuktikan sikap tidak memihak",
+      "Tetap menjadi anggota panitia namun tidak ikut menandatangani berita acara penetapan pemenang"
+    ],
+    "correctIndex": 1,
+    "trick": "Dalam tata kelola konflik kepentingan (conflict of interest), prinsip utamanya adalah deklarasi terbuka (disclosure) dan penarikan diri (recusal), bukan \"merasa bisa objektif sendiri\".",
+    "explanation": "Integritas ASN mewajibkan deklarasi konflik kepentingan secara resmi dan penarikan diri dari proses pengambilan keputusan agar objektivitas serta kepercayaan publik terjaga. Pengecoh \"tetap menilai secara objektif tanpa melapor\" keliru karena menyembunyikan potensi benturan kepentingan melanggar kode etik pengadaan dan tetap menciptakan risiko persepsi penyalahgunaan wewenang."
+  },
+  {
+    "id": "p15-twk-3",
+    "pkg": "paket15",
+    "subtest": "TWK",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Bela Negara · Ancaman Nirmiliter & Siber",
+    "text": "Serangan ransomware terhadap pusat data layanan publik serta penyebaran rekayasa deepfake menjelang agenda nasional merupakan bentuk ancaman nirmiliter berdimensi teknologi informasi. Wujud Bela Negara paling relevan yang dapat dilakukan ASN pengelola data adalah...",
+    "options": [
+      "Menghimpun relawan warga untuk berjaga fisik di sekitar gedung pusat data instansi",
+      "Menutup seluruh layanan digital instansi dan kembali ke pencatatan manual secara permanen",
+      "Menerapkan protokol keamanan siber, pencadangan berlapis, serta aktif mengedukasi literasi verifikasi informasi di lingkungan kerja",
+      "Menyerahkan sepenuhnya penanganan keamanan data kepada vendor swasta tanpa audit internal",
+      "Membagikan peringatan berantai di media sosial pribadi meskipun kebenaran insiden belum dikonfirmasi"
+    ],
+    "correctIndex": 2,
+    "trick": "Bela Negara di era modern dijalankan sesuai profesi masing-masing (Pasal 27 ayat 3 UUD 1945): hadapi ancaman siber dengan penguatan keamanan digital & literasi informasi, bukan mundur ke manual.",
+    "explanation": "Ancaman nirmiliter siber dihadapi melalui kesiapsiagaan profesi, yaitu disiplin keamanan informasi, backup berlapis, dan literasi verifikasi agar kedaulatan layanan publik tetap tangguh. Pengecoh \"menutup seluruh layanan digital secara permanen\" keliru karena justru melumpuhkan pelayanan publik dan bertentangan dengan semangat adaptasi teknologi."
+  },
+  {
+    "id": "p15-twk-4",
+    "pkg": "paket15",
+    "subtest": "TWK",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Nasionalisme · Nasionalisme vs Chauvinisme",
+    "text": "Di tengah persaingan pasar global, sebuah instansi menerapkan kebijakan peningkatan Tingkat Komponen Dalam Negeri (TKDN) sekaligus membuka ruang kolaborasi riset dengan mitra internasional untuk alih teknologi. Kebijakan ini mencerminkan...",
+    "options": [
+      "Chauvinisme ekonomi karena mengutamakan produk dalam negeri di atas standar mutu internasional",
+      "Nasionalisme terbuka yang memajukan kemandirian bangsa tanpa menutup diri dari kerja sama setara",
+      "Kosmpolitanisme mutlak yang menghapus batas kepentingan ekonomi nasional demi pasar bebas",
+      "Patriotisme militeristik karena menggunakan instrumen pengadaan negara sebagai alat pertahanan",
+      "Isolasionisme perdagangan yang menolak seluruh bentuk ketergantungan teknologi dari negara lain"
+    ],
+    "correctIndex": 1,
+    "trick": "Nasionalisme Indonesia bersifat terbuka dan berperikemanusiaan (bukan chauvinisme yang merendahkan bangsa lain, dan bukan isolasionisme yang menutup diri).",
+    "explanation": "Peningkatan TKDN yang diiringi kolaborasi riset alih teknologi menunjukkan nasionalisme terbuka: mengutamakan kemandirian ekonomi nasional namun tetap bekerja sama secara setara dengan bangsa lain. Pengecoh \"chauvinisme ekonomi\" salah karena chauvinisme bersifat sempit, fanatik berlebihan, dan menolak kontribusi pihak luar."
+  },
+  {
+    "id": "p15-twk-5",
+    "pkg": "paket15",
+    "subtest": "TWK",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Pilar Negara · UUD 1945 & Lembaga Negara",
+    "text": "Sejumlah warga menilai sebuah Peraturan Menteri bertentangan dengan Undang-Undang di atasnya, sementara kelompok lain menilai sebuah pasal dalam Undang-Undang bertentangan dengan UUD NRI Tahun 1945. Lembaga yang berwenang menguji kedua permohonan tersebut secara berturut-turut adalah...",
+    "options": [
+      "Mahkamah Konstitusi untuk Peraturan Menteri, dan Mahkamah Agung untuk Undang-Undang",
+      "Mahkamah Agung untuk Peraturan Menteri, dan Mahkamah Konstitusi untuk Undang-Undang",
+      "Dewan Perwakilan Rakyat untuk Peraturan Menteri, dan Mahkamah Agung untuk Undang-Undang",
+      "Mahkamah Agung untuk kedua jenis peraturan karena keduanya berada di bawah UUD 1945",
+      "Mahkamah Konstitusi untuk kedua jenis peraturan sebagai penjaga tunggal konstitusi"
+    ],
+    "correctIndex": 1,
+    "trick": "Ingat batas tegas UUD 1945: MK menguji UU terhadap UUD (Pasal 24C); MA menguji peraturan DI BAWAH UU (PP, Perpres, Permen, Perda) terhadap UU (Pasal 24A).",
+    "explanation": "Berdasarkan Pasal 24A ayat (1) UUD 1945, Mahkamah Agung berwenang menguji peraturan perundang-undangan di bawah undang-undang (termasuk Peraturan Menteri) terhadap undang-undang, sedangkan berdasarkan Pasal 24C ayat (1), Mahkamah Konstitusi menguji undang-undang terhadap UUD 1945. Pengecoh yang menyatukan keduanya ke MK atau MA keliru karena kewenangan pengujian dibagi tegas di konstitusi."
+  },
+  {
+    "id": "p15-twk-6",
+    "pkg": "paket15",
+    "subtest": "TWK",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Pilar Negara · NKRI & Otonomi Daerah",
+    "text": "Sebuah pemerintah provinsi menerbitkan peraturan daerah yang menetapkan sistem mata uang lokal sendiri untuk transaksi pariwisata serta membentuk pengadilan adat dengan kewenangan memutus perkara pidana nasional. Kebijakan tersebut melanggar prinsip otonomi daerah karena kedua bidang itu termasuk...",
+    "options": [
+      "Urusan pemerintahan konkuren pilihan yang hanya boleh dikelola oleh pemerintah kabupaten/kota",
+      "Urusan pemerintahan umum yang menjadi kewenangan langsung DPRD provinsi bersama gubernur",
+      "Urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan pemerintah pusat",
+      "Urusan tugas pembantuan yang pelaksanaannya dapat didelegasikan penuh tanpa izin pusat",
+      "Urusan pemerintahan wajib nonpelayanan dasar yang harus dikoordinasikan antarprovinsi"
+    ],
+    "correctIndex": 2,
+    "trick": "Hafalkan 6 Urusan Absolut Pemerintah Pusat (UU Pemda): Politik luar negeri, Pertahanan, Keamanan, Yustisi (peradilan), Moneter & fiskal nasional (mata uang), dan Agama.",
+    "explanation": "Kebijakan moneter (mata uang) dan yustisi (peradilan pidana nasional) termasuk 6 urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat demi menjaga keutuhan NKRI. Pengecoh \"urusan konkuren\" keliru karena urusan konkuren (seperti pendidikan, kesehatan, pariwisata) dibagi antara pusat dan daerah, tidak mencakup moneter dan yustisi."
+  },
+  {
+    "id": "p15-twk-7",
+    "pkg": "paket15",
+    "subtest": "TWK",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Integritas · Pengendalian Gratifikasi",
+    "text": "Setelah membantu mempercepat penerbitan rekomendasi teknis secara sesuai prosedur, seorang ASN mendapati bingkisan bernilai jutaan rupiah ditinggalkan pemohon di meja resepsionis atas namanya dan pemohon sudah tidak dapat dihubungi. Sesuai ketentuan UU Pemberantasan Tindak Pidana Korupsi, batas waktu pelaporan gratifikasi tersebut ke KPK agar tidak dianggap suap adalah paling lambat...",
+    "options": [
+      "7 hari kalender sejak tanggal penerimaan bingkisan",
+      "14 hari kerja sejak tanggal penerimaan bingkisan",
+      "30 hari kerja sejak tanggal gratifikasi diterima",
+      "60 hari kalender sebelum akhir tahun anggaran berjalan",
+      "90 hari kerja melalui laporan tahunan LHKPN instansi"
+    ],
+    "correctIndex": 2,
+    "trick": "Pasal 12C UU Tipikor: ancaman pidana gratifikasi tidak berlaku jika penerima melaporkan kepada KPK paling lambat 30 hari kerja sejak tanggal gratifikasi diterima.",
+    "explanation": "Sesuai Pasal 12C ayat (2) UU Tipikor, pegawai negeri atau penyelenggara negara wajib melaporkan penerimaan gratifikasi kepada KPK paling lambat 30 hari kerja sejak tanggal diterima agar dibebaskan dari sangkaan suap. Pengecoh \"14 hari kerja\" atau \"7 hari kalender\" sering tertukar dengan batas pelaporan internal sebagian UPG instansi, padahal batas legal undang-undang ke KPK adalah 30 hari kerja."
+  },
+  {
+    "id": "p15-twk-8",
+    "pkg": "paket15",
+    "subtest": "TWK",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Bahasa Negara · Kalimat Efektif",
+    "text": "Perhatikan kalimat tidak efektif berikut: \"Dalam rapat koordinasi lintas sektor kemarin membahas tentang strategi percepatan digitalisasi arsip daerah.\" Perbaikan kalimat yang paling tepat dan efektif sesuai kaidah bahasa Indonesia baku adalah...",
+    "options": [
+      "Dalam rapat koordinasi lintas sektor kemarin membahas strategi percepatan digitalisasi arsip daerah.",
+      "Rapat koordinasi lintas sektor kemarin membahas tentang strategi percepatan digitalisasi arsip daerah.",
+      "Rapat koordinasi lintas sektor kemarin membahas strategi percepatan digitalisasi arsip daerah.",
+      "Di dalam rapat koordinasi lintas sektor kemarin telah membahas strategi percepatan digitalisasi arsip daerah.",
+      "Rapat koordinasi lintas sektor kemarin yang membahas strategi percepatan digitalisasi arsip daerah."
+    ],
+    "correctIndex": 2,
+    "trick": "Dua penyakit sekaligus: (1) kata depan \"Dalam\" di depan subjek membuat kalimat kehilangan Subjek; (2) verba transitif \"membahas\" langsung diikuti objek tanpa kata \"tentang\".",
+    "explanation": "Kalimat efektif wajib memiliki subjek dan predikat jelas serta hemat kata. Menghapus preposisi \"Dalam\" menjadikan \"Rapat koordinasi lintas sektor kemarin\" sebagai Subjek yang sah, dan menghapus \"tentang\" setelah verba transitif \"membahas\" menghilangkan pleonasme. Pengecoh dengan kata \"yang\" keliru karena mengubah predikat menjadi perluasan subjek sehingga kalimat kembali tidak berpredikat."
+  },
+  {
+    "id": "p15-twk-9",
+    "pkg": "paket15",
+    "subtest": "TWK",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Bahasa Negara · Pasif Persona & Penalaran Paragraf",
+    "text": "Manakah kalimat berikut yang menggunakan konstruksi kalimat pasif persona secara baku dan tepat dalam naskah dinas pemerintahan?",
+    "options": [
+      "Dokumen usulan anggaran tersebut sudah diverifikasi oleh kami sejak pekan lalu.",
+      "Dokumen usulan anggaran tersebut sudah kami verifikasi sejak pekan lalu.",
+      "Dokumen usulan anggaran tersebut kami sudah verifikasi sejak pekan lalu.",
+      "Dokumen usulan anggaran tersebut telah diverifikasi oleh saya sebelum rapat dimulai.",
+      "Usulan anggaran yang sudah kami memverifikasi tersebut segera diajukan ke pimpinan."
+    ],
+    "correctIndex": 1,
+    "trick": "Rumus Pasif Persona (Pelaku pronomina orang I/II: saya, kami, kita, Anda): [Objek] + [Aspek: sudah/telah/akan] + [Pelaku] + [Verba dasar tanpa me-/di-]. Jangan sisipkan kata antara pelaku dan verba!",
+    "explanation": "Untuk pelaku kata ganti orang pertama/kedua (saya, kami, kita, Anda), konstruksi pasif baku memakai pola aspek + pronomina + verba dasar tanpa imbuhan me-/di-, yakni \"sudah kami verifikasi\". Pengecoh \"diverifikasi oleh kami\" salah karena pola di- + oleh hanya baku untuk pelaku orang ketiga, sedangkan \"kami sudah verifikasi\" keliru karena menyisipkan kata aspek di antara pronomina dan verba."
+  },
+  {
+    "id": "p15-twk-10",
+    "pkg": "paket15",
+    "subtest": "TWK",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Bahasa Negara · EYD V & Kata Baku",
+    "text": "Manakah kalimat berikut yang seluruh ejaan, kata baku, dan penulisan gabungan katanya 100% sesuai dengan EYD Edisi V dan KBBI?",
+    "options": [
+      "Analisa resiko proyek itu harus dipertanggung jawabkan secara terbuka kepada publik.",
+      "Analisis risiko proyek itu harus dipertanggungjawabkan secara terbuka kepada publik.",
+      "Analisis resiko proyek itu harus di pertanggungjawabkan secara terbuka kepada publik.",
+      "Analisa risiko proyek itu sekedar menjadi bahan pertimbangan bagi tim pengawas.",
+      "Analisis risiko proyek itu telah kami tandatangani bersama pihak ke tiga."
+    ],
+    "correctIndex": 1,
+    "trick": "Cek cepat kata jebakan EYD V: analisis (bukan analisa), risiko (bukan resiko), sekadar (bukan sekedar), dan gabungan kata berimbuhan awalan+akhiran ditulis SERANGKAI (dipertanggungjawabkan).",
+    "explanation": "Bentuk baku dalam KBBI adalah \"analisis\" dan \"risiko\", sedangkan gabungan kata \"tanggung jawab\" yang mendapat awalan dan akhiran sekaligus (konfiks di-...-kan) wajib ditulis serangkai menjadi \"dipertanggungjawabkan\". Pengecoh lain mengandung bentuk tidak baku (\"analisa\", \"resiko\", \"sekedar\") atau pemisahan keliru (\"dipertanggung jawabkan\", \"ke tiga\" seharusnya \"ketiga\")."
+  },
+  {
+    "id": "p15-tiu-1",
+    "pkg": "paket15",
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Verbal · Silogisme & Logika",
+    "text": "Jika sebuah instansi memperoleh predikat WBK, maka seluruh layanan publiknya sudah terdigitalisasi. Jika seluruh layanan publiknya sudah terdigitalisasi, maka waktu antrean tatap muka turun di bawah 15 menit. Faktanya, waktu antrean tatap muka di Instansi X masih 35 menit. Kesimpulan yang paling sah secara logika adalah...",
+    "options": [
+      "Instansi X belum memperoleh predikat WBK dan sebagian layanannya masih manual",
+      "Instansi X tidak memperoleh predikat WBK",
+      "Instansi X memperoleh predikat WBK namun sistem antreannya sedang bermasalah",
+      "Sebagian layanan publik di Instansi X belum terdigitalisasi meskipun sudah berpredikat WBK",
+      "Jika waktu antrean turun di bawah 15 menit, maka Instansi X pasti memperoleh predikat WBK"
+    ],
+    "correctIndex": 1,
+    "trick": "Rantai silogisme: P → Q dan Q → R menghasilkan P → R. Karena fakta ¬R (antrean masih 35 menit), maka dengan Modus Tollens kesimpulan mutlaknya adalah ¬P.",
+    "explanation": "Dari P → Q dan Q → R diperoleh P → R (WBK → antrean < 15 menit). Karena antrean Instansi X masih 35 menit (¬R), maka berdasarkan Modus Tollens diperoleh ¬Q sekaligus ¬P, sehingga Instansi X tidak memperoleh predikat WBK. Pengecoh \"sebagian layanannya masih manual\" menambahkan fakta baru yang tidak pasti (bisa jadi terdigitalisasi namun tidak seluruhnya atau sistemnya lambat), sedangkan pengecoh \"jika antrean < 15 menit maka pasti WBK\" adalah sesat pikir konvers (R → P tidak sah)."
+  },
+  {
+    "id": "p15-tiu-2",
+    "pkg": "paket15",
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Verbal · Silogisme & Logika",
+    "text": "Semua auditor ahli muda wajib memiliki sertifikat manajemen risiko. Sebagian pegawai di Inspektorat Daerah tidak memiliki sertifikat manajemen risiko. Simpulan yang pasti benar adalah...",
+    "options": [
+      "Semua pegawai di Inspektorat Daerah bukan auditor ahli muda",
+      "Sebagian auditor ahli muda bekerja di Inspektorat Daerah",
+      "Sebagian pegawai di Inspektorat Daerah bukan auditor ahli muda",
+      "Semua pegawai yang memiliki sertifikat manajemen risiko adalah auditor ahli muda",
+      "Tidak ada auditor ahli muda yang bertugas di Inspektorat Daerah"
+    ],
+    "correctIndex": 2,
+    "trick": "Gunakan diagram Venn: himpunan Auditor Ahli Muda (X) berada penuh di dalam pemilik sertifikat (Y). Jika sebagian pegawai Inspektorat (Z) berada di luar Y, maka mereka pasti di luar X.",
+    "explanation": "Karena seluruh Auditor Ahli Muda wajib bersertifikat, siapa pun yang tidak bersertifikat mustahil berstatus Auditor Ahli Muda. Maka sebagian pegawai Inspektorat yang tidak memiliki sertifikat tersebut pasti bukan Auditor Ahli Muda. Pengecoh \"semua pegawai Inspektorat bukan auditor ahli muda\" keliru karena premis kedua hanya menyebut \"sebagian\", bukan \"semua\"."
+  },
+  {
+    "id": "p15-tiu-3",
+    "pkg": "paket15",
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Verbal · Penalaran Analitis",
+    "text": "Lima auditor—Andi, Bima, Citra, Dimas, dan Eka—dijadwalkan bertugas satu orang per hari dari Senin hingga Jumat dengan ketentuan:\n(1) Bima bertugas tepat satu hari sebelum Dimas.\n(2) Citra bertugas tepat dua hari setelah Andi.\n(3) Eka dijadwalkan bertugas pada hari Selasa.\nSiapakah yang bertugas pada hari Kamis?",
+    "options": [
+      "Andi",
+      "Bima",
+      "Citra",
+      "Dimas",
+      "Eka"
+    ],
+    "correctIndex": 1,
+    "trick": "Kunci Eka di Selasa (2). Pasangan (Andi, Citra) berjarak +2 hanya mungkin (1,3) atau (3,5). Jika (3,5), tersisa hari {1,4} yang tidak berurutan untuk (Bima, Dimas)! Maka Andi=1, Citra=3, dan (Bima, Dimas)=(4,5).",
+    "explanation": "Karena Eka di hari Selasa (2), slot tersisa adalah Senin (1), Rabu (3), Kamis (4), dan Jumat (5). Pasangan berurutan (Bima, Dimas) wajib menempati (4, 5) karena jika Andi=3 dan Citra=5, slot tersisa (1 dan 4) tidak bersebelahan. Jadi susunan tunggal yang sah adalah Senin: Andi, Selasa: Eka, Rabu: Citra, Kamis: Bima, dan Jumat: Dimas. Pengecoh Dimas keliru karena Dimas bertugas sehari setelah Bima, yaitu Jumat."
+  },
+  {
+    "id": "p15-tiu-4",
+    "pkg": "paket15",
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Verbal · Penalaran Analitis",
+    "text": "Enam peserta rapat—Fandi, Gita, Hadi, Intan, Joko, dan Kemala—duduk mengelilingi meja bundar dengan jarak kursi sama. Diketahui:\n(1) Fandi duduk tepat berhadapan dengan Gita.\n(2) Hadi duduk di antara Fandi dan Intan.\n(3) Joko duduk tepat berhadapan dengan Hadi.\nSiapakah yang duduk tepat berhadapan dengan Intan?",
+    "options": [
+      "Fandi",
+      "Gita",
+      "Hadi",
+      "Joko",
+      "Kemala"
+    ],
+    "correctIndex": 4,
+    "trick": "Pada meja bundar 6 kursi, terdapat 3 pasang kursi saling berhadapan. Pasangan 1: Fandi ↔ Gita; Pasangan 2: Hadi ↔ Joko; maka Pasangan 3 pasti sisa dua orang: Intan ↔ Kemala!",
+    "explanation": "Enam orang di meja bundar terbagi menjadi 3 pasang posisi saling berhadapan. Karena Fandi berhadapan dengan Gita dan Hadi berhadapan dengan Joko, dua peserta yang tersisa—yakni Intan dan Kemala—pasti duduk tepat saling berhadapan (urutan melingkar: Fandi–Hadi–Intan–Gita–Joko–Kemala). Pengecoh Joko keliru karena Joko sudah berhadapan dengan Hadi."
+  },
+  {
+    "id": "p15-tiu-5",
+    "pkg": "paket15",
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Numerik · Perbandingan Kuantitatif",
+    "text": "Diketahui x adalah bilangan real bukan nol. Jika P = x² + 1 dan Q = 2x, manakah hubungan yang paling tepat antara kuantitas P dan Q?",
+    "options": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "P = 2Q",
+      "Hubungan antara P dan Q tidak dapat ditentukan"
+    ],
+    "correctIndex": 4,
+    "trick": "Selalu cek P − Q = x² − 2x + 1 = (x − 1)² ≥ 0! Hati-hati jebakan: jika x = 1 maka P = Q (= 2), tetapi jika x = 2 maka P = 5 > Q = 4. Karena ada dua hubungan berbeda, tidak dapat ditentukan!",
+    "explanation": "Selisih P − Q = x² − 2x + 1 = (x − 1)² ≥ 0. Saat x = 1, diperoleh P = 2 dan Q = 2 (P = Q). Namun saat x = 2 (atau x = −1), diperoleh P > Q. Karena informasi yang diberikan tidak memutuskan satu hubungan tunggal, hubungan P dan Q tidak dapat ditentukan. Pengecoh \"P > Q\" menjebak peserta yang lupa menguji titik batas x = 1."
+  },
+  {
+    "id": "p15-tiu-6",
+    "pkg": "paket15",
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Numerik · Perbandingan Kuantitatif",
+    "text": "Diketahui P = 2³⁰ dan Q = 3²⁰. Manakah pernyataan yang benar mengenai hubungan P dan Q?",
+    "options": [
+      "P > Q",
+      "P < Q",
+      "P = Q",
+      "2P = 3Q",
+      "Hubungan antara P dan Q tidak dapat ditentukan"
+    ],
+    "correctIndex": 1,
+    "trick": "Samakan pangkat dengan FPB(30, 20) = 10: P = (2³)¹⁰ = 8¹⁰ dan Q = (3²)¹⁰ = 9¹⁰. Karena 8 < 9, maka P < Q!",
+    "explanation": "Dengan memfaktorkan pangkat berdasarkan FPB(30, 20) = 10, diperoleh P = 2³⁰ = (2³)¹⁰ = 8¹⁰ dan Q = 3²⁰ = (3²)¹⁰ = 9¹⁰. Karena basis 8 < 9 pada pangkat positif yang sama, maka P < Q. Pengecoh \"P > Q\" sering dipilih karena peserta keliru mengira pangkat 30 yang lebih besar otomatis menghasilkan nilai lebih besar."
+  },
+  {
+    "id": "p15-tiu-7",
+    "pkg": "paket15",
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Numerik · Soal Cerita",
+    "text": "Perbandingan jumlah peserta laki-laki dan perempuan dalam sebuah pelatihan teknis awalnya adalah 3 : 5. Setelah 12 peserta laki-laki tambahan bergabung (jumlah perempuan tetap), perbandingannya berubah menjadi 9 : 10. Berapakah total seluruh peserta pelatihan mula-mula?",
+    "options": [
+      "48 orang",
+      "56 orang",
+      "64 orang",
+      "72 orang",
+      "76 orang"
+    ],
+    "correctIndex": 2,
+    "trick": "Samakan angka rasio yang TETAP (perempuan): 3 : 5 = 6 : 10. Rasio laki-laki naik dari 6 ke 9 (+3 bagian = 12 orang → 1 bagian = 4 orang). Total awal = (6 + 10) × 4 = 64 orang!",
+    "explanation": "Karena jumlah perempuan tetap, ubah rasio awal 3 : 5 menjadi 6 : 10 agar sebanding dengan 9 : 10. Kenaikan rasio laki-laki sebesar 9 − 6 = 3 bagian setara dengan 12 orang, sehingga 1 bagian = 4 orang. Maka total peserta mula-mula adalah (6 + 10) × 4 = 64 orang. Pengecoh \"76 orang\" adalah jumlah peserta SETELAH 12 orang bergabung, bukan jumlah mula-mula."
+  },
+  {
+    "id": "p15-tiu-8",
+    "pkg": "paket15",
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Numerik · Soal Cerita",
+    "text": "Jarak Kota P ke Kota Q adalah 240 km. Arman berangkat dari Kota P menuju Kota Q pukul 08.00 WIB dengan kecepatan rata-rata 60 km/jam. Setengah jam kemudian, Budi berangkat dari Kota Q menuju Kota P melalui jalur yang sama dengan kecepatan rata-rata 80 km/jam. Pada pukul berapakah mereka berpapasan?",
+    "options": [
+      "09.30 WIB",
+      "09.45 WIB",
+      "10.00 WIB",
+      "10.15 WIB",
+      "10.30 WIB"
+    ],
+    "correctIndex": 2,
+    "trick": "Hitung jarak yang sudah ditempuh Arman selama 0,5 jam pertama (60 × 0,5 = 30 km). Sisa jarak pukul 08.30 = 210 km; waktu berpapasan = 210 / (60 + 80) = 1,5 jam → 08.30 + 1,5 jam = 10.00 WIB!",
+    "explanation": "Selama 30 menit (0,5 jam) sebelum Budi berangkat, Arman telah menempuh 60 × 0,5 = 30 km sehingga sisa jarak antar-keduanya pukul 08.30 WIB adalah 240 − 30 = 210 km. Waktu tempuh hingga berpapasan adalah 210 / (60 + 80) = 210 / 140 = 1,5 jam, sehingga mereka berpapasan pukul 08.30 + 1 jam 30 menit = 10.00 WIB. Pengecoh \"09.45 WIB\" muncul jika lupa mengurangi jarak awal atau menghitung dari 08.00 tanpa menyamakan waktu berangkat."
+  },
+  {
+    "id": "p15-tiu-9",
+    "pkg": "paket15",
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Figural · Serial Gambar",
+    "text": "Perhatikan deret 4 gambar pada kisi 3×3 berikut. Kotak biru berpindah menyusuri petak tepi sementara segitiga merah di pusat mengalami perubahan arah dan isi. Tentukan gambar ke-5 yang melanjutkan pola secara tepat.",
+    "visualSvg": "<svg role=\"img\" aria-label=\"Deret 4 kisi 3 kali 3 dengan kotak biru melompat 2 petak searah jarum jam di tepi dan segitiga merah di tengah berotasi 90 derajat searah jarum jam sambil bergantian isi penuh dan kosong, diikuti 5 pilihan gambar bernomor 1 sampai 5\" viewBox=\"0 0 560 250\" class=\"figural-visual w-full max-w-2xl mx-auto\"><rect x=\"2\" y=\"2\" width=\"556\" height=\"246\" rx=\"14\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><g transform=\"translate(14,14)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"15\" y=\"15\" width=\"14\" height=\"14\" rx=\"2.5\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><g transform=\"translate(42,42) rotate(0)\"><polygon points=\"0,-7 6.5,5.5 -6.5,5.5\" fill=\"#e11d48\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">1</text></g><g transform=\"translate(122,14)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"55\" y=\"15\" width=\"14\" height=\"14\" rx=\"2.5\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><g transform=\"translate(42,42) rotate(90)\"><polygon points=\"0,-7 6.5,5.5 -6.5,5.5\" fill=\"#ffffff\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">2</text></g><g transform=\"translate(230,14)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"55\" y=\"55\" width=\"14\" height=\"14\" rx=\"2.5\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><g transform=\"translate(42,42) rotate(180)\"><polygon points=\"0,-7 6.5,5.5 -6.5,5.5\" fill=\"#e11d48\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">3</text></g><g transform=\"translate(338,14)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"15\" y=\"55\" width=\"14\" height=\"14\" rx=\"2.5\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><g transform=\"translate(42,42) rotate(270)\"><polygon points=\"0,-7 6.5,5.5 -6.5,5.5\" fill=\"#ffffff\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">4</text></g><g transform=\"translate(446,14)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" stroke-dasharray=\"5 3\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><text x=\"42\" y=\"50\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#2563eb\">?</text><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">5</text></g><text x=\"110\" y=\"60\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#64748b\">→</text><text x=\"218\" y=\"60\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#64748b\">→</text><text x=\"326\" y=\"60\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#64748b\">→</text><text x=\"434\" y=\"60\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"800\" fill=\"#64748b\">→</text><line x1=\"16\" y1=\"120\" x2=\"544\" y2=\"120\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"280\" y=\"135\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#475569\">PILIHAN GAMBAR</text><g transform=\"translate(24,144)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"15\" y=\"15\" width=\"14\" height=\"14\" rx=\"2.5\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><g transform=\"translate(42,42) rotate(0)\"><polygon points=\"0,-7 6.5,5.5 -6.5,5.5\" fill=\"#ffffff\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">(1)</text></g><g transform=\"translate(132,144)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"35\" y=\"15\" width=\"14\" height=\"14\" rx=\"2.5\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><g transform=\"translate(42,42) rotate(0)\"><polygon points=\"0,-7 6.5,5.5 -6.5,5.5\" fill=\"#e11d48\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">(2)</text></g><g transform=\"translate(240,144)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"15\" y=\"15\" width=\"14\" height=\"14\" rx=\"2.5\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><g transform=\"translate(42,42) rotate(90)\"><polygon points=\"0,-7 6.5,5.5 -6.5,5.5\" fill=\"#e11d48\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">(3)</text></g><g transform=\"translate(348,144)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"15\" y=\"15\" width=\"14\" height=\"14\" rx=\"2.5\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><g transform=\"translate(42,42) rotate(0)\"><polygon points=\"0,-7 6.5,5.5 -6.5,5.5\" fill=\"#e11d48\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">(4)</text></g><g transform=\"translate(456,144)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><rect x=\"12\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"12\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"32\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"12\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"52\" y=\"52\" width=\"20\" height=\"20\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><rect x=\"15\" y=\"55\" width=\"14\" height=\"14\" rx=\"2.5\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"1.4\"/><g transform=\"translate(42,42) rotate(0)\"><polygon points=\"0,-7 6.5,5.5 -6.5,5.5\" fill=\"#e11d48\" stroke=\"#e11d48\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">(5)</text></g></svg>",
+    "options": [
+      "Gambar (1)",
+      "Gambar (2)",
+      "Gambar (3)",
+      "Gambar (4)",
+      "Gambar (5)"
+    ],
+    "correctIndex": 3,
+    "trick": "Pecah menjadi 3 atribut independen: (1) kotak biru melompat +2 petak tepi searah jarum jam (kiri-atas → kanan-atas → kanan-bawah → kiri-bawah → kembali kiri-atas); (2) segitiga pusat berputar +90° CW hingga kembali menghadap atas; (3) isi segitiga bergantian penuh–kosong–penuh–kosong–penuh.",
+    "explanation": "Pada setiap langkah, kotak biru berpindah 2 petak searah jarum jam di sepanjang sisi tepi sehingga pada langkah ke-5 kembali ke sudut kiri-atas. Secara bersamaan, segitiga merah di tengah berotasi 90° searah jarum jam (0° → 90° → 180° → 270° → 0°/atas) dengan isi bergantian penuh dan kosong sehingga langkah ke-5 berwarna merah penuh. Gambar (4) memenuhi ketiganya, sedangkan Gambar (1) salah pada isi segitiga yang masih kosong."
+  },
+  {
+    "id": "p15-tiu-10",
+    "pkg": "paket15",
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Figural · Analogi Gambar",
+    "text": "Perhatikan hubungan transformasi Gambar 1 terhadap Gambar 2. Terapkan aturan perubahan bentuk luar, rotasi panah dalam, dan pertukaran warna yang sama pada Gambar 3 untuk menentukan gambar pasangan yang tepat.",
+    "visualSvg": "<svg role=\"img\" aria-label=\"Analogi gambar: segi enam berlatar biru dengan panah putih ke atas berpasangan dengan segi lima putih berpanah biru ke bawah, sama dengan segi lima berlatar biru berpanah putih ke kanan berpasangan dengan tanda tanya dan 5 pilihan gambar bernomor 1 sampai 5\" viewBox=\"0 0 560 250\" class=\"figural-visual w-full max-w-2xl mx-auto\"><rect x=\"2\" y=\"2\" width=\"556\" height=\"246\" rx=\"14\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><g transform=\"translate(28,14)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><polygon points=\"42,11 68.85,26.5 68.85,57.5 42,73 15.15,57.5 15.15,26.5\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><g transform=\"translate(42,42) rotate(0)\"><polygon points=\"0,-16 11,2 4,2 4,15 -4,15 -4,2 -11,2\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">Gambar 1</text></g><text x=\"132\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"#475569\">:</text><g transform=\"translate(152,14)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><polygon points=\"42,11 71.48,32.42 60.22,67.08 23.78,67.08 12.52,32.42\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><g transform=\"translate(42,42) rotate(180)\"><polygon points=\"0,-16 11,2 4,2 4,15 -4,15 -4,2 -11,2\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">Gambar 2</text></g><text x=\"274\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"#2563eb\">=</text><g transform=\"translate(312,14)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><polygon points=\"42,11 71.48,32.42 60.22,67.08 23.78,67.08 12.52,32.42\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><g transform=\"translate(42,42) rotate(90)\"><polygon points=\"0,-16 11,2 4,2 4,15 -4,15 -4,2 -11,2\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">Gambar 3</text></g><text x=\"416\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"#475569\">:</text><g transform=\"translate(436,14)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" stroke-dasharray=\"5 3\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.8\"/><text x=\"42\" y=\"50\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#2563eb\">?</text><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">?</text></g><line x1=\"16\" y1=\"120\" x2=\"544\" y2=\"120\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"280\" y=\"135\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"#475569\">PILIHAN GAMBAR</text><g transform=\"translate(24,144)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><polygon points=\"63.92,20.08 63.92,63.92 20.08,63.92 20.08,20.08\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><g transform=\"translate(42,42) rotate(270)\"><polygon points=\"0,-16 11,2 4,2 4,15 -4,15 -4,2 -11,2\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">(1)</text></g><g transform=\"translate(132,144)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><polygon points=\"63.92,20.08 63.92,63.92 20.08,63.92 20.08,20.08\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><g transform=\"translate(42,42) rotate(90)\"><polygon points=\"0,-16 11,2 4,2 4,15 -4,15 -4,2 -11,2\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">(2)</text></g><g transform=\"translate(240,144)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><polygon points=\"63.92,20.08 63.92,63.92 20.08,63.92 20.08,20.08\" fill=\"#dbeafe\" stroke=\"#0f172a\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><g transform=\"translate(42,42) rotate(270)\"><polygon points=\"0,-16 11,2 4,2 4,15 -4,15 -4,2 -11,2\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">(3)</text></g><g transform=\"translate(348,144)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><polygon points=\"42,11 68.85,26.5 68.85,57.5 42,73 15.15,57.5 15.15,26.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><g transform=\"translate(42,42) rotate(270)\"><polygon points=\"0,-16 11,2 4,2 4,15 -4,15 -4,2 -11,2\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">(4)</text></g><g transform=\"translate(456,144)\"><rect x=\"0\" y=\"0\" width=\"84\" height=\"84\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><polygon points=\"42,11 68.85,57.5 15.15,57.5\" fill=\"#ffffff\" stroke=\"#0f172a\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><g transform=\"translate(42,42) rotate(270)\"><polygon points=\"0,-16 11,2 4,2 4,15 -4,15 -4,2 -11,2\" fill=\"#2563eb\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><text x=\"42\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\">(5)</text></g></svg>",
+    "options": [
+      "Gambar (1)",
+      "Gambar (2)",
+      "Gambar (3)",
+      "Gambar (4)",
+      "Gambar (5)"
+    ],
+    "correctIndex": 0,
+    "trick": "Identifikasi 3 perubahan dari Gambar 1 → 2: (1) jumlah sisi poligon berkurang 1 (6 → 5, maka 5 → 4/persegi); (2) panah berbalik 180° (atas → bawah, maka kanan → kiri); (3) warna isi bertukar (latar biru muda & panah kosong → latar putih & panah biru penuh).",
+    "explanation": "Transformasi Gambar 1 ke Gambar 2 mengurangi jumlah sisi poligon luar sebanyak 1 (segi enam menjadi segi lima), memutar panah di dalam sebesar 180° (atas menjadi bawah), dan menukar warna isi dari latar biru muda + panah kosong menjadi latar putih + panah biru penuh. Diterapkan pada Gambar 3 (segi lima, panah kanan), hasilnya adalah persegi (4 sisi) berlatar putih dengan panah biru penuh menunjuk ke kiri, yakni Gambar (1). Pengecoh Gambar (2) dan (3) keliru karena gagal membalik arah panah atau lupa menukar warna."
+  },
+  {
+    "id": "p15-tkp-1",
+    "pkg": "paket15",
+    "subtest": "TKP",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Pelayanan Publik · Dilema Keadilan Antrean",
+    "text": "Loket pelayanan kependudukan sedang sangat padat menjelang jam tutup. Seorang kenalan dekat atasan Anda datang langsung ke depan meja dan meminta berkasnya didahulukan agar cepat selesai. Sikap Anda yang paling tepat adalah...",
+    "options": [
+      "Menolak permintaan secara santun, menjelaskan aturan antrean yang berlaku bagi semua warga, dan mengarahkannya mengambil nomor antrean.",
+      "Menerima berkasnya terlebih dahulu agar atasan tidak tersinggung, tetapi baru memprosesnya setelah seluruh antrean warga selesai dilayani sore nanti.",
+      "Meminta izin secara terbuka kepada beberapa warga di antrean terdepan apakah mereka bersedia memberi jalan kepada kenalan atasan tersebut.",
+      "Memproses berkas tersebut diam-diam di sela antrean agar situasi loket tetap tenang tanpa menimbulkan perdebatan panjang.",
+      "Menegurnya dengan nada tinggi di hadapan pengunjung lain agar menjadi pelajaran bagi siapa saja yang ingin menyerobot."
+    ],
+    "weights": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "trick": "Pelayanan Publik Skor 5 selalu teguh pada keadilan/SOP antrean namun tetap disampaikan secara santun dan solutif (mengarahkan prosedur resmi).",
+    "explanation": "Menolak secara santun sambil menjelaskan aturan antrean dan mengarahkannya mengambil nomor antrean menjaga asas non-diskriminasi sekaligus keramahan layanan publik. Pengecoh skor 4 (menerima berkas dahulu lalu memproses belakangan) tetap berisiko menciptakan perlakuan istimewa dan persepsi ketidakadilan di mata pemohon lain."
+  },
+  {
+    "id": "p15-tkp-2",
+    "pkg": "paket15",
+    "subtest": "TKP",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Jejaring Kerja · Kolaborasi Lintas Unit",
+    "text": "Unit kerja Anda membutuhkan data realisasi dari bidang lain untuk menyusun laporan pimpinan besok pagi, tetapi narahubung bidang tersebut mengeluh sedang kewalahan mengejar tenggat internalnya sendiri. Langkah Anda adalah...",
+    "options": [
+      "Menghubungi kepala bidang tersebut secara langsung untuk melaporkan bahwa stafnya kurang kooperatif dan berpotensi menghambat laporan pimpinan.",
+      "Mendiskusikan format data paling ringkas yang dibutuhkan dan menawarkan bantuan olah tabulasi agar beban kerja kedua unit tetap ringan.",
+      "Meminta data mentah seadanya dari bidang tersebut lalu mencoba menyusun estimasi sendiri sambil menunggu konfirmasi final mereka besok pagi.",
+      "Menunggu sampai sore hari hingga kesibukan bidang tersebut mereda baru kemudian menagih kembali berkas laporannya melalui pesan singkat.",
+      "Menyusun laporan pimpinan tanpa mencantumkan bagian data bidang tersebut lalu menulis catatan bahwa unit lain tidak menyerahkan data."
+    ],
+    "weights": [
+      2,
+      5,
+      4,
+      3,
+      1
+    ],
+    "trick": "Jejaring Kerja Skor 5 mencari win-win solution yang empatik dan kolaboratif (menyederhanakan kebutuhan + menawarkan bantuan teknis), bukan eskalasi sepihak atau menunda.",
+    "explanation": "Kolaborasi efektif diwujudkan dengan menyepakati format data paling ringkas dan menawarkan bantuan pengolahan agar target bersama tercapai tanpa membebani unit mitra. Pengecoh skor 4 (meminta data mentah lalu membuat estimasi sendiri) masih berisiko menurunkan akurasi data tanpa validasi bersama unit pemilik data."
+  },
+  {
+    "id": "p15-tkp-3",
+    "pkg": "paket15",
+    "subtest": "TKP",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Sosial Budaya · Adaptasi Kearifan Lokal",
+    "text": "Anda baru ditugaskan memimpin sosialisasi program digitalisasi di wilayah adat yang masyarakatnya masih sangat menjunjung musyawarah tokoh setempat dan ragu terhadap kebijakan baru dari luar. Pendekatan pertama yang paling bijak adalah...",
+    "options": [
+      "Langsung membagikan brosur panduan aplikasi kepada warga muda agar mereka yang meyakinkan para tetua adat secara bertahap.",
+      "Menyampaikan peraturan resmi pemerintah pusat secara tegas dalam forum terbuka agar masyarakat segera memahami kewajiban program.",
+      "Bersilaturahmi dengan tokoh adat setempat, mendengarkan aspirasi warga, lalu menjelaskan manfaat program dengan bahasa yang mudah diterima.",
+      "Mengundang aparat keamanan desa dalam setiap sesi sosialisasi sejak awal agar pelaksanaan program berjalan tertib dan tanpa penolakan warga.",
+      "Menunda seluruh jadwal sosialisasi tanpa batas waktu sampai masyarakat setempat sendiri yang mengajukan permintaan pelatihan digital."
+    ],
+    "weights": [
+      4,
+      2,
+      5,
+      3,
+      1
+    ],
+    "trick": "Sosial Budaya Skor 5 selalu mengedepankan penghormatan kearifan lokal, dialog dua arah dengan tokoh setempat, dan komunikasi yang inklusif.",
+    "explanation": "Mendatangi tokoh adat terlebih dahulu untuk mendengar kekhawatiran warga sebelum menjelaskan manfaat program secara sederhana membangun kepercayaan kultural yang kuat. Pengecoh skor 4 (langsung menyasar warga muda melalui brosur) kurang tepat karena melewati struktur komunikasi adat yang dihormati masyarakat setempat."
+  },
+  {
+    "id": "p15-tkp-4",
+    "pkg": "paket15",
+    "subtest": "TKP",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Teknologi Informasi (TIK) · Keamanan Data Publik",
+    "text": "Untuk mempercepat rekapitulasi data kependudukan, seorang rekan kerja menyarankan mengunggah file basis data warga ke layanan konversi daring gratis di internet yang tidak terafiliasi dengan pemerintah. Respons Anda adalah...",
+    "options": [
+      "Menyetujui penggunaan situs tersebut selama file yang diunggah langsung dihapus kembali begitu hasil konversi selesai diunduh ke komputer kantor.",
+      "Mengikuti sarannya khusus untuk sebagian kecil data sampel saja agar pekerjaan cepat selesai sambil menunggu perbaikan perangkat lunak resmi.",
+      "Menolak usulan tersebut secara halus lalu menawarkan diri menyalin ulang seluruh tabel data secara manual bersama tim meskipun butuh waktu jauh lebih lama.",
+      "Menolak pengunggahan data warga ke situs eksternal dan mencari solusi pengolahan luring menggunakan aplikasi resmi instansi yang aman.",
+      "Membiarkan rekan tersebut melakukannya menggunakan laptop pribadinya agar instansi tidak ikut menanggung risiko apabila terjadi kebocoran."
+    ],
+    "weights": [
+      2,
+      3,
+      4,
+      5,
+      1
+    ],
+    "trick": "TIK Skor 5 menggabungkan kepatuhan keamanan siber/privasi data pribadi DENGAN solusi teknologi resmi yang tetap produktif (pengolahan luring/aplikasi aman).",
+    "explanation": "Data pribadi warga tidak boleh diunggah ke layanan pihak ketiga yang tidak terverifikasi karena rentan kebocoran. Menolak secara tegas sekaligus menawarkan pengolahan luring dengan perangkat resmi menjaga keamanan data tanpa mengorbankan efisiensi. Pengecoh skor 4 (menyalin manual) aman dari kebocoran namun tidak memanfaatkan solusi teknologi luring yang jauh lebih efektif."
+  },
+  {
+    "id": "p15-tkp-5",
+    "pkg": "paket15",
+    "subtest": "TKP",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Profesionalisme · Transparansi Kekeliruan Kerja",
+    "text": "Sepuluh menit sebelum rapat evaluasi anggaran dimulai, Anda menemukan kesalahan hitung signifikan pada tabel proyeksi yang sudah Anda kirim ke pimpinan pagi tadi. Tindakan paling profesional adalah...",
+    "options": [
+      "Tetap mempresentasikan dokumen lama agar tidak merusak suasana rapat, baru mengirimkan revisinya secara diam-diam lewat surel keesokan harinya.",
+      "Menjelaskan kepada pimpinan bahwa kesalahan tersebut berasal dari data mentah yang dikirim staf junior sehingga Anda hanya meneruskan angkanya.",
+      "Menghapus halaman tabel proyeksi tersebut dari salinan paparan sebelum rapat dimulai agar tidak ada peserta yang mempertanyakan selisih angkanya.",
+      "Berusaha memperbaiki tabel itu secepat mungkin di sela jalannya rapat sambil berharap pimpinan tidak membahas bagian angka tersebut di awal sesi.",
+      "Segera melapor kepada pimpinan sebelum rapat dibuka, mengakui kekeliruan secara jujur, dan langsung menyajikan angka koreksi yang akurat."
+    ],
+    "weights": [
+      2,
+      1,
+      3,
+      4,
+      5
+    ],
+    "trick": "Profesionalisme Skor 5 saat menyadari kesalahan: jujur proaktif sebelum keputusan diambil, bertanggung jawab tanpa menyalahkan orang lain, dan langsung bawa koreksi.",
+    "explanation": "Integritas dan profesionalisme menuntut keterbukaan segera sebelum angka keliru dipakai dalam keputusan rapat, disertai penyampaian koreksi yang akurat. Pengecoh skor 4 (diam-diam memperbaiki saat rapat berjalan sambil berharap tidak dibahas) berisiko menyesatkan pimpinan jika bagian tersebut dibahas lebih dulu."
+  },
+  {
+    "id": "p15-tkp-6",
+    "pkg": "paket15",
+    "subtest": "TKP",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Anti-Radikalisme · Netralitas & Moderasi Ruang Kerja",
+    "text": "Seorang rekan di grup komunikasi internal unit kerja rutin membagikan tautan ceramah bernada intoleran yang merendahkan kelompok keyakinan lain dan mengajak menolak simbol kebangsaan. Langkah paling tepat Anda adalah...",
+    "options": [
+      "Mengingatkan secara santun soal etika ruang kerja yang inklusif, melaporkan konten bermuatan intoleran sesuai kanal resmi, dan menjaga suasana tetap kondusif.",
+      "Keluar sementara dari grup komunikasi unit kerja lalu meminta admin grup menghapus pesan tersebut secara diam-diam tanpa memberi penjelasan apa pun.",
+      "Membalas di grup dengan perdebatan panjang menggunakan argumen keras agar seluruh anggota melihat bahwa pandangan rekan tersebut keliru.",
+      "Mendiamkan seluruh unggahan tersebut karena menganggap setiap pegawai berhak membagikan pandangan pribadi apa pun di dalam grup kerja.",
+      "Menyimpan tangkapan layar unggahan tersebut lalu menyebarkannya ke grup instansi lain agar rekan tersebut mendapat sanksi sosial."
+    ],
+    "weights": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "trick": "Anti-Radikalisme Skor 5: tegas menolak intoleransi/anti-NKRI melalui edukasi santun + pelaporan kanal resmi instansi (bukan pembiaran dan bukan main hakim sendiri).",
+    "explanation": "ASN wajib menjaga moderasi dan nilai kebangsaan di ruang kerja melalui pengingat yang santun serta pelaporan melalui kanal pengawasan resmi agar ditangani secara objektif. Pengecoh skor 4 (keluar grup dan meminta admin menghapus diam-diam) belum menyentuh pembinaan dan mekanisme pencegahan resmi di instansi."
+  },
+  {
+    "id": "p15-tkp-7",
+    "pkg": "paket15",
+    "subtest": "TKP",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Pelayanan Publik · Aksesibilitas & Empati",
+    "text": "Seorang warga lanjut usia tampak kebingungan mengisi formulir pendaftaran layanan daring melalui anjungan mandiri di lobi kantor karena huruf layar terlalu kecil dan ia lupa membawa kacamata. Respons Anda adalah...",
+    "options": [
+      "Menjelaskan dari balik meja kerja langkah-langkah pengisian formulir dengan suara lantang agar beliau bisa mencobanya kembali secara mandiri.",
+      "Mendatangi beliau dengan ramah, membantu membacakan isian serta memandu proses pendaftaran hingga bukti antrean tercetak tuntas.",
+      "Meminta petugas keamanan lobi di dekat pintu masuk untuk membantu warga tersebut mengisi data karena tugas utama Anda berada di loket verifikasi.",
+      "Menyarankan beliau pulang terlebih dahulu untuk mengambil kacamata atau meminta anggota keluarganya mendaftarkan dari rumah nanti malam.",
+      "Membiarkan beliau menunggu hingga ada pengunjung lain di belakang antrean yang berinisiatif membantunya mengoperasikan layar."
+    ],
+    "weights": [
+      4,
+      5,
+      3,
+      2,
+      1
+    ],
+    "trick": "Pelayanan Publik Skor 5 untuk kelompok rentan (lansia/disabilitas): turun langsung mendampingi secara empatik dan memastikan layanan tuntas.",
+    "explanation": "Pelayanan publik inklusif menuntut empati dan pendampingan langsung bagi kelompok rentan agar mereka memperoleh hak layanan setara hingga tuntas. Pengecoh skor 4 (mengarahkan dari balik meja) masih menyulitkan lansia yang terkendala penglihatan untuk membaca layar secara akurat."
+  },
+  {
+    "id": "p15-tkp-8",
+    "pkg": "paket15",
+    "subtest": "TKP",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Jejaring Kerja · Resolusi Konflik Tim",
+    "text": "Dua anggota tim yang Anda koordinasikan bersitegang soal metode pelaksanaan survei lapangan hingga komunikasi proyek terhenti selama dua hari. Sebagai koordinator, tindakan terbaik Anda adalah...",
+    "options": [
+      "Mengambil alih seluruh keputusan metode secara sepihak lalu memerintahkan keduanya fokus menjalankan bagian teknis masing-masing tanpa diskusi.",
+      "Memindahkan salah satu anggota yang paling keras mempertahankan pendapat ke proyek lain agar ketegangan di tim segera mereda.",
+      "Mempertemukan keduanya dalam dialog objektif berbasis data kelebihan tiap metode, lalu menyepakati standar kerja bersama yang terukur.",
+      "Meminta keduanya menuliskan argumentasi masing-masing dalam dokumen terpisah lalu meneruskannya kepada kepala dinas untuk memilih salah satu.",
+      "Menunggu beberapa hari lagi sampai emosi keduanya reda sendiri agar Anda tidak dianggap mencampuri urusan pribadi antarrekan."
+    ],
+    "weights": [
+      3,
+      2,
+      5,
+      4,
+      1
+    ],
+    "trick": "Jejaring Kerja Skor 5 dalam konflik tim: fasilitasi dialog objektif berbasis data/tujuan bersama hingga lahir kesepakatan kolaboratif.",
+    "explanation": "Koordinator tim berperan sebagai mediator objektif yang memfasilitasi dialog berbasis keunggulan data kedua usulan sehingga tercapai kesepakatan bersama dan soliditas tim pulih. Pengecoh skor 4 (meneruskan dokumen ke kepala dinas) menyerahkan penyelesaian konflik ke atasan tanpa mengupayakan musyawarah tim terlebih dahulu."
+  },
+  {
+    "id": "p15-tkp-9",
+    "pkg": "paket15",
+    "subtest": "TKP",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Teknologi Informasi (TIK) · Adopsi Sistem Baru",
+    "text": "Instansi mulai mewajibkan aplikasi disposisi surat elektronik, namun beberapa pegawai senior di bidang Anda masih enggan beralih karena takut salah klik dan terbiasa dengan berkas kertas. Sikap Anda adalah...",
+    "options": [
+      "Mengerjakan seluruh disposisi elektronik milik pegawai senior tersebut setiap hari agar target digitalisasi bidang tetap terlihat tercapai.",
+      "Membiarkan mereka tetap menggunakan surat kertas selama pimpinan belum memberikan teguran tertulis kepada masing-masing pegawai.",
+      "Mengirimkan tautan video tutorial resmi berdurasi panjang ke grup kerja lalu meminta mereka mempelajarinya sendiri di luar jam kantor.",
+      "Membuat panduan ringkas bergambar dan meluangkan waktu mendampingi praktik langsung bersama mereka agar percaya diri memakai sistem baru.",
+      "Mengusulkan kepada pimpinan agar pegawai yang lambat beradaptasi segera dipindahkan ke unit arsip fisik."
+    ],
+    "weights": [
+      3,
+      2,
+      4,
+      5,
+      1
+    ],
+    "trick": "TIK Skor 5 dalam transformasi digital: tidak sekadar melempar manual, tetapi mendampingi secara praktis dan memberdayakan rekan agar mandiri memakai teknologi.",
+    "explanation": "Menyusun panduan ringkas dan mendampingi praktik langsung mengatasi hambatan psikologis pengguna baru sekaligus membangun kemandirian digital seluruh tim. Pengecoh skor 4 (hanya mengirim tautan video panjang untuk dipelajari sendiri) kurang efektif bagi pegawai senior yang membutuhkan pendampingan langsung saat awal transisi."
+  },
+  {
+    "id": "p15-tkp-10",
+    "pkg": "paket15",
+    "subtest": "TKP",
+    "level": "HOTS",
+    "source": "Bank Soal SiapASN · Paket 15 (Penalaran HOTS Terpadu)",
+    "aspect": "Profesionalisme · Manajemen Prioritas & Tenggat",
+    "text": "Pada hari yang sama, Anda menerima dua tugas mendesak: menyelesaikan laporan audit triwulanan yang jatuh tempo pukul 16.00 dan membantu revisi bahan paparan pimpinan untuk rapat esok pagi. Langkah paling efektif adalah...",
+    "options": [
+      "Mengerjakan kedua tugas secara bergantian setiap setengah jam agar keduanya terlihat sama-sama berjalan meskipun fokus terpecah.",
+      "Mendahulukan revisi paparan pimpinan demi menjaga kesan baik di depan atasan lalu meminta perpanjangan waktu untuk laporan audit.",
+      "Menyerahkan penyusunan laporan audit kepada pegawai magang baru agar Anda dapat berkonsentrasi penuh memperbaiki paparan pimpinan.",
+      "Menyelesaikan laporan audit sampai tuntas terlebih dahulu tanpa memberi kabar apa pun kepada pimpinan soal perkiraan waktu selesai revisi paparan.",
+      "Memprioritaskan laporan audit yang jatuh tempo hari ini, mengomunikasikan linimasa revisi paparan ke pimpinan, lalu menuntaskan keduanya sesuai jadwal."
+    ],
+    "weights": [
+      3,
+      2,
+      1,
+      4,
+      5
+    ],
+    "trick": "Profesionalisme Skor 5 pada dua tugas mendesak: urutkan berdasarkan urgensi/tenggat nyata + komunikasikan estimasi waktu secara transparan kepada pimpinan.",
+    "explanation": "Manajemen prioritas profesional mendahulukan tenggat yang jatuh tempo lebih dulu (laporan audit pukul 16.00) sambil mengomunikasikan linimasa pengerjaan paparan esok pagi secara terbuka agar ekspektasi pimpinan terjaga. Pengecoh skor 4 (tidak memberi kabar soal linimasa paparan) berpotensi menimbulkan kecemasan koordinasi menjelang rapat esok hari."
   }
 ]

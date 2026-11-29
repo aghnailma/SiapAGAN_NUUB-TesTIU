@@ -37,8 +37,8 @@ function mulberry32(seed) {
 // ---------------------------------------------------------------------------
 // 1. Skema seluruh bank soal
 // ---------------------------------------------------------------------------
-const EXPECTED_TOTAL = 444;
-const EXPECTED_SUBTESTS = { TWK: 140, TIU: 164, TKP: 140 };
+const EXPECTED_TOTAL = 474;
+const EXPECTED_SUBTESTS = { TWK: 150, TIU: 174, TKP: 150 };
 const SUBTESTS = ['TWK', 'TIU', 'TKP'];
 const LEVELS = ['Standar', 'Sedang', 'HOTS'];
 
@@ -241,6 +241,33 @@ pkgs.forEach((pkg) => {
   const list = questions.filter((q) => q.pkg === pkg).map((q, i) => core.prepareQuestion(q, mulberry32(i + 3)));
   const r = evaluate(list);
   if (r.pct !== 100) fail(pkg, `akurasi ${r.pct}% (harus 100%)`);
+});
+
+// ---------------------------------------------------------------------------
+// 3d. Validasi modules.json (30 modul + quizIds valid) & flashcards.json (75 kartu)
+// ---------------------------------------------------------------------------
+const modulesJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/modules.json'), 'utf8'));
+const flashcardsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/flashcards.json'), 'utf8'));
+const mods = Array.isArray(modulesJson.materials) ? modulesJson.materials : [];
+if (mods.length !== 30) fail('modules.json', `jumlah modul ${mods.length}, seharusnya 30`);
+const seenModIds = new Set();
+mods.forEach((m) => {
+  if (!m.id || seenModIds.has(m.id)) fail('modules.json', `id modul duplikat/kosong: ${m.id}`);
+  seenModIds.add(m.id);
+  if (Array.isArray(m.quizIds)) {
+    m.quizIds.forEach((qid) => {
+      if (!byId[qid]) fail(`module:${m.id}`, `quizId tidak ditemukan di questions.json: ${qid}`);
+    });
+  }
+});
+if (!Array.isArray(flashcardsJson) || flashcardsJson.length !== 75) {
+  fail('flashcards.json', `jumlah flashcard ${Array.isArray(flashcardsJson) ? flashcardsJson.length : 0}, seharusnya 75`);
+}
+const seenFcIds = new Set();
+(flashcardsJson || []).forEach((fc) => {
+  if (!fc.id || seenFcIds.has(fc.id)) fail('flashcards.json', `id flashcard duplikat/kosong: ${fc.id}`);
+  seenFcIds.add(fc.id);
+  if (!fc.front || !fc.back) fail(`flashcard:${fc.id}`, 'front/back wajib tidak kosong');
 });
 
 // ---------------------------------------------------------------------------
