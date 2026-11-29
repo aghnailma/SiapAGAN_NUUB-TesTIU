@@ -107,6 +107,7 @@ function loadPersistedState() {
         questionNotes: parsed.questionNotes && typeof parsed.questionNotes === 'object' ? parsed.questionNotes : {},
         errorBank: Array.isArray(parsed.errorBank) ? parsed.errorBank : [],
         bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+        understoodQuestions: Array.isArray(parsed.understoodQuestions) ? parsed.understoodQuestions : [],
         aspectStats: parsed.aspectStats && typeof parsed.aspectStats === 'object' ? parsed.aspectStats : {},
         prefs: parsed.prefs && typeof parsed.prefs === 'object' ? parsed.prefs : { darkMode: false, fontScale: 0, targetScore: 400 }
       };
@@ -117,7 +118,7 @@ function loadPersistedState() {
   return {
     history: [], studiedMaterials: [], masteredFlashcards: [],
     materialNotes: {}, questionNotes: {},
-    errorBank: [], bookmarks: [], aspectStats: {},
+    errorBank: [], bookmarks: [], understoodQuestions: [], aspectStats: {},
     prefs: { darkMode: false, fontScale: 0, targetScore: 400, highlightKeywords: true, ttsRate: 1, dailyGoal: 15, soundFx: true }
   };
 }
@@ -131,6 +132,7 @@ function savePersistedState() {
     questionNotes: appState.questionNotes,
     errorBank: appState.errorBank,
     bookmarks: appState.bookmarks,
+    understoodQuestions: appState.understoodQuestions,
     aspectStats: appState.aspectStats,
     prefs: appState.prefs
   }));
@@ -341,6 +343,7 @@ const appState = {
   questionNotes: persisted.questionNotes,
   errorBank: persisted.errorBank,
   bookmarks: persisted.bookmarks,
+  understoodQuestions: persisted.understoodQuestions,
   aspectStats: persisted.aspectStats,
   prefs: persisted.prefs,
   chartMode: 'compare',
@@ -354,9 +357,13 @@ const appState = {
   // Explorer state
   expSub: 'ALL',
   expStatus: 'ALL',
+  expFiguralCat: 'ALL',
   expQuery: '',
-  expPageSize: 20,
-  expLimit: 20,
+  expPageSize: 15,
+  expLimit: 15,
+  expLoadingMore: false,
+  expFilteredCache: [],
+  expObserver: null,
   expActiveRecall: false,
   expRevealedIds: {},
   // Materials & flashcards
@@ -722,6 +729,7 @@ function doSwitchView(viewName) {
       showPracticeSubView('setup');
     }
   } else if (viewName === 'explorer') {
+    appState.expLimit = appState.expPageSize;
     renderExplorer();
   } else if (viewName === 'materials') {
     setMaterialMode(appState.materialMode || 'path');
@@ -1902,16 +1910,31 @@ function renderReviewList() {
 }
 
 // =========================================================================
-// 8. BANK PEMBAHASAN INTERAKTIF (EXPLORER)
+// 8. BANK PEMBAHASAN INTERAKTIF (EXPLORER + INFINITE SCROLL + DIPAHAMI)
 // =========================================================================
-function renderExplorer() {
-  const qTerm = appState.expQuery.trim().toLowerCase();
-  const letters = ['A', 'B', 'C', 'D', 'E'];
+function matchesFiguralCategory(q, cat) {
+  if (cat === 'ALL') return true;
+  const asp = (q.aspect || '').toLowerCase();
+  if (cat === 'SERIAL') return asp.includes('serial');
+  if (cat === 'ANALOGI') return asp.includes('analogi');
+  if (cat === 'KETIDAKSAMAAN') return asp.includes('ketidaksamaan');
+  if (cat === 'RUANG') return asp.includes('ruang') || asp.includes('pencerminan') || asp.includes('rotasi');
+  return true;
+}
 
-  const filtered = QUESTION_BANK.filter((q) => {
+function getExplorerFilteredQuestions() {
+  const qTerm = appState.expQuery.trim().toLowerCase();
+  const understoodSet = new Set(appState.understoodQuestions);
+
+  return QUESTION_BANK.filter((q) => {
     if (appState.expSub !== 'ALL' && q.subtest !== appState.expSub) return false;
+    if (appState.expStatus === 'UNREAD' && understoodSet.has(q.id)) return false;
+    if (appState.expStatus === 'READ' && !understoodSet.has(q.id)) return false;
     if (appState.expStatus === 'HOTS' && q.level !== 'HOTS') return false;
-    if (appState.expStatus === 'FIGURAL' && !(q.aspect.split('·')[0].trim() === 'Figural' || q.visualSvg)) return false;
+    if (appState.expStatus === 'FIGURAL') {
+      if (!isFiguralQuestion(q)) return false;
+      if (!matchesFiguralCategory(q, appState.expFiguralCat)) return false;
+    }
     if (appState.expStatus === 'BOOKMARK' && !appState.bookmarks.includes(q.id)) return false;
     if (appState.expStatus === 'ERROR' && !appState.errorBank.includes(q.id)) return false;
     if (appState.expStatus === 'NOTED' && !(appState.questionNotes[q.id] || '').trim()) return false;
@@ -1921,101 +1944,268 @@ function renderExplorer() {
     }
     return true;
   });
+}
+
+function updateExplorerProgressAndCounts() {
+  const understoodSet = new Set(appState.understoodQuestions);
+  const subScope = appState.expSub === 'ALL'
+    ? QUESTION_BANK
+    : QUESTION_BANK.filter((q) => q.subtest === appState.expSub);
+  const totalScope = subScope.length;
+  const readScope = subScope.filter((q) => understoodSet.has(q.id)).length;
+  const unreadScope = Math.max(0, totalScope - readScope);
+  const pct = totalScope > 0 ? Math.round((readScope / totalScope) * 100) : 0;
+
+  const unreadEl = document.getElementById('expCountUnread');
+  const readEl = document.getElementById('expCountRead');
+  if (unreadEl) unreadEl.textContent = String(unreadScope);
+  if (readEl) readEl.textContent = String(readScope);
+
+  const labelEl = document.getElementById('explorerUnderstoodLabel');
+  const pctEl = document.getElementById('explorerUnderstoodPct');
+  const barEl = document.getElementById('explorerUnderstoodBar');
+  const scopePrefix = appState.expSub === 'ALL' ? '' : ` (${appState.expSub})`;
+  if (labelEl) labelEl.textContent = `Dipahami${scopePrefix}: ${readScope} / ${totalScope} soal`;
+  if (pctEl) pctEl.textContent = `(${pct}%)`;
+  if (barEl) barEl.style.width = `${pct}%`;
+}
+
+function renderExplorerContextBanner() {
+  const banner = document.getElementById('explorerContextBanner');
+  if (!banner) return;
+
+  if (appState.expStatus === 'ERROR') {
+    const errCount = appState.errorBank.length;
+    banner.className = 'rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs';
+    banner.innerHTML = `
+      <div class="flex items-center gap-2 text-rose-900">
+        <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0"></i>
+        <span><strong>Pernah Salah (${errCount} soal):</strong> Daftar otomatis soal yang pernah keliru saat simulasi/latihan. Anda bisa menandai soal yang sudah dikuasai.</span>
+      </div>
+      <button id="expBannerDrillErrorsBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition ${errCount === 0 ? 'opacity-50 pointer-events-none' : ''}">
+        <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+        <span>Latih Ulang Soal Salah</span>
+      </button>
+    `;
+    banner.classList.remove('hidden');
+  } else if (appState.expStatus === 'FIGURAL') {
+    const cats = [
+      { id: 'ALL', label: 'Semua' },
+      { id: 'SERIAL', label: 'Serial' },
+      { id: 'ANALOGI', label: 'Analogi' },
+      { id: 'KETIDAKSAMAAN', label: 'Ketidaksamaan' },
+      { id: 'RUANG', label: 'Ruang/Pencerminan' }
+    ];
+    const chipsHtml = cats.map((c) => {
+      const active = appState.expFiguralCat === c.id;
+      const cls = active
+        ? 'exp-fig-sub-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white'
+        : 'exp-fig-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100';
+      return `<button type="button" data-fig-cat="${c.id}" class="${cls}">${c.label}</button>`;
+    }).join('');
+    banner.className = 'rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs';
+    banner.innerHTML = `
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="font-bold text-indigo-900 mr-1">Kategori Figural:</span>
+        ${chipsHtml}
+      </div>
+      <button id="expBannerDrillFiguralBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition">
+        <i data-lucide="shapes" class="w-3.5 h-3.5"></i>
+        <span>Mulai Drill Figural</span>
+      </button>
+    `;
+    banner.classList.remove('hidden');
+  } else {
+    banner.classList.add('hidden');
+    banner.innerHTML = '';
+  }
+}
+
+function buildExplorerCardHtml(q, idx, animate = false) {
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const isBm = appState.bookmarks.includes(q.id);
+  const isErr = appState.errorBank.includes(q.id);
+  const isUnderstood = appState.understoodQuestions.includes(q.id);
+  const noteVal = appState.questionNotes[q.id] || '';
+  const isRevealed = !appState.expActiveRecall || Boolean(appState.expRevealedIds[q.id]);
+
+  const optHtml = q.options.map((o, oIdx) => {
+    const isBest = q.subtest === 'TKP' ? q.weights[oIdx] === 5 : oIdx === q.correctIndex;
+    const rowCls = (isRevealed && isBest)
+      ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-medium'
+      : 'bg-slate-50 border-slate-200 text-slate-700';
+    const tag = isRevealed
+      ? (q.subtest === 'TKP'
+        ? `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded ${q.weights[oIdx] === 5 ? 'bg-emerald-200 text-emerald-900' : 'bg-white text-slate-600'}">Poin ${q.weights[oIdx]}</span>`
+        : (isBest ? '<span class="ml-auto text-[11px] font-bold text-emerald-700">Kunci ✓</span>' : ''))
+      : '';
+    return `
+      <div class="px-3 py-2 rounded-lg border text-xs sm:text-sm flex items-start gap-2 ${rowCls}">
+        <span class="font-bold shrink-0">${letters[oIdx]}.</span>
+        <span class="flex-1">${o}</span>
+        ${tag}
+      </div>
+    `;
+  }).join('');
+
+  const understoodBtnCls = isUnderstood
+    ? 'q-understood-btn px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+    : 'q-understood-btn px-2.5 py-1 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 border-slate-200 text-slate-600 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700';
+
+  const masterErrBtn = isErr
+    ? `<button type="button" data-q-master-err="${q.id}" class="q-master-err-btn px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold inline-flex items-center gap-1" title="Hapus dari daftar Pernah Salah & tandai dikuasai">
+        <i data-lucide="check" class="w-3 h-3"></i>
+        <span>Dikuasai</span>
+      </button>`
+    : '';
+
+  return `
+    <article data-exp-qid="${q.id}" class="${animate ? 'anim-feedback-reveal ' : ''}bg-white rounded-2xl border ${isUnderstood ? 'border-emerald-200' : 'border-slate-200'} p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-extrabold text-xs text-slate-500">#${idx + 1}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${q.subtest === 'TWK' ? 'bg-blue-100 text-blue-800' : q.subtest === 'TIU' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">${q.subtest}</span>
+          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${q.aspect}</span>
+          ${q.level === 'HOTS' ? '<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">HOTS</span>' : ''}
+          ${isErr ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Pernah Salah</span>' : ''}
+          <span class="text-[11px] text-slate-400 hidden sm:inline">· ${q.source || 'Bank Soal SiapASN'}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-q-understood="${q.id}" class="${understoodBtnCls}" aria-pressed="${isUnderstood}">
+            <i data-lucide="${isUnderstood ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
+            <span>${isUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>
+          </button>
+          ${masterErrBtn}
+          <button type="button" data-q-bm="${q.id}" class="q-bm-btn px-2 py-1 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition ${isBm ? 'bg-blue-50 text-blue-700 border-blue-300' : 'border-slate-200 text-slate-600 hover:bg-slate-100'}">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+            <span>${isBm ? 'Tersimpan' : 'Simpan'}</span>
+          </button>
+          <button type="button" data-q-speak="${q.id}" class="q-speak-btn p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100" title="Baca Soal & Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+          <button type="button" data-q-copy="${q.id}" class="q-copy-btn p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+        </div>
+      </div>
+
+      <p class="text-sm font-medium text-slate-800 leading-relaxed whitespace-pre-line">${q.text}</p>
+      ${q.visualSvg ? q.visualSvg : ''}
+      <div class="space-y-1.5">${optHtml}</div>
+
+      ${isRevealed ? `
+        <div class="rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
+          <div><strong class="text-blue-900">Pembahasan:</strong> ${q.explanation}</div>
+          ${renderTkpRankStrip(q)}
+        </div>
+      ` : `
+        <button type="button" data-reveal-id="${q.id}" class="reveal-single-btn w-full py-2.5 rounded-xl border border-dashed border-blue-300 bg-blue-50/40 hover:bg-blue-50 text-blue-700 text-xs font-bold transition">
+          Tampilkan Kunci Jawaban & Pembahasan
+        </button>
+      `}
+
+      <div>
+        <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini (tersimpan otomatis)..." class="q-note-input w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+    </article>
+  `;
+}
+
+function updateExplorerFooter(loadedCount, totalFiltered) {
+  const remaining = Math.max(0, totalFiltered - loadedCount);
+  const countEl = document.getElementById('explorerResultCount');
+  if (countEl) {
+    countEl.textContent = totalFiltered === QUESTION_BANK.length
+      ? `Menampilkan ${loadedCount} dari ${totalFiltered} soal`
+      : `Menampilkan ${loadedCount} dari ${totalFiltered} soal cocok (total ${QUESTION_BANK.length})`;
+  }
+  const sentinel = document.getElementById('explorerSentinel');
+  const loadMoreBtn = document.getElementById('explorerLoadMoreBtn');
+  const loadMoreLabel = document.getElementById('explorerLoadMoreLabel');
+  if (sentinel) sentinel.classList.toggle('hidden', remaining <= 0);
+  if (loadMoreBtn) loadMoreBtn.classList.toggle('hidden', remaining <= 0);
+  if (loadMoreLabel && remaining > 0) {
+    loadMoreLabel.textContent = `Muat ${Math.min(appState.expPageSize, remaining)} Soal Lagi (sisa ${remaining})`;
+  }
+}
+
+function setupExplorerObserver() {
+  if (appState.expObserver) {
+    appState.expObserver.disconnect();
+    appState.expObserver = null;
+  }
+  const sentinel = document.getElementById('explorerSentinel');
+  if (!sentinel || typeof IntersectionObserver === 'undefined') return;
+  appState.expObserver = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      loadMoreExplorerBatch();
+    }
+  }, { rootMargin: '160px 0px' });
+  appState.expObserver.observe(sentinel);
+}
+
+function loadMoreExplorerBatch() {
+  const filtered = appState.expFilteredCache || [];
+  if (appState.expLoadingMore || appState.expLimit >= filtered.length) return;
+  appState.expLoadingMore = true;
+
+  const loaderRow = document.getElementById('explorerLoaderRow');
+  const loadMoreBtn = document.getElementById('explorerLoadMoreBtn');
+  if (loaderRow) {
+    loaderRow.classList.remove('hidden');
+    loaderRow.classList.add('flex');
+  }
+  if (loadMoreBtn) loadMoreBtn.classList.add('hidden');
+
+  const delayMs = prefersReducedMotion() ? 0 : 240;
+  setTimeout(() => {
+    const listEl = document.getElementById('explorerList');
+    const latestFiltered = appState.expFilteredCache || [];
+    const startIdx = appState.expLimit;
+    const nextLimit = Math.min(latestFiltered.length, startIdx + appState.expPageSize);
+    const batch = latestFiltered.slice(startIdx, nextLimit);
+
+    if (listEl && batch.length > 0) {
+      const html = batch.map((q, offset) => buildExplorerCardHtml(q, startIdx + offset, true)).join('');
+      listEl.insertAdjacentHTML('beforeend', html);
+      appState.expLimit = nextLimit;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    if (loaderRow) {
+      loaderRow.classList.add('hidden');
+      loaderRow.classList.remove('flex');
+    }
+    updateExplorerFooter(Math.min(appState.expLimit, latestFiltered.length), latestFiltered.length);
+    appState.expLoadingMore = false;
+  }, delayMs);
+}
+
+function renderExplorer() {
+  appState.expLoadingMore = false;
+  const filtered = getExplorerFilteredQuestions();
+  appState.expFilteredCache = filtered;
+  updateExplorerProgressAndCounts();
+  renderExplorerContextBanner();
 
   const visible = filtered.slice(0, appState.expLimit);
-  const remaining = Math.max(0, filtered.length - visible.length);
-
-  document.getElementById('explorerResultCount').textContent = filtered.length === QUESTION_BANK.length
-    ? `Menampilkan ${visible.length} dari ${filtered.length} soal`
-    : `Menampilkan ${visible.length} dari ${filtered.length} soal cocok (total ${QUESTION_BANK.length})`;
   document.getElementById('explorerRevealAllLabel').textContent = appState.expActiveRecall
     ? 'Active Recall Aktif (Tampilkan Semua Kunci)'
     : 'Mode Active Recall (Sembunyikan Kunci)';
 
   const listEl = document.getElementById('explorerList');
+  const loaderRow = document.getElementById('explorerLoaderRow');
+  if (loaderRow) {
+    loaderRow.classList.add('hidden');
+    loaderRow.classList.remove('flex');
+  }
+
   if (filtered.length === 0) {
     listEl.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">Tidak ada soal yang cocok dengan filter atau kata kunci Anda.</div>`;
+    updateExplorerFooter(0, 0);
+    if (window.lucide) lucide.createIcons();
     return;
   }
 
-  const cardsHtml = visible.map((q, idx) => {
-    const isBm = appState.bookmarks.includes(q.id);
-    const isErr = appState.errorBank.includes(q.id);
-    const noteVal = appState.questionNotes[q.id] || '';
-    const isRevealed = !appState.expActiveRecall || Boolean(appState.expRevealedIds[q.id]);
-
-    const optHtml = q.options.map((o, oIdx) => {
-      const isBest = q.subtest === 'TKP' ? q.weights[oIdx] === 5 : oIdx === q.correctIndex;
-      const rowCls = (isRevealed && isBest)
-        ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-medium'
-        : 'bg-slate-50 border-slate-200 text-slate-700';
-      const tag = isRevealed
-        ? (q.subtest === 'TKP'
-          ? `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded ${q.weights[oIdx] === 5 ? 'bg-emerald-200 text-emerald-900' : 'bg-white text-slate-600'}">Poin ${q.weights[oIdx]}</span>`
-          : (isBest ? '<span class="ml-auto text-[11px] font-bold text-emerald-700">Kunci ✓</span>' : ''))
-        : '';
-      return `
-        <div class="px-3 py-2 rounded-lg border text-xs sm:text-sm flex items-start gap-2 ${rowCls}">
-          <span class="font-bold shrink-0">${letters[oIdx]}.</span>
-          <span class="flex-1">${o}</span>
-          ${tag}
-        </div>
-      `;
-    }).join('');
-
-    return `
-      <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="font-extrabold text-xs text-slate-500">#${idx + 1}</span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${q.subtest === 'TWK' ? 'bg-blue-100 text-blue-800' : q.subtest === 'TIU' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">${q.subtest}</span>
-            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${q.aspect}</span>
-            ${q.level === 'HOTS' ? '<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">HOTS</span>' : ''}
-            ${isErr ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Pernah Salah</span>' : ''}
-            <span class="text-[11px] text-slate-400 hidden sm:inline">· ${q.source || 'Bank Soal SiapASN'}</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-q-bm="${q.id}" class="q-bm-btn px-2 py-1 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 transition ${isBm ? 'bg-blue-50 text-blue-700 border-blue-300' : 'border-slate-200 text-slate-600 hover:bg-slate-100'}">
-              <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
-              <span>${isBm ? 'Tersimpan' : 'Simpan'}</span>
-            </button>
-            <button type="button" data-q-speak="${q.id}" class="q-speak-btn p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100" title="Baca Soal & Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
-            <button type="button" data-q-copy="${q.id}" class="q-copy-btn p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
-          </div>
-        </div>
-
-        <p class="text-sm font-medium text-slate-800 leading-relaxed whitespace-pre-line">${q.text}</p>
-        ${q.visualSvg ? q.visualSvg : ''}
-        <div class="space-y-1.5">${optHtml}</div>
-
-        ${isRevealed ? `
-          <div class="rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
-            <div><strong class="text-blue-900">Pembahasan:</strong> ${q.explanation}</div>
-            ${renderTkpRankStrip(q)}
-          </div>
-        ` : `
-          <button type="button" data-reveal-id="${q.id}" class="reveal-single-btn w-full py-2.5 rounded-xl border border-dashed border-blue-300 bg-blue-50/40 hover:bg-blue-50 text-blue-700 text-xs font-bold transition">
-            Tampilkan Kunci Jawaban & Pembahasan
-          </button>
-        `}
-
-        <div>
-          <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini (tersimpan otomatis)..." class="q-note-input w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        </div>
-      </article>
-    `;
-  }).join('');
-
-  const loadMoreHtml = remaining > 0
-    ? `<div class="pt-2 flex justify-center">
-        <button id="explorerLoadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-xs sm:text-sm font-bold shadow-sm transition inline-flex items-center gap-2">
-          <i data-lucide="chevron-down" class="w-4 h-4"></i>
-          <span>Muat ${Math.min(appState.expPageSize, remaining)} Soal Berikutnya (sisa ${remaining} soal)</span>
-        </button>
-      </div>`
-    : '';
-
-  listEl.innerHTML = cardsHtml + loadMoreHtml;
+  listEl.innerHTML = visible.map((q, idx) => buildExplorerCardHtml(q, idx, false)).join('');
+  updateExplorerFooter(visible.length, filtered.length);
+  setupExplorerObserver();
   if (window.lucide) lucide.createIcons();
 }
 
@@ -2902,7 +3092,7 @@ function bindEvents() {
     const recognizedKeys = [
       'history', 'studiedMaterials', 'masteredFlashcards',
       'materialNotes', 'questionNotes', 'errorBank',
-      'bookmarks', 'aspectStats', 'prefs'
+      'bookmarks', 'understoodQuestions', 'aspectStats', 'prefs'
     ];
     if (!recognizedKeys.some((k) => Object.prototype.hasOwnProperty.call(raw, k))) {
       throw new Error('File JSON tidak memiliki data progres SiapASN yang dikenali.');
@@ -3017,6 +3207,7 @@ function bindEvents() {
       questionNotes: cleanNotesMap(raw.questionNotes),
       errorBank: cleanStringArray(raw.errorBank),
       bookmarks: cleanStringArray(raw.bookmarks),
+      understoodQuestions: cleanStringArray(raw.understoodQuestions),
       aspectStats: cleanAspectStats,
       prefs: cleanPrefs
     };
@@ -3025,7 +3216,7 @@ function bindEvents() {
   document.getElementById('exportBackupBtn').addEventListener('click', () => {
     const dataStr = JSON.stringify({
       app: 'SiapASN',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       history: appState.history,
       studiedMaterials: appState.studiedMaterials,
@@ -3034,6 +3225,7 @@ function bindEvents() {
       questionNotes: appState.questionNotes,
       errorBank: appState.errorBank,
       bookmarks: appState.bookmarks,
+      understoodQuestions: appState.understoodQuestions,
       aspectStats: appState.aspectStats,
       prefs: appState.prefs
     }, null, 2);
@@ -3070,7 +3262,8 @@ function bindEvents() {
           `${validated.studiedMaterials.length} modul selesai, ` +
           `${validated.masteredFlashcards.length} flashcard hafal, ` +
           `${noteCount} catatan pribadi, ` +
-          `${validated.bookmarks.length} bookmark, dan ` +
+          `${validated.bookmarks.length} bookmark, ` +
+          `${validated.understoodQuestions.length} soal dipahami, dan ` +
           `${validated.errorBank.length} bank kesalahan. ` +
           `Progres saat ini di browser akan ditimpa. Lanjutkan?`;
 
@@ -3086,6 +3279,7 @@ function bindEvents() {
             appState.questionNotes = validated.questionNotes;
             appState.errorBank = validated.errorBank;
             appState.bookmarks = validated.bookmarks;
+            appState.understoodQuestions = validated.understoodQuestions;
             appState.aspectStats = validated.aspectStats;
             appState.prefs = validated.prefs;
             const savedOk = savePersistedState();
@@ -3186,6 +3380,7 @@ function bindEvents() {
         appState.questionNotes = {};
         appState.errorBank = [];
         appState.bookmarks = [];
+        appState.understoodQuestions = [];
         appState.aspectStats = {};
         clearActiveSession();
         savePersistedState();
@@ -3429,6 +3624,7 @@ function bindEvents() {
   document.querySelectorAll('.exp-status-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       appState.expStatus = btn.getAttribute('data-exp-status');
+      appState.expFiguralCat = 'ALL';
       appState.expLimit = appState.expPageSize;
       document.querySelectorAll('.exp-status-btn').forEach((b) => {
         const active = b.getAttribute('data-exp-status') === appState.expStatus;
@@ -3444,15 +3640,101 @@ function bindEvents() {
     appState.expLimit = appState.expPageSize;
     renderExplorer();
   });
+  const expBanner = document.getElementById('explorerContextBanner');
+  if (expBanner) {
+    expBanner.addEventListener('click', (e) => {
+      const figChip = e.target.closest('.exp-fig-sub-btn');
+      if (figChip) {
+        appState.expFiguralCat = figChip.getAttribute('data-fig-cat') || 'ALL';
+        appState.expLimit = appState.expPageSize;
+        renderExplorer();
+        return;
+      }
+      if (e.target.closest('#expBannerDrillErrorsBtn')) {
+        switchView('practice');
+        startSession('practice', 'ALL', { special: 'errors' });
+        return;
+      }
+      if (e.target.closest('#expBannerDrillFiguralBtn')) {
+        switchView('practice');
+        startSession('practice', 'TIU', { topic: 'Figural', count: 'ALL', level: 'ALL' });
+      }
+    });
+  }
+  const expLoadMoreBtn = document.getElementById('explorerLoadMoreBtn');
+  if (expLoadMoreBtn) {
+    expLoadMoreBtn.addEventListener('click', () => loadMoreExplorerBatch());
+  }
   document.getElementById('explorerList').addEventListener('click', (e) => {
-    const loadMoreBtn = e.target.closest('#explorerLoadMoreBtn');
-    if (loadMoreBtn) {
-      appState.expLimit += appState.expPageSize;
+    const understoodBtn = e.target.closest('.q-understood-btn');
+    if (understoodBtn) {
+      const qid = understoodBtn.getAttribute('data-q-understood');
+      const idx = appState.understoodQuestions.indexOf(qid);
+      const nowUnderstood = idx < 0;
+      if (nowUnderstood) appState.understoodQuestions.push(qid);
+      else appState.understoodQuestions.splice(idx, 1);
+      savePersistedState();
+      updateExplorerProgressAndCounts();
+      if (appState.expStatus === 'UNREAD' || appState.expStatus === 'READ') {
+        renderExplorer();
+      } else {
+        understoodBtn.setAttribute('aria-pressed', String(nowUnderstood));
+        understoodBtn.className = nowUnderstood
+          ? 'q-understood-btn px-2.5 py-1 rounded-lg border text-xs font-bold inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+          : 'q-understood-btn px-2.5 py-1 rounded-lg border text-xs font-semibold inline-flex items-center gap-1 border-slate-200 text-slate-600 hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700';
+        understoodBtn.innerHTML = `<i data-lucide="${nowUnderstood ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i><span>${nowUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>`;
+        const card = understoodBtn.closest('article');
+        if (card) {
+          card.classList.toggle('border-emerald-200', nowUnderstood);
+          card.classList.toggle('border-slate-200', !nowUnderstood);
+        }
+        if (window.lucide) lucide.createIcons();
+        pulseButtonIcon(understoodBtn);
+      }
+      showToast(nowUnderstood ? 'Ditandai sebagai sudah dipahami.' : 'Tanda dipahami dibatalkan.');
+      return;
+    }
+    const masterErrBtn = e.target.closest('.q-master-err-btn');
+    if (masterErrBtn) {
+      const qid = masterErrBtn.getAttribute('data-q-master-err');
+      appState.errorBank = appState.errorBank.filter((id) => id !== qid);
+      if (!appState.understoodQuestions.includes(qid)) appState.understoodQuestions.push(qid);
+      savePersistedState();
+      updateSmartBankBadges();
       renderExplorer();
+      showToast('Soal ditandai sudah dikuasai & dihapus dari Pernah Salah.');
       return;
     }
     handleSharedQuestionClick(e, renderExplorer);
   });
+
+  // Floating Back-to-Top Button + Explorer Infinite-Scroll Guard
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  let backTopVisible = false;
+  window.addEventListener('scroll', () => {
+    if (backToTopBtn) {
+      const shouldShow = window.scrollY > 480;
+      if (shouldShow !== backTopVisible) {
+        backTopVisible = shouldShow;
+        if (shouldShow) animateOverlayOpen(backToTopBtn);
+        else animateOverlayClose(backToTopBtn, 180);
+      }
+    }
+    if (appState.currentView === 'explorer' && !appState.expLoadingMore) {
+      const sentinel = document.getElementById('explorerSentinel');
+      if (sentinel && !sentinel.classList.contains('hidden')) {
+        const rect = sentinel.getBoundingClientRect();
+        if (rect.top <= window.innerHeight + 220) {
+          loadMoreExplorerBatch();
+        }
+      }
+    }
+  }, { passive: true });
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    });
+  }
   document.getElementById('explorerList').addEventListener('input', (e) => {
     const inp = e.target.closest('.q-note-input');
     if (!inp) return;
