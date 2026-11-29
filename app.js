@@ -387,6 +387,10 @@ const appState = {
 // =========================================================================
 // Angka jumlah soal/flashcard/modul di UI dihitung dari data aktual (elemen [data-count]).
 function updateDynamicCounts() {
+  const pkgCounts = {};
+  QUESTION_BANK.forEach((q) => {
+    if (/^paket\d+$/.test(q.pkg || '')) pkgCounts[q.pkg] = (pkgCounts[q.pkg] || 0) + 1;
+  });
   const counts = {
     questions: QUESTION_BANK.length,
     twk: QUESTION_BANK.filter((q) => q.subtest === 'TWK').length,
@@ -402,7 +406,7 @@ function updateDynamicCounts() {
     matTkp: MATERIALS_DATA.filter((m) => m.cat === 'TKP').length,
     ebook: OFFLINE_EBOOK_CHAPTERS.length,
     glossary: GLOSSARY_TERMS.length,
-    packages: new Set(QUESTION_BANK.filter((q) => /^paket\d+$/.test(q.pkg)).map((q) => q.pkg)).size
+    packages: Object.values(pkgCounts).filter((n) => n >= 30).length
   };
   document.querySelectorAll('[data-count]').forEach((el) => {
     const key = el.getAttribute('data-count');
@@ -1341,6 +1345,11 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
         ...QUESTION_BANK.filter((q) => q.pkg === pkg && q.subtest === 'TKP')
       ];
       const pkgNames = {
+        paket20: 'Tryout CAT Paket 20 (Penalaran HOTS & Figural V)',
+        paket19: 'Tryout CAT Paket 19 (Penalaran HOTS & Figural IV)',
+        paket18: 'Tryout CAT Paket 18 (Penalaran HOTS & Figural III)',
+        paket17: 'Tryout CAT Paket 17 (Penalaran HOTS & Figural II)',
+        paket16: 'Tryout CAT Paket 16 (Penalaran HOTS & Figural I)',
         paket15: 'Tryout CAT Paket 15 (Penalaran HOTS Terpadu)',
         paket14: 'Tryout CAT Paket 14 (Ekstra HOTS IV)',
         paket13: 'Tryout CAT Paket 13 (Ekstra HOTS III)',
@@ -2023,7 +2032,7 @@ function renderReviewList() {
 function matchesFiguralCategory(q, cat) {
   if (cat === 'ALL') return true;
   const asp = (q.aspect || '').toLowerCase();
-  if (cat === 'SERIAL') return asp.includes('serial');
+  if (cat === 'SERIAL') return asp.includes('serial') || asp.includes('matriks');
   if (cat === 'ANALOGI') return asp.includes('analogi');
   if (cat === 'KETIDAKSAMAAN') return asp.includes('ketidaksamaan');
   if (cat === 'RUANG') return asp.includes('ruang') || asp.includes('pencerminan') || asp.includes('rotasi');

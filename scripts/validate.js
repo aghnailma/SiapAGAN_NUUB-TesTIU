@@ -37,8 +37,9 @@ function mulberry32(seed) {
 // ---------------------------------------------------------------------------
 // 1. Skema seluruh bank soal
 // ---------------------------------------------------------------------------
-const EXPECTED_TOTAL = 474;
-const EXPECTED_SUBTESTS = { TWK: 150, TIU: 174, TKP: 150 };
+const EXPECTED_TOTAL = 600;
+const EXPECTED_SUBTESTS = { TWK: 200, TIU: 200, TKP: 200 };
+const EXPECTED_PACKAGES = 20;
 const SUBTESTS = ['TWK', 'TIU', 'TKP'];
 const LEVELS = ['Standar', 'Sedang', 'HOTS'];
 
@@ -56,6 +57,7 @@ if (!Array.isArray(questions) || questions.length !== EXPECTED_TOTAL) {
 }
 
 const seenIds = new Set();
+const seenTexts = new Set();
 const counts = { TWK: 0, TIU: 0, TKP: 0 };
 const letterRef = /\b(opsi|pilihan|jawaban|option|kalimat)\s+\(?[A-E]\b|(?<![A-Za-z])\([A-E]\)/i;
 const junkText = /No Subtes|Kunci Pembahasan Singkat|Urutan Skor \(5 → 1\)|Rasionalisasi Indikator TKP/i;
@@ -65,10 +67,13 @@ questions.forEach((q) => {
   if (typeof q.id !== 'string' || !q.id) fail(id, 'id wajib string');
   if (seenIds.has(q.id)) fail(id, 'id duplikat');
   seenIds.add(q.id);
+  const normText = (q.text || '').trim().toLowerCase();
+  if (normText && seenTexts.has(normText)) fail(id, 'teks soal duplikat dengan soal lain');
+  seenTexts.add(normText);
 
   if (!SUBTESTS.includes(q.subtest)) fail(id, `subtest tidak valid: ${q.subtest}`);
   else counts[q.subtest] += 1;
-  if (!/^(paket\d+|figural)$/.test(q.pkg || '')) fail(id, `pkg tidak valid: ${q.pkg}`);
+  if (!/^paket\d+$/.test(q.pkg || '')) fail(id, `pkg tidak valid (harus paket1..paket${EXPECTED_PACKAGES}): ${q.pkg}`);
   if (!LEVELS.includes(q.level)) fail(id, `level tidak valid: ${q.level}`);
   ['aspect', 'text', 'explanation', 'source'].forEach((f) => {
     if (typeof q[f] !== 'string' || !q[f].trim()) fail(id, `${f} wajib string tidak kosong`);
@@ -209,10 +214,10 @@ function evaluate(list) {
   return { stats, total, pct };
 }
 
-// 3a. Seluruh 420 soal (urutan asli dan teracak)
+// 3a. Seluruh 600 soal (urutan asli dan teracak)
 const allOriginal = evaluate(questions);
 const allShuffled = evaluate(questions.map((q, i) => core.prepareQuestion(q, mulberry32(i + 1))));
-[['420 soal (asli)', allOriginal], ['420 soal (teracak)', allShuffled]].forEach(([label, r]) => {
+[[`${EXPECTED_TOTAL} soal (asli)`, allOriginal], [`${EXPECTED_TOTAL} soal (teracak)`, allShuffled]].forEach(([label, r]) => {
   if (r.pct !== 100) fail(label, `akurasi ${r.pct}% (harus 100%)`);
   SUBTESTS.forEach((s) => {
     if (r.stats[s].raw !== r.stats[s].maxRaw) fail(label, `${s} ${r.stats[s].raw}/${r.stats[s].maxRaw} (harus penuh)`);
@@ -242,33 +247,57 @@ for (let i = 1; i <= MARATHON_RUNS; i++) {
   else fail(`marathon #${i}`, `skor ${r.total}/550 (${r.pct}%)`);
 }
 
-// 3c. Setiap paket (30 soal) juga harus 100% dengan kunci benar
-const pkgs = [...new Set(questions.map((q) => q.pkg))];
-pkgs.forEach((pkg) => {
-  const list = questions.filter((q) => q.pkg === pkg).map((q, i) => core.prepareQuestion(q, mulberry32(i + 3)));
+// 3c. Setiap paket (20 paket seragam @ 30 soal: 10 TWK, 10 TIU, 10 TKP) harus 100% dengan kunci benar
+const pkgs = [...new Set(questions.map((q) => q.pkg))].sort((a, b) => Number(a.replace('paket', '')) - Number(b.replace('paket', '')));
+if (pkgs.length !== EXPECTED_PACKAGES) {
+  fail('packages', `jumlah paket ${pkgs.length}, seharusnya ${EXPECTED_PACKAGES}`);
+}
+for (let pNum = 1; pNum <= EXPECTED_PACKAGES; pNum++) {
+  const pkg = `paket${pNum}`;
+  const rawList = questions.filter((q) => q.pkg === pkg);
+  const subC = { TWK: 0, TIU: 0, TKP: 0 };
+  rawList.forEach((q) => { if (subC[q.subtest] !== undefined) subC[q.subtest] += 1; });
+  if (rawList.length !== 30 || subC.TWK !== 10 || subC.TIU !== 10 || subC.TKP !== 10) {
+    fail(pkg, `komposisi paket tidak seragam (${rawList.length}: ${subC.TWK}/${subC.TIU}/${subC.TKP}, seharusnya 30: 10/10/10)`);
+  }
+  const list = rawList.map((q, i) => core.prepareQuestion(q, mulberry32(i + 3)));
   const r = evaluate(list);
   if (r.pct !== 100) fail(pkg, `akurasi ${r.pct}% (harus 100%)`);
-});
+}
 
 // ---------------------------------------------------------------------------
-// 3d. Validasi modules.json (30 modul + quizIds valid) & flashcards.json (75 kartu)
+// 3d. Validasi modules.json (30 modul + 30 kuis modul 100% + 30 glosarium) & flashcards.json (100 kartu)
 // ---------------------------------------------------------------------------
 const modulesJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/modules.json'), 'utf8'));
 const flashcardsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/flashcards.json'), 'utf8'));
 const mods = Array.isArray(modulesJson.materials) ? modulesJson.materials : [];
 if (mods.length !== 30) fail('modules.json', `jumlah modul ${mods.length}, seharusnya 30`);
 const seenModIds = new Set();
-mods.forEach((m) => {
+let moduleQuizzesOk = 0;
+mods.forEach((m, modIdx) => {
   if (!m.id || seenModIds.has(m.id)) fail('modules.json', `id modul duplikat/kosong: ${m.id}`);
   seenModIds.add(m.id);
-  if (Array.isArray(m.quizIds)) {
+  if (!Array.isArray(m.quizIds) || m.quizIds.length === 0) {
+    fail(`module:${m.id}`, 'quizIds kosong');
+  } else {
+    const modQuestions = [];
     m.quizIds.forEach((qid) => {
       if (!byId[qid]) fail(`module:${m.id}`, `quizId tidak ditemukan di questions.json: ${qid}`);
+      else modQuestions.push(core.prepareQuestion(byId[qid], mulberry32(5000 + modIdx * 31 + modQuestions.length)));
     });
+    if (modQuestions.length === m.quizIds.length) {
+      const mr = evaluate(modQuestions);
+      if (mr.pct === 100) moduleQuizzesOk += 1;
+      else fail(`module:${m.id}`, `kuis modul skor ${mr.pct}% (harus 100%)`);
+    }
   }
 });
-if (!Array.isArray(flashcardsJson) || flashcardsJson.length !== 75) {
-  fail('flashcards.json', `jumlah flashcard ${Array.isArray(flashcardsJson) ? flashcardsJson.length : 0}, seharusnya 75`);
+if (!Array.isArray(flashcardsJson) || flashcardsJson.length !== 100) {
+  fail('flashcards.json', `jumlah flashcard ${Array.isArray(flashcardsJson) ? flashcardsJson.length : 0}, seharusnya 100`);
+}
+const glossaryList = Array.isArray(modulesJson.glossaryTerms) ? modulesJson.glossaryTerms : [];
+if (glossaryList.length !== 30) {
+  fail('modules.json', `jumlah istilah kunci ${glossaryList.length}, seharusnya 30`);
 }
 const seenFcIds = new Set();
 (flashcardsJson || []).forEach((fc) => {
@@ -313,6 +342,9 @@ tkpQuestions.forEach((q) => {
 const tkpBiasPct = tkpQuestions.length > 0
   ? ((tkp5LongestTotal / tkpQuestions.length) * 100).toFixed(1)
   : '0.0';
+if (Number(tkpBiasPct) >= 35) {
+  fail('TKP-bias', `bias panjang opsi skor 5 terlalu tinggi (${tkpBiasPct}%, batas <35%)`);
+}
 const tkpPos5Pcts = tkpPos5Counts.map((c) => (tkpQuestions.length ? (c / tkpQuestions.length) * 100 : 0));
 const tkpMaxSinglePosPct = Math.max(...tkpPos5Pcts);
 const tkpAbPct = tkpPos5Pcts[0] + tkpPos5Pcts[1];
@@ -332,8 +364,11 @@ const tkpAvgSummary = [1, 2, 3, 4, 5]
 // ---------------------------------------------------------------------------
 // Laporan
 // ---------------------------------------------------------------------------
-console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU}, TKP ${counts.TKP})`);
-console.log(`Paket dicek     : ${pkgs.length}`);
+const figuralTotal = questions.filter((q) => core.isFiguralQuestion(q)).length;
+const figuralSvg = questions.filter((q) => Boolean(q.visualSvg)).length;
+console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU} [Figural ${figuralTotal}: ${figuralSvg} SVG + ${figuralTotal - figuralSvg} teks], TKP ${counts.TKP})`);
+console.log(`Paket dicek     : ${pkgs.length} paket seragam @ 30 soal (10 TWK, 10 TIU, 10 TKP)`);
+console.log(`Konten ekstra   : ${mods.length} modul (${moduleQuizzesOk}/${mods.length} kuis modul 100%) | ${flashcardsJson.length} flashcard | ${glossaryList.length} istilah kunci`);
 console.log(`Skor ${questions.length} soal   : asli ${allOriginal.pct}% | teracak ${allShuffled.pct}%`);
 console.log(`Simulasi CAT    : ${marathonOk}/${MARATHON_RUNS} sesi Marathon = 550/550 (100%) | Figural TIU: ${minFiguralInMarathon}–${maxFiguralInMarathon}/35`);
 console.log(`Posisi Skor5 TKP: ${tkpPosSummary}`);

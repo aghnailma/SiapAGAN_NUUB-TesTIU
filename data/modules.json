@@ -1126,6 +1126,36 @@
       "term": "Masa Sanggah",
       "cat": "UMUM",
       "def": "Kesempatan resmi di SSCASN bagi pelamar berstatus TMS (Tidak Memenuhi Syarat) untuk mengajukan keberatan verifikasi administrasi."
+    },
+    {
+      "term": "Ombudsman RI",
+      "cat": "TWK",
+      "def": "Lembaga negara independen pengawas penyelenggaraan pelayanan publik yang menangani laporan maladministrasi oleh penyelenggara negara dan pemerintahan."
+    },
+    {
+      "term": "Deradikalisasi",
+      "cat": "TKP",
+      "def": "Upaya terencana, terpadu, dan berkelanjutan untuk meluruhkan paham radikal-intoleran serta menumbuhkan kembali wawasan kebangsaan dan moderasi."
+    },
+    {
+      "term": "Konflik Kepentingan",
+      "cat": "TWK",
+      "def": "Situasi ketika pejabat atau ASN memiliki kepentingan pribadi/keluarga yang berpotensi memengaruhi objektivitas keputusan dinas; wajib dideklarasikan dan ditarik diri."
+    },
+    {
+      "term": "Wawasan Nusantara",
+      "cat": "TWK",
+      "def": "Cara pandang dan sikap bangsa Indonesia mengenai diri dan lingkungannya sebagai satu kesatuan politik, ekonomi, sosial budaya, dan hankam dalam NKRI."
+    },
+    {
+      "term": "Kontraposisi",
+      "cat": "TIU",
+      "def": "Bentuk pernyataan yang ekuivalen secara logika dengan implikasi \"Jika P maka Q\", yakni \"Jika tidak Q maka tidak P\" (¬Q → ¬P)."
+    },
+    {
+      "term": "Pasif Persona",
+      "cat": "TWK",
+      "def": "Konstruksi kalimat pasif baku untuk pelaku kata ganti orang I/II (saya, kami, kita, Anda) berpola aspek + pronomina + verba dasar (mis. \"telah kami verifikasi\")."
     }
   ]
 }

@@ -448,5 +448,155 @@
     "cat": "TKP",
     "front": "Apa prinsip Skor 5 dalam dilema TIK (keamanan data vs kecepatan) dan Anti-Radikalisme di grup kantor?",
     "back": "TIK: tolak situs pihak ketiga tidak aman + beri solusi aplikasi luring/resmi. Anti-Radikalisme: ingatkan santun + laporkan lewat kanal resmi instansi (bukan diam atau main hakim sendiri)."
+  },
+  {
+    "id": "fc-76",
+    "cat": "TWK",
+    "front": "Apa perbedaan hak Grasi/Rehabilitasi dengan Amnesti/Abolisi menurut Pasal 14 UUD 1945?",
+    "back": "Grasi & Rehabilitasi diberikan Presiden dengan memperhatikan pertimbangan Mahkamah Agung (MA); Amnesti & Abolisi diberikan dengan memperhatikan pertimbangan DPR."
+  },
+  {
+    "id": "fc-77",
+    "cat": "TWK",
+    "front": "Apa fungsi utama Komisi Yudisial (KY) menurut Pasal 24B UUD NRI Tahun 1945?",
+    "back": "Mengusulkan pengangkatan hakim agung serta menjaga dan menegakkan kehormatan, keluhuran martabat, dan perilaku hakim."
+  },
+  {
+    "id": "fc-78",
+    "cat": "TWK",
+    "front": "Sebutkan batas waktu pengesahan RUU yang telah disetujui bersama DPR dan Presiden menurut Pasal 20 ayat (5) UUD 1945!",
+    "back": "Jika tidak disahkan Presiden dalam waktu 30 hari sejak disetujui bersama, RUU tersebut sah menjadi undang-undang dan wajib diundangkan."
+  },
+  {
+    "id": "fc-79",
+    "cat": "TWK",
+    "front": "Apa peran Badan Pemeriksa Keuangan (BPK) menurut Pasal 23E UUD NRI Tahun 1945?",
+    "back": "Memeriksa pengelolaan dan tanggung jawab keuangan negara secara bebas dan mandiri, lalu menyerahkan hasilnya kepada DPR, DPD, dan DPRD."
+  },
+  {
+    "id": "fc-80",
+    "cat": "TWK",
+    "front": "Apa makna pasal-pasal HAM yang bersifat non-derogable rights dalam Pasal 28I ayat (1) UUD 1945?",
+    "back": "Hak asasi yang tidak dapat dikurangi dalam keadaan apa pun: hak hidup, tidak disiksa, kemerdekaan pikiran/hati nurani, beragama, tidak diperbudak, diakui di hadapan hukum, dan tidak dituntut atas dasar hukum yang berlaku surut."
+  },
+  {
+    "id": "fc-81",
+    "cat": "TWK",
+    "front": "Bagaimana perbedaan penulisan \"di\" sebagai kata depan (preposisi) vs awalan verba pasif dalam EYD V?",
+    "back": "Sebagai kata depan penunjuk tempat/waktu ditulis TERPISAH (di kantor, di atas, di sini); sebagai imbuhan kata kerja pasif ditulis SERANGKAI (ditulis, diverifikasi, dipertanggungjawabkan)."
+  },
+  {
+    "id": "fc-82",
+    "cat": "TWK",
+    "front": "Manakah penulisan baku KBBI/EYD V: \"izin/ijin\", \"apotek/apotik\", \"praktik/praktek\", \"nasihat/nasehat\", \"karier/karir\"?",
+    "back": "Bentuk baku seluruhnya: izin, apotek, praktik, nasihat, dan karier."
+  },
+  {
+    "id": "fc-83",
+    "cat": "TWK",
+    "front": "Apa yang dimaksud dengan asas \"Ius Soli\" dan \"Ius Sanguinis\" dalam kewarganegaraan?",
+    "back": "Ius Soli menentukan kewarganegaraan berdasarkan tempat kelahiran; Ius Sanguinis berdasarkan garis keturunan/darah orang tua. Indonesia menganut Ius Sanguinis dengan Ius Soli terbatas."
+  },
+  {
+    "id": "fc-84",
+    "cat": "TWK",
+    "front": "Apa makna nilai dasar Bela Negara \"Kemampuan Awal Bela Negara\" bagi seorang ASN?",
+    "back": "Memiliki kecerdasan emosional, spiritual, dan intelektual, menjaga kesehatan jasmani-rohani, serta terus mengasah kompetensi profesi untuk melindungi kepentingan bangsa."
+  },
+  {
+    "id": "fc-85",
+    "cat": "TWK",
+    "front": "Apa sanksi prinsipil terhadap pelanggaran netralitas ASN dalam Pemilu/Pilkada menurut UU ASN?",
+    "back": "ASN wajib bebas dari pengaruh dan intervensi semua golongan/partai politik; pelanggaran dikenai sanksi disiplin berat hingga pemberhentian sesuai ketentuan perundang-undangan."
+  },
+  {
+    "id": "fc-86",
+    "cat": "TIU",
+    "front": "Rumus cepat menghitung persentase diskon ganda berturut-turut sebesar d₁% lalu d₂%?",
+    "back": "Diskon efektif = d₁ + d₂ − (d₁ × d₂ / 100)%. Contoh: diskon 20% + 15% = 35 − 3 = 32% (bayar 68% dari harga awal)."
+  },
+  {
+    "id": "fc-87",
+    "cat": "TIU",
+    "front": "Rumus cepat kecepatan rata-rata pulang-pergi pada jarak yang sama dengan kecepatan v₁ dan v₂?",
+    "back": "Gunakan rata-rata harmonik: v_rata = (2 × v₁ × v₂) / (v₁ + v₂), BUKAN (v₁ + v₂) / 2!"
+  },
+  {
+    "id": "fc-88",
+    "cat": "TIU",
+    "front": "Bagaimana rumus cepat soal kerja bersama dua orang (A selesai dalam a jam, B selesai dalam b jam)?",
+    "back": "Waktu bersama T = (a × b) / (a + b). Untuk 3 orang gunakan 1/T = 1/a + 1/b + 1/c."
+  },
+  {
+    "id": "fc-89",
+    "cat": "TIU",
+    "front": "Bagaimana cara cepat menyelesaikan soal rata-rata gabungan dua kelompok data?",
+    "back": "Gunakan metode jungkat-jungkit (selisih terhadap rata-rata gabungan): n₁ × |x₁ − x̄| = n₂ × |x₂ − x̄|, sehingga rasio jumlah anggota n₁ : n₂ = |x₂ − x̄| : |x₁ − x̄|."
+  },
+  {
+    "id": "fc-90",
+    "cat": "TIU",
+    "front": "Rumus cepat jumlah dua sudut atau banyak posisi melingkar (permutasi siklis) dari n orang?",
+    "back": "Permutasi siklis = (n − 1)!. Jika 2 orang harus selalu duduk berdampingan, anggap 1 blok → (n − 2)! × 2!."
+  },
+  {
+    "id": "fc-91",
+    "cat": "TIU",
+    "front": "Trik cepat menentukan hubungan \"Semua A adalah B\" dan \"Semua B adalah C\" vs \"Sebagian B adalah C\"?",
+    "back": "Jika kedua premis universal (Semua–Semua) maka simpulan universal (Semua A adalah C). Jika salah satu premis partikular (Sebagian), simpulan tidak boleh universal dan belum tentu menghubungkan A dengan C jika irisan tidak pasti."
+  },
+  {
+    "id": "fc-92",
+    "cat": "TIU",
+    "front": "Rumus cepat identifikasi aljabar selisih kuadrat yang sering muncul pada TIU Berhitung?",
+    "back": "a² − b² = (a + b)(a − b), dan (a ± b)² = a² ± 2ab + b². Selalu faktorkan dulu sebelum mengalikan angka besar!"
+  },
+  {
+    "id": "fc-93",
+    "cat": "TIU",
+    "front": "Pada soal Figural jaring-jaring kubus, bagaimana cara cepat menemukan pasangan sisi yang saling berhadapan?",
+    "back": "Sisi yang sejajar dan berselang tepat 1 kotak saling berhadapan; pada jaring-jaring tangga/Z, sisi berhadapan membentuk pola langkah kuda catur (2 kotak lurus + 1 kotak belok)."
+  },
+  {
+    "id": "fc-94",
+    "cat": "TKP",
+    "front": "Apa prinsip Skor 5 pada aspek Pelayanan Publik saat sistem antrean digital instansi tiba-tiba padam?",
+    "back": "Tetap tenang, segera menyampaikan permohonan maaf dan informasi jelas kepada warga, mengaktifkan prosedur cadangan manual yang tertib, serta berkoordinasi dengan tim IT."
+  },
+  {
+    "id": "fc-95",
+    "cat": "TKP",
+    "front": "Bagaimana sikap Skor 5 pada aspek Jejaring Kerja saat ide rekan kerja dipilih pimpinan dibanding ide Anda?",
+    "back": "Menerima keputusan dengan lapang dada, mendukung penuh implementasi ide terpilih demi tujuan organisasi, dan menawarkan kontribusi penyempurnaan secara konstruktif."
+  },
+  {
+    "id": "fc-96",
+    "cat": "TKP",
+    "front": "Apa ciri jawaban Skor 5 pada aspek Sosial Budaya ketika ditempatkan di daerah dengan bahasa dan adat berbeda?",
+    "back": "Proaktif mempelajari adat dan etika lokal, bersikap rendah hati serta terbuka dalam bergaul tanpa meninggalkan standar profesionalitas ASN."
+  },
+  {
+    "id": "fc-97",
+    "cat": "TKP",
+    "front": "Bagaimana pola Skor 5 pada aspek TIK ketika menerima surel mencurigakan berkedok pembaruan data pegawai?",
+    "back": "Tidak mengklik tautan atau memasukkan kredensial, memverifikasi keasliannya ke unit IT resmi, dan melaporkan indikasi phishing agar rekan kerja lain ikut terlindungi."
+  },
+  {
+    "id": "fc-98",
+    "cat": "TKP",
+    "front": "Apa ciri utama Skor 5 pada aspek Profesionalisme saat rekan satu tim mendadak sakit menjelang tenggat proyek?",
+    "back": "Segera berkoordinasi dengan atasan dan anggota tim lain untuk memetakan ulang pembagian tugas prioritas agar target tim tetap tercapai tanpa menurunkan mutu."
+  },
+  {
+    "id": "fc-99",
+    "cat": "TKP",
+    "front": "Bagaimana sikap Skor 5 pada aspek Anti-Radikalisme ketika menemukan ajakan boikot upacara bendera di media sosial internal?",
+    "back": "Menolak ajakan tersebut secara tegas namun santun, mengajak berdialog tentang nilai kebangsaan, serta melaporkannya melalui mekanisme pembinaan resmi instansi."
+  },
+  {
+    "id": "fc-100",
+    "cat": "TKP",
+    "front": "Apa aturan emas membedakan Skor 5 dari Skor 4 saat kedua opsi TKP sama-sama terdengar sopan?",
+    "back": "Pilih opsi yang paling taat SOP/etika, paling proaktif mengomunikasikan solusi ke pihak terkait, dan menyelesaikan masalah sampai tuntas tanpa melempar tanggung jawab."
   }
 ]
