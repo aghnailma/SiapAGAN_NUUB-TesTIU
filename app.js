@@ -349,11 +349,12 @@ function updateDynamicCounts() {
     twk: QUESTION_BANK.filter((q) => q.subtest === 'TWK').length,
     tiu: QUESTION_BANK.filter((q) => q.subtest === 'TIU').length,
     tkp: QUESTION_BANK.filter((q) => q.subtest === 'TKP').length,
+    figural: QUESTION_BANK.filter((q) => q.aspect.split('·')[0].trim() === 'Figural').length,
     flashcards: FLASHCARDS_DATA.length,
     modules: MATERIALS_DATA.length,
     ebook: OFFLINE_EBOOK_CHAPTERS.length,
     glossary: GLOSSARY_TERMS.length,
-    packages: new Set(QUESTION_BANK.map((q) => q.pkg)).size
+    packages: new Set(QUESTION_BANK.filter((q) => /^paket\d+$/.test(q.pkg)).map((q) => q.pkg)).size
   };
   document.querySelectorAll('[data-count]').forEach((el) => {
     const key = el.getAttribute('data-count');
@@ -657,6 +658,26 @@ function scoreQuestion(q, ans) {
 // Indeks opsi terbaik (kunci / bobot 5) pada soal.
 function bestOptionIndex(q) {
   return q.subtest === 'TKP' ? q.weights.indexOf(5) : q.correctIndex;
+}
+
+// Identifikasi soal TIU Figural (berdasarkan aspek Figural atau keberadaan visualSvg).
+function isFiguralQuestion(q) {
+  return q.subtest === 'TIU' && ((q.aspect || '').split('·')[0].trim() === 'Figural' || Boolean(q.visualSvg));
+}
+
+// Seleksi soal Full Marathon CAT BKN (110 soal):
+// 30 TWK + 35 TIU (proporsi CAT BKN: 9–10 Figural + 25–26 Verbal/Numerik) + 45 TKP.
+function selectFullMarathonQuestions(bank, rng = Math.random) {
+  const twk = shuffleArray(bank.filter((q) => q.subtest === 'TWK'), rng).slice(0, 30);
+  const tiuFiguralPool = bank.filter((q) => isFiguralQuestion(q));
+  const tiuOtherPool = bank.filter((q) => q.subtest === 'TIU' && !isFiguralQuestion(q));
+  const figuralQuota = Math.min(tiuFiguralPool.length, rng() < 0.5 ? 9 : 10);
+  const tiu = shuffleArray([
+    ...shuffleArray(tiuFiguralPool, rng).slice(0, figuralQuota),
+    ...shuffleArray(tiuOtherPool, rng).slice(0, 35 - figuralQuota)
+  ], rng);
+  const tkp = shuffleArray(bank.filter((q) => q.subtest === 'TKP'), rng).slice(0, 45);
+  return [...twk, ...tiu, ...tkp];
 }
 // </SHARED-CORE>
 
@@ -1073,11 +1094,7 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
   if (mode === 'cat') {
     const pkg = customOptions.pkg || appState.selectedCatPackage || 'marathon';
     if (pkg === 'marathon') {
-      questions = [
-        ...shuffleArray(QUESTION_BANK.filter((q) => q.subtest === 'TWK')).slice(0, 30),
-        ...shuffleArray(QUESTION_BANK.filter((q) => q.subtest === 'TIU')).slice(0, 35),
-        ...shuffleArray(QUESTION_BANK.filter((q) => q.subtest === 'TKP')).slice(0, 45)
-      ];
+      questions = selectFullMarathonQuestions(QUESTION_BANK);
       catDurationSec = 100 * 60;
       sessionLabel = 'Full Marathon CAT BKN (110 Soal · 100 Mnt)';
     } else if (pkg === 'readiness') {
@@ -1786,6 +1803,7 @@ function renderExplorer() {
   const filtered = QUESTION_BANK.filter((q) => {
     if (appState.expSub !== 'ALL' && q.subtest !== appState.expSub) return false;
     if (appState.expStatus === 'HOTS' && q.level !== 'HOTS') return false;
+    if (appState.expStatus === 'FIGURAL' && !(q.aspect.split('·')[0].trim() === 'Figural' || q.visualSvg)) return false;
     if (appState.expStatus === 'BOOKMARK' && !appState.bookmarks.includes(q.id)) return false;
     if (appState.expStatus === 'ERROR' && !appState.errorBank.includes(q.id)) return false;
     if (appState.expStatus === 'NOTED' && !(appState.questionNotes[q.id] || '').trim()) return false;
@@ -3111,6 +3129,12 @@ function bindEvents() {
   document.getElementById('startBookmarkBankBtn').addEventListener('click', () => {
     startSession('practice', 'ALL', { special: 'bookmarks' });
   });
+  const figuralDrillBtn = document.getElementById('startFiguralDrillBtn');
+  if (figuralDrillBtn) {
+    figuralDrillBtn.addEventListener('click', () => {
+      startSession('practice', 'TIU', { topic: 'Figural', count: 'ALL', level: 'ALL' });
+    });
+  }
 
   // Exam runner interactions
   document.getElementById('speakQuestionBtn').addEventListener('click', () => {
@@ -3794,6 +3818,24 @@ function confirmFinishExam() {
   });
 }
 
+function initDashboardAccordions() {
+  const isDesktop = window.innerWidth >= 1024;
+  document.querySelectorAll('.dashboard-accordion').forEach((el) => {
+    el.open = isDesktop;
+  });
+  const chartAcc = document.getElementById('accChartPanel');
+  if (chartAcc) {
+    chartAcc.addEventListener('toggle', () => {
+      if (chartAcc.open) {
+        requestAnimationFrame(() => {
+          const catSessions = appState.history.filter((h) => classifySessionKind(h) === 'full');
+          renderDashboardChart(catSessions);
+        });
+      }
+    });
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   try {
     await loadAppData();
@@ -3802,6 +3844,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
   bindEvents();
+  initDashboardAccordions();
   applyPreferences();
   updateDynamicCounts();
   populateTopicDropdown();

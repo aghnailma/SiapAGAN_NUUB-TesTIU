@@ -20,7 +20,7 @@ if (!coreMatch) {
   process.exit(1);
 }
 const core = new Function(
-  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex };`
+  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex, isFiguralQuestion, selectFullMarathonQuestions };`
 )();
 
 function mulberry32(seed) {
@@ -35,9 +35,10 @@ function mulberry32(seed) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Skema 420 soal
+// 1. Skema seluruh bank soal
 // ---------------------------------------------------------------------------
-const EXPECTED_TOTAL = 420;
+const EXPECTED_TOTAL = 444;
+const EXPECTED_SUBTESTS = { TWK: 140, TIU: 164, TKP: 140 };
 const SUBTESTS = ['TWK', 'TIU', 'TKP'];
 const LEVELS = ['Standar', 'Sedang', 'HOTS'];
 
@@ -67,7 +68,7 @@ questions.forEach((q) => {
 
   if (!SUBTESTS.includes(q.subtest)) fail(id, `subtest tidak valid: ${q.subtest}`);
   else counts[q.subtest] += 1;
-  if (!/^paket\d+$/.test(q.pkg || '')) fail(id, `pkg tidak valid: ${q.pkg}`);
+  if (!/^(paket\d+|figural)$/.test(q.pkg || '')) fail(id, `pkg tidak valid: ${q.pkg}`);
   if (!LEVELS.includes(q.level)) fail(id, `level tidak valid: ${q.level}`);
   ['aspect', 'text', 'explanation'].forEach((f) => {
     if (typeof q[f] !== 'string' || !q[f].trim()) fail(id, `${f} wajib string tidak kosong`);
@@ -106,6 +107,9 @@ questions.forEach((q) => {
   if ('visualSvg' in q) {
     if (typeof q.visualSvg !== 'string' || !/^\s*<[a-z]/i.test(q.visualSvg) || !/>\s*$/.test(q.visualSvg)) {
       fail(id, 'visualSvg harus string markup visual (<svg> atau HTML) yang tertutup');
+    } else {
+      if (!/role="img"/.test(q.visualSvg)) fail(id, 'visualSvg wajib memiliki role="img"');
+      if (!/aria-label="[^"]{10,}"/.test(q.visualSvg)) fail(id, 'visualSvg wajib memiliki aria-label deskriptif');
     }
   }
 
@@ -132,7 +136,7 @@ questions.forEach((q) => {
 });
 
 ['TWK', 'TIU', 'TKP'].forEach((s) => {
-  if (counts[s] !== EXPECTED_TOTAL / 3) fail('questions.json', `jumlah ${s} = ${counts[s]}, seharusnya ${EXPECTED_TOTAL / 3}`);
+  if (counts[s] !== EXPECTED_SUBTESTS[s]) fail('questions.json', `jumlah ${s} = ${counts[s]}, seharusnya ${EXPECTED_SUBTESTS[s]}`);
 });
 
 // Koreksi spesifik
@@ -205,14 +209,24 @@ const allShuffled = evaluate(questions.map((q, i) => core.prepareQuestion(q, mul
   });
 });
 
-// 3b. Simulasi CAT Full Marathon (30 TWK + 35 TIU + 45 TKP) berulang kali
-const pick = (sub, n, rng) => core.shuffleArray(questions.filter((q) => q.subtest === sub), rng).slice(0, n);
+// 3b. Simulasi CAT Full Marathon (30 TWK + 35 TIU [9–10 Figural] + 45 TKP) berulang kali
 let marathonOk = 0;
+let minFiguralInMarathon = Infinity;
+let maxFiguralInMarathon = 0;
 const MARATHON_RUNS = 200;
 for (let i = 1; i <= MARATHON_RUNS; i++) {
   const rng = mulberry32(1000 + i);
-  const session = [...pick('TWK', 30, rng), ...pick('TIU', 35, rng), ...pick('TKP', 45, rng)]
-    .map((q) => core.prepareQuestion(q, rng));
+  const picked = core.selectFullMarathonQuestions(questions, rng);
+  const uniqueCount = new Set(picked.map((q) => q.id)).size;
+  const figuralCount = picked.filter((q) => core.isFiguralQuestion(q)).length;
+  const tiuCount = picked.filter((q) => q.subtest === 'TIU').length;
+  if (figuralCount < minFiguralInMarathon) minFiguralInMarathon = figuralCount;
+  if (figuralCount > maxFiguralInMarathon) maxFiguralInMarathon = figuralCount;
+  if (uniqueCount !== 110) fail(`marathon #${i}`, `soal tidak unik (${uniqueCount}/110)`);
+  if (tiuCount !== 35 || figuralCount < 9 || figuralCount > 10) {
+    fail(`marathon #${i}`, `proporsi TIU Figural tidak sesuai (${figuralCount}/${tiuCount}, seharusnya 9-10/35)`);
+  }
+  const session = picked.map((q) => core.prepareQuestion(q, rng));
   const r = evaluate(session);
   if (session.length === 110 && r.total === 550 && r.pct === 100) marathonOk += 1;
   else fail(`marathon #${i}`, `skor ${r.total}/550 (${r.pct}%)`);
@@ -268,8 +282,8 @@ const tkpAvgSummary = [1, 2, 3, 4, 5]
 // ---------------------------------------------------------------------------
 console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU}, TKP ${counts.TKP})`);
 console.log(`Paket dicek     : ${pkgs.length}`);
-console.log(`Skor 420 soal   : asli ${allOriginal.pct}% | teracak ${allShuffled.pct}%`);
-console.log(`Simulasi CAT    : ${marathonOk}/${MARATHON_RUNS} sesi Marathon = 550/550 (100%)`);
+console.log(`Skor ${questions.length} soal   : asli ${allOriginal.pct}% | teracak ${allShuffled.pct}%`);
+console.log(`Simulasi CAT    : ${marathonOk}/${MARATHON_RUNS} sesi Marathon = 550/550 (100%) | Figural TIU: ${minFiguralInMarathon}–${maxFiguralInMarathon}/35`);
 console.log(`Bias Panjang TKP: ${tkp5LongestTotal}/${tkpQuestions.length} (${tkpBiasPct}%) opsi skor 5 terpanjang [ketat: ${tkp5StrictlyLongest}/${tkpQuestions.length}]`);
 console.log(`Rata2 Karakter  : ${tkpAvgSummary}`);
 console.log('Per Paket (S5 terpanjang):');
@@ -286,4 +300,4 @@ if (errors.length) {
   if (errors.length > 50) console.error(` ... dan ${errors.length - 50} lainnya`);
   process.exit(1);
 }
-console.log('\nVALIDASI LULUS: skema 420 soal valid dan semua kunci benar menghasilkan skor maksimal (550 / 100%).');
+console.log(`\nVALIDASI LULUS: skema ${questions.length} soal valid dan semua kunci benar menghasilkan skor maksimal (550 / 100%).`);

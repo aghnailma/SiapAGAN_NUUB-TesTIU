@@ -207,7 +207,7 @@
         </button>
         <button type="button" data-nav="explorer" class="nav-btn w-full px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
           <i data-lucide="file-search" class="w-4 h-4"></i>
-          <span>Bank Pembahasan <span data-count="questions">420</span> Soal</span>
+          <span>Bank Pembahasan <span data-count="questions">444</span> Soal</span>
         </button>
         <button type="button" data-nav="materials" class="nav-btn w-full px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
           <i data-lucide="book-open" class="w-4 h-4"></i>
@@ -224,258 +224,142 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <!-- ==================== VIEW 1: DASHBOARD ==================== -->
-    <section id="view-dashboard" class="space-y-6">
-      <!-- Hero Banner -->
-      <div class="rounded-2xl bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 text-white p-6 sm:p-8 shadow-md relative overflow-hidden">
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+    <section id="view-dashboard" class="space-y-4 sm:space-y-6">
+      <!-- Focused Slim Hero Header -->
+      <div class="rounded-2xl bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 text-white p-5 sm:p-6 shadow-md relative overflow-hidden">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5">
           <div class="max-w-2xl">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-semibold mb-3">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-blue-100 text-[11px] font-semibold mb-2">
               <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-              <span>Platform Belajar SKD CPNS 2026 · 100% Gratis & Tanpa Login</span>
+              <span>SKD CPNS 2026 · 100% Gratis &amp; Tanpa Login</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Belajar SKD CPNS dari Nol, Berurutan &amp; Terarah</h1>
-            <p class="mt-2 text-blue-100 text-sm sm:text-base leading-relaxed">
-              Ikuti Jalur Pemula <span data-count="modules">26</span> modul berurutan dengan kuis &amp; trik soal instan, <span data-count="questions">420</span> soal (<span data-count="packages">14</span> paket + Full Marathon 110 Soal), <span data-count="flashcards">60</span> flashcard, buku trik cepat, dan simulasi CAT bertimer.
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">Belajar SKD CPNS Terarah &amp; Siap CAT BKN</h1>
+            <p class="mt-1.5 text-blue-100 text-xs sm:text-sm leading-relaxed">
+              <span data-count="modules">26</span> modul pemula, <span data-count="questions">444</span> soal (<span data-count="figural">33</span> Figural SVG), <span data-count="flashcards">60</span> flashcard, dan Full Marathon 110 Soal bertimer.
             </p>
-            <div class="mt-5 flex flex-wrap items-center gap-2">
+            <div class="mt-4 flex flex-wrap items-center gap-2">
               <button id="heroBeginnerBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-blue-800 hover:bg-blue-50 font-bold text-xs sm:text-sm whitespace-nowrap shadow transition">
-                <i data-lucide="compass" class="w-4 h-4"></i>
+                <i data-lucide="play" class="w-4 h-4"></i>
                 <span id="heroBeginnerBtnLabel">Mulai Jalur Pemula (Modul 1)</span>
               </button>
               <button id="heroTryoutBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-blue-600/70 hover:bg-blue-600/90 border border-white/25 text-white font-semibold text-xs sm:text-sm whitespace-nowrap transition">
                 <i data-lucide="gauge" class="w-4 h-4"></i>
                 <span>Tes Kesiapan 10 Mnt</span>
               </button>
-              <button id="heroExplorerBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium text-xs sm:text-sm whitespace-nowrap transition">
-                <i data-lucide="file-search" class="w-4 h-4"></i>
-                <span>Bank Soal (<span data-count="questions">420</span>)</span>
-              </button>
+              <button id="heroExplorerBtn" type="button" class="hidden" aria-hidden="true"></button>
               <button id="heroPracticeBtn" type="button" class="hidden" aria-hidden="true"></button>
               <button id="heroMaterialsBtn" type="button" class="hidden" aria-hidden="true"></button>
             </div>
           </div>
 
-          <!-- Official Quick Stats Card -->
-          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 sm:p-5 min-w-[240px] shrink-0">
-            <div class="text-xs font-semibold uppercase tracking-wider text-blue-200 mb-3">Format Resmi SKD BKN</div>
-            <div class="grid grid-cols-2 gap-3 text-sm">
+          <!-- Compact Official BKN Format Strip -->
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-3 sm:p-4 lg:min-w-[235px] shrink-0">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-blue-200 mb-2">Format Resmi SKD BKN</div>
+            <div class="grid grid-cols-4 lg:grid-cols-2 gap-2 sm:gap-3 text-center lg:text-left">
               <div>
-                <div class="text-blue-200 text-xs">Total Soal</div>
-                <div class="font-extrabold text-xl">110 Soal</div>
+                <div class="text-blue-200 text-[10px]">Soal</div>
+                <div class="font-extrabold text-sm sm:text-base">110</div>
               </div>
               <div>
-                <div class="text-blue-200 text-xs">Waktu Umum</div>
-                <div class="font-extrabold text-xl">100 Menit</div>
+                <div class="text-blue-200 text-[10px]">Waktu</div>
+                <div class="font-extrabold text-sm sm:text-base">100 Mnt</div>
               </div>
               <div>
-                <div class="text-blue-200 text-xs">Tempo Ideal</div>
-                <div class="font-extrabold text-xl">~54 dtk</div>
+                <div class="text-blue-200 text-[10px]">Tempo</div>
+                <div class="font-extrabold text-sm sm:text-base">~54 dtk</div>
               </div>
               <div>
-                <div class="text-blue-200 text-xs">Sistem Minus</div>
-                <div class="font-extrabold text-xl">Tidak Ada</div>
+                <div class="text-blue-200 text-[10px]">Minus</div>
+                <div class="font-extrabold text-sm sm:text-base">Nol</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Beginner Guided Path Spotlight Card -->
-      <div class="bg-white rounded-2xl border-2 border-blue-200 p-5 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1.5 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
-                <i data-lucide="footprints" class="w-3.5 h-3.5"></i>
-                <span>Jalur Belajar Pemula (Berurutan)</span>
+      <!-- Beginner Guided Path Spotlight Card (Directly Visible, Zero CTA Duplication) -->
+      <div class="bg-white rounded-2xl border-2 border-blue-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+          <div class="space-y-1.5 flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">
+                <i data-lucide="footprints" class="w-3 h-3"></i>
+                <span>Jalur Pemula</span>
               </span>
-              <span id="homePathProgressBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">0 / 26 Modul Selesai</span>
-              <span id="homeLevelBadge" class="text-xs font-bold text-indigo-800 bg-indigo-50 px-2.5 py-0.5 rounded-full">Lv.1 Pemula</span>
-              <span id="homeDailyGoalBadge" class="text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full">Target Hari Ini: 0 / 15 Soal</span>
+              <span id="homePathProgressBadge" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">0 / 26 Modul Selesai</span>
+              <span id="homeLevelBadge" class="text-[11px] font-bold text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded-full">Lv.1 Pemula</span>
+              <span id="homeDailyGoalBadge" class="text-[11px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">Target Hari Ini: 0 / 15 Soal</span>
             </div>
-            <h2 id="homeNextModuleTitle" class="text-lg font-extrabold text-slate-900">Langkah 1: Pengenalan SKD CPNS, CAT BKN &amp; Strategi Pemula</h2>
-            <p id="homeNextModuleDesc" class="text-xs sm:text-sm text-slate-600">Baca materi ringkas → langsung kerjakan kuis variatif berpembahasan di bawahnya → lanjut otomatis ke modul berikutnya.</p>
-            <div class="w-full max-w-md bg-slate-100 rounded-full h-2 mt-2 overflow-hidden">
+            <h2 id="homeNextModuleTitle" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">Langkah 1: Pengenalan SKD CPNS, CAT BKN &amp; Strategi Pemula</h2>
+            <p id="homeNextModuleDesc" class="text-xs sm:text-sm text-slate-600">Baca materi ringkas → langsung kerjakan kuis berpembahasan → lanjut ke modul berikutnya.</p>
+            <div class="w-full max-w-md bg-slate-100 rounded-full h-2 mt-1.5 overflow-hidden">
               <div id="homePathProgressBar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="homeContinueModuleBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
-              <i data-lucide="play" class="w-4 h-4"></i>
-              <span id="homeContinueModuleLabel">Buka Modul 1 &amp; Kuis</span>
-            </button>
-            <button id="homeDailyChallengeBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs sm:text-sm transition" title="Latihan ringan 5 soal acak berpembahasan instan">
+            <button id="homeContinueModuleBtn" type="button" class="hidden" aria-hidden="true"><span id="homeContinueModuleLabel">Buka Modul 1 &amp; Kuis</span></button>
+            <button id="homeDailyChallengeBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs sm:text-sm transition" title="Latihan ringan 5 soal acak berpembahasan instan">
               <i data-lucide="sparkles" class="w-4 h-4"></i>
               <span>Tantangan 5 Soal</span>
             </button>
-            <button id="homeOpenAllPathBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition">
+            <button id="homeOpenAllPathBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition">
               <i data-lucide="list-ordered" class="w-4 h-4"></i>
-              <span><span data-count="modules">26</span> Modul</span>
+              <span>Lihat <span data-count="modules">26</span> Modul</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Sesi Selesai</span>
-            <span class="p-2 rounded-lg bg-blue-50 text-blue-600"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+      <!-- Compact 4 KPI Cards (2-col on Mobile, 4-col on Desktop) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide leading-tight">Sesi Selesai</span>
+            <span class="p-1.5 rounded-lg bg-blue-50 text-blue-600 shrink-0"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i></span>
           </div>
-          <div id="kpiSessions" class="mt-2 text-2xl font-extrabold text-slate-900">0</div>
-          <div id="kpiSessionsSub" class="text-xs text-slate-500 mt-0.5">Belum ada latihan diselesaikan</div>
+          <div id="kpiSessions" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-slate-900">0</div>
+          <div id="kpiSessionsSub" class="text-[11px] text-slate-500 mt-0.5 leading-snug">Belum ada sesi</div>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span id="kpiBestScoreLabel" class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Skor Tertinggi Full Marathon</span>
-            <span class="p-2 rounded-lg bg-emerald-50 text-emerald-600"><i data-lucide="trophy" class="w-4 h-4"></i></span>
+        <div class="bg-white rounded-xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span id="kpiBestScoreLabel" class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide leading-tight">Skor Marathon</span>
+            <span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 shrink-0"><i data-lucide="trophy" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i></span>
           </div>
-          <div id="kpiBestScore" class="mt-2 text-2xl font-extrabold text-slate-900">-</div>
-          <div id="kpiBestScoreSub" class="text-xs text-slate-500 mt-0.5">Target pribadi: 400 / 550</div>
+          <div id="kpiBestScore" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-slate-900">-</div>
+          <div id="kpiBestScoreSub" class="text-[11px] text-slate-500 mt-0.5 leading-snug">Target pribadi: 400 / 550</div>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Materi & Flashcard</span>
-            <span class="p-2 rounded-lg bg-indigo-50 text-indigo-600"><i data-lucide="book-open-check" class="w-4 h-4"></i></span>
+        <div class="bg-white rounded-xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide leading-tight">Materi &amp; Kartu</span>
+            <span class="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 shrink-0"><i data-lucide="book-open-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i></span>
           </div>
-          <div id="kpiMaterials" class="mt-2 text-2xl font-extrabold text-slate-900">0 / 26</div>
+          <div id="kpiMaterials" class="mt-1.5 text-lg sm:text-2xl font-extrabold text-slate-900">0 / 26</div>
           <div class="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
             <div id="kpiMaterialsBar" class="bg-indigo-600 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Bank Kesalahan & Bookmark</span>
-            <span class="p-2 rounded-lg bg-amber-50 text-amber-600"><i data-lucide="bookmark" class="w-4 h-4"></i></span>
+        <div class="bg-white rounded-xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide leading-tight">Salah &amp; Simpan</span>
+            <span class="p-1.5 rounded-lg bg-amber-50 text-amber-600 shrink-0"><i data-lucide="bookmark" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i></span>
           </div>
-          <div id="kpiQuestions" class="mt-2 text-2xl font-extrabold text-slate-900">0 / 0</div>
-          <div id="kpiErrorSub" class="text-xs text-slate-500 mt-0.5">Bank soal aktif: <span data-count="questions">420</span> soal (<span data-count="packages">14</span> paket + Full 110)</div>
+          <div id="kpiQuestions" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-slate-900">0 / 0</div>
+          <div id="kpiErrorSub" class="text-[11px] text-slate-500 mt-0.5 leading-snug">Bank aktif: <span data-count="questions">444</span> soal</div>
         </div>
       </div>
 
-      <!-- Analytics + Passing Grade Guide -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Chart Card with Bar vs Trend Toggle -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <h2 id="chartTitle" class="font-bold text-slate-900 text-base">Perbandingan Skor Proyeksi vs Ambang Batas</h2>
-              <p id="chartSubtitle" class="text-xs text-slate-500">Selesaikan Mini Tryout CAT untuk melihat grafik skor aktual Anda.</p>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200" id="chartModeToggle">
-                <button type="button" data-chart-mode="compare" class="chart-mode-btn px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-xs">Subtes</button>
-                <button type="button" data-chart-mode="trend" class="chart-mode-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600">Tren Skor</button>
-              </div>
-              <button id="resetProgressBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-rose-600 flex items-center gap-1 px-2 py-1.5 rounded-lg hover:bg-rose-50 transition" title="Reset Progres" aria-label="Reset Progres">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          </div>
-          <div class="relative h-72 w-full">
-            <canvas id="dashboardChart"></canvas>
-          </div>
-          <!-- Local Personal Backup Bar -->
-          <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-            <span>Progres & catatan pribadi tersimpan lokal di browser.</span>
-            <div class="flex items-center gap-2">
-              <button id="exportBackupBtn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold inline-flex items-center gap-1 transition">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>Ekspor Backup</span>
-              </button>
-              <label class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold inline-flex items-center gap-1 cursor-pointer transition">
-                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                <span>Impor Backup</span>
-                <input id="importBackupInput" type="file" accept="application/json" class="hidden" />
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Passing Grade Table -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-2 mb-1">
-              <i data-lucide="award" class="w-5 h-5 text-blue-600"></i>
-              <h2 class="font-bold text-slate-900 text-base">Passing Grade SKD CPNS 2026</h2>
-            </div>
-            <p class="text-xs text-slate-500 mb-4">Sumber acuan resmi: <strong>KepmenPANRB Nomor 674 Tahun 2026</strong> · Pembaruan materi: 29 November 2026.</p>
-
-            <div class="space-y-2.5">
-              <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
-                <div class="flex items-center justify-between text-xs font-bold text-blue-900 mb-2">
-                  <span>Formasi Umum (Wajib Lulus Ketiga Subtes)</span>
-                  <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px]">Min. Total 311</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2 text-center">
-                  <div class="bg-white rounded-lg p-2 border border-blue-100">
-                    <div class="text-[11px] text-slate-500 font-medium">TWK (30)</div>
-                    <div class="text-base font-extrabold text-slate-900">65</div>
-                    <div class="text-[10px] text-slate-400">maks. 150</div>
-                  </div>
-                  <div class="bg-white rounded-lg p-2 border border-blue-100">
-                    <div class="text-[11px] text-slate-500 font-medium">TIU (35)</div>
-                    <div class="text-base font-extrabold text-slate-900">80</div>
-                    <div class="text-[10px] text-slate-400">maks. 175</div>
-                  </div>
-                  <div class="bg-white rounded-lg p-2 border border-blue-100">
-                    <div class="text-[11px] text-slate-500 font-medium">TKP (45)</div>
-                    <div class="text-base font-extrabold text-slate-900">166</div>
-                    <div class="text-[10px] text-slate-400">maks. 225</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs text-left border-collapse">
-                  <thead>
-                    <tr class="border-b border-slate-200 text-slate-500">
-                      <th class="py-2 font-semibold">Kategori Khusus</th>
-                      <th class="py-2 font-semibold text-center">TIU Min.</th>
-                      <th class="py-2 font-semibold text-center">Kumulatif</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-slate-100 text-slate-700">
-                    <tr>
-                      <td class="py-2 font-medium">Cumlaude & Diaspora</td>
-                      <td class="py-2 text-center font-bold text-slate-900">85</td>
-                      <td class="py-2 text-center font-bold text-blue-700">311</td>
-                    </tr>
-                    <tr>
-                      <td class="py-2 font-medium">Penyandang Disabilitas &amp; Putra/Putri Papua</td>
-                      <td class="py-2 text-center font-bold text-slate-900">60</td>
-                      <td class="py-2 text-center font-bold text-blue-700">286</td>
-                    </tr>
-                    <tr>
-                      <td class="py-2 font-medium">Pelamar Kalimantan</td>
-                      <td colspan="2" class="py-2 text-center text-slate-600">Tidak masuk kategori TIU 60 / 286; ikuti ambang batas formasi yang dilamar (Umum: TIU 80, Kumulatif 311). Cek pengumuman resmi instansi.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-start gap-2">
-            <i data-lucide="info" class="w-4 h-4 text-blue-500 shrink-0 mt-0.5"></i>
-            <span>Waktu pengerjaan SKD 100 menit. Khusus pelamar penyandang disabilitas sensorik netra yang mengajukan kebutuhan khusus disabilitas, waktu ditambah menjadi 130 menit (sesuai ketentuan resmi). Nilai salah/kosong = 0, sehingga semua soal sebaiknya terisi.</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Diagnostic Weakness & Fokus Berikutnya -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <!-- Diagnostic Weakness & Fokus Berikutnya (Always Visible Primary Action) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+            <h2 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
               <i data-lucide="target" class="w-4 h-4 text-indigo-600"></i>
-              <span>Arahan Belajar & Fokus Berikutnya</span>
+              <span>Arahan Belajar &amp; Fokus Berikutnya</span>
             </h2>
-            <p class="text-xs text-slate-500">Analisis otomatis akurasi dan rata-rata waktu per sub-materi untuk memprioritaskan latihan pribadi Anda.</p>
+            <p class="text-xs text-slate-500">Analisis otomatis akurasi dan waktu per sub-materi untuk memprioritaskan latihan Anda.</p>
           </div>
           <button id="drillErrorsQuickBtn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition flex items-center gap-1.5">
             <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
@@ -485,14 +369,152 @@
         <div id="weaknessAnalysisBox" class="text-sm text-slate-500"></div>
       </div>
 
-      <!-- Recent History -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="font-bold text-slate-900 text-base">Riwayat Sesi Latihan Anda</h2>
-          <span id="historyCountBadge" class="text-xs font-medium text-slate-500">0 riwayat</span>
-        </div>
-        <div id="historyList" class="text-sm text-slate-500"></div>
+      <!-- Secondary Collapsible Reference & Archive Panels (Open on Desktop, Collapsed on Mobile) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+        <!-- Collapsible Panel 1: Chart & Local Backup -->
+        <details id="accChartPanel" class="dashboard-accordion lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="p-1.5 rounded-lg bg-blue-50 text-blue-600 shrink-0"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 text-sm sm:text-base truncate">Grafik Progres &amp; Backup Lokal</div>
+                <div class="text-[11px] text-slate-500 truncate">Perbandingan skor subtes, tren Marathon, ekspor/impor data</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+          </summary>
+          <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 border-t border-slate-100 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pt-2">
+              <div class="min-w-0">
+                <h2 id="chartTitle" class="font-bold text-slate-900 text-sm">Perbandingan Skor Proyeksi vs Ambang Batas</h2>
+                <p id="chartSubtitle" class="text-xs text-slate-500">Selesaikan Mini Tryout CAT untuk melihat grafik skor aktual Anda.</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200" id="chartModeToggle">
+                  <button type="button" data-chart-mode="compare" class="chart-mode-btn px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-xs">Subtes</button>
+                  <button type="button" data-chart-mode="trend" class="chart-mode-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600">Tren Skor</button>
+                </div>
+                <button id="resetProgressBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-rose-600 flex items-center gap-1 px-2 py-1.5 rounded-lg hover:bg-rose-50 transition" title="Reset Progres" aria-label="Reset Progres">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+            <div class="relative h-64 sm:h-72 w-full">
+              <canvas id="dashboardChart"></canvas>
+            </div>
+            <!-- Local Personal Backup Bar -->
+            <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <span>Progres &amp; catatan tersimpan lokal di browser.</span>
+              <div class="flex items-center gap-2">
+                <button id="exportBackupBtn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold inline-flex items-center gap-1 transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Ekspor</span>
+                </button>
+                <label class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold inline-flex items-center gap-1 cursor-pointer transition">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Impor</span>
+                  <input id="importBackupInput" type="file" accept="application/json" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Collapsible Panel 2: Passing Grade Table -->
+        <details id="accPassingPanel" class="dashboard-accordion lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 shrink-0"><i data-lucide="award" class="w-4 h-4"></i></span>
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 text-sm sm:text-base truncate">Passing Grade SKD CPNS 2026</div>
+                <div class="text-[11px] text-slate-500 truncate">Umum: TWK 65 · TIU 80 · TKP 166 (Min. 311)</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+          </summary>
+          <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-100 flex flex-col justify-between">
+            <div>
+              <p class="text-xs text-slate-500 mb-3">Sumber acuan resmi: <strong>KepmenPANRB Nomor 674 Tahun 2026</strong> · Pembaruan materi: 29 November 2026.</p>
+
+              <div class="space-y-2.5">
+                <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
+                  <div class="flex items-center justify-between text-xs font-bold text-blue-900 mb-2">
+                    <span>Formasi Umum (Wajib Lulus Ketiga Subtes)</span>
+                    <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] shrink-0">Min. 311</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-white rounded-lg p-2 border border-blue-100">
+                      <div class="text-[11px] text-slate-500 font-medium">TWK (30)</div>
+                      <div class="text-base font-extrabold text-slate-900">65</div>
+                      <div class="text-[10px] text-slate-400">maks. 150</div>
+                    </div>
+                    <div class="bg-white rounded-lg p-2 border border-blue-100">
+                      <div class="text-[11px] text-slate-500 font-medium">TIU (35)</div>
+                      <div class="text-base font-extrabold text-slate-900">80</div>
+                      <div class="text-[10px] text-slate-400">maks. 175</div>
+                    </div>
+                    <div class="bg-white rounded-lg p-2 border border-blue-100">
+                      <div class="text-[11px] text-slate-500 font-medium">TKP (45)</div>
+                      <div class="text-base font-extrabold text-slate-900">166</div>
+                      <div class="text-[10px] text-slate-400">maks. 225</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full text-xs text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-slate-200 text-slate-500">
+                        <th class="py-2 font-semibold">Kategori Khusus</th>
+                        <th class="py-2 font-semibold text-center">TIU Min.</th>
+                        <th class="py-2 font-semibold text-center">Kumulatif</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                      <tr>
+                        <td class="py-2 font-medium">Cumlaude &amp; Diaspora</td>
+                        <td class="py-2 text-center font-bold text-slate-900">85</td>
+                        <td class="py-2 text-center font-bold text-blue-700">311</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2 font-medium">Penyandang Disabilitas &amp; Putra/Putri Papua</td>
+                        <td class="py-2 text-center font-bold text-slate-900">60</td>
+                        <td class="py-2 text-center font-bold text-blue-700">286</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2 font-medium">Pelamar Kalimantan</td>
+                        <td colspan="2" class="py-2 text-center text-slate-600">Ikuti ambang batas formasi yang dilamar (Umum: TIU 80, Kumulatif 311). Cek pengumuman resmi instansi.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-start gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-blue-500 shrink-0 mt-0.5"></i>
+              <span>Waktu SKD 100 menit (130 menit khusus pelamar disabilitas sensorik netra sesuai ketentuan resmi). Nilai salah/kosong = 0.</span>
+            </div>
+          </div>
+        </details>
       </div>
+
+      <!-- Collapsible Panel 3: Recent History -->
+      <details id="accHistoryPanel" class="dashboard-accordion bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="p-1.5 rounded-lg bg-slate-100 text-slate-600 shrink-0"><i data-lucide="history" class="w-4 h-4"></i></span>
+            <div class="font-bold text-slate-900 text-sm sm:text-base truncate">Riwayat Sesi Latihan Anda</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="historyCountBadge" class="text-xs font-medium text-slate-500">0 riwayat</span>
+            <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+          </div>
+        </summary>
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-100">
+          <div id="historyList" class="text-sm text-slate-500"></div>
+        </div>
+      </details>
     </section>
 
     <!-- ==================== VIEW 2: PRACTICE & SIMULASI CAT ==================== -->
@@ -571,7 +593,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h3 class="font-bold text-slate-900 text-sm">Latihan Cepat per Subtes (Mode Belajar · Pembahasan Langsung)</h3>
-              <span class="text-xs text-slate-500">Total <span data-count="questions">420</span> soal terkurasi</span>
+              <span class="text-xs text-slate-500">Total <span data-count="questions">444</span> soal terkurasi</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <button type="button" data-quick-sub="TWK" class="quick-sub-btn p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-left transition flex items-center justify-between">
@@ -584,7 +606,7 @@
               <button type="button" data-quick-sub="TIU" class="quick-sub-btn p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-left transition flex items-center justify-between">
                 <div>
                   <div class="font-bold text-sm text-slate-900">TIU · Intelegensia Umum</div>
-                  <div class="text-xs text-slate-500 mt-0.5"><span data-count="tiu">140</span> soal · Verbal, Numerik, Figural SVG</div>
+                  <div class="text-xs text-slate-500 mt-0.5"><span data-count="tiu">164</span> soal · Verbal, Numerik, Figural SVG</div>
                 </div>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-indigo-600 shrink-0"></i>
               </button>
@@ -620,7 +642,7 @@
                     <span>🏆 Full Marathon CAT BKN — 110 Soal · 100 Menit</span>
                     <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">FORMAT ASLI BKN</span>
                   </div>
-                  <div class="text-xs text-blue-700 mt-1">30 TWK + 35 TIU + 45 TKP unik dari <span data-count="questions">420</span> bank soal · Skor asli 0–550 tanpa proyeksi!</div>
+                  <div class="text-xs text-blue-700 mt-1">30 TWK + 35 TIU (9–10 Figural SVG + 25–26 Verbal/Numerik) + 45 TKP dari <span data-count="questions">444</span> bank soal · Skor asli 0–550!</div>
                 </div>
               </button>
 
@@ -704,7 +726,7 @@
                     <span>Paket Acak Campuran (30 Soal · 28 Menit)</span>
                     <i data-lucide="shuffle" class="w-4 h-4 text-slate-400"></i>
                   </div>
-                  <div class="text-xs text-slate-500 mt-1">10 TWK + 10 TIU + 10 TKP diambil acak dari seluruh <span data-count="questions">420</span> bank soal</div>
+                  <div class="text-xs text-slate-500 mt-1">10 TWK + 10 TIU + 10 TKP diambil acak dari seluruh <span data-count="questions">444</span> bank soal</div>
                 </button>
               </div>
             </div>
@@ -786,6 +808,16 @@
                   <div>
                     <div class="font-bold text-sm" id="bookmarkBankBtnLabel">Soal Bookmark (0)</div>
                     <div class="text-xs opacity-80">Review soal favorit &amp; penting Anda</div>
+                  </div>
+                </div>
+                <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+              </button>
+              <button id="startFiguralDrillBtn" type="button" class="w-full p-4 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-left transition flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="shapes" class="w-5 h-5 shrink-0"></i>
+                  <div>
+                    <div class="font-bold text-sm">Latihan Khusus Figural SVG (<span data-count="figural">33</span>)</div>
+                    <div class="text-xs opacity-80">Serial gambar, analogi, kubus &amp; spasial TIU</div>
                   </div>
                 </div>
                 <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
@@ -957,7 +989,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 class="text-2xl font-extrabold text-slate-900">Bank Soal & Pembahasan Interaktif</h1>
-          <p class="text-sm text-slate-600 mt-1">Pelajari seluruh <span data-count="questions">420</span> soal (TWK, TIU, TKP) secara mendalam dengan mode active recall, catatan pribadi, salin teks, dan baca suara.</p>
+          <p class="text-sm text-slate-600 mt-1">Pelajari seluruh <span data-count="questions">444</span> soal (TWK, TIU, TKP) secara mendalam dengan mode active recall, catatan pribadi, salin teks, dan baca suara.</p>
         </div>
         <button id="explorerToggleRevealAllBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-xs transition self-start">
           <i data-lucide="eye" class="w-4 h-4 text-blue-600"></i>
@@ -969,9 +1001,9 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
         <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <div class="flex flex-wrap gap-1.5" id="explorerSubtestTabs">
-            <button type="button" data-exp-sub="ALL" class="exp-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Semua (<span data-count="questions">420</span>)</button>
+            <button type="button" data-exp-sub="ALL" class="exp-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Semua (<span data-count="questions">444</span>)</button>
             <button type="button" data-exp-sub="TWK" class="exp-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TWK (<span data-count="twk">140</span>)</button>
-            <button type="button" data-exp-sub="TIU" class="exp-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU (<span data-count="tiu">140</span>)</button>
+            <button type="button" data-exp-sub="TIU" class="exp-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU (<span data-count="tiu">164</span>)</button>
             <button type="button" data-exp-sub="TKP" class="exp-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">TKP (<span data-count="tkp">140</span>)</button>
           </div>
           <div class="relative md:w-72">
@@ -983,11 +1015,12 @@
           <div class="flex flex-wrap items-center gap-1.5" id="explorerStatusTabs">
             <button type="button" data-exp-status="ALL" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white">Semua Status</button>
             <button type="button" data-exp-status="HOTS" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Khusus HOTS</button>
+            <button type="button" data-exp-status="FIGURAL" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Figural SVG (<span data-count="figural">33</span>)</button>
             <button type="button" data-exp-status="BOOKMARK" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Bookmark</button>
             <button type="button" data-exp-status="ERROR" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Pernah Salah</button>
             <button type="button" data-exp-status="NOTED" class="exp-status-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Ada Catatan</button>
           </div>
-          <span id="explorerResultCount" class="text-xs font-semibold text-slate-500">Menampilkan <span data-count="questions">420</span> soal</span>
+          <span id="explorerResultCount" class="text-xs font-semibold text-slate-500">Menampilkan <span data-count="questions">444</span> soal</span>
         </div>
       </div>
 

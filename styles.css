@@ -381,6 +381,31 @@ body.dark-mode .setup-tab-active {
   background-color: #2563eb !important;
   color: #ffffff !important;
 }
+/* Dashboard Collapsible Accordions (Desktop open, Mobile collapsed) */
+.dashboard-accordion > summary {
+  list-style: none;
+}
+.dashboard-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+.dashboard-accordion > summary:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+  border-radius: 0.75rem;
+}
+body.dark-mode .dashboard-accordion > summary:focus-visible {
+  outline-color: #60a5fa;
+}
+.dashboard-accordion[open] .accordion-chevron {
+  transform: rotate(180deg);
+}
+.figural-visual {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
