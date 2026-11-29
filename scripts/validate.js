@@ -116,12 +116,19 @@ questions.forEach((q) => {
     }
   }
 
-  // Kebersihan teks
+  // Kebersihan teks & larangan HTML mentah di data teks
+  const rawHtmlTag = /<\/?[a-z][^>]*>/i;
   ['text', 'explanation', 'trick'].forEach((f) => {
     if (typeof q[f] !== 'string') return;
     if (letterRef.test(q[f])) fail(id, `${f} menyebut huruf opsi statis`);
     if (junkText.test(q[f])) fail(id, `${f} mengandung teks sisa`);
+    if ((f === 'explanation' || f === 'trick') && rawHtmlTag.test(q[f])) {
+      fail(id, `${f} mengandung tag HTML mentah (harus teks polos)`);
+    }
   });
+  if (typeof q.trick !== 'string' || !q.trick.trim()) {
+    fail(id, 'trick wajib string tidak kosong');
+  }
   (q.options || []).forEach((o, i) => {
     if (typeof o === 'string' && junkText.test(o)) fail(id, `options[${i}] mengandung teks sisa`);
   });

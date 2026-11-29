@@ -446,34 +446,72 @@ function applyPreferences() {
 }
 
 // =========================================================================
-// 5B. INTUITIVE KEYWORD HIGHLIGHTING ENGINE (BOLD + HIGHLIGHT + UNDERLINE)
+// 5B. SAFE & PROPORTIONAL KEYWORD HIGHLIGHTING ENGINE (XSS-SAFE SINGLE PASS)
 // =========================================================================
 const KW_RULES = [
-  { cls: 'kw-warn', re: /\b(TIDAK BOLEH|TIDAK|BUKAN|KECUALI|HANYA|AWAS JEBAKAN|JANGAN|melanggar|tanpa|gagal|dilarang|mengabaikan|membiarkan|menolak keras)\b/g },
-  { cls: 'kw-good', re: /\b(Skor 5|ramah|empatik|solutif|inklusif|kolaboratif|transparan|objektif|akuntabel|dialog|musyawarah mufakat|netralitas ASN|cyber hygiene|moderasi|tokoh adat|tokoh agama moderat|prioritas|proaktif)\b/gi },
-  { cls: 'kw-mark', re: /\b(Pasal \d+(?: ayat \(\d+\))?|UUD NRI(?: Tahun)? 1945|UUD 1945|Mahkamah Agung|Mahkamah Konstitusi|Wawasan Nusantara|Bhinneka Tunggal Ika|Sishankamrata|Deklarasi Djuanda|Roem-Royen|Sumpah Pemuda|Garuda Pancasila|Causa Materialis|Causa Formalis|Causa Efisien|Causa Finalis|EYD V|Modus Tollens|Modus Ponens|Semua|Sebagian|Tidak ada|berpapasan|menyusul|diskon bertingkat|Pol-Han-Kam-Yus-Mon-A|30 hari kerja|110 soal|100 menit|54 detik|Pasal 7B|Inpres No\. 12 Tahun 1968|20 Bab, 73 Pasal, 194 Ayat|Staatsfundamentalnorm|Grundnorm|Tan Hana Dharma Mangrwa|Indische Partij|Trigatra Bangun Bahasa)\b/g }
+  {
+    cls: 'kw-mark',
+    re: /\b(Pasal \d+[A-Z]?(?: ayat \(\d+\))?|UUD(?: NRI)?(?: Tahun)? 1945|UU(?:\s+No\.\s*\d+(?:\s+Tahun\s+\d+)?)?|Sila ke-[1-5]|Pancasila|Bhinneka Tunggal Ika|Wawasan Nusantara|Sishankamrata|Mahkamah Konstitusi|Mahkamah Agung|Deklarasi Djuanda|Sumpah Pemuda|Staatsfundamentalnorm|Grundnorm|EYD(?:\s+Edisi)?\s+V|kalimat efektif|pasif persona|Modus Tollens|Modus Ponens|silogisme|diagram Venn|deret bertingkat|perbandingan berbalik nilai|perbandingan senilai|diskon bertingkat|bunga tunggal|30 hari kerja|110 soal|100 menit|54 detik|FPB|KPK|TKDN|WBK|rotasi \d+°|cermin (?:vertikal|horizontal)|sumbu simetri|jaring-jaring kubus|tampak atas|a²\s*[−-]\s*b²)\b/gi
+  },
+  {
+    cls: 'kw-warn',
+    re: /\b(TIDAK BOLEH|TIDAK SAH|BUKAN|KECUALI|jangan terkecoh|jebakan|pelanggaran|benturan kepentingan|konflik kepentingan|gratifikasi|sesat pikir|pleonasme|subjek hilang|melanggar|dilarang|mengabaikan|membiarkan|keliru|tanpa)\b/gi
+  },
+  {
+    cls: 'kw-good',
+    re: /\b(Skor 5|akuntabilitas|akuntabel|transparansi|transparan|empatik|empati|kolaboratif|kolaborasi|objektivitas|objektif|inklusif|prioritas|proaktif|integritas|netralitas(?:\s+ASN)?|moderasi|solutif|santun|ramah|profesionalisme|profesional|musyawarah mufakat|keadilan distributif|non-diskriminasi)\b/gi
+  }
 ];
 
-function hl(text) {
+function hl(text, { maxMarks = 5 } = {}) {
   if (!text) return '';
-  if (appState && appState.prefs && appState.prefs.highlightKeywords === false) {
-    return text;
+  const escaped = escapeHtml(String(text));
+  const candidates = [];
+
+  KW_RULES.forEach((rule, priority) => {
+    const re = new RegExp(rule.re.source, rule.re.flags);
+    let m;
+    while ((m = re.exec(escaped)) !== null) {
+      if (!m[0]) break;
+      candidates.push({
+        start: m.index,
+        end: m.index + m[0].length,
+        cls: rule.cls,
+        priority
+      });
+    }
+  });
+
+  if (!candidates.length) return escaped;
+
+  // Sort by earliest position, then longest match, then rule priority
+  candidates.sort((a, b) => (a.start - b.start) || ((b.end - b.start) - (a.end - a.start)) || (a.priority - b.priority));
+
+  const picked = [];
+  let cursor = 0;
+  for (const c of candidates) {
+    if (picked.length >= maxMarks) break;
+    if (c.start < cursor) continue;
+    picked.push(c);
+    cursor = c.end;
   }
-  // Protect existing HTML tags while highlighting plain text segments
-  return String(text).split(/(<[^>]+>)/g).map((part) => {
-    if (part.startsWith('<')) return part;
-    let out = part;
-    KW_RULES.forEach((rule) => {
-      out = out.replace(rule.re, `<mark class="${rule.cls}">$1</mark>`);
-    });
-    return out;
-  }).join('');
+
+  let out = '';
+  let pos = 0;
+  for (const p of picked) {
+    out += escaped.slice(pos, p.start);
+    out += `<span class="${p.cls}">${escaped.slice(p.start, p.end)}</span>`;
+    pos = p.end;
+  }
+  out += escaped.slice(pos);
+  return out;
 }
 
 function updateKeywordToggleUI() {
+  const on = appState.prefs.highlightKeywords !== false;
+  document.body.classList.toggle('kw-off', !on);
   const btn = document.getElementById('kwToggleBtn');
   if (!btn) return;
-  const on = appState.prefs.highlightKeywords !== false;
   btn.className = on
     ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 text-xs font-bold transition'
     : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-100 text-xs font-semibold transition';
@@ -1551,7 +1589,8 @@ function renderCurrentQuestion() {
           </button>
         </div>
       </div>
-      <p class="leading-relaxed text-xs sm:text-sm">${q.explanation}</p>
+      <p class="leading-relaxed text-xs sm:text-sm">${hl(q.explanation)}</p>
+      ${q.trick ? `<div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick, { maxMarks: 4 })}</div>` : ''}
       ${renderTkpRankStrip(q)}
     `;
     expBox.classList.remove('hidden');
@@ -1897,7 +1936,8 @@ function renderReviewList() {
         ${q.visualSvg ? q.visualSvg : ''}
         <div class="space-y-1.5">${optRows}</div>
         <div class="rounded-lg bg-blue-50/70 border border-blue-100 p-3 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
-          <div><strong class="text-blue-900">Pembahasan:</strong> ${q.explanation}</div>
+          <div><strong class="text-blue-900">Pembahasan:</strong> ${hl(q.explanation)}</div>
+          ${q.trick ? `<div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick, { maxMarks: 4 })}</div>` : ''}
           ${renderTkpRankStrip(q)}
         </div>
         <div>
@@ -2091,8 +2131,9 @@ function buildExplorerCardHtml(q, idx, animate = false) {
       <div class="space-y-1.5">${optHtml}</div>
 
       ${isRevealed ? `
-        <div class="rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
-          <div><strong class="text-blue-900">Pembahasan:</strong> ${q.explanation}</div>
+        <div class="rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+          <div><strong class="text-blue-900">Pembahasan:</strong> ${hl(q.explanation)}</div>
+          ${q.trick ? `<div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick, { maxMarks: 4 })}</div>` : ''}
           ${renderTkpRankStrip(q)}
         </div>
       ` : `
@@ -3821,14 +3862,7 @@ function bindEvents() {
       appState.prefs.highlightKeywords = appState.prefs.highlightKeywords === false ? true : false;
       savePersistedState();
       updateKeywordToggleUI();
-      showToast(appState.prefs.highlightKeywords ? 'Sorot Kata Kunci AKTIF (tebal + highlight + garis bawah).' : 'Sorot Kata Kunci dimatikan (teks polos).');
-      if (appState.currentView === 'materials') {
-        if (appState.materialMode === 'path') renderLearningPath();
-        if (appState.materialMode === 'list') renderMaterials();
-        if (appState.materialMode === 'video') renderYoutubeVideos();
-      } else if (appState.currentView === 'explorer') {
-        renderExplorer();
-      }
+      showToast(appState.prefs.highlightKeywords ? 'Sorot Kata Kunci AKTIF pada pembahasan & trik.' : 'Sorot Kata Kunci dimatikan (teks polos).');
     });
   }
   // v10: Practice Setup 3-Tab Switcher

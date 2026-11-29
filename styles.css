@@ -449,45 +449,56 @@ body.dark-mode .bg-rose-50 {
 body.dark-mode .text-rose-950 {
   color: #ffe4e6 !important;
 }
-/* v8 Intuitive Keyword Highlighting (Bold + Highlight + Underline) */
+/* v8 Intuitive Keyword Highlighting (WCAG AA+ >= 6.7:1 in Light & Dark Mode) */
 .kw-mark {
-  background-color: #fef08a;
-  color: #1e293b;
+  background-color: #fef3c7;
+  color: #78350f;
   font-weight: 700;
   padding: 0 3px;
   border-radius: 4px;
-  border-bottom: 2px solid #ca8a04;
+  border-bottom: 2px solid #d97706;
 }
 .kw-warn {
   background-color: #ffe4e6;
-  color: #881337;
-  font-weight: 800;
+  color: #9f1239;
+  font-weight: 700;
   padding: 0 3px;
   border-radius: 4px;
   border-bottom: 2px solid #e11d48;
 }
 .kw-good {
   background-color: #d1fae5;
-  color: #064e3b;
+  color: #065f46;
   font-weight: 700;
   padding: 0 3px;
   border-radius: 4px;
   border-bottom: 2px solid #059669;
 }
 body.dark-mode .kw-mark {
-  background-color: rgba(250, 204, 21, 0.24);
-  color: #fef08a;
-  border-bottom-color: #facc15;
+  background-color: rgba(217, 119, 6, 0.28);
+  color: #fef3c7;
+  border-bottom-color: #fbbf24;
 }
 body.dark-mode .kw-warn {
-  background-color: rgba(244, 63, 94, 0.26);
-  color: #fecdd3;
+  background-color: rgba(225, 29, 72, 0.3);
+  color: #ffe4e6;
   border-bottom-color: #fb7185;
 }
 body.dark-mode .kw-good {
-  background-color: rgba(16, 185, 129, 0.25);
-  color: #a7f3d0;
+  background-color: rgba(16, 185, 129, 0.28);
+  color: #d1fae5;
   border-bottom-color: #34d399;
+}
+/* Instant OFF mode without DOM re-render or scroll jump */
+body.kw-off .kw-mark,
+body.kw-off .kw-warn,
+body.kw-off .kw-good {
+  background-color: transparent !important;
+  color: inherit !important;
+  font-weight: inherit !important;
+  padding: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 0 !important;
 }
 /* v10 Breathable UI/UX & Zen Focus Mode */
 body.zen-mode header nav,
