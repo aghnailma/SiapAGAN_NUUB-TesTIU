@@ -858,10 +858,70 @@ function updateSmartBankBadges() {
   if (bmLabel) bmLabel.textContent = `Soal Bookmark (${appState.bookmarks.length})`;
 }
 
+function getCustomPracticeMatches() {
+  const sub = appState.selectedPracticeSubtest || 'TWK';
+  const topicEl = document.getElementById('practiceTopicSelect');
+  const topic = topicEl ? topicEl.value : 'ALL';
+  const lvl = appState.selectedLevel || 'ALL';
+  return QUESTION_BANK.filter((q) => {
+    if (sub !== 'ALL' && q.subtest !== sub) return false;
+    if (topic && topic !== 'ALL' && q.aspect.split('·')[0].trim() !== topic) return false;
+    if (lvl !== 'ALL' && q.level !== lvl) return false;
+    return true;
+  });
+}
+
+function updateCustomPracticeMatchCount() {
+  const matches = getCustomPracticeMatches();
+  const count = matches.length;
+  const textEl = document.getElementById('customPracticeMatchText');
+  const badgeEl = document.getElementById('customPracticeMatchBadge');
+  const barEl = document.getElementById('customPracticeMatchBar');
+  const startBtn = document.getElementById('startPracticeBtn');
+
+  if (textEl) {
+    textEl.textContent = count > 0
+      ? `Tersedia ${count} soal sesuai filter`
+      : 'Tidak ada soal yang cocok dengan kombinasi filter ini';
+  }
+  if (badgeEl) {
+    if (count > 0) {
+      badgeEl.textContent = 'Siap Dimulai';
+      badgeEl.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px] shrink-0';
+    } else {
+      badgeEl.textContent = '0 Soal';
+      badgeEl.className = 'px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[11px] shrink-0';
+    }
+  }
+  if (barEl) {
+    barEl.className = count > 0
+      ? 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs'
+      : 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-xs';
+  }
+  if (startBtn) {
+    startBtn.disabled = count === 0;
+  }
+}
+
+function syncCustomPracticeChips() {
+  const sub = appState.selectedPracticeSubtest || 'TWK';
+  const lvl = appState.selectedLevel || 'ALL';
+  document.querySelectorAll('#practiceSubtestGroup .practice-subtest-btn').forEach((btn) => {
+    const active = btn.getAttribute('data-subtest') === sub;
+    btn.classList.toggle('filter-chip-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  document.querySelectorAll('#levelFilterGroup .level-filter-btn').forEach((btn) => {
+    const active = btn.getAttribute('data-level') === lvl;
+    btn.classList.toggle('filter-chip-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
 function populateTopicDropdown() {
   const select = document.getElementById('practiceTopicSelect');
   if (!select) return;
-  const sub = appState.selectedPracticeSubtest;
+  const sub = appState.selectedPracticeSubtest || 'TWK';
   const filtered = sub === 'ALL' ? QUESTION_BANK : QUESTION_BANK.filter((q) => q.subtest === sub);
   const topics = Array.from(new Set(filtered.map((q) => q.aspect.split('·')[0].trim())));
   const currentVal = select.value;
@@ -870,7 +930,9 @@ function populateTopicDropdown() {
       const cnt = filtered.filter((q) => q.aspect.split('·')[0].trim() === t).length;
       return `<option value="${t}">${t} (${cnt} soal)</option>`;
     }).join('');
-  if (topics.includes(currentVal)) select.value = currentVal;
+  select.value = topics.includes(currentVal) ? currentVal : 'ALL';
+  syncCustomPracticeChips();
+  updateCustomPracticeMatchCount();
 }
 
 function formatDurationShort(sec) {
@@ -1770,6 +1832,11 @@ function renderResultsView(res) {
     title.textContent = `Capaian Mini Tryout: ${res.pct}% (${res.rawTotal} / ${res.rawMax} poin)`;
     subtitle.textContent = `${s.label} · Jumlah soal ${s.questions.length} belum mewakili komposisi SKD 110 soal, jadi tidak dikonversi ke skala 550 maupun status lulus/tidak lulus. Waktu terpakai: ${formatTime(s.elapsedSeconds)}.`;
   } else if (res.kind === 'full') {
+    const targetScore = Number(appState.prefs.targetScore) || 400;
+    const targetGap = res.projectedTotal - targetScore;
+    const targetNote = targetGap >= 0
+      ? `Target Pribadi (${targetScore}) tercapai (+${targetGap} poin)!`
+      : `Selisih ke Target Pribadi (${targetScore}): kurang ${Math.abs(targetGap)} poin (≈ +${Math.ceil(Math.abs(targetGap) / 5)} soal benar TWK/TIU).`;
     if (res.passedAll) {
       pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2 bg-emerald-100 text-emerald-800';
       pill.textContent = 'MEMENUHI AMBANG BATAS FORMASI UMUM (PROYEKSI)';
@@ -1779,7 +1846,7 @@ function renderResultsView(res) {
       pill.textContent = 'BELUM MEMENUHI SEMUA AMBANG BATAS';
       title.textContent = `Proyeksi Skor SKD Anda: ${res.projectedTotal} / 550`;
     }
-    subtitle.textContent = `${s.label} · Skor mentah: ${res.rawTotal} / ${res.rawMax} poin · Waktu terpakai: ${formatTime(s.elapsedSeconds)}.`;
+    subtitle.textContent = `${s.label} · Skor mentah: ${res.rawTotal} / ${res.rawMax} poin · Waktu: ${formatTime(s.elapsedSeconds)} · ${targetNote}`;
   } else {
     const pct = res.rawMax > 0 ? Math.round((res.rawTotal / res.rawMax) * 100) : 0;
     pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2 bg-blue-100 text-blue-800';
@@ -2900,13 +2967,20 @@ function setMaterialMode(mode) {
   document.getElementById('materials-cheat-pane').classList.toggle('hidden', mode !== 'cheat');
   document.getElementById('materials-video-pane').classList.toggle('hidden', mode !== 'video');
 
-  const activeCls = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition';
-  const idleCls = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition';
-  document.getElementById('matModePathBtn').className = mode === 'path' ? activeCls : idleCls;
-  document.getElementById('matModeListBtn').className = mode === 'list' ? activeCls : idleCls;
-  document.getElementById('matModeFlashBtn').className = mode === 'flash' ? activeCls : idleCls;
-  document.getElementById('matModeCheatBtn').className = mode === 'cheat' ? activeCls : idleCls;
-  document.getElementById('matModeVideoBtn').className = mode === 'video' ? activeCls : idleCls;
+  const tabMap = [
+    ['matModePathBtn', 'path'],
+    ['matModeListBtn', 'list'],
+    ['matModeFlashBtn', 'flash'],
+    ['matModeCheatBtn', 'cheat'],
+    ['matModeVideoBtn', 'video']
+  ];
+  tabMap.forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const isActive = mode === key;
+    el.classList.toggle('mat-underline-tab-active', isActive);
+    el.setAttribute('aria-selected', String(isActive));
+  });
 
   if (mode === 'path') renderLearningPath();
   if (mode === 'list') renderMaterials();
@@ -2960,16 +3034,36 @@ function renderFlashcard() {
 // =========================================================================
 // 10. KALKULATOR & RASIONALISASI TARGET PRIBADI
 // =========================================================================
-function updateCalculator() {
+function syncSliderFill(inputEl) {
+  if (!inputEl) return;
+  const min = Number(inputEl.min) || 0;
+  const max = Number(inputEl.max) || 100;
+  const val = Number(inputEl.value) || 0;
+  const pct = max > min ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100)) : 0;
+  inputEl.style.setProperty('--slider-pct', `${pct.toFixed(1)}%`);
+}
+
+function updateCalculator({ clampInput = false } = {}) {
   const formasi = document.getElementById('calcFormasi').value;
   const targetInput = document.getElementById('calcPersonalTarget');
-  const personalTarget = Math.min(550, Math.max(286, Number(targetInput.value) || 400));
+  const rawTarget = Number(targetInput.value);
+  const personalTarget = Number.isFinite(rawTarget) && rawTarget > 0
+    ? Math.min(550, Math.max(286, Math.round(rawTarget)))
+    : (Number(appState.prefs.targetScore) || 400);
+  if (clampInput && targetInput) targetInput.value = String(personalTarget);
   appState.prefs.targetScore = personalTarget;
   savePersistedState();
 
-  const twkCorrect = Number(document.getElementById('calcTwkRange').value) || 0;
-  const tiuCorrect = Number(document.getElementById('calcTiuRange').value) || 0;
-  const tkpScore = Number(document.getElementById('calcTkpRange').value) || 0;
+  const twkRange = document.getElementById('calcTwkRange');
+  const tiuRange = document.getElementById('calcTiuRange');
+  const tkpRange = document.getElementById('calcTkpRange');
+  const twkCorrect = Number(twkRange.value) || 0;
+  const tiuCorrect = Number(tiuRange.value) || 0;
+  const tkpScore = Number(tkpRange.value) || 0;
+
+  syncSliderFill(twkRange);
+  syncSliderFill(tiuRange);
+  syncSliderFill(tkpRange);
 
   const twkScore = twkCorrect * 5;
   const tiuScore = tiuCorrect * 5;
@@ -2984,10 +3078,26 @@ function updateCalculator() {
   document.getElementById('calcTkpAvg').textContent = tkpAvg;
   document.getElementById('calcTotalScore').textContent = String(total);
 
+  // Sync Passing Grade tick markers on sliders according to formasi
+  const twkMark = document.getElementById('calcTwkPgMark');
+  const tiuMark = document.getElementById('calcTiuPgMark');
+  const tkpMark = document.getElementById('calcTkpPgMark');
+  const twkLbl = document.getElementById('calcTwkPgLabel');
+  const tiuLbl = document.getElementById('calcTiuPgLabel');
+  const tkpLbl = document.getElementById('calcTkpPgLabel');
+
+  let pgCumul = 311;
   const checks = [];
   let overallPass = false;
 
   if (formasi === 'umum') {
+    pgCumul = 311;
+    if (twkMark) { twkMark.style.display = 'block'; twkMark.style.left = `${((13 / 30) * 100).toFixed(1)}%`; }
+    if (tiuMark) { tiuMark.style.display = 'block'; tiuMark.style.left = `${((16 / 35) * 100).toFixed(1)}%`; }
+    if (tkpMark) { tkpMark.style.display = 'block'; tkpMark.style.left = `${((166 / 225) * 100).toFixed(1)}%`; }
+    if (twkLbl) twkLbl.textContent = 'PG Umum: 13 benar (65)';
+    if (tiuLbl) tiuLbl.textContent = 'PG Umum: 16 benar (80)';
+    if (tkpLbl) tkpLbl.textContent = 'PG Umum: 166 (~3.7/soal)';
     const cTwk = twkScore >= 65;
     const cTiu = tiuScore >= 80;
     const cTkp = tkpScore >= 166;
@@ -2996,18 +3106,46 @@ function updateCalculator() {
     checks.push({ label: 'TIU (Min. 80)', val: tiuScore, min: 80, pass: cTiu });
     checks.push({ label: 'TKP (Min. 166)', val: tkpScore, min: 166, pass: cTkp });
   } else if (formasi === 'cumlaude') {
+    pgCumul = 311;
+    if (twkMark) twkMark.style.display = 'none';
+    if (tiuMark) { tiuMark.style.display = 'block'; tiuMark.style.left = `${((17 / 35) * 100).toFixed(1)}%`; }
+    if (tkpMark) tkpMark.style.display = 'none';
+    if (twkLbl) twkLbl.textContent = 'Tanpa batas minimum TWK';
+    if (tiuLbl) tiuLbl.textContent = 'PG Cumlaude: 17 benar (85)';
+    if (tkpLbl) tkpLbl.textContent = 'Kumulatif min. 311';
     const cTiu = tiuScore >= 85;
     const cTot = total >= 311;
     overallPass = cTiu && cTot;
     checks.push({ label: 'TIU Cumlaude/Diaspora (Min. 85)', val: tiuScore, min: 85, pass: cTiu });
     checks.push({ label: 'Total Kumulatif (Min. 311)', val: total, min: 311, pass: cTot });
   } else {
+    pgCumul = 286;
+    if (twkMark) twkMark.style.display = 'none';
+    if (tiuMark) { tiuMark.style.display = 'block'; tiuMark.style.left = `${((12 / 35) * 100).toFixed(1)}%`; }
+    if (tkpMark) tkpMark.style.display = 'none';
+    if (twkLbl) twkLbl.textContent = 'Tanpa batas minimum TWK';
+    if (tiuLbl) tiuLbl.textContent = 'PG Khusus: 12 benar (60)';
+    if (tkpLbl) tkpLbl.textContent = 'Kumulatif min. 286';
     const cTiu = tiuScore >= 60;
     const cTot = total >= 286;
     overallPass = cTiu && cTot;
     checks.push({ label: 'TIU Disabilitas / Papua (Min. 60)', val: tiuScore, min: 60, pass: cTiu });
     checks.push({ label: 'Total Kumulatif (Min. 286)', val: total, min: 286, pass: cTot });
   }
+
+  // Tiered Visual Progress Bar (0 -> PG -> Target -> 550)
+  const tierFill = document.getElementById('calcTierBarFill');
+  const tierPgTick = document.getElementById('calcTierPgTick');
+  const tierTargetTick = document.getElementById('calcTierTargetTick');
+  const tierLegend = document.getElementById('calcTierLegend');
+  const scorePct = Math.max(0, Math.min(100, (total / 550) * 100));
+  if (tierFill) {
+    tierFill.style.width = `${scorePct.toFixed(1)}%`;
+    tierFill.className = `h-3 rounded-full transition-all duration-200 ${!overallPass ? 'bg-rose-500' : (total >= personalTarget ? 'bg-emerald-500' : 'bg-blue-600')}`;
+  }
+  if (tierPgTick) tierPgTick.style.left = `${((pgCumul / 550) * 100).toFixed(1)}%`;
+  if (tierTargetTick) tierTargetTick.style.left = `${((personalTarget / 550) * 100).toFixed(1)}%`;
+  if (tierLegend) tierLegend.textContent = `PG ${pgCumul} · Target ${personalTarget}`;
 
   const overallBadge = document.getElementById('calcOverallBadge');
   if (overallPass) {
@@ -3021,10 +3159,11 @@ function updateCalculator() {
   const gapBox = document.getElementById('calcTargetGapBox');
   const gap = personalTarget - total;
   if (gap <= 0) {
-    gapBox.innerHTML = `<strong>Target Pribadi (${personalTarget}) Tercapai!</strong> Surplus <strong>+${Math.abs(gap)} poin</strong> dari target pribadi Anda.`;
+    gapBox.innerHTML = `<strong>Target Pribadi (${personalTarget}) Tercapai!</strong> Surplus <strong>+${Math.abs(gap)} poin</strong> di atas target pribadi Anda.`;
   } else {
     const extraQuestions = Math.ceil(gap / 5);
-    gapBox.innerHTML = `<strong>Jarak ke Target Pribadi (${personalTarget}):</strong> Butuh <strong>+${gap} poin lagi</strong> (setara tambahan ±${extraQuestions} soal benar TWK/TIU atau peningkatan konsistensi skor 5 TKP).`;
+    const extraTkpAvg = (gap / 45).toFixed(2);
+    gapBox.innerHTML = `<strong>Jarak ke Target Pribadi (${personalTarget}):</strong> Butuh <strong>+${gap} poin lagi</strong> ≈ tambah <strong>${extraQuestions} benar TWK/TIU</strong> atau naikkan rata-rata TKP sekitar <strong>+${extraTkpAvg}/soal</strong>.`;
   }
 
   document.getElementById('calcChecksList').innerHTML = checks.map((c) => {
@@ -3041,10 +3180,10 @@ function updateCalculator() {
   const adviceBox = document.getElementById('calcAdviceBox');
   if (!overallPass) {
     adviceBox.innerHTML = '<strong>Saran Strategi:</strong> Pastikan seluruh syarat ambang batas terpenuhi terlebih dahulu. Di formasi umum, gagal di satu subtes saja langsung menggugurkan meskipun skor total tinggi.';
-  } else if (total < 380) {
-    adviceBox.innerHTML = '<strong>Saran Strategi:</strong> Anda sudah memenuhi ambang batas. Namun, kelanjutan ke tahap SKB ditentukan peringkat dibanding peserta lain pada formasi yang sama, sehingga tidak ada skor yang menjamin lolos. Tingkatkan latihan TIU & TKP untuk mendekati target pribadi Anda.';
+  } else if (total < personalTarget) {
+    adviceBox.innerHTML = '<strong>Saran Strategi:</strong> Anda sudah memenuhi ambang batas. Namun, kelanjutan ke tahap SKB ditentukan peringkat 3× formasi dibanding peserta lain, sehingga tingkatkan latihan TIU & TKP untuk mengejar target pribadi Anda.';
   } else {
-    adviceBox.innerHTML = '<strong>Saran Strategi:</strong> Skor simulasi Anda sudah tinggi dibanding ambang batas, tetapi peringkat akhir tetap bergantung pada peserta lain di formasi yang sama. Pertahankan konsistensi kecepatan di simulasi CAT!';
+    adviceBox.innerHTML = '<strong>Saran Strategi:</strong> Skor simulasi Anda sudah melampaui target pribadi. Pertahankan konsistensi kecepatan ≤ 54 detik/soal di simulasi Full Marathon CAT!';
   }
 
   if (window.lucide) lucide.createIcons();
@@ -3476,35 +3615,46 @@ function bindEvents() {
     });
   });
 
-  // Practice setup controls
-  document.querySelectorAll('.subtest-choice').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      appState.selectedPracticeSubtest = btn.getAttribute('data-subtest');
-      document.querySelectorAll('.subtest-choice').forEach((b) => {
-        const active = b.getAttribute('data-subtest') === appState.selectedPracticeSubtest;
-        b.className = active
-          ? 'subtest-choice p-2.5 rounded-xl border-2 border-blue-600 bg-blue-50 text-left transition'
-          : 'subtest-choice p-2.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white text-left transition';
-      });
+  // Practice setup controls (Event Delegation + Semantic State)
+  const subtestGroup = document.getElementById('practiceSubtestGroup');
+  if (subtestGroup) {
+    subtestGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.practice-subtest-btn');
+      if (!btn) return;
+      appState.selectedPracticeSubtest = btn.getAttribute('data-subtest') || 'TWK';
       populateTopicDropdown();
     });
-  });
+  }
 
-  document.querySelectorAll('.level-choice').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      appState.selectedLevel = btn.getAttribute('data-level');
-      document.querySelectorAll('.level-choice').forEach((b) => {
-        const active = b.getAttribute('data-level') === appState.selectedLevel;
-        b.className = active
-          ? 'level-choice px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white'
-          : 'level-choice px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
-      });
+  const levelGroup = document.getElementById('levelFilterGroup');
+  if (levelGroup) {
+    levelGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.level-filter-btn');
+      if (!btn) return;
+      appState.selectedLevel = btn.getAttribute('data-level') || 'ALL';
+      syncCustomPracticeChips();
+      updateCustomPracticeMatchCount();
     });
-  });
+  }
+
+  const topicSelect = document.getElementById('practiceTopicSelect');
+  if (topicSelect) {
+    topicSelect.addEventListener('change', updateCustomPracticeMatchCount);
+  }
+  const countSelect = document.getElementById('practiceCountSelect');
+  if (countSelect) {
+    countSelect.addEventListener('change', updateCustomPracticeMatchCount);
+  }
 
   document.getElementById('startCatBtn').addEventListener('click', () => startSession('cat', 'ALL', { pkg: appState.selectedCatPackage }));
   document.getElementById('startPracticeBtn').addEventListener('click', () => {
-    startSession('practice', appState.selectedPracticeSubtest, { level: appState.selectedLevel });
+    const topicVal = topicSelect ? topicSelect.value : 'ALL';
+    const countVal = countSelect ? countSelect.value : '10';
+    startSession('practice', appState.selectedPracticeSubtest, {
+      topic: topicVal,
+      level: appState.selectedLevel,
+      count: countVal
+    });
   });
   document.getElementById('startErrorBankBtn').addEventListener('click', () => {
     startSession('practice', 'ALL', { special: 'errors' });
@@ -4205,10 +4355,29 @@ function bindEvents() {
     renderFlashcard();
   });
 
-  // Calculator
-  ['calcFormasi', 'calcPersonalTarget', 'calcTwkRange', 'calcTiuRange', 'calcTkpRange'].forEach((id) => {
-    document.getElementById(id).addEventListener('input', updateCalculator);
+  // Calculator + Stepper (±5) + Custom Sliders
+  ['calcFormasi', 'calcTwkRange', 'calcTiuRange', 'calcTkpRange'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => updateCalculator());
   });
+  const calcTargetInput = document.getElementById('calcPersonalTarget');
+  if (calcTargetInput) {
+    calcTargetInput.addEventListener('input', () => updateCalculator());
+    calcTargetInput.addEventListener('change', () => updateCalculator({ clampInput: true }));
+    calcTargetInput.addEventListener('blur', () => updateCalculator({ clampInput: true }));
+  }
+  const adjustPersonalTarget = (delta) => {
+    if (!calcTargetInput) return;
+    const cur = Number(calcTargetInput.value) || Number(appState.prefs.targetScore) || 400;
+    const next = Math.min(550, Math.max(286, cur + delta));
+    calcTargetInput.value = String(next);
+    updateCalculator({ clampInput: true });
+  };
+  const minusTargetBtn = document.getElementById('calcTargetMinusBtn');
+  const plusTargetBtn = document.getElementById('calcTargetPlusBtn');
+  if (minusTargetBtn) minusTargetBtn.addEventListener('click', () => adjustPersonalTarget(-5));
+  if (plusTargetBtn) plusTargetBtn.addEventListener('click', () => adjustPersonalTarget(5));
+
   document.querySelectorAll('.calc-preset-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const preset = btn.getAttribute('data-preset');
@@ -4217,9 +4386,13 @@ function bindEvents() {
         document.getElementById('calcTiuRange').value = 16;
         document.getElementById('calcTkpRange').value = 166;
       } else if (preset === 'aman') {
-        document.getElementById('calcTwkRange').value = 21;
-        document.getElementById('calcTiuRange').value = 25;
-        document.getElementById('calcTkpRange').value = 195;
+        const target = Number(appState.prefs.targetScore) || 400;
+        const twkVal = Math.min(30, Math.max(13, Math.round((target * 0.26) / 5)));
+        const tiuVal = Math.min(35, Math.max(16, Math.round((target * 0.30) / 5)));
+        const tkpVal = Math.min(225, Math.max(166, target - twkVal * 5 - tiuVal * 5));
+        document.getElementById('calcTwkRange').value = twkVal;
+        document.getElementById('calcTiuRange').value = tiuVal;
+        document.getElementById('calcTkpRange').value = tkpVal;
       } else if (preset === 'maks') {
         document.getElementById('calcTwkRange').value = 30;
         document.getElementById('calcTiuRange').value = 35;
