@@ -1,0 +1,362 @@
+[
+  {
+    "id": "fc-1",
+    "cat": "TWK",
+    "front": "Berapa Passing Grade Formasi Umum SKD CPNS 2026 (TWK, TIU, TKP)?",
+    "back": "TWK minimal 65 (dari 150), TIU minimal 80 (dari 175), dan TKP minimal 166 (dari 225). Wajib memenuhi ketiganya!"
+  },
+  {
+    "id": "fc-2",
+    "cat": "TWK",
+    "front": "Bedakan pertimbangan hak prerogatif Presiden di Pasal 14 UUD 1945 (Grasi/Rehabilitasi vs Amnesti/Abolisi)!",
+    "back": "Grasi & Rehabilitasi → pertimbangan Mahkamah Agung (MA). Amnesti & Abolisi → pertimbangan DPR."
+  },
+  {
+    "id": "fc-3",
+    "cat": "TWK",
+    "front": "Lembaga baru apa yang lahir pada Amandemen Ketiga UUD 1945 (9 November 2001) di Pasal 24B & 24C?",
+    "back": "Pasal 24B tentang Komisi Yudisial (KY) dan Pasal 24C tentang Mahkamah Konstitusi (MK)."
+  },
+  {
+    "id": "fc-4",
+    "cat": "TWK",
+    "front": "Apa dasar undang-undang tentang Pertahanan Negara & Bela Negara?",
+    "back": "UU Nomor 3 Tahun 2002 tentang Pertahanan Negara, serta Pasal 27 ayat (3) & Pasal 30 UUD NRI 1945."
+  },
+  {
+    "id": "fc-5",
+    "cat": "TWK",
+    "front": "Apa syarat utama Pancasila disebut sebagai Ideologi Terbuka?",
+    "back": "Nilai dan cita-citanya tidak dipaksakan dari luar, melainkan digali dari kekayaan rohani, moral, dan budaya bangsa Indonesia sendiri."
+  },
+  {
+    "id": "fc-6",
+    "cat": "TWK",
+    "front": "Mana bentuk baku EYD V: Antrian/Antrean, Apotik/Apotek, Ijin/Izin, Seksama/Saksama?",
+    "back": "Bentuk bakunya adalah: Antrean, Apotek, Izin, dan Saksama."
+  },
+  {
+    "id": "fc-7",
+    "cat": "TIU",
+    "front": "Rumus cepat soal Proyek Terhenti (mencari tambahan pekerja)?",
+    "back": "Sisa Beban = (P × T) − (P × Hari Kerja). Pekerja Baru = Sisa Beban ÷ Sisa Hari. Tambahan = Pekerja Baru − P awal."
+  },
+  {
+    "id": "fc-8",
+    "cat": "TIU",
+    "front": "Rumus cepat mencari Harga Beli jika diketahui Harga Jual dan % Untung?",
+    "back": "Harga Beli = Harga Jual ÷ (100% + %Untung). Contoh: jual Rp8 juta untung 25% → 8 juta ÷ 1,25 = Rp6,4 juta."
+  },
+  {
+    "id": "fc-9",
+    "cat": "TIU",
+    "front": "Rumus cepat lama menabung (bulan) pada Bunga Tunggal Bank?",
+    "back": "Lama (bulan) = (Bunga Diperoleh ÷ Bunga 1 Tahun) × 12. Contoh: bunga 60rb dari bunga tahunan 120rb → (60/120) × 12 = 6 bulan."
+  },
+  {
+    "id": "fc-10",
+    "cat": "TIU",
+    "front": "Konversi pecahan penting ke persen: 1/8, 1/6, 1/3, 3/8, 5/8?",
+    "back": "1/8 = 12,5% | 1/6 = 16,67% | 1/3 = 33,33% | 3/8 = 37,5% | 5/8 = 62,5%."
+  },
+  {
+    "id": "fc-11",
+    "cat": "TIU",
+    "front": "Aturan Silogisme: Jika Premis 1 \"Semua A adalah B\" dan Premis 2 \"Sebagian A adalah C\", kesimpulannya?",
+    "back": "Kesimpulan sah: \"Sebagian C adalah B\" (atau \"Sebagian B adalah C\"). Jika ada premis \"Sebagian\", kesimpulan tidak boleh \"Semua\"."
+  },
+  {
+    "id": "fc-12",
+    "cat": "TIU",
+    "front": "Cara cepat mencari harga awal sebelum diskon d% jika diketahui harga akhir (H)?",
+    "back": "Harga Awal = H ÷ (100% − d%). Contoh: diskon 20% jadi Rp64.000 → Rp64.000 ÷ 0,8 = Rp80.000."
+  },
+  {
+    "id": "fc-13",
+    "cat": "TKP",
+    "front": "Berapa rata-rata poin per soal yang dibutuhkan agar lulus Passing Grade TKP (166 dari 45 soal)?",
+    "back": "Minimal rata-rata 3,69 (~3,7) per soal. Jangan pernah mengosongkan soal TKP karena setiap jawaban bernilai 1–5 (kosong = 0)."
+  },
+  {
+    "id": "fc-14",
+    "cat": "TKP",
+    "front": "Pola skor 5 TKP saat menghadapi dilema Tugas Dinas/Lembur vs Urusan Keluarga?",
+    "back": "Jangan menolak tugas dan jangan mengabaikan keluarga: pilih opsi yang tetap menjalankan tugas sekaligus memberi solusi etis (izin resmi atasan, pulang saat libur, atau membawa keluarga secara mandiri)."
+  },
+  {
+    "id": "fc-15",
+    "cat": "TKP",
+    "front": "Pola skor 5 TKP Sosial Budaya jika orang terdekat bersikap kurang toleran?",
+    "back": "Bukan sekadar diam atau menolak pasif, melainkan menolak dengan santun DAN memberi pengertian/edukasi agar ikut bertoleransi."
+  },
+  {
+    "id": "fc-16",
+    "cat": "TKP",
+    "front": "Kata kunci jawaban skor 5 pada aspek Pelayanan Publik?",
+    "back": "Ramah, cepat, sopan menanyakan keperluan terlebih dahulu, inklusif terhadap kelompok rentan (lansia/ibu hamil/disabilitas), dan tetap sesuai SOP."
+  },
+  {
+    "id": "fc-17",
+    "cat": "TKP",
+    "front": "Kata kunci jawaban skor 5 pada aspek Jejaring Kerja?",
+    "back": "Proaktif berkomunikasi, mengajak kolaborasi/diskusi lintas unit, menjaga solidaritas tim, dan mendukung rekan dengan penuh semangat."
+  },
+  {
+    "id": "fc-18",
+    "cat": "TKP",
+    "front": "Kata kunci jawaban skor 5 pada aspek TIK (Teknologi Informasi & Komunikasi)?",
+    "back": "Memanfaatkan sistem komputer/aplikasi yang tersedia untuk efisiensi kerja, cepat beradaptasi dengan teknologi baru, dan membantu rekan yang kesulitan."
+  },
+  {
+    "id": "fc-19",
+    "cat": "TWK",
+    "front": "Sebutkan 4 Asal Mula (Causa) Pancasila menurut Notonegoro!",
+    "back": "Causa Materialis (bahan dari budaya bangsa), Formalis (bentuk/rumusan BPUPKI), Efisien (pengesahan PPKI 18 Agt 1945), dan Finalis (tujuan dasar negara)."
+  },
+  {
+    "id": "fc-20",
+    "cat": "TWK",
+    "front": "Siapa pelaksana tugas kepresidenan menurut Pasal 8 ayat (3) UUD 1945 jika Presiden & Wapres berhalangan bersamaan?",
+    "back": "Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan secara bersama-sama (hingga MPR memilih dalam maks. 30 hari)."
+  },
+  {
+    "id": "fc-21",
+    "cat": "TWK",
+    "front": "Siapa yang berwenang menguji Perda terhadap Undang-Undang (MA atau MK)?",
+    "back": "Mahkamah Agung (MA) sesuai Pasal 24A UUD 1945 (menguji aturan di bawah UU terhadap UU). MK hanya menguji UU terhadap UUD 1945."
+  },
+  {
+    "id": "fc-22",
+    "cat": "TIU",
+    "front": "Rumus cepat soal 2 pipa pengisi (A, B) dan 1 pipa penguras (C) dibuka bersamaan?",
+    "back": "1/T = 1/A + 1/B − 1/C. Contoh: A=4 jam, B=6 jam, C=12 jam → 1/T = (3+2−1)/12 = 4/12 = 1/3 → penuh dalam 3 jam."
+  },
+  {
+    "id": "fc-23",
+    "cat": "TIU",
+    "front": "Apa rumus cepat waktu berpapasan jika Orang 1 berangkat lebih dulu?",
+    "back": "Hitung dulu jarak awal Orang 1, lalu Waktu Berpapasan = Sisa Jarak ÷ (Kecepatan 1 + Kecepatan 2), dihitung dari jam berangkat Orang 2."
+  },
+  {
+    "id": "fc-24",
+    "cat": "TKP",
+    "front": "Pola Skor 5 Anti-Radikalisme saat melihat kelompok eksklusif di kantor atau provokasi SARA?",
+    "back": "Tegas namun tenang & edukatif: ajak dialog inklusif, luruskan narasi berdasar kebinekaan & hukum, dan koordinasikan pembinaan SDM secara terukur (bukan melabeli/mengucilkan secara emosional)."
+  },
+  {
+    "id": "fc-25",
+    "cat": "TWK",
+    "front": "Sebutkan rincian jumlah bulu Garuda Pancasila (Sayap, Ekor, Pangkal Ekor, Leher) & pencetusnya!",
+    "back": "17 bulu sayap, 8 bulu ekor, 19 bulu pangkal ekor/kaki, 45 bulu leher (17-8-1945). Perancangnya: Sultan Hamid II."
+  },
+  {
+    "id": "fc-26",
+    "cat": "TWK",
+    "front": "Bedakan Kitab Negarakertagama vs Kitab Sutasoma dalam sejarah Pancasila!",
+    "back": "Negarakertagama (Mpu Prapanca) memuat istilah \"Pancasila\"; Sutasoma (Mpu Tantular) memuat semboyan \"Bhinneka Tunggal Ika\" (dan 5 larangan/Pancasila Krama)."
+  },
+  {
+    "id": "fc-27",
+    "cat": "TIU",
+    "front": "Bedakan rumus cepat Waktu Berpapasan (berlawanan arah) vs Waktu Menyusul (searah)!",
+    "back": "Berpapasan (berlawanan) → kecepatan DIJUMLAH: t = S_sisa ÷ (v1 + v2). Menyusul (searah) → kecepatan DIKURANG: t = S_selisih ÷ (v2 − v1)."
+  },
+  {
+    "id": "fc-28",
+    "cat": "TIU",
+    "front": "Berapa diskon efektif dari Diskon Bertingkat 20% + 10% (apakah 30%)?",
+    "back": "BUKAN 30%! Sisa bayar = 0,8 × 0,9 = 0,72 (72%), jadi diskon efektif = 28%. Harga Awal = Harga Bayar ÷ 0,72."
+  },
+  {
+    "id": "fc-29",
+    "cat": "TIU",
+    "front": "Jika 0 < p < q, mana yang lebih besar antara X = p/q dan Y = (p+1)/(q+1)?",
+    "back": "Y lebih besar (X < Y). Untuk pecahan murni positif, menambah angka positif sama pada pembilang & penyebut selalu memperbesar nilainya."
+  },
+  {
+    "id": "fc-30",
+    "cat": "TKP",
+    "front": "Apa aturan emas Skor 5 TIK saat menerima surel phishing atau harus mengirim data rahasia di bandara?",
+    "back": "Phishing: jangan klik, lapor tim TI, dan ingatkan rekan kerja. Data rahasia di tempat umum: hindari Wi-Fi publik terbuka, gunakan tethering pribadi/VPN resmi."
+  },
+  {
+    "id": "fc-31",
+    "cat": "TWK",
+    "front": "Bagaimana struktur baku Kalimat Pasif dengan pelaku \"saya/kami/Anda\"?",
+    "back": "TIDAK boleh pakai \"di-... oleh saya\"! Polanya: [Objek + Aspek + Pelaku + Verba tanpa di-], contoh: \"Laporan itu telah saya serahkan.\""
+  },
+  {
+    "id": "fc-32",
+    "cat": "TWK",
+    "front": "Apa isi dan makna utama Deklarasi Djuanda (13 Desember 1957)?",
+    "back": "Menegaskan bahwa laut di antara pulau-pulau Indonesia adalah PENGHUBUNG/PEMERSATU, bukan pemisah (dasar Negara Kepulauan / UNCLOS 1982)."
+  },
+  {
+    "id": "fc-33",
+    "cat": "TWK",
+    "front": "Sebutkan 6 Urusan Pemerintahan Absolut (mutlak wewenang Pemerintah Pusat)!",
+    "back": "Pol-Han-Kam-Yus-Mon-A: Politik Luar Negeri, Pertahanan, Keamanan, Yustisi, Moneter & Fiskal Nasional, serta Agama."
+  },
+  {
+    "id": "fc-34",
+    "cat": "TWK",
+    "front": "Mengapa kalimat \"Berdasarkan hasil kajian, menunjukkan bahwa...\" salah secara EYD?",
+    "back": "Karena kata depan \"Berdasarkan\" di awal menghilangkan Subjek kalimat. Perbaikannya: hilangkan kata \"Berdasarkan\"!"
+  },
+  {
+    "id": "fc-35",
+    "cat": "TIU",
+    "front": "Apa rumus 3 detik mencari bayangan jam analog di cermin datar?",
+    "back": "Bayangan Cermin = 11.60 − Jam Asli. Contoh: pukul 03.40 di cermin terlihat pukul 11.60 − 03.40 = 08.20!"
+  },
+  {
+    "id": "fc-36",
+    "cat": "TIU",
+    "front": "Apa rumus super cepat Tambahan Pekerja pada soal proyek terhenti?",
+    "back": "Tambahan Pekerja = (Pekerja Awal × Lama Berhenti) ÷ Sisa Hari Kerja. Contoh: (20 × 6) ÷ 12 = 10 pekerja tambahan!"
+  },
+  {
+    "id": "fc-37",
+    "cat": "TIU",
+    "front": "Apa rumus cepat Kecepatan Arus Sungai jika diketahui v_searah dan v_melawan?",
+    "back": "v_arus = (v_searah − v_melawan) ÷ 2 | v_kapal = (v_searah + v_melawan) ÷ 2."
+  },
+  {
+    "id": "fc-38",
+    "cat": "TIU",
+    "front": "Apa rumus 3 detik menghitung selisih kuadrat besar seperti 2026² − 2025²?",
+    "back": "Gunakan a² − b² = (a + b)(a − b) → (2026 + 2025)(1) = 4051!"
+  },
+  {
+    "id": "fc-39",
+    "cat": "TIU",
+    "front": "Bagaimana cara 3 detik mencari sisi tutup pada Jaring-Jaring Kubus?",
+    "back": "Sisi yang berhadapan (Alas ↔ Tutup) selalu berjarak LOMPAT 1 KOTAK pada satu garis lurus yang sama."
+  },
+  {
+    "id": "fc-40",
+    "cat": "TKP",
+    "front": "Apa prinsip Skor 5 TIK terkait laptop inventaris dinas & layanan chatbot?",
+    "back": "Perangkat dinas dipisahkan ketat dari penggunaan pribadi/keluarga; chatbot dipakai untuk pertanyaan berulang sambil mengalihkan kasus kompleks ke analis manusia."
+  },
+  {
+    "id": "fc-41",
+    "cat": "TWK",
+    "front": "Berapa jumlah Bab, Pasal, dan Ayat UUD 1945 SESUDAH 4 kali Amandemen?",
+    "back": "20 Bab, 73 Pasal, 194 Ayat, ditambah 3 Pasal Aturan Peralihan dan 2 Pasal Aturan Tambahan (sebelum amandemen: 16 Bab, 37 Pasal, 49 Ayat)."
+  },
+  {
+    "id": "fc-42",
+    "cat": "TWK",
+    "front": "Bagaimana alur pemakzulan Presiden/Wapres menurut Pasal 7B UUD 1945?",
+    "back": "1) DPR mengajukan pendapat → 2) Mahkamah Konstitusi (MK) memeriksa, mengadili, & memutus (maks. 90 hari) → 3) MPR memutuskan dalam sidang paripurna."
+  },
+  {
+    "id": "fc-43",
+    "cat": "TWK",
+    "front": "Apa arti kalimat lanjutan \"Tan Hana Dharma Mangrwa\" pada semboyan Bhinneka Tunggal Ika?",
+    "back": "\"Tidak ada kebenaran/pengabdian yang mendua\" (Kitab Sutasoma, bahasa Jawa Kuno, diusulkan pelengkapannya oleh I Gusti Bagus Sugriwa)."
+  },
+  {
+    "id": "fc-44",
+    "cat": "TWK",
+    "front": "Sebutkan 6 prinsip resmi pengadaan PNS menurut UU ASN!",
+    "back": "Kompetitif, Adil, Objektif, Transparan, Bersih dari KKN, dan Tidak Dipungut Biaya (Gratis)."
+  },
+  {
+    "id": "fc-45",
+    "cat": "TIU",
+    "front": "Rumus 5 detik mencari a² − b² jika diketahui 3a + 2b = 29 dan 2a + 3b = 26?",
+    "back": "Jumlahkan → 5(a+b)=55 → a+b=11. Kurangkan → a−b=3. Maka a² − b² = (a+b)(a−b) = 11 × 3 = 33!"
+  },
+  {
+    "id": "fc-46",
+    "cat": "TIU",
+    "front": "Rumus cepat jumlah lubang pada kertas persegi yang dilipat n kali lalu dilubangi 1× di tengah?",
+    "back": "2^n lubang! Dilipat 2 kali = 2² = 4 lapisan → saat dibuka terbentuk 4 lubang simetris."
+  },
+  {
+    "id": "fc-47",
+    "cat": "TWK",
+    "front": "Sebutkan urutan 7 jenis Peraturan Perundang-undangan menurut UU No. 12 Tahun 2011!",
+    "back": "1) UUD NRI 1945, 2) TAP MPR, 3) UU / Perppu, 4) Peraturan Pemerintah (PP), 5) Perpres, 6) Perda Provinsi, 7) Perda Kabupaten/Kota."
+  },
+  {
+    "id": "fc-48",
+    "cat": "TWK",
+    "front": "Apa perbedaan utama Undang-Undang (UU) dan Perppu?",
+    "back": "UU dibentuk DPR bersama Presiden dalam keadaan normal; Perppu ditetapkan Presiden dalam hal ihwal kegentingan memaksa dan wajib mendapat persetujuan DPR pada masa sidang berikutnya."
+  },
+  {
+    "id": "fc-49",
+    "cat": "TWK",
+    "front": "Sebutkan 4 era konstitusi yang pernah berlaku di Indonesia secara berurutan!",
+    "back": "1) UUD 1945 (1945–1949), 2) Konstitusi RIS (1949–1950), 3) UUDS 1950 (1950–1959), 4) Kembali ke UUD 1945 lewat Dekrit Presiden 5 Juli 1959 (diamandemen 1999–2002)."
+  },
+  {
+    "id": "fc-50",
+    "cat": "TWK",
+    "front": "Apa fungsi utama Komisi Yudisial (KY) menurut Pasal 24B UUD 1945?",
+    "back": "Mengusulkan pengangkatan hakim agung serta menjaga dan menegakkan kehormatan, keluhuran martabat, dan perilaku hakim."
+  },
+  {
+    "id": "fc-51",
+    "cat": "TWK",
+    "front": "Apa isi pokok Dekrit Presiden 5 Juli 1959?",
+    "back": "1) Pembubaran Konstituante, 2) Berlakunya kembali UUD 1945 dan tidak berlakunya UUDS 1950, 3) Pembentukan MPRS dan DPAS."
+  },
+  {
+    "id": "fc-52",
+    "cat": "TIU",
+    "front": "Apa rumus cepat Rata-Rata Gabungan dari dua kelompok?",
+    "back": "Rata-rata Gabungan = (n1·x1 + n2·x2) ÷ (n1 + n2). Atau metode jungkat-jungkit: perbandingan jumlah n1 : n2 = selisih rata-rata terbalik!"
+  },
+  {
+    "id": "fc-53",
+    "cat": "TIU",
+    "front": "Rumus cepat mencari Peluang Komplemen (misal peluang TIDAK lulus atau TIDAK puas)?",
+    "back": "P(Aᶜ) = 1 − P(A). Jika peluang sangat puas = 0,35, maka peluang tidak sangat puas = 1 − 0,35 = 0,65."
+  },
+  {
+    "id": "fc-54",
+    "cat": "TIU",
+    "front": "Kapan memakai Permutasi vs Kombinasi di soal TIU?",
+    "back": "Permutasi (urutan PENTING: ketua-sekretaris, juara 1-2-3, susunan duduk). Kombinasi (urutan TIDAK penting: jabat tangan, memilih anggota tim tanpa jabatan)."
+  },
+  {
+    "id": "fc-55",
+    "cat": "TIU",
+    "front": "Apa aturan ingkaran (negasi) dari \"Semua A adalah B\"?",
+    "back": "Ingkarannya adalah \"Ada / Beberapa A yang BUKAN B\" — BUKAN \"Tidak ada A yang B\"!"
+  },
+  {
+    "id": "fc-56",
+    "cat": "TIU",
+    "front": "Trik cepat menentukan perbandingan senilai vs berbalik nilai?",
+    "back": "Senilai (makin banyak barang → makin mahal): kali silang. Berbalik nilai (makin banyak pekerja → makin cepat selesai): kali LURUS (P1 × H1 = P2 × H2)!"
+  },
+  {
+    "id": "fc-57",
+    "cat": "TKP",
+    "front": "Sebutkan 7 Core Values ASN BerAKHLAK secara lengkap!",
+    "back": "Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif."
+  },
+  {
+    "id": "fc-58",
+    "cat": "TKP",
+    "front": "Apa sikap Skor 5 saat atasan meminta Anda melakukan sesuatu yang jelas melanggar aturan hukum?",
+    "back": "Menolak secara santun dan profesional dengan menyampaikan dasar hukum/regulasi serta menawarkan alternatif solusi yang tetap sesuai ketentuan."
+  },
+  {
+    "id": "fc-59",
+    "cat": "TKP",
+    "front": "Pola Skor 5 saat menghadapi kritik pedas dari masyarakat terhadap kualitas layanan instansi?",
+    "back": "Menerima kritik dengan lapang dada tanpa defensif, mengucapkan terima kasih, mengevaluasi kekurangan bersama tim, dan segera menindaklanjuti perbaikannya."
+  },
+  {
+    "id": "fc-60",
+    "cat": "TKP",
+    "front": "Apa ciri utama jawaban Skor 5 pada aspek Profesionalisme terkait target kerja yang selesai lebih cepat?",
+    "back": "Melakukan quality check hasil kerja, merapikan dokumentasi, dan proaktif menawarkan bantuan kepada rekan tim yang masih mengejar tenggat."
+  }
+]

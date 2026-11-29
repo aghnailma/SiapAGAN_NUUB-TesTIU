@@ -1,0 +1,230 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const questions = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/questions.json'), 'utf8'));
+const appSrc = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+
+const errors = [];
+const fail = (id, msg) => errors.push(`${id}: ${msg}`);
+
+// ---------------------------------------------------------------------------
+// Muat fungsi murni asli dari app.js (blok SHARED-CORE) agar yang diuji
+// adalah kode yang benar-benar dipakai aplikasi.
+// ---------------------------------------------------------------------------
+const coreMatch = appSrc.match(/\/\/ <SHARED-CORE>[\s\S]*?\/\/ <\/SHARED-CORE>/);
+if (!coreMatch) {
+  console.error('Blok SHARED-CORE tidak ditemukan di app.js');
+  process.exit(1);
+}
+const core = new Function(
+  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex };`
+)();
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 1. Skema 420 soal
+// ---------------------------------------------------------------------------
+const EXPECTED_TOTAL = 420;
+const SUBTESTS = ['TWK', 'TIU', 'TKP'];
+const LEVELS = ['Standar', 'Sedang', 'HOTS'];
+
+if (!Array.isArray(questions) || questions.length !== EXPECTED_TOTAL) {
+  fail('questions.json', `jumlah soal ${Array.isArray(questions) ? questions.length : 'bukan array'}, seharusnya ${EXPECTED_TOTAL}`);
+}
+
+const seenIds = new Set();
+const counts = { TWK: 0, TIU: 0, TKP: 0 };
+const letterRef = /\b(opsi|pilihan|jawaban|option|kalimat)\s+\(?[A-E]\b|(?<![A-Za-z])\([A-E]\)/i;
+const junkText = /No Subtes|Kunci Pembahasan Singkat|Urutan Skor \(5 → 1\)|Rasionalisasi Indikator TKP/i;
+
+questions.forEach((q) => {
+  const id = q.id || '(tanpa id)';
+  if (typeof q.id !== 'string' || !q.id) fail(id, 'id wajib string');
+  if (seenIds.has(q.id)) fail(id, 'id duplikat');
+  seenIds.add(q.id);
+
+  if (!SUBTESTS.includes(q.subtest)) fail(id, `subtest tidak valid: ${q.subtest}`);
+  else counts[q.subtest] += 1;
+  if (!/^paket\d+$/.test(q.pkg || '')) fail(id, `pkg tidak valid: ${q.pkg}`);
+  if (!LEVELS.includes(q.level)) fail(id, `level tidak valid: ${q.level}`);
+  ['aspect', 'text', 'explanation'].forEach((f) => {
+    if (typeof q[f] !== 'string' || !q[f].trim()) fail(id, `${f} wajib string tidak kosong`);
+  });
+
+  if (!Array.isArray(q.options) || q.options.length !== 5) {
+    fail(id, 'options harus array berisi 5 opsi');
+  } else {
+    q.options.forEach((o, i) => {
+      if (typeof o !== 'string' || !o.trim()) fail(id, `options[${i}] kosong`);
+    });
+    if (new Set(q.options).size !== q.options.length) fail(id, 'options duplikat');
+  }
+
+  // Properti lama dilarang
+  if ('answer' in q) fail(id, 'properti "answer" harus dihapus (pakai correctIndex)');
+  if ('svg' in q) fail(id, 'properti "svg" harus dihapus (pakai visualSvg)');
+
+  if (q.subtest === 'TKP') {
+    if (!Array.isArray(q.weights) || q.weights.length !== 5 ||
+        [...q.weights].sort((a, b) => a - b).join() !== '1,2,3,4,5') {
+      fail(id, 'TKP wajib punya weights berupa permutasi 1-5');
+    }
+    if ('correctIndex' in q) fail(id, 'TKP tidak boleh punya correctIndex');
+  } else if (q.subtest === 'TWK' || q.subtest === 'TIU') {
+    if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 4) {
+      fail(id, `${q.subtest} wajib punya correctIndex 0-4`);
+    }
+    if ('weights' in q) fail(id, `${q.subtest} tidak boleh punya weights`);
+  }
+
+  if ('visualSvg' in q) {
+    if (typeof q.visualSvg !== 'string' || !/^\s*<[a-z]/i.test(q.visualSvg) || !/>\s*$/.test(q.visualSvg)) {
+      fail(id, 'visualSvg harus string markup visual (<svg> atau HTML) yang tertutup');
+    }
+  }
+
+  // Kebersihan teks
+  ['text', 'explanation', 'trick'].forEach((f) => {
+    if (typeof q[f] !== 'string') return;
+    if (letterRef.test(q[f])) fail(id, `${f} menyebut huruf opsi statis`);
+    if (junkText.test(q[f])) fail(id, `${f} mengandung teks sisa`);
+  });
+  (q.options || []).forEach((o, i) => {
+    if (typeof o === 'string' && junkText.test(o)) fail(id, `options[${i}] mengandung teks sisa`);
+  });
+
+  // Notasi matematika rusak (pecahan/pangkat hilang) pada TIU Paket 8-14
+  const pkgNum = Number((q.pkg || '').replace('paket', ''));
+  if (q.subtest === 'TIU' && pkgNum >= 8) {
+    const fields = [q.text, q.explanation, q.trick || '', ...(q.options || [])];
+    fields.forEach((s) => {
+      if (/\d \d{1,3}(?![\d.,:%/\sa-zA-Z])/.test(s) || /[a-z]\d\b(?!\s*[a-z])/.test(s) && /\b[a-z]\d\s*[-−+]/.test(s)) {
+        fail(id, `indikasi notasi matematika rusak: "${s.slice(0, 60)}"`);
+      }
+    });
+  }
+});
+
+['TWK', 'TIU', 'TKP'].forEach((s) => {
+  if (counts[s] !== EXPECTED_TOTAL / 3) fail('questions.json', `jumlah ${s} = ${counts[s]}, seharusnya ${EXPECTED_TOTAL / 3}`);
+});
+
+// Koreksi spesifik
+const byId = Object.fromEntries(questions.map((q) => [q.id, q]));
+const p7 = byId['p7-twk-1'];
+if (!p7 || p7.options[p7.correctIndex] !== '21 Bab, 73 Pasal, dan 170 Ayat') {
+  fail('p7-twk-1', 'kunci harus "21 Bab, 73 Pasal, dan 170 Ayat"');
+}
+const p13 = byId['p13-tiu-3'];
+if (!p13 || p13.options[p13.correctIndex] !== 'Persegi') fail('p13-tiu-3', 'kunci harus "Persegi"');
+
+// app.js tidak boleh lagi membaca properti lama
+if (/\bq\.answer\b|\bqObj\.answer\b|\bq\.svg\b/.test(appSrc)) {
+  fail('app.js', 'masih ada referensi ke properti lama (.answer / .svg)');
+}
+
+// ---------------------------------------------------------------------------
+// 2. Pengacakan: opsi benar tetap sama teksnya setelah correctIndex/weights dipetakan
+// ---------------------------------------------------------------------------
+const SEEDS = 25;
+questions.forEach((q) => {
+  if (!Array.isArray(q.options) || q.options.length !== 5) return;
+  const bestText = q.options[core.bestOptionIndex(q)];
+  const bestWeightTexts = q.subtest === 'TKP'
+    ? q.weights.map((w, i) => [q.options[i], w])
+    : null;
+  for (let s = 1; s <= SEEDS; s++) {
+    const p = core.prepareQuestion(q, mulberry32(s * 7919 + q.id.length));
+    if (p.options.slice().sort().join('|') !== q.options.slice().sort().join('|')) {
+      fail(q.id, 'pengacakan mengubah isi options');
+      break;
+    }
+    if (p.options[core.bestOptionIndex(p)] !== bestText) {
+      fail(q.id, `pengacakan (seed ${s}) memindahkan kunci ke teks lain`);
+      break;
+    }
+    if (bestWeightTexts && !bestWeightTexts.every(([t, w]) => p.weights[p.options.indexOf(t)] === w)) {
+      fail(q.id, `pengacakan (seed ${s}) merusak pemetaan weights`);
+      break;
+    }
+  }
+});
+
+// ---------------------------------------------------------------------------
+// 3. Simulasi skor: semua kunci benar => skor maksimal
+// ---------------------------------------------------------------------------
+const MAX = { TWK: 150, TIU: 175, TKP: 225 };
+
+function evaluate(list) {
+  const stats = { TWK: { raw: 0, maxRaw: 0 }, TIU: { raw: 0, maxRaw: 0 }, TKP: { raw: 0, maxRaw: 0 } };
+  list.forEach((q) => {
+    const ans = core.bestOptionIndex(q);
+    stats[q.subtest].raw += core.scoreQuestion(q, ans);
+    stats[q.subtest].maxRaw += 5;
+  });
+  const proj = (s) => (stats[s].maxRaw > 0 ? Math.round((stats[s].raw / stats[s].maxRaw) * MAX[s]) : 0);
+  const total = proj('TWK') + proj('TIU') + proj('TKP');
+  const pct = Math.round((Object.values(stats).reduce((a, s) => a + s.raw, 0) /
+    Object.values(stats).reduce((a, s) => a + s.maxRaw, 0)) * 100);
+  return { stats, total, pct };
+}
+
+// 3a. Seluruh 420 soal (urutan asli dan teracak)
+const allOriginal = evaluate(questions);
+const allShuffled = evaluate(questions.map((q, i) => core.prepareQuestion(q, mulberry32(i + 1))));
+[['420 soal (asli)', allOriginal], ['420 soal (teracak)', allShuffled]].forEach(([label, r]) => {
+  if (r.pct !== 100) fail(label, `akurasi ${r.pct}% (harus 100%)`);
+  SUBTESTS.forEach((s) => {
+    if (r.stats[s].raw !== r.stats[s].maxRaw) fail(label, `${s} ${r.stats[s].raw}/${r.stats[s].maxRaw} (harus penuh)`);
+  });
+});
+
+// 3b. Simulasi CAT Full Marathon (30 TWK + 35 TIU + 45 TKP) berulang kali
+const pick = (sub, n, rng) => core.shuffleArray(questions.filter((q) => q.subtest === sub), rng).slice(0, n);
+let marathonOk = 0;
+const MARATHON_RUNS = 200;
+for (let i = 1; i <= MARATHON_RUNS; i++) {
+  const rng = mulberry32(1000 + i);
+  const session = [...pick('TWK', 30, rng), ...pick('TIU', 35, rng), ...pick('TKP', 45, rng)]
+    .map((q) => core.prepareQuestion(q, rng));
+  const r = evaluate(session);
+  if (session.length === 110 && r.total === 550 && r.pct === 100) marathonOk += 1;
+  else fail(`marathon #${i}`, `skor ${r.total}/550 (${r.pct}%)`);
+}
+
+// 3c. Setiap paket (30 soal) juga harus 100% dengan kunci benar
+const pkgs = [...new Set(questions.map((q) => q.pkg))];
+pkgs.forEach((pkg) => {
+  const list = questions.filter((q) => q.pkg === pkg).map((q, i) => core.prepareQuestion(q, mulberry32(i + 3)));
+  const r = evaluate(list);
+  if (r.pct !== 100) fail(pkg, `akurasi ${r.pct}% (harus 100%)`);
+});
+
+// ---------------------------------------------------------------------------
+// Laporan
+// ---------------------------------------------------------------------------
+console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU}, TKP ${counts.TKP})`);
+console.log(`Paket dicek     : ${pkgs.length}`);
+console.log(`Skor 420 soal   : asli ${allOriginal.pct}% | teracak ${allShuffled.pct}%`);
+console.log(`Simulasi CAT    : ${marathonOk}/${MARATHON_RUNS} sesi Marathon = 550/550 (100%)`);
+
+if (errors.length) {
+  console.error(`\nVALIDASI GAGAL (${errors.length} masalah):`);
+  errors.slice(0, 50).forEach((e) => console.error(' - ' + e));
+  if (errors.length > 50) console.error(` ... dan ${errors.length - 50} lainnya`);
+  process.exit(1);
+}
+console.log('\nVALIDASI LULUS: skema 420 soal valid dan semua kunci benar menghasilkan skor maksimal (550 / 100%).');

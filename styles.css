@@ -1,0 +1,375 @@
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+/* Accessible keyboard focus ring */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+body.dark-mode button:focus-visible,
+body.dark-mode input:focus-visible,
+body.dark-mode select:focus-visible,
+body.dark-mode textarea:focus-visible {
+  outline-color: #60a5fa;
+}
+.tab-active {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.flashcard-scene {
+  perspective: 1000px;
+}
+.flashcard-inner {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+body.dark-mode .thin-scroll::-webkit-scrollbar-thumb {
+  background-color: #475569;
+}
+
+/* 3-Step Accessible Font Sizing (Normal / Large / Extra Large) */
+body.font-lg #questionText,
+body.font-lg .option-btn span:nth-child(2),
+body.font-lg #instantExplanation,
+body.font-lg #reviewList p,
+body.font-lg #explorerList p,
+body.font-lg #materialsGrid p,
+body.font-lg #materialsGrid li {
+  font-size: 1.06rem !important;
+  line-height: 1.75 !important;
+}
+body.font-xl #questionText,
+body.font-xl .option-btn span:nth-child(2),
+body.font-xl #instantExplanation,
+body.font-xl #reviewList p,
+body.font-xl #explorerList p,
+body.font-xl #materialsGrid p,
+body.font-xl #materialsGrid li {
+  font-size: 1.2rem !important;
+  line-height: 1.85 !important;
+}
+
+/* ==================== HIGH-CONTRAST DARK MODE (WCAG AA+) ==================== */
+body.dark-mode {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+body.dark-mode header,
+body.dark-mode footer {
+  background-color: #111827 !important;
+  border-color: #1f2937 !important;
+}
+body.dark-mode .bg-white {
+  background-color: #1e293b !important;
+}
+body.dark-mode .bg-slate-50,
+body.dark-mode .bg-slate-50\/50 {
+  background-color: #0f172a !important;
+}
+body.dark-mode .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+body.dark-mode .bg-slate-200 {
+  background-color: #334155 !important;
+}
+body.dark-mode .border-slate-200,
+body.dark-mode .border-slate-100,
+body.dark-mode .border-slate-300 {
+  border-color: #334155 !important;
+}
+body.dark-mode .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #334155 !important;
+}
+/* Crisp high-contrast text hierarchy */
+body.dark-mode .text-slate-900 { color: #f8fafc !important; }
+body.dark-mode .text-slate-800 { color: #f1f5f9 !important; }
+body.dark-mode .text-slate-700 { color: #e2e8f0 !important; }
+body.dark-mode .text-slate-600 { color: #cbd5e1 !important; }
+body.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+body.dark-mode .text-slate-400 { color: #94a3b8 !important; }
+
+/* Hover states that never flash bright white */
+body.dark-mode .hover\:bg-slate-100:hover,
+body.dark-mode .hover\:bg-slate-50:hover,
+body.dark-mode .hover\:bg-slate-200:hover {
+  background-color: #334155 !important;
+  color: #f8fafc !important;
+}
+body.dark-mode .hover\:bg-blue-50\/40:hover,
+body.dark-mode .hover\:bg-blue-50:hover {
+  background-color: rgba(37, 99, 235, 0.22) !important;
+}
+body.dark-mode .hover\:bg-rose-50:hover {
+  background-color: rgba(225, 29, 72, 0.22) !important;
+}
+body.dark-mode .hover\:bg-amber-50:hover {
+  background-color: rgba(217, 119, 6, 0.22) !important;
+}
+
+/* Active nav & primary dark buttons pop cleanly */
+body.dark-mode .tab-active {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+body.dark-mode button.bg-slate-900 {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+body.dark-mode button.bg-slate-900:hover {
+  background-color: #1d4ed8 !important;
+}
+
+/* Inputs, selects, textareas */
+body.dark-mode input[type="text"],
+body.dark-mode input[type="number"],
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Colored surfaces & badges with high-contrast pastel inks */
+body.dark-mode .bg-blue-50,
+body.dark-mode .bg-blue-50\/70,
+body.dark-mode .bg-blue-100 {
+  background-color: rgba(37, 99, 235, 0.22) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+body.dark-mode .text-blue-950,
+body.dark-mode .text-blue-900,
+body.dark-mode .text-blue-800,
+body.dark-mode .text-blue-700,
+body.dark-mode .text-blue-600 {
+  color: #93c5fd !important;
+}
+
+body.dark-mode .bg-indigo-50,
+body.dark-mode .bg-indigo-100 {
+  background-color: rgba(99, 102, 241, 0.24) !important;
+  border-color: rgba(129, 140, 248, 0.45) !important;
+}
+body.dark-mode .text-indigo-800,
+body.dark-mode .text-indigo-700,
+body.dark-mode .text-indigo-600 {
+  color: #a5b4fc !important;
+}
+
+body.dark-mode .bg-emerald-50,
+body.dark-mode .bg-emerald-50\/50,
+body.dark-mode .bg-emerald-50\/20,
+body.dark-mode .bg-emerald-100,
+body.dark-mode .bg-emerald-200 {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+}
+body.dark-mode .text-emerald-950,
+body.dark-mode .text-emerald-900,
+body.dark-mode .text-emerald-800,
+body.dark-mode .text-emerald-700,
+body.dark-mode .text-emerald-600 {
+  color: #6ee7b7 !important;
+}
+
+body.dark-mode .bg-amber-50,
+body.dark-mode .bg-amber-50\/70,
+body.dark-mode .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
+body.dark-mode .text-amber-950,
+body.dark-mode .text-amber-900,
+body.dark-mode .text-amber-800,
+body.dark-mode .text-amber-700,
+body.dark-mode .text-amber-600 {
+  color: #fde68a !important;
+}
+
+body.dark-mode .bg-rose-50,
+body.dark-mode .bg-rose-50\/50,
+body.dark-mode .bg-rose-50\/70,
+body.dark-mode .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.22) !important;
+  border-color: rgba(251, 113, 133, 0.45) !important;
+}
+body.dark-mode .text-rose-950,
+body.dark-mode .text-rose-900,
+body.dark-mode .text-rose-800,
+body.dark-mode .text-rose-700,
+body.dark-mode .text-rose-600 {
+  color: #fda4af !important;
+}
+
+/* Keep white-text buttons readable in dark mode */
+body.dark-mode .text-white {
+  color: #ffffff !important;
+}
+/* Preserve crisp white background inside figural SVG boxes so strokes stay crystal clear */
+body.dark-mode svg.bg-white {
+  background-color: #f8fafc !important;
+}
+/* v6 UI/UX Polish: Font scaling in Module Reader & Refined Dark Mode */
+html { scroll-behavior: smooth; }
+body.font-lg #moduleReaderPane p,
+body.font-lg #moduleReaderPane li,
+body.font-lg #moduleReaderPane .mq-opt-btn {
+  font-size: 1.05rem !important;
+  line-height: 1.75 !important;
+}
+body.font-xl #moduleReaderPane p,
+body.font-xl #moduleReaderPane li,
+body.font-xl #moduleReaderPane .mq-opt-btn {
+  font-size: 1.18rem !important;
+  line-height: 1.85 !important;
+}
+body.dark-mode .bg-blue-50\/40,
+body.dark-mode .bg-emerald-50\/40,
+body.dark-mode .bg-emerald-50\/60,
+body.dark-mode .bg-emerald-50\/20,
+body.dark-mode .bg-amber-50\/20,
+body.dark-mode .bg-slate-50\/40 {
+  background-color: rgba(30, 41, 59, 0.72) !important;
+}
+body.dark-mode .bg-indigo-50 {
+  background-color: rgba(49, 46, 129, 0.38) !important;
+  border-color: rgba(99, 102, 241, 0.45) !important;
+}
+body.dark-mode .text-indigo-950,
+body.dark-mode .text-indigo-900 {
+  color: #e0e7ff !important;
+}
+body.dark-mode .bg-amber-50 {
+  background-color: rgba(120, 53, 15, 0.34) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+body.dark-mode .text-amber-950,
+body.dark-mode .text-amber-900 {
+  color: #fef3c7 !important;
+}
+body.dark-mode .bg-blue-50 {
+  background-color: rgba(30, 58, 138, 0.34) !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+}
+body.dark-mode .text-blue-950,
+body.dark-mode .text-blue-900 {
+  color: #dbeafe !important;
+}
+body.dark-mode .bg-emerald-50 {
+  background-color: rgba(6, 78, 59, 0.36) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+}
+body.dark-mode .text-emerald-950 {
+  color: #d1fae5 !important;
+}
+body.dark-mode .bg-rose-50 {
+  background-color: rgba(136, 19, 55, 0.36) !important;
+  border-color: rgba(244, 63, 94, 0.45) !important;
+}
+body.dark-mode .text-rose-950 {
+  color: #ffe4e6 !important;
+}
+body.dark-mode .hover\:bg-emerald-50\/70:hover {
+  background-color: rgba(6, 78, 59, 0.5) !important;
+}
+body.dark-mode .hover\:bg-blue-50\/70:hover {
+  background-color: rgba(30, 58, 138, 0.5) !important;
+}
+.open-module-btn {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.open-module-btn:hover {
+  transform: translateY(-1px);
+}
+/* v8 Intuitive Keyword Highlighting (Bold + Highlight + Underline) */
+.kw-mark {
+  background-color: #fef08a;
+  color: #1e293b;
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 4px;
+  border-bottom: 2px solid #ca8a04;
+}
+.kw-warn {
+  background-color: #ffe4e6;
+  color: #881337;
+  font-weight: 800;
+  padding: 0 3px;
+  border-radius: 4px;
+  border-bottom: 2px solid #e11d48;
+}
+.kw-good {
+  background-color: #d1fae5;
+  color: #064e3b;
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 4px;
+  border-bottom: 2px solid #059669;
+}
+body.dark-mode .kw-mark {
+  background-color: rgba(250, 204, 21, 0.24);
+  color: #fef08a;
+  border-bottom-color: #facc15;
+}
+body.dark-mode .kw-warn {
+  background-color: rgba(244, 63, 94, 0.26);
+  color: #fecdd3;
+  border-bottom-color: #fb7185;
+}
+body.dark-mode .kw-good {
+  background-color: rgba(16, 185, 129, 0.25);
+  color: #a7f3d0;
+  border-bottom-color: #34d399;
+}
+/* v10 Breathable UI/UX & Zen Focus Mode */
+body.zen-mode header nav,
+body.zen-mode footer {
+  display: none !important;
+}
+body.zen-mode main {
+  max-width: 56rem !important;
+  padding-top: 1.25rem !important;
+}
+.setup-tab-active {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+body.dark-mode .setup-tab-active {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+/* v13 Print Friendly & Google Sites Embed Polish */
+@media print {
+  header, footer, #settingsPopover, #toast { display: none !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .shadow-sm, .shadow-md, .shadow-xl { box-shadow: none !important; }
+}

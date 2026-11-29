@@ -1,0 +1,1034 @@
+{
+  "youtubeVideos": [
+    {
+      "id": "yt-1",
+      "cat": "TWK",
+      "channel": "Privat Al Faiz",
+      "duration": "24:46",
+      "title": "TWK CPNS & Kedinasan 2026: Pilar NKRI",
+      "desc": "Bedah penalaran Pilar Negara & NKRI sesuai pola soal terbaru 2026.",
+      "url": "https://www.youtube.com/watch?v=1MqHM7YcjJE"
+    },
+    {
+      "id": "yt-2",
+      "cat": "TWK",
+      "channel": "Privat Al Faiz",
+      "duration": "25:45",
+      "title": "Soal CPNS TWK Integritas (HOTS Kasus)",
+      "desc": "Cara membedakan indikator Integritas, Anti-Korupsi, dan konflik kepentingan.",
+      "url": "https://www.youtube.com/watch?v=LUjbyKnb4H4"
+    },
+    {
+      "id": "yt-3",
+      "cat": "TWK",
+      "channel": "Dhedi R Ghazali",
+      "duration": "1:41:25",
+      "title": "Bahas Tuntas TWK Pilar Negara + Latihan Soal",
+      "desc": "Pendalaman lengkap Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika.",
+      "url": "https://www.youtube.com/watch?v=HRl4OBGQYwQ"
+    },
+    {
+      "id": "yt-4",
+      "cat": "TWK",
+      "channel": "Dhedi R Ghazali",
+      "duration": "55:14",
+      "title": "Fokus TWK #22: Materi + Soal TWK Integritas",
+      "desc": "Kupas tuntas 9 nilai KPK dan studi kasus integritas ASN.",
+      "url": "https://www.youtube.com/watch?v=Cvl4PL9ZUtU"
+    },
+    {
+      "id": "yt-5",
+      "cat": "TIU",
+      "channel": "Privat Al Faiz",
+      "duration": "22:44",
+      "title": "Soal TIU CPNS: Trik Cepat Hanya 5 Detik",
+      "desc": "Trik hitung cepat pecahan, perbandingan, dan aljabar tanpa coretan panjang.",
+      "url": "https://www.youtube.com/watch?v=qmkv1L77MJU"
+    },
+    {
+      "id": "yt-6",
+      "cat": "TIU",
+      "channel": "Privat Al Faiz",
+      "duration": "15:50",
+      "title": "Soal TIU CPNS Silogisme & Penarikan Kesimpulan",
+      "desc": "Pola Modus Ponens, Tollens, dan kuantor Semua/Sebagian tanpa terjebak asumsi.",
+      "url": "https://www.youtube.com/watch?v=hvTHuECwzlI"
+    },
+    {
+      "id": "yt-7",
+      "cat": "TIU",
+      "channel": "Privat Al Faiz",
+      "duration": "17:19",
+      "title": "Soal TIU CPNS & Kedinasan: Deret Angka",
+      "desc": "Cara mengenali pola deret bertingkat, lompat, dan perkalian dalam hitungan detik.",
+      "url": "https://www.youtube.com/watch?v=4XYfTxhP5a0"
+    },
+    {
+      "id": "yt-8",
+      "cat": "TIU",
+      "channel": "Privat Al Faiz",
+      "duration": "15:56",
+      "title": "Soal CPNS TIU Figural 9 Kotak (Matriks)",
+      "desc": "Teknik eliminasi cepat untuk soal matriks gambar 3×3 dan rotasi.",
+      "url": "https://www.youtube.com/watch?v=2eQQXwEHtwQ"
+    },
+    {
+      "id": "yt-9",
+      "cat": "TKP",
+      "channel": "Sang Tutor",
+      "duration": "21:47",
+      "title": "Bentuk Soal Asli TKP SKD CPNS & Kedinasan 2026",
+      "desc": "Pembahasan pola soal TKP terbaru lengkap dengan kata kunci skor 5.",
+      "url": "https://www.youtube.com/watch?v=2X4_JH6ZRlk"
+    },
+    {
+      "id": "yt-10",
+      "cat": "TKP",
+      "channel": "Dhedi R Ghazali",
+      "duration": "1:05:19",
+      "title": "Fokus TKP CPNS #1: Materi & Konsep Dasar TKP",
+      "desc": "Memahami pola pikir ASN BerAKHLAK untuk stabil mendapat poin 4–5.",
+      "url": "https://www.youtube.com/watch?v=Gm9m3DJbCPM"
+    },
+    {
+      "id": "yt-11",
+      "cat": "TKP",
+      "channel": "Fandi AP",
+      "duration": "20:49",
+      "title": "Tips & Trik Tes TKP CPNS (20 Menit Mahir TKP)",
+      "desc": "Strategi eliminasi opsi skor rendah agar hemat waktu di 45 soal TKP.",
+      "url": "https://www.youtube.com/watch?v=yimX3wAF_ik"
+    },
+    {
+      "id": "yt-12",
+      "cat": "TKP",
+      "channel": "Fandi AP",
+      "duration": "25:47",
+      "title": "TKP CPNS Anti-Radikalisme Sesuai Kisi-Kisi Resmi",
+      "desc": "Pola jawaban skor 5 menghadapi kasus intoleransi, hoaks SARA, dan eksklusivisme.",
+      "url": "https://www.youtube.com/watch?v=KB5C68qLDSw"
+    }
+  ],
+  "learningStages": [
+    {
+      "id": 1,
+      "badge": "Tahap 1",
+      "title": "Pengenalan CPNS & Pondasi TWK",
+      "desc": "Pahami aturan main SKD CAT BKN dari nol, lalu kuasai 7 pilar Wawasan Kebangsaan secara berurutan.",
+      "color": "blue"
+    },
+    {
+      "id": 2,
+      "badge": "Tahap 2",
+      "title": "Logika, Hitung & Spasial TIU",
+      "desc": "Bangun kecepatan berpikir verbal, deret angka, soal cerita, dan penalaran gambar/ruang tanpa panik.",
+      "color": "indigo"
+    },
+    {
+      "id": 3,
+      "badge": "Tahap 3",
+      "title": "Pola Skor 5 TKP (Penentu Kelulusan)",
+      "desc": "Kuasai kata kunci dan pola perilaku ASN berintegritas agar stabil meraih skor 4–5 di 45 soal TKP.",
+      "color": "emerald"
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat-intro-1",
+      "order": 1,
+      "stage": 1,
+      "cat": "DASAR",
+      "duration": "5 mnt",
+      "drillTopic": "Nasionalisme",
+      "title": "Pengenalan SKD CPNS, CAT BKN & Strategi Pemula",
+      "summary": "Langkah pertama bagi pemula: pahami struktur ujian SKD 2026 (KepmenPANRB No. 674/2026), sistem skor tanpa minus, ambang batas (Passing Grade), dan pembagian waktu 100 menit.",
+      "points": [
+        "Komposisi resmi SKD: 110 soal dalam 100 menit (TWK 30 soal, TIU 35 soal, TKP 45 soal; skor maksimal 550).",
+        "Ambang Batas (Passing Grade) Formasi Umum: TWK ≥ 65, TIU ≥ 80, TKP ≥ 166. Wajib lulus ketiganya sekaligus!",
+        "Sistem penilaian: TWK & TIU (Benar +5, Salah/Kosong 0); TKP (Skala 1–5, Kosong 0). Tidak ada sistem minus — jangan pernah mengosongkan jawaban!",
+        "Strategi alokasi waktu pemula: TKP 35 menit (kerjakan saat fokus segar atau cepat tangkap kata kunci), TWK 25 menit, TIU 40 menit (lewati hitungan panjang dulu, tandai Ragu-Ragu)."
+      ],
+      "example": "Simulasi Target Aman Pemula: TWK benar 20 soal (100) + TIU benar 22 soal (110) + TKP rata-rata 4,2 × 45 (189) = Total 399. Jauh di atas PG 311 dan aman bersaing ke tahap SKB!",
+      "tip": "Sebagai pemula, ikuti urutan Modul 1 sampai 18 lalu kerjakan 3–5 soal latihan langsung di bawah setiap modul. Setelah selesai, baru uji kecepatan di Tryout CAT!",
+      "quizIds": [
+        "twk-1",
+        "tiu-1",
+        "tkp-1"
+      ]
+    },
+    {
+      "id": "mat-twk-1",
+      "order": 3,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "7 mnt",
+      "drillTopic": "Nasionalisme",
+      "title": "Nasionalisme & Wawasan Kebangsaan",
+      "summary": "Kemampuan mewujudkan kepentingan nasional melalui cita-cita bersama dengan tetap mempertahankan identitas bangsa dan keutuhan wilayah nusantara.",
+      "points": [
+        "3 Bentuk Nasionalisme: Kewarganegaraan (partisipasi aktif rakyat), Etnis (kesamaan budaya/asal), dan Agama (legitimasi nilai keagamaan). Indonesia menganut nasionalisme inklusif-kewarganegaraan.",
+        "Asas Kewarganegaraan: Ius Sanguinis (berdasarkan keturunan/darah) vs Ius Soli (berdasarkan tempat kelahiran).",
+        "Wawasan Nusantara: memandang Indonesia sebagai 1 kesatuan Politik, Ekonomi (pemerataan harga/sumber daya), Sosial Budaya, dan Pertahanan Keamanan.",
+        "Tonggak sejarah: Budi Utomo (20 Mei 1908), Sumpah Pemuda (28 Okt 1928), Proklamasi (17 Agt 1945)."
+      ],
+      "example": "Contoh Kasus HOTS: Kebijakan subsidi logistik agar harga bahan pokok di Papua setara Pulau Jawa merupakan wujud Wawasan Nusantara sebagai satu kesatuan EKONOMI.",
+      "tip": "Kunci TWK Nasionalisme: bedakan nasionalisme positif (cinta tanah air + hormati bangsa lain) dari chauvinisme (menganggap bangsa sendiri paling unggul).",
+      "quizIds": [
+        "twk-1",
+        "twk-12",
+        "p3-twk-1",
+        "p3-twk-6",
+        "p4-twk-5"
+      ]
+    },
+    {
+      "id": "mat-twk-2",
+      "order": 4,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "7 mnt",
+      "drillTopic": "Integritas",
+      "title": "Integritas, 9 Nilai KPK & Anti-Korupsi",
+      "summary": "Kesesuaian antara hati, ucapan, dan tindakan yang menjunjung tinggi kejujuran, transparansi, bebas konflik kepentingan, dan ketegasan menolak korupsi/gratifikasi.",
+      "points": [
+        "9 Nilai Integritas KPK terbagi 3 kelompok: Inti (Jujur, Disiplin, Tanggung Jawab), Sikap (Adil, Berani, Peduli), Etos Kerja (Kerja Keras, Mandiri, Sederhana).",
+        "Pengendalian Gratifikasi (Pasal 12B UU Tipikor): pemberian dari rekanan/pihak berkepentingan wajib ditolak; jika tidak bisa ditolak langsung, wajib dilaporkan ke UPG/KPK maks. 30 hari kerja.",
+        "Konflik Kepentingan: tetap menilai objektif berdasarkan rubrik terukur dan terbuka mencatat hubungan kekerabatan dalam berita acara.",
+        "Core Values ASN BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif."
+      ],
+      "example": "Contoh Kasus: Menerima parsel Rp450.000 dari rekanan proyek di rumah pribadi pada akhir pekan tetap termasuk gratifikasi terkait jabatan dan wajib ditolak/dilaporkan.",
+      "tip": "Bedakan Integritas (jujur, taat aturan, tolak suap/nepotisme) dengan Nasionalisme (cinta produk lokal, persatuan bangsa).",
+      "quizIds": [
+        "twk-2",
+        "twk-14",
+        "p3-twk-2",
+        "p3-twk-5",
+        "p4-twk-4"
+      ]
+    },
+    {
+      "id": "mat-twk-3",
+      "order": 5,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "7 mnt",
+      "drillTopic": "Bela Negara",
+      "title": "Bela Negara & Pertahanan Semesta",
+      "summary": "Tekad, sikap, dan perilaku warga negara yang dijiwai kecintaan kepada NKRI berdasarkan Pancasila dan UUD 1945 dalam menjaga kelangsungan hidup bangsa.",
+      "points": [
+        "Landasan Hukum: Pasal 27 ayat (3) UUD 1945 (hak & kewajiban bela negara), Pasal 30 UUD 1945 (Sishankamrata), UU No. 3 Tahun 2002 (Pertahanan Negara), dan UU No. 23 Tahun 2019 (PSDN).",
+        "5 Nilai Dasar Bela Negara: (1) Cinta Tanah Air, (2) Sadar Berbangsa & Bernegara, (3) Setia pada Pancasila, (4) Rela Berkorban, (5) Kemampuan Awal Bela Negara.",
+        "Sishankamrata: TNI & Polri sebagai kekuatan utama, sedangkan rakyat sebagai kekuatan pendukung.",
+        "Ancaman Nirmiliter modern: disinformasi/hoaks, serangan siber, radikalisme, ketergantungan impor pangan/teknologi."
+      ],
+      "example": "Contoh Pengabdian Sesuai Profesi: Analis kebijakan yang membangun literasi digital & kontra-narasi berbasis data untuk menangkal hoaks adalah wujud Kemampuan Awal Bela Negara.",
+      "tip": "Bela negara ASN tidak harus angkat senjata — bekerja profesional, menjaga data negara, dan menangkal disinformasi adalah bentuk nyatanya.",
+      "quizIds": [
+        "twk-3",
+        "twk-19",
+        "p3-twk-3",
+        "p3-twk-7",
+        "p4-twk-6"
+      ]
+    },
+    {
+      "id": "mat-twk-4",
+      "order": 6,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "8 mnt",
+      "drillTopic": "Pilar Negara",
+      "title": "Pilar Negara I: Pancasila (Sejarah, Causa & Pengamalan)",
+      "summary": "Memahami asal-usul historis, kedudukan Pancasila sebagai dasar negara dan ideologi terbuka, serta penerapan 45 butir pengamalan Sila 1–5 dalam kasus nyata.",
+      "points": [
+        "4 Asal Mula (Causa) Pancasila (Notonegoro): Materialis (budaya & adat bangsa sendiri), Formalis (perumusan BPUPKI), Efisien (pengesahan PPKI 18 Agt 1945), Finalis (tujuan dasar negara).",
+        "Sidang BPUPKI I (29 Mei–1 Juni 1945): usulan M. Yamin, Soepomo, dan Soekarno (1 Juni: lahir istilah Pancasila, Trisila, Ekasila). Piagam Jakarta disusun Panitia Sembilan (22 Juni 1945).",
+        "3 Dimensi Ideologi Terbuka: Realitas (berakar di masyarakat), Idealitas (cita-cita luhur), dan Fleksibilitas (adaptif mengikuti zaman tanpa mengubah nilai dasar).",
+        "Bedakan Sila 2 (kemanusiaan/empati individu & HAM) vs Sila 5 (keadilan sosial, hak umum, keseimbangan hak & kewajiban, tidak boros)."
+      ],
+      "example": "Trik Sila 2 vs Sila 5: Menolong korban bencana dengan donor darah = Sila 2; Menjaga fasilitas umum & tidak memboroskan listrik/anggaran = Sila 5.",
+      "tip": "Pancasila disebut ideologi terbuka karena nilai-nilainya digali dari budaya bangsa sendiri (Causa Materialis), bukan dipaksakan dari luar.",
+      "quizIds": [
+        "twk-4",
+        "twk-11",
+        "p4-twk-1",
+        "p4-twk-2",
+        "p4-twk-3"
+      ]
+    },
+    {
+      "id": "mat-twk-4b",
+      "order": 7,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "8 mnt",
+      "drillTopic": "Pilar Negara",
+      "title": "Pilar Negara II: UUD NRI 1945 & Lembaga Negara",
+      "summary": "Menguasai struktur ketatanegaraan pasca 4 kali Amandemen UUD 1945, kewenangan lembaga tinggi negara (MK, MA, DPR, Presiden), dan pasal-pasal langganan SKD.",
+      "points": [
+        "4 Kali Amandemen UUD 1945: I (1999), II (2000), III (2001 — lahirnya MK Pasal 24C & KY Pasal 24B), IV (2002 — penghapusan DPA & aturan pendidikan min. 20% APBN).",
+        "Hak Prerogatif Presiden (Pasal 14): Grasi & Rehabilitasi (pertimbangan MA); Amnesti & Abolisi (pertimbangan DPR).",
+        "Uji Materiil (Judicial Review): MK menguji UU terhadap UUD 1945; MA menguji peraturan di bawah UU (PP/Perpres/Perda) terhadap UU.",
+        "Pasal 8 Ayat (3): Jika Presiden & Wapres berhalangan bersamaan, pelaksana tugas adalah Menlu, Mendagri, dan Menhan secara bersama-sama."
+      ],
+      "example": "Jembatan Keledai Wajib Hafal: Pasal 14 → G-R = MA (Grasi/Rehabilitasi), A-A = DPR (Amnesti/Abolisi). Perda vs UU → Mahkamah Agung (MA)!",
+      "tip": "Jangan tertukar: MK menguji Undang-Undang (UU) terhadap UUD 1945; segala aturan di BAWAH UU (seperti Perda) diuji oleh Mahkamah Agung (MA).",
+      "quizIds": [
+        "twk-6",
+        "twk-16",
+        "twk-17",
+        "p3-twk-4",
+        "p3-twk-9"
+      ]
+    },
+    {
+      "id": "mat-twk-4c",
+      "order": 8,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "6 mnt",
+      "drillTopic": "Pilar Negara",
+      "title": "Pilar Negara III: NKRI, Otonomi Daerah & Bhinneka Tunggal Ika",
+      "summary": "Memahami bentuk negara kesatuan dengan desentralisasi otonomi daerah serta prinsip persatuan dalam keberagaman (Bhinneka Tunggal Ika).",
+      "points": [
+        "6 Urusan Pemerintahan Absolut (mutlak wewenang Pusat): Politik Luar Negeri, Pertahanan, Keamanan, Yustisi, Moneter & Fiskal Nasional, dan Agama.",
+        "Urusan Pemerintahan Konkuren (dibagi Pusat, Provinsi, Kab/Kota) berprinsip 4 hal: Akuntabilitas, Efisiensi, Eksternalitas, dan Kepentingan Strategis Nasional.",
+        "Prinsip Bhinneka Tunggal Ika (Kitab Sutasoma karya Mpu Tantular): Common Denominator (persamaan dalam perbedaan), tidak sektarian, inklusif, dan konvergen.",
+        "Sistem desentralisasi bertujuan mendekatkan pelayanan publik kepada masyarakat tanpa mengurangi kedaulatan NKRI."
+      ],
+      "example": "Ingat 6 Urusan Pusat dengan singkatan \"Pol-Han-Kam-Yus-Mon-A\": Politik LN, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, Agama.",
+      "tip": "Jika soal menanyakan pembagian urusan konkuren antara Pusat dan Daerah, langsung cari 4 kata kunci: Akuntabilitas, Efisiensi, Eksternalitas, Strategis Nasional.",
+      "quizIds": [
+        "twk-7",
+        "twk-18",
+        "p3-twk-8"
+      ]
+    },
+    {
+      "id": "mat-twk-5",
+      "order": 9,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "7 mnt",
+      "drillTopic": "Bahasa Negara",
+      "title": "Bahasa Negara: EYD V, Kata Baku & Kalimat Efektif",
+      "summary": "Menggunakan bahasa Indonesia yang baik dan benar sesuai kaidah EYD V untuk naskah dinas, penalaran paragraf, dan identifikasi kalimat efektif.",
+      "points": [
+        "Kata Baku langganan SKD: antrean (bukan antrian), apotek, izin, aktivitas, saksama, November, analisis, risiko, praktik, nasihat.",
+        "Gabungan kata berawalan & berakhiran sekaligus ditulis SERANGKAI: menindaklanjuti, mempertanggungjawabkan, menyebarluaskan.",
+        "Kalimat Efektif: wajib memiliki Subjek + Predikat jelas. Hati-hati kata depan \"Bagi / Untuk / Dalam / Kepada\" di awal kalimat yang sering menghilangkan Subjek!",
+        "Imbuhan \"diper-\" berarti dibuat menjadi LEBIH (jalan diperlebar, menara dipertinggi — hindari bentuk pleonasme \"diperlebarkan\")."
+      ],
+      "example": "Salah: \"Bagi seluruh peserta diwajibkan hadir.\" (Tidak ada Subjek). Benar: \"Seluruh peserta diwajibkan hadir.\"",
+      "tip": "Cek cepat soal EYD V: perhatikan huruf kapital pada kata \"bulan\" (huruf kecil: bulan November) dan penulisan serangkai gabungan kata berimbuhan.",
+      "quizIds": [
+        "twk-8",
+        "p3-twk-10",
+        "p4-twk-7",
+        "p4-twk-8",
+        "p4-twk-9",
+        "p4-twk-10"
+      ]
+    },
+    {
+      "id": "mat-tiu-1",
+      "order": 13,
+      "stage": 2,
+      "cat": "TIU",
+      "duration": "6 mnt",
+      "drillTopic": "Verbal",
+      "title": "TIU Verbal I: Analogi & Hubungan Kata",
+      "summary": "Mengukur kemampuan bernalar dengan membandingkan dua konsep kata yang memiliki pola hubungan setara dan searah.",
+      "points": [
+        "Buat kalimat jembatan yang spesifik dan SEARAH antara kata kiri dan kata kanan (jangan sampai terbalik!).",
+        "Pola paling sering keluar: Profesi : Acuan (Hakim : Jurisprudensi), Alat Ukur : Besaran (Anemometer : Angin), Bagian Penutup : Karya (Epilog : Drama), Sebab : Akibat.",
+        "Jika lebih dari satu opsi terlihat cocok, buat kalimat jembatan yang lebih sempit/spesifik (misal tambahkan jenis atau fungsinya).",
+        "Periksa kelas kata: Kata Benda : Kata Benda biasanya berpasangan dengan Kata Benda : Kata Benda."
+      ],
+      "example": "JURISPRUDENSI : HAKIM → \"Jurisprudensi adalah pedoman resmi bagi Hakim.\" Cek opsi: \"Protokol adalah pedoman resmi bagi Diplomat\" (Arah & makna sama persis!).",
+      "tip": "Jebakan terbesar Analogi adalah ARAH TERBALIK (misal Alat:Besaran dijawab Besaran:Alat). Selalu baca dari kiri ke kanan!",
+      "quizIds": [
+        "tiu-1",
+        "tiu-11",
+        "tiu-13",
+        "p3-tiu-1",
+        "p3-tiu-2",
+        "p3-tiu-3"
+      ]
+    },
+    {
+      "id": "mat-tiu-1b",
+      "order": 14,
+      "stage": 2,
+      "cat": "TIU",
+      "duration": "8 mnt",
+      "drillTopic": "Verbal",
+      "title": "TIU Verbal II: Silogisme & Penalaran Analitis",
+      "summary": "Menarik kesimpulan logis yang sah dari dua/lebih premis serta memecahkan soal urutan posisi, jadwal, atau peringkat secara cepat.",
+      "points": [
+        "Modus Ponens: P → Q, terjadi P, maka Q. Modus Tollens: P → Q, terjadi ~Q (ingkaran), maka ~P.",
+        "Aturan Kuantor: \"Semua\" + \"Sebagian\" → Kesimpulan PASTI \"Sebagian\". Tidak boleh menyimpulkan \"Semua\" jika ada premis \"Sebagian\".",
+        "Syarat Konjungsi (DAN): \"Wajib A dan B\". Jika gagal salah satu saja (misal gagal B), maka langsung TIDAK memenuhi syarat.",
+        "Penalaran Analitis: ubah teks panjang menjadi simbol cepat (`A > B > C` atau slot kotak `Sen - Sel - Rab - Kam - Jum`) lalu eliminasi opsi."
+      ],
+      "example": "Urutan 5 proyek (Sen–Jum): syarat P < R < S, (S-Q) nempel, T ≠ Sen/Jum. Langsung cari opsi yang punya blok \"S-Q\" dan T tidak di ujung → P - T - R - S - Q.",
+      "tip": "Di Silogisme, dilarang memakai asumsi pribadi di luar teks premis! Gunakan murni aturan logika formal.",
+      "quizIds": [
+        "tiu-2",
+        "p3-tiu-4",
+        "p3-tiu-6",
+        "p4-tiu-1",
+        "p4-tiu-2"
+      ]
+    },
+    {
+      "id": "mat-tiu-2",
+      "order": 15,
+      "stage": 2,
+      "cat": "TIU",
+      "duration": "7 mnt",
+      "drillTopic": "Numerik",
+      "title": "TIU Numerik I: Deret Angka & Huruf",
+      "summary": "Mengenali pola bilangan dan huruf dengan cepat tanpa terjebak menghitung terlalu lama.",
+      "points": [
+        "5 Pola Deret Paling Sering Muncul: (1) Selisih tetap/bertingkat (+2, +4, +6), (2) Pola kali lalu kurang/tambah (×2 − 1), (3) Pangkat/kelipatan (3^n atau 2^n), (4) Lompat 2 larik berselang-seling, (5) Fibonacci (jumlah 2 suku sebelumnya).",
+        "Jika angka naik-turun tidak beraturan, hampir pasti itu pola LOMPAT (cek suku ke-1, 3, 5 dan suku ke-2, 4, 6 secara terpisah).",
+        "Deret Huruf: hafalkan patokan EJOTY (E=5, J=10, O=15, T=20, Y=25) agar tidak perlu menghitung dari A setiap kali."
+      ],
+      "example": "Deret 4, 7, 13, 25, 49, 97, ... Cek selisih: +3, +6, +12, +24, +48 (selalu dikali 2). Maka berikutnya +96 → 97 + 96 = 193.",
+      "tip": "Selalu cek selisih antar-suku terlebih dahulu dalam 10 detik pertama; jika tidak berpola, langsung cek pola lompat 1 angka.",
+      "quizIds": [
+        "tiu-4",
+        "tiu-14",
+        "tiu-15",
+        "p3-tiu-7"
+      ]
+    },
+    {
+      "id": "mat-tiu-2b",
+      "order": 16,
+      "stage": 2,
+      "cat": "TIU",
+      "duration": "9 mnt",
+      "drillTopic": "Numerik",
+      "title": "TIU Numerik II: Soal Cerita, Perbandingan & Aritmetika",
+      "summary": "Menguasai rumus praktis soal cerita yang paling sering keluar di SKD: proyek terhenti, waktu berpapasan, pipa air, dan jual-beli/diskon.",
+      "points": [
+        "Waktu Berpapasan (berangkat beda jam): hitung dulu jarak yang sudah ditempuh orang pertama, lalu `t = Sisa Jarak ÷ (v1 + v2)`.",
+        "Pipa Pengisi & Penguras: `1/T = 1/A + 1/B − 1/C` (tanda tambah untuk pengisi, kurang untuk penguras).",
+        "Proyek Terhenti: `Sisa Beban = (P × T) − (P × Hari Kerja)`, lalu `Pekerja Baru = Sisa Beban ÷ Sisa Hari`. Cek teliti: ditanya TOTAL atau TAMBAHAN pekerja!",
+        "Aritmetika Sosial: `Harga Beli = Harga Jual ÷ (100% + %Untung)` | `Harga Awal = Harga Diskon ÷ (100% − %Diskon)`."
+      ],
+      "example": "Pipa A isi 4 jam, B isi 6 jam, C kuras 12 jam → 1/T = 1/4 + 1/6 − 1/12 = (3+2−1)/12 = 4/12 = 1/3 → Penuh dalam 3 jam!",
+      "tip": "Hafalkan konversi pecahan cepat: 1/8 = 12,5%, 1/6 = 16,67%, 1/3 = 33,33%, 3/8 = 37,5% untuk menghemat waktu berhitung.",
+      "quizIds": [
+        "p3-tiu-8",
+        "p3-tiu-9",
+        "p4-tiu-3",
+        "p4-tiu-4",
+        "p4-tiu-5",
+        "p4-tiu-6",
+        "p4-tiu-7",
+        "p4-tiu-8",
+        "p4-tiu-9"
+      ]
+    },
+    {
+      "id": "mat-tiu-3",
+      "order": 17,
+      "stage": 2,
+      "cat": "TIU",
+      "duration": "6 mnt",
+      "drillTopic": "Figural",
+      "title": "TIU Figural: Serial, Analogi, Matriks & Kubus",
+      "summary": "Menjawab soal visual dan penalaran ruang dalam hitungan detik menggunakan metode eliminasi satu atribut.",
+      "points": [
+        "Serial & Rotasi: lacak SATU elemen dulu (misal arah panah berputar +45° atau +90° searah jarum jam) untuk langsung mencoret 2–3 opsi salah.",
+        "Ketidaksamaan Gambar: temukan 1 aturan konsisten yang dipenuhi 4 gambar (misal jumlah sisi = jumlah titik, atau arah rotasi sama) dan dilanggar 1 gambar.",
+        "Matriks 3×3: periksa apakah kolom ke-3 merupakan gabungan (union), irisan, atau distribusi lengkap (masing-masing muncul 1 kali per baris).",
+        "Kubus / Ruang: catat pasangan sisi berlawanan (Atas-Bawah, Depan-Belakang, Kiri-Kanan). Putaran horizontal tidak pernah mengubah sisi Atas!"
+      ],
+      "example": "Kubus digulingkan ke depan 90° → sisi Belakang naik menjadi Atas. Lalu diputar horizontal 90° → sisi Atas tetap sama, tidak berubah!",
+      "tip": "Jangan menganalisis semua elemen gambar sekaligus — cukup lacak 1 elemen (warna/arah/titik) untuk mengeliminasi opsi dengan super cepat.",
+      "quizIds": [
+        "tiu-8",
+        "tiu-9",
+        "tiu-10",
+        "p3-tiu-10",
+        "p4-tiu-10"
+      ]
+    },
+    {
+      "id": "mat-tkp-1",
+      "order": 20,
+      "stage": 3,
+      "cat": "TKP",
+      "duration": "6 mnt",
+      "drillTopic": "Pelayanan Publik",
+      "title": "TKP I: Pelayanan Publik (Skor 5)",
+      "summary": "Menunjukkan sikap ramah, responsif, empatik, dan solutif dalam melayani masyarakat sesuai standar operasional tanpa diskriminasi.",
+      "points": [
+        "Prioritas utama selalu KEPUASAN & KEMUDAHAN masyarakat dengan tetap menjaga aturan/SOP.",
+        "Berikan perhatian khusus & solusi cepat bagi kelompok rentan (lansia, ibu hamil, disabilitas, kondisi darurat).",
+        "Saat terjadi gangguan sistem/antrean: hadir langsung, minta maaf terbuka, jelaskan estimasi, dan berikan solusi sementara (misal antrean manual).",
+        "Hindari jawaban pasif (\"membiarkan\"), kaku tanpa solusi (\"suruh pulang saja\"), atau menegur warga dengan kasar di depan umum."
+      ],
+      "example": "Kasus Lansia lupa fotokopi KK: Skor 5 adalah cek data kependudukan secara digital via NIK, cetak salinannya, dan proses layanan hari itu juga.",
+      "tip": "Kata kunci Skor 5 Pelayanan Publik: RAMAH, EMPATIK, SOLUTIF, INKLUSIF, dan CEPAT TANPA MELANGGAR SOP.",
+      "quizIds": [
+        "tkp-1",
+        "p3-tkp-1",
+        "p3-tkp-2",
+        "p4-tkp-1",
+        "p4-tkp-2",
+        "p4-tkp-3"
+      ]
+    },
+    {
+      "id": "mat-tkp-2",
+      "order": 21,
+      "stage": 3,
+      "cat": "TKP",
+      "duration": "5 mnt",
+      "drillTopic": "Jejaring Kerja",
+      "title": "TKP II: Jejaring Kerja & Kolaborasi",
+      "summary": "Membangun hubungan kerja harmonis, bersinergi lintas unit/eksternal, dan menyelesaikan kendala koordinasi secara konstruktif.",
+      "points": [
+        "Saat terjadi miskomunikasi antar-divisi: fokus pada solusi realistis bersama dan turun membantu, BUKAN mencari siapa yang salah.",
+        "Terbuka terhadap kemitraan positif (akademisi/komunitas/lintas instansi) dengan tetap dilembagakan secara akuntabel melalui pimpinan.",
+        "Menunjukkan solidaritas, berbagi informasi penting secara transparan, dan menghargai kontribusi semua anggota tim."
+      ],
+      "example": "Kasus tawaran riset gratis dari akademisi: Skor 5 = sambut baik, diskusikan kerangka acuan akuntabel, ajukan ke pimpinan agar resmi.",
+      "tip": "Kata kunci Skor 5 Jejaring Kerja: KOLABORASI, SINERGI, KOMUNIKASI TERBUKA, AKUNTABEL, TANPA SALING MENYALAHKAN.",
+      "quizIds": [
+        "tkp-3",
+        "p3-tkp-3",
+        "p3-tkp-4",
+        "p4-tkp-4",
+        "p4-tkp-5"
+      ]
+    },
+    {
+      "id": "mat-tkp-3",
+      "order": 22,
+      "stage": 3,
+      "cat": "TKP",
+      "duration": "5 mnt",
+      "drillTopic": "Sosial Budaya",
+      "title": "TKP III: Sosial Budaya & Adaptasi Keberagaman",
+      "summary": "Beradaptasi secara santun dan bekerja efektif di tengah masyarakat Indonesia yang majemuk suku, agama, bahasa, dan adat istiadat.",
+      "points": [
+        "Toleransi Aktif: bukan sekadar diam saat melihat sikap intoleran, tetapi memberi pengertian secara santun dan merangkul.",
+        "Menghormati adat istiadat, jamuan, dan kearifan lokal di daerah penempatan baru.",
+        "Menegur pelanggaran kenyamanan ruang kerja bersama (misal obrolan terlalu keras) secara personal & santun di waktu tepat, bukan mempermalukan."
+      ],
+      "example": "Kasus jamuan adat beraroma menyengat: Skor 5 adalah tetap mencicipi secukupnya dengan penuh penghargaan atas keramahan tuan rumah.",
+      "tip": "Kata kunci Skor 5 Sosial Budaya: MENGHARGAI KEARIFAN LOKAL, SANTUN, INKLUSIF, DAN PEREKAT PERSATUAN.",
+      "quizIds": [
+        "tkp-5",
+        "p3-tkp-5",
+        "p3-tkp-6",
+        "p4-tkp-6",
+        "p4-tkp-7"
+      ]
+    },
+    {
+      "id": "mat-tkp-4",
+      "order": 23,
+      "stage": 3,
+      "cat": "TKP",
+      "duration": "5 mnt",
+      "drillTopic": "Teknologi Informasi (TIK)",
+      "title": "TKP IV: Teknologi Informasi & Komunikasi (TIK)",
+      "summary": "Memanfaatkan teknologi digital secara cerdas, inklusif, dan aman untuk meningkatkan efisiensi kerja dan pelayanan publik.",
+      "points": [
+        "Selalu antusias mempelajari sistem/aplikasi baru dan bersedia mendampingi rekan senior yang belum terbiasa teknologi.",
+        "Rapat daring inklusif: adaptasi untuk peserta bersinyal lemah (off-cam, ringkasan chat, kirim rekaman & notula).",
+        "Kesadaran keamanan siber (cyber hygiene): hindari Wi-Fi publik tanpa enkripsi untuk data negara, waspadai tautan phishing, dan perbaiki broken link di portal instansi."
+      ],
+      "example": "Kasus peserta daerah terpencil putus-putus saat Zoom: Skor 5 = minta off-cam saat bicara, sediakan chat ringkasan, dan bagikan rekaman + notula.",
+      "tip": "Kata kunci Skor 5 TIK: ADAPTIF DIGITAL, EFISIEN, INKLUSIF, MAU BERBAGI ILMU, DAN SADAR KEAMANAN DATA.",
+      "quizIds": [
+        "tkp-7",
+        "tkp-14",
+        "p3-tkp-7",
+        "p4-tkp-8",
+        "p4-tkp-9"
+      ]
+    },
+    {
+      "id": "mat-tkp-5",
+      "order": 24,
+      "stage": 3,
+      "cat": "TKP",
+      "duration": "6 mnt",
+      "drillTopic": "Profesionalisme",
+      "title": "TKP V: Profesionalisme & Akuntabilitas",
+      "summary": "Melaksanakan tugas dan fungsi jabatan secara kompeten, berintegritas, berani mengakui kesalahan, serta cermat mengelola prioritas kerja.",
+      "points": [
+        "Akuntabilitas Profesional: jika keliru menghitung data presentasi di hadapan pimpinan, segera akui secara terbuka & lugas, tampilkan koreksi, dan perbarui dokumen.",
+        "Dilema Tugas vs Keluarga: cari jalan tengah cerdas & etis (komunikasi/izin resmi atasan, pulang saat libur, tidak mangkir tugas).",
+        "Berani mengingatkan atasan/rekan secara sopan bila ada kesalahan prosedur yang merugikan kinerja tim."
+      ],
+      "example": "Kasus keliru rumus saat presentasi: Skor 5 = segera akui terbuka di forum, paparkan angka koreksi, dan perbarui materi setelah rapat.",
+      "tip": "Kata kunci Skor 5 Profesionalisme: AKUNTABEL, JUJUR MENGAKUI & MEMPERBAIKI KESALAHAN, SOLUTIF TERHADAP DILEMA.",
+      "quizIds": [
+        "tkp-9",
+        "tkp-12",
+        "tkp-13",
+        "tkp-16",
+        "p3-tkp-8"
+      ]
+    },
+    {
+      "id": "mat-tkp-6",
+      "order": 25,
+      "stage": 3,
+      "cat": "TKP",
+      "duration": "6 mnt",
+      "drillTopic": "Anti-Radikalisme",
+      "title": "TKP VI: Anti-Radikalisme & Moderasi",
+      "summary": "Menolak tegas paham intoleransi, kekerasan, dan anti-Pancasila dengan pendekatan dialog edukatif, deteksi dini, serta moderasi beragama.",
+      "points": [
+        "Moderasi Forum Publik: tegas namun tenang meluruskan narasi intoleran berdasar konstitusi & kebinekaan, lalu mengarahkan ke solusi konstruktif.",
+        "Deteksi Dini di Kantor: ajak kelompok eksklusif berdialog inklusif, amati perilaku objektif, dan koordinasikan pembinaan wawasan kebangsaan bersama SDM.",
+        "Tidak pasif membiarkan penyebaran konten radikal, sekaligus tidak main hakim sendiri atau melabeli secara emosional."
+      ],
+      "example": "Kasus peserta seminar memprovokasi SARA: Skor 5 = ambil alih forum secara tenang & tegas, luruskan berdasar kebinekaan & hukum, arahkan ke solusi konstruktif.",
+      "tip": "Kata kunci Skor 5 Anti-Radikalisme: TEGAS NAMUN TENANG, EDUKATIF, MODERAT, DIALOG INKLUSIF, SETIA PANCASILA.",
+      "quizIds": [
+        "tkp-10",
+        "p3-tkp-9",
+        "p3-tkp-10",
+        "p4-tkp-10",
+        "p5-tkp-9",
+        "p5-tkp-10",
+        "p6-tkp-10"
+      ]
+    },
+    {
+      "id": "mat-twk-6",
+      "order": 10,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "7 mnt",
+      "drillTopic": "Nasionalisme",
+      "title": "Sejarah Pergerakan, Diplomasi & Teladan Tokoh",
+      "summary": "Menguasai linimasa perjuangan diplomasi Indonesia (1908–1957) serta keteladanan tokoh bangsa yang kerap diangkat dalam soal penalaran TWK HOTS.",
+      "points": [
+        "Tonggak Kebangkitan: Budi Utomo (20 Mei 1908), Sumpah Pemuda (28 Okt 1928), Proklamasi (17 Agt 1945).",
+        "Diplomasi Kemerdekaan: Linggarjati (1946), Diplomasi Beras ke India (1946 — menembus blokade Belanda), Renville (1948), Roem-Royen (7 Mei 1949), hingga KMB (27 Des 1949).",
+        "Deklarasi Djuanda (13 Des 1957): menegaskan laut sebagai PENGHUBUNG/PEMERSATU pulau, bukan pemisah (diakui UNCLOS 1982).",
+        "Teladan Sri Sultan HB IX (Amanat 5 Sept 1945): menggabungkan Yogyakarta ke NKRI & menyumbang kas keraton demi kelangsungan Republik."
+      ],
+      "example": "Soal HOTS Sejarah tidak sekadar tanya tanggal, melainkan NILAI STRATEGIS-nya: misal Roem-Royen = keteguhan kedaulatan + kecerdasan negosiasi damai.",
+      "tip": "Hafalkan kata kunci tiap peristiwa: Beras 1946 = Tembus Blokade; Roem-Royen = Jalan menuju KMB; Djuanda 1957 = Laut Pemersatu.",
+      "quizIds": [
+        "p4-twk-5",
+        "p5-twk-5",
+        "p5-twk-6",
+        "p6-twk-2",
+        "p6-twk-3"
+      ]
+    },
+    {
+      "id": "mat-twk-7",
+      "order": 11,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "6 mnt",
+      "drillTopic": "Nasionalisme",
+      "title": "Politik Luar Negeri Bebas Aktif & Posisi Silang",
+      "summary": "Memahami posisi geografis strategis Indonesia (2 benua, 2 samudra), prinsip Bebas Aktif, dan mandat konstitusional perlindungan WNI.",
+      "points": [
+        "Posisi Silang Dunia: Indonesia terletak di antara Benua Asia & Australia serta Samudra Hindia & Pasifik — dikelola aktif untuk kemakmuran tanpa kehilangan kedaulatan.",
+        "Politik Luar Negeri Bebas Aktif: BEBAS (tidak terikat pakta militer blok mana pun) dan AKTIF (berperan menciptakan ketertiban & perdamaian dunia).",
+        "Berdikari Ekonomi Modern: hilirisasi industri & penguasaan teknologi untuk nilai tambah, bukan menutup diri dari dunia.",
+        "Mandat Pembukaan UUD 1945 Alinea IV: negara wajib melindungi segenap bangsa (termasuk evakuasi darurat WNI di luar negeri tanpa diskriminasi)."
+      ],
+      "example": "Kasus Evakuasi WNI di negara konflik meski paspor hilang = wujud langsung tujuan negara \"Melindungi segenap bangsa Indonesia\".",
+      "tip": "Jika soal menyinggung kerja sama internasional, selalu pilih opsi yang mandiri, tidak memihak pakta militer, dan mengutamakan kepentingan nasional.",
+      "quizIds": [
+        "p6-twk-4",
+        "p6-twk-5",
+        "p6-twk-7",
+        "p6-twk-8"
+      ]
+    },
+    {
+      "id": "mat-tiu-4",
+      "order": 18,
+      "stage": 2,
+      "cat": "TIU",
+      "duration": "8 mnt",
+      "drillTopic": "Numerik",
+      "title": "TIU Numerik III: Aljabar Cepat, Modulo & Arus Sungai",
+      "summary": "Menguasai trik 5–10 detik untuk soal perbandingan kuantitatif HOTS yang terlihat rumit tetapi punya jalan pintas super singkat.",
+      "points": [
+        "Selisih Kuadrat: a² − b² = (a + b)(a − b). Contoh: 2026² − 2025² = (2026 + 2025)(1) = 4051 (selesai 5 detik!).",
+        "Kuadrat Jumlah: (x + y)² = x² + y² + 2xy — jangan cari nilai x dan y satu per satu!",
+        "Pecahan Murni (0 < p < q): p/q selalu LEBIH KECIL dari (p + 1)/(q + 1). Uji cepat pakai p=1, q=2!",
+        "Kecepatan Arus Sungai: v_arus = (v_searah − v_melawan) ÷ 2 | v_kapal = (v_searah + v_melawan) ÷ 2.",
+        "Aritmetika Modulo Pangkat Besar: 7 ≡ 1 (mod 6) → 1^n = 1; 5 ≡ −1 (mod 6) → (−1)^genap = +1."
+      ],
+      "example": "Kapal searah arus 60 km/2 jam (30 km/jam), melawan arus 60 km/3 jam (20 km/jam) → Kecepatan arus = (30 − 20) ÷ 2 = 5 km/jam!",
+      "tip": "Pada Perbandingan Kuantitatif (X vs Y), coret faktor pengali yang sama atau uji dengan angka sederhana agar hemat 40 detik!",
+      "quizIds": [
+        "p4-tiu-5",
+        "p4-tiu-6",
+        "p5-tiu-5",
+        "p5-tiu-6",
+        "p6-tiu-5",
+        "p6-tiu-6",
+        "p6-tiu-7"
+      ]
+    },
+    {
+      "id": "mat-tiu-5",
+      "order": 19,
+      "stage": 2,
+      "cat": "TIU",
+      "duration": "7 mnt",
+      "drillTopic": "Numerik",
+      "title": "TIU Numerik IV: Peluang, Kombinasi & Usia",
+      "summary": "Menjawab soal kombinasi jabat tangan, pemilihan tim, rata-rata gabungan, dan soal perbandingan usia dalam hitungan detik.",
+      "points": [
+        "Kombinasi Jabat Tangan (tanpa urutan): C(n, 2) = n × (n − 1) ÷ 2. Contoh 12 orang → 12 × 11 ÷ 2 = 66.",
+        "Rumus Tambahan Pekerja Proyek Terhenti: Tambahan = (Pekerja Awal × Lama Berhenti) ÷ Sisa Hari Kerja.",
+        "Soal Usia: jika \"8 tahun lagi jumlah usia 2 orang = 56\", maka jumlah usia SEKARANG = 56 − (2 × 8) = 40 tahun!",
+        "Keliling Persegi Panjang: K = 2(p + l) → p + l = K ÷ 2. Gabungkan dengan selisih (p − l) untuk langsung dapat p dan l."
+      ],
+      "example": "12 pejabat saling berjabat tangan 1 kali: C(12,2) = 12 × 11 ÷ 2 = 66 jabat tangan!",
+      "tip": "Pada soal usia 2 orang \"n tahun lagi\", ingat bahwa KEDUA orang bertambah n tahun (total +2n, bukan +n!).",
+      "quizIds": [
+        "p5-tiu-8",
+        "p5-tiu-9",
+        "p6-tiu-4",
+        "p6-tiu-8"
+      ]
+    },
+    {
+      "id": "mat-strat-1",
+      "order": 26,
+      "stage": 3,
+      "cat": "DASAR",
+      "duration": "6 mnt",
+      "drillTopic": "Profesionalisme",
+      "title": "Strategi Manajemen Waktu 100 Menit & Psikologi CAT",
+      "summary": "Modul penutup sebelum Full Marathon CAT BKN: teknik pembagian 100 menit untuk 110 soal, urutan pengerjaan paling aman, dan cara menghindari panik.",
+      "points": [
+        "Urutan Disarankan (banyak dipakai peraih skor 430+): TKP (35–40 mnt) → TWK (15–20 mnt) → TIU (40 mnt) → Cadangan Review (5 mnt).",
+        "Aturan Emas 54 Detik: jika satu soal TIU hitungan/analitis terasa buntu lewat 60 detik, JANGAN keras kepala — klik jawaban sementara, tandai Ragu-Ragu (tombol R), lalu lanjut!",
+        "Tidak Ada Sistem Minus: pastikan 5 menit terakhir tidak ada satu pun nomor kosong (terutama TKP karena kosong = 0, sedangkan memilih opsi terburuk pun masih bernilai 1).",
+        "Gunakan Teknik Pomodoro 25/5 menit saat latihan rutin harian, dan biasakan Full Marathon 110 soal minimal 1× seminggu jelang ujian."
+      ],
+      "example": "Checkpoint Waktu: Mulai TKP (sisa 60 mnt pindah TWK) → selesai TWK (sisa 42 mnt masuk TIU) → sisa 5 mnt khusus cek nomor kuning (Ragu-Ragu).",
+      "tip": "Skor SKD sering hilang bukan karena tidak bisa, melainkan karena kehabisan waktu di 2–3 soal TIU sulit di awal!",
+      "quizIds": [
+        "p5-tkp-8",
+        "p6-tkp-7",
+        "p6-tkp-9",
+        "p7-tkp-7"
+      ]
+    },
+    {
+      "id": "mat-intro-2",
+      "order": 2,
+      "stage": 1,
+      "cat": "DASAR",
+      "duration": "6 mnt",
+      "drillTopic": "Pilar Negara",
+      "title": "Mengenal ASN (PNS vs PPPK), Formasi & Alur Seleksi",
+      "summary": "Disarikan dari E-Book CPNS Terbaru: pahami perbedaan PNS & PPPK, 6 prinsip seleksi bebas KKN, jenis formasi (Umum vs Khusus), dan bobot akhir SKD (40%) + SKB (60%).",
+      "points": [
+        "UU ASN: ASN terdiri dari PNS (pegawai tetap pemerintah) dan PPPK (pegawai kontrak dengan perjanjian kerja jangka waktu tertentu).",
+        "6 Prinsip Pengadaan PNS: Kompetitif, Adil, Objektif, Transparan, Bersih dari KKN, dan Tidak Dipungut Biaya (waspada oknum/joki!).",
+        "Jenis Formasi: Umum (untuk semua WNI memenuhi syarat) vs Khusus (Cumlaude/Dengan Pujian, Diaspora, Penyandang Disabilitas, dan Putra/Putri Papua).",
+        "Alur Seleksi CPNS: Seleksi Administrasi → SKD CAT BKN (bobot nilai akhir 40%, maksimal 3× formasi lanjut ke SKB) → SKB (bobot 60%)."
+      ],
+      "example": "Ingat! Skor SKD menyumbang 40% nilai akhir dan menentukan tiket masuk 3 besar (3× formasi) ke tahap SKB — jadi sebaiknya tetapkan target skor pribadi (misalnya 400) di atas Passing Grade 311 sebagai margin keamanan.",
+      "tip": "Seluruh hasil CAT BKN tampil secara REAL TIME di layar dan transparan; fokus penuh pada penguasaan materi & kecepatan latihan.",
+      "quizIds": [
+        "p7-twk-10",
+        "twk-1",
+        "tkp-1"
+      ]
+    },
+    {
+      "id": "mat-twk-8",
+      "order": 12,
+      "stage": 1,
+      "cat": "TWK",
+      "duration": "8 mnt",
+      "drillTopic": "Pilar Negara",
+      "title": "Pendalaman UUD 1945: 4 Alinea, Grundnorm & Pasal 7B",
+      "summary": "Disarikan dari Tes Wawasan Kebangsaan.pdf & Arsip Bab 23: struktur UUD 1945 pasca-amandemen, makna 4 alinea Pembukaan, Inpres 12/1968, dan mekanisme pemakzulan Pasal 7B.",
+      "points": [
+        "Struktur UUD 1945 Sesudah Amandemen: 20 Bab, 73 Pasal, 194 Ayat, 3 Pasal Aturan Peralihan, 2 Pasal Aturan Tambahan (sebelum amandemen: 16 Bab, 37 Pasal, 49 Ayat).",
+        "Pembukaan UUD 1945 = Staatsfundamentalnorm / Staatsidee: memuat Pancasila sebagai Grundnorm (sumber segala sumber hukum); mengubahnya berarti membubarkan negara proklamasi.",
+        "Makna 4 Alinea Pembukaan: Alinea I (Hukum Kodrat), Alinea II (Cita-cita merdeka/bersatu/berdaulat/adil/makmur), Alinea III (Hukum Tuhan & Hukum Etis), Alinea IV (Dasar hukum positif & Pancasila).",
+        "Pasal 7B (Pemakzulan Presiden/Wapres): DPR ajukan pendapat → Mahkamah Konstitusi (MK) memeriksa, mengadili, & memutus → MPR menggelar sidang keputusan akhir.",
+        "Inpres No. 12 Tahun 1968 mengatur tata cara pengucapan resmi Pancasila; Bhinneka Tunggal Ika berlanjut \"Tan Hana Dharma Mangrwa\" (tidak ada kebenaran yang mendua)."
+      ],
+      "example": "Trik Cepat Pasal 7B: Yang mengadili pendapat DPR atas dugaan pelanggaran hukum Presiden adalah Mahkamah Konstitusi (MK), bukan MA dan bukan langsung MPR!",
+      "tip": "Hafalkan angka perubahan UUD 1945: 16-37-49 (Lama) → 20-73-194 (Baru pasca-amandemen)!",
+      "quizIds": [
+        "p7-twk-1",
+        "p7-twk-2",
+        "p7-twk-3",
+        "p7-twk-4",
+        "p7-twk-5",
+        "p7-twk-6"
+      ]
+    }
+  ],
+  "ebookChapters": [
+    {
+      "id": "eb-1",
+      "cat": "TWK",
+      "badge": "BAB 1 · TWK",
+      "title": "Pancasila Lengkap: Sejarah BPUPKI, Causa, Dimensi & Pengamalan",
+      "bullets": [
+        "Asal Kata (Kitab Negarakertagama, Mpu Prapanca): Panca (lima) + Syila (dasar) / Syiila (tingkah laku baik). Pra-Pancasila: Ma-Lima (madat, madon, minum, main, maling) & Tri-Prakara (kebudayaan, religius, kenegaraan).",
+        "Sidang BPUPKI I (29 Mei–1 Juni 1945): Usulan M. Yamin, Soepomo, dan Soekarno (1 Juni: Pancasila, Trisila [Sosio-Nasionalisme, Sosio-Demokrasi, Ketuhanan], Ekasila [Gotong Royong]).",
+        "Piagam Jakarta (22 Juni 1945) disusun Panitia Sembilan; disahkan resmi oleh PPKI pada 18 Agustus 1945 dengan perubahan Sila 1 menjadi Ketuhanan Yang Maha Esa.",
+        "4 Causa Pancasila (Notonegoro): Materialis (budaya bangsa), Formalis (rumusan Pembukaan UUD 1945), Efisien (pengesahan PPKI), Finalis (tujuan dasar negara).",
+        "3 Dimensi Ideologi Terbuka (Dr. Alfian): Realitas, Idealisme, Fleksibilitas. Pengucapan resmi diatur dalam Inpres No. 12 Tahun 1968."
+      ]
+    },
+    {
+      "id": "eb-2",
+      "cat": "TWK",
+      "badge": "BAB 2 · TWK",
+      "title": "UUD NRI 1945, 4 Amandemen, Lembaga Negara & Tata Urutan Hukum",
+      "bullets": [
+        "Struktur UUD 1945: Sebelum Amandemen (16 Bab, 37 Pasal, 49 Ayat) → Sesudah 4× Amandemen 1999–2002 (20 Bab, 73 Pasal, 194 Ayat, 3 Aturan Peralihan, 2 Aturan Tambahan).",
+        "Pembukaan UUD 1945 = Staatsfundamentalnorm / Staatsidee: Alinea I (Hukum Kodrat), Alinea II (Cita-Cita), Alinea III (Hukum Tuhan & Etis), Alinea IV (Hukum Positif & Pancasila). Tidak boleh diubah!",
+        "Hak Prerogatif Pasal 14: Grasi & Rehabilitasi (pertimbangan MA); Amnesti & Abolisi (pertimbangan DPR). Pasal 8(3): Pelaksana tugas kepresidenan = Menlu, Mendagri, Menhan bersama-sama.",
+        "Uji Materiil: Mahkamah Konstitusi (MK, Pasal 24C) menguji UU terhadap UUD 1945; Mahkamah Agung (MA, Pasal 24A) menguji peraturan di bawah UU (PP, Perpres, Perda) terhadap UU.",
+        "Pasal 7B (Pemakzulan): DPR ajukan pendapat → MK memeriksa, mengadili & memutus (maks. 90 hari) → MPR memutus di sidang paripurna. Tata urutan UU No. 12/2011: UUD 1945 → TAP MPR → UU/Perppu → PP → Perpres → Perda Provinsi → Perda Kab/Kota."
+      ]
+    },
+    {
+      "id": "eb-3",
+      "cat": "TWK",
+      "badge": "BAB 3 · TWK",
+      "title": "NKRI, Sejarah Pergerakan, Otonomi Daerah & Kaidah EYD V",
+      "bullets": [
+        "6 Urusan Pemerintahan Absolut Pusat (Pol-Han-Kam-Yus-Mon-A): Politik Luar Negeri, Pertahanan, Keamanan, Yustisi, Moneter & Fiskal Nasional, Agama. Urusan Konkuren: Akuntabilitas, Efisiensi, Eksternalitas, Strategis Nasional.",
+        "Garuda Pancasila (Sultan Hamid II): 17 sayap, 8 ekor, 19 pangkal ekor, 45 leher; garis tebal = Khatulistiwa. Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa (Kitab Sutasoma, Mpu Tantular) = tidak ada kebenaran yang mendua.",
+        "Tonggak Sejarah: Budi Utomo (20 Mei 1908), Indische Partij Tiga Serangkai (1912 — Indie los van Holland), Sumpah Pemuda (28 Okt 1928), Diplomasi Beras ke India (1946), Roem-Royen & KMB (1949), Deklarasi Djuanda (13 Des 1957 — laut pemersatu).",
+        "EYD V & Kalimat Efektif: Hindari preposisi (\"Berdasarkan/Bagi/Dalam/Untuk\") di awal kalimat yang menghilangkan Subjek. Pasif persona pertama: [Objek + Aspek + Saya/Kami + Verba tanpa di-] (\"Laporan telah saya serahkan\").",
+        "Kata Baku: antrean, apotek, izin, aktivitas, analisis, saksama, risiko, praktik, nasihat, November, menindaklanjuti, a.n., s.d., KTP, WIB."
+      ]
+    },
+    {
+      "id": "eb-4",
+      "cat": "TIU",
+      "badge": "BAB 4 · TIU",
+      "title": "Kitab Rumus Cepat TIU: Silogisme, Deret, Soal Cerita & Figural",
+      "bullets": [
+        "Silogisme: Modus Ponens (P→Q, P ⊢ Q), Modus Tollens berantai (P→Q→R, ~R ⊢ ~P), Kuantor (Semua + Sebagian = WAJIB Sebagian), Syarat DAN (gagal satu = gagal semua).",
+        "Pecahan Istimewa: 1/8 = 12,5% | 1/6 = 16,67% | 1/3 = 33,33% | 3/8 = 37,5% | 5/8 = 62,5% | 7/8 = 87,5%.",
+        "Rumus Instan: Berpapasan t = S_sisa ÷ (v1 + v2); Menyusul t = S_selisih ÷ (v2 − v1); Pipa 1/T = 1/A + 1/B − 1/C; Tambahan Pekerja = (Pekerja × Hari Henti) ÷ Sisa Hari.",
+        "Aljabar & Diskon: a² − b² = (a + b)(a − b); (x + y)² = x² + y² + 2xy; Diskon bertingkat 20% + 10% → bayar 0,8 × 0,9 = 0,72; Arus sungai v_arus = (v_searah − v_melawan) ÷ 2; Jabat tangan = n(n − 1) ÷ 2.",
+        "Figural 3 Detik: Jam Cermin = 11.60 − Jam Asli; Jaring Kubus tutup = lompat 1 kotak segaris; Lipatan kertas n kali = 2^n lubang; Putaran horizontal kubus TIDAK mengubah sisi Atas."
+      ]
+    },
+    {
+      "id": "eb-5",
+      "cat": "TKP",
+      "badge": "BAB 5 · TKP",
+      "title": "Kamus Pola Skor 5 TKP & 7 Core Values ASN BerAKHLAK",
+      "bullets": [
+        "Eliminasi Cepat Skor 1–2: Langsung coret opsi pasif (membiarkan, diam, mengabaikan), menyalahkan warga/rekan, emosional di depan umum, atau melanggar SOP/netralitas.",
+        "Pelayanan Publik (Skor 5): Ramah, empatik, prioritaskan kelompok rentan (lansia, disabilitas, ibu hamil), solusi cepat tuntas, serta perbaiki sistem informasi/checklist secara preventif.",
+        "Jejaring Kerja & Sosial Budaya (Skor 5): Kolaboratif lintas unit, musyawarah objektif, proaktif berbagi praktik baik, menghargai adat/jamuan lokal, dan toleransi aktif (atur jeda ibadah & pelabelan konsumsi).",
+        "TIK (Skor 5): Adaptif sistem digital & dasbor data, rapat daring inklusif (off-cam/chat/notula), sadar cyber hygiene (tolak Wi-Fi publik terbuka, lapor phishing, pisahkan laptop dinas dari keluarga).",
+        "Profesionalisme & Anti-Radikalisme (Skor 5): Berani akui & koreksi data, jaga netralitas ASN di medsos pribadi, tegas namun tenang meluruskan narasi intoleran, dialog inklusif, tokoh agama moderat, & koordinasi SDM."
+      ]
+    },
+    {
+      "id": "eb-6",
+      "cat": "TKP",
+      "badge": "BAB 6 · UMUM",
+      "title": "Alur Seleksi CPNS, ASN vs PPPK & Strategi 100 Menit CAT BKN",
+      "bullets": [
+        "UU ASN: PNS adalah pegawai tetap pemerintah, sedangkan PPPK adalah pegawai kontrak perjanjian kerja jangka waktu tertentu. 6 Prinsip Pengadaan PNS: Kompetitif, Adil, Objektif, Transparan, Bebas KKN, dan Gratis.",
+        "Alur Seleksi: Administrasi (status MS/TMS + Masa Sanggah) → SKD CAT BKN (bobot 40%, peringkat 3× formasi lanjut) → SKB (bobot 60%).",
+        "Ambang Batas SKD Umum (KepmenPANRB): TWK ≥ 65 (30 soal), TIU ≥ 80 (35 soal), TKP ≥ 166 (45 soal), skor maks 550, durasi 100 menit (130 menit untuk disabilitas netra). Tidak ada sistem minus!",
+        "Strategi Pacing 100 Menit (Urutan TKP → TWK → TIU): TKP 35–40 mnt (~50 dtk/soal), TWK 15–20 mnt (~35 dtk/soal), TIU 40 mnt (~68 dtk/soal), dan 5 menit terakhir wajib cek nomor Ragu-Ragu agar 0 soal kosong."
+      ]
+    },
+    {
+      "id": "eb-7",
+      "cat": "TWK",
+      "badge": "BAB 7 · TWK",
+      "title": "Sejarah Konstitusi RI (1945–RIS–UUDS–Dekrit 1959–Reformasi)",
+      "bullets": [
+        "Periode I (18 Agt 1945 – 27 Des 1949): UUD 1945 pertama kali berlaku (sistem presidensial, lalu Maklumat Wakil Presiden No. X dan Maklumat Pemerintah 14 Nov 1945 mengubah praktik menjadi parlementer).",
+        "Periode II (27 Des 1949 – 17 Agt 1950): Konstitusi RIS berlaku pasca-KMB; bentuk negara menjadi serikat/federal dengan sistem parlementer.",
+        "Periode III (17 Agt 1950 – 5 Juli 1959): UUDS 1950 mengembalikan bentuk NKRI namun masih sistem parlementer sehingga kabinet sering berganti dan Konstituante gagal menyusun UUD baru.",
+        "Dekrit Presiden 5 Juli 1959: membubarkan Konstituante, memberlakukan kembali UUD 1945, dan membentuk MPRS serta DPAS. Era Reformasi melakukan 4 kali amandemen (1999–2002) tanpa mengubah Pembukaan."
+      ]
+    },
+    {
+      "id": "eb-8",
+      "cat": "TWK",
+      "badge": "BAB 8 · TWK",
+      "title": "Kewenangan Lembaga Negara Pasca-Amandemen & Tata Urutan UU",
+      "bullets": [
+        "MPR (Pasal 3): mengubah/menetapkan UUD, melantik Presiden/Wapres, memberhentikan Presiden/Wapres menurut UUD (bukan lagi lembaga tertinggi negara!).",
+        "DPR (Pasal 20A): 3 fungsi utama (Legislasi, Anggaran, Pengawasan) + 3 hak utama (Interpelasi = meminta keterangan, Angket = menyelidiki, Menyatakan Pendapat).",
+        "Kekuasaan Kehakiman: MA (kasasi & uji peraturan di bawah UU terhadap UU), MK (uji UU terhadap UUD, sengketa kewenangan lembaga negara, pembubaran parpol, sengketa hasil pemilu, pendapat DPR soal pemakzulan), KY (usulkan hakim agung & jaga etika hakim).",
+        "BPK (Pasal 23E): memeriksa pengelolaan dan tanggung jawab keuangan negara secara bebas dan mandiri; hasil pemeriksaan diserahkan ke DPR, DPD, dan DPRD."
+      ]
+    },
+    {
+      "id": "eb-9",
+      "cat": "TIU",
+      "badge": "BAB 9 · TIU",
+      "title": "Bedah Penalaran Induktif, Deduktif, Permutasi vs Kombinasi",
+      "bullets": [
+        "Penalaran Induktif (Generalisasi): tarik kesimpulan umum yang langsung merangkum pola data observasi tanpa menambah sebab baru atau klaim mutlak (\"selalu/hanya\") yang tidak ada di teks.",
+        "Negasi Kuantor Wajib Hafal: Ingkaran \"Semua A adalah B\" = \"Beberapa A bukan B\". Ingkaran \"Jika P maka Q\" = \"P dan tidak Q\" (P ∧ ~Q).",
+        "Permutasi vs Kombinasi: Permutasi memperhatikan URUTAN (ketua/sekretaris/bendahara, podium 1-2-3); Kombinasi TIDAK memperhatikan urutan (jabat tangan, memilih 4 orang tim tanpa jabatan).",
+        "Perbandingan Senilai vs Berbalik Nilai: Senilai (harga & jumlah barang) pakai kali silang; Berbalik Nilai (jumlah pekerja & waktu selesai, kecepatan & waktu tempuh) pakai kali LURUS (P1 × W1 = P2 × W2)."
+      ]
+    },
+    {
+      "id": "eb-10",
+      "cat": "TKP",
+      "badge": "BAB 10 · ASN",
+      "title": "UU ASN Terbaru, Etika Birokrasi & Transformasi Digital Pemerintahan",
+      "bullets": [
+        "UU No. 20 Tahun 2023 tentang ASN menegaskan kesetaraan pengembangan kompetensi PNS dan PPPK, digitalisasi manajemen ASN, serta kewajiban menjaga netralitas politik.",
+        "7 Core Values ASN BerAKHLAK: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif — hampir seluruh opsi Skor 5 TKP merupakan penerjemahan langsung ketujuh nilai ini.",
+        "Etika Menolak Perintah Melanggar Hukum: tolak secara santun, tunjukkan dasar regulasinya, dan ajukan alternatif solusi yang sah.",
+        "Transformasi Digital (SPBE): ASN wajib adaptif pada layanan elektronik, menjaga keamanan data/perangkat dinas, dan tetap memberi pendampingan humanis bagi warga yang belum melek digital."
+      ]
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Staatsfundamentalnorm",
+      "cat": "TWK",
+      "def": "Kaidah negara yang fundamental (Pembukaan UUD 1945) yang tidak boleh diubah karena menjadi dasar berdirinya negara."
+    },
+    {
+      "term": "Grundnorm",
+      "cat": "TWK",
+      "def": "Norma dasar tertinggi (Pancasila) yang menjadi sumber dari segala sumber hukum di Indonesia."
+    },
+    {
+      "term": "Judicial Review",
+      "cat": "TWK",
+      "def": "Hak uji materiil: MK menguji UU terhadap UUD 1945; MA menguji peraturan di bawah UU (Perda/PP) terhadap UU."
+    },
+    {
+      "term": "Grasi & Rehabilitasi",
+      "cat": "TWK",
+      "def": "Hak prerogatif Presiden (Pasal 14) dengan pertimbangan Mahkamah Agung (MA): pengampunan hukuman & pemulihan nama baik."
+    },
+    {
+      "term": "Amnesti & Abolisi",
+      "cat": "TWK",
+      "def": "Hak prerogatif Presiden (Pasal 14) dengan pertimbangan DPR: penghapusan akibat pidana atau penghentian penuntutan."
+    },
+    {
+      "term": "Sishankamrata",
+      "cat": "TWK",
+      "def": "Sistem Pertahanan & Keamanan Rakyat Semesta (Pasal 30): TNI & Polri sebagai kekuatan utama, rakyat kekuatan pendukung."
+    },
+    {
+      "term": "Ius Sanguinis vs Ius Soli",
+      "cat": "TWK",
+      "def": "Asas kewarganegaraan berdasarkan garis keturunan/darah (Sanguinis) vs tempat kelahiran (Soli)."
+    },
+    {
+      "term": "Urusan Absolut",
+      "cat": "TWK",
+      "def": "6 urusan mutlak Pusat: Politik LN, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, dan Agama (Pol-Han-Kam-Yus-Mon-A)."
+    },
+    {
+      "term": "Urusan Konkuren",
+      "cat": "TWK",
+      "def": "Urusan yang dibagi Pusat, Provinsi, Kab/Kota berdasarkan prinsip Akuntabilitas, Efisiensi, Eksternalitas, Strategis Nasional."
+    },
+    {
+      "term": "Deklarasi Djuanda",
+      "cat": "TWK",
+      "def": "Deklarasi 13 Desember 1957 yang menegaskan laut sebagai penghubung/pemersatu pulau-pulau Indonesia."
+    },
+    {
+      "term": "Tan Hana Dharma Mangrwa",
+      "cat": "TWK",
+      "def": "Lanjutan Bhinneka Tunggal Ika (Kitab Sutasoma): tidak ada kebenaran/pengabdian yang mendua."
+    },
+    {
+      "term": "Gratifikasi",
+      "cat": "TWK",
+      "def": "Pemberian terkait jabatan yang wajib ditolak; jika tidak bisa ditolak langsung wajib dilaporkan ke UPG/KPK maks. 30 hari kerja."
+    },
+    {
+      "term": "Modus Ponens",
+      "cat": "TIU",
+      "def": "Kaidah penarikan kesimpulan: Jika P → Q dan terjadi P, maka pasti terjadi Q."
+    },
+    {
+      "term": "Modus Tollens",
+      "cat": "TIU",
+      "def": "Kaidah penarikan kesimpulan: Jika P → Q dan terjadi ~Q (ingkaran Q), maka pasti terjadi ~P."
+    },
+    {
+      "term": "Penalaran Induktif",
+      "cat": "TIU",
+      "def": "Menarik generalisasi/kesimpulan umum yang sah langsung dari pola beberapa data observasi khusus."
+    },
+    {
+      "term": "Permutasi vs Kombinasi",
+      "cat": "TIU",
+      "def": "Permutasi memperhatikan urutan (jabatan/juara); Kombinasi tidak memperhatikan urutan (jabat tangan/tim)."
+    },
+    {
+      "term": "Aritmetika Modular",
+      "cat": "TIU",
+      "def": "Metode mencari sisa pembagian bilangan berpangkat besar (misal 7 ≡ 1 mod 6 → 7^2026 ≡ 1 mod 6)."
+    },
+    {
+      "term": "Berbalik Nilai",
+      "cat": "TIU",
+      "def": "Perbandingan di mana satu variabel naik membuat variabel lain turun (pekerja vs waktu selesai): gunakan kali lurus P1·W1 = P2·W2."
+    },
+    {
+      "term": "BerAKHLAK",
+      "cat": "TKP",
+      "def": "7 Core Values ASN: Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif."
+    },
+    {
+      "term": "Cyber Hygiene",
+      "cat": "TKP",
+      "def": "Kebiasaan menjaga keamanan siber: hindari Wi-Fi publik untuk data negara, gunakan VPN/tethering, pisahkan perangkat dinas."
+    },
+    {
+      "term": "Phishing",
+      "cat": "TKP",
+      "def": "Rekayasa sosial melalui tautan/surel palsu untuk mencuri NIP/sandi; langkah Skor 5: jangan klik, lapor TI, ingatkan rekan."
+    },
+    {
+      "term": "Netralitas ASN",
+      "cat": "TKP",
+      "def": "Kewajiban ASN tidak memihak partai/paslon politik praktis, termasuk di akun media sosial pribadi."
+    },
+    {
+      "term": "Toleransi Aktif",
+      "cat": "TKP",
+      "def": "Bukan sekadar diam, melainkan aktif menghormati ibadah/budaya, mengedukasi lingkungan secara santun, dan merangkul keberagaman."
+    },
+    {
+      "term": "Masa Sanggah",
+      "cat": "UMUM",
+      "def": "Kesempatan resmi di SSCASN bagi pelamar berstatus TMS (Tidak Memenuhi Syarat) untuk mengajukan keberatan verifikasi administrasi."
+    }
+  ]
+}
