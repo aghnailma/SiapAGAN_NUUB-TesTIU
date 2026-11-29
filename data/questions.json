@@ -731,10 +731,10 @@
     "text": "Anda bertugas di loket pelayanan kependudukan. Seorang warga lanjut usia datang tampak kebingungan mengisi formulir pendaftaran layanan daring yang baru diterapkan instansi Anda, sementara antrean di belakangnya mulai panjang. Sikap Anda adalah...",
     "options": [
       "Memintanya pulang terlebih dahulu dan meminta bantuan keluarganya di rumah",
-      "Menyapa dengan ramah, membantu memandu pengisian formulir secara cepat, atau mengarahkannya ke petugas pendamping khusus lansia agar antrean tetap lancar",
+      "Menyapa ramah, memandu pengisian formulir dengan cepat, atau mengarahkannya ke petugas pendamping lansia agar antrean lancar",
       "Memintanya mengantre di paling belakang agar tidak menghambat pemohon lain",
-      "Memberikan brosur panduan cetak pengisian formulir daring agar ia mempelajarinya di ruang tunggu",
-      "Membantunya mengisi formulir pendaftaran daring perlahan di loket meski antrean belakang menunggu lama"
+      "Memberikan brosur panduan cetak pengisian formulir daring agar ia mempelajarinya di kursi tunggu sebelum dipanggil ulang",
+      "Membantunya mengisi formulir pendaftaran daring perlahan di meja loket utama meskipun pemohon di belakang menunggu lebih lama"
     ],
     "weights": [
       1,
@@ -754,10 +754,10 @@
     "aspect": "Pelayanan Publik",
     "text": "Seorang pemohon layanan datang dengan nada marah karena berkas permohonannya belum selesai melewati estimasi waktu akibat gangguan sistem pusat. Bagaimana Anda merespons situasi tersebut?",
     "options": [
-      "Meminta maaf dengan tenang, menjelaskan kendala sistem, mengecek berkasnya, dan memberi kepastian waktu",
+      "Meminta maaf dengan tenang, menjelaskan kendala sistem, mengecek status berkasnya langsung, dan memberi kepastian waktu",
       "Menjelaskan bahwa kesalahan berasal dari sistem pusat sehingga bukan tanggung jawab loket Anda",
-      "Meminta pemohon menurunkan nada suaranya terlebih dahulu di ruang tunggu agar petugas dapat memeriksa kembali urutan berkas secara tertib",
-      "Mendengarkan seluruh keluhannya dengan sabar lalu mencatat nomor teleponnya agar dapat dihubungi segera setelah gangguan sistem pusat selesai diperbaiki",
+      "Meminta pemohon menurunkan nada suaranya di ruang tunggu agar petugas dapat memeriksa urutan berkasnya dengan lebih tertib",
+      "Mendengarkan seluruh keluhannya dengan sabar lalu mencatat nomor teleponnya untuk dihubungi setelah sistem pusat kembali pulih",
       "Memanggil petugas keamanan agar suasana loket tidak gaduh"
     ],
     "weights": [
@@ -778,9 +778,9 @@
     "aspect": "Jejaring Kerja",
     "text": "Anda ditunjuk menjadi koordinator proyek lintas bidang. Namun, salah satu divisi tampak lambat menyerahkan data pendukung karena perbedaan persepsi prioritas. Tindakan terbaik Anda adalah...",
     "options": [
-      "Melaporkan keterlambatan penyerahan data divisi tersebut secara tertulis kepada pimpinan proyek agar segera dikeluarkan instruksi percepatan",
-      "Menghubungi perwakilan divisi tersebut untuk menyamakan prioritas dan membantu menyelesaikan kendala data",
-      "Mengirim surat pengingat tenggat proyek resmi sekaligus menawarkan bantuan tenaga olah data bila perlu",
+      "Melaporkan keterlambatan divisi tersebut secara tertulis kepada pimpinan proyek agar segera dikeluarkan arahan percepatan",
+      "Menghubungi perwakilan divisi tersebut secara personal untuk menyamakan prioritas proyek dan membantu kendala data",
+      "Mengirimkan surat pengingat resmi berisi tenggat proyek sekaligus menawarkan dukungan tenaga pengolahan data bila diperlukan",
       "Menunggu hingga batas akhir lalu mencatat keterlambatan mereka dalam laporan",
       "Mengurangi porsi keterlibatan divisi tersebut dari proyek tanpa pemberitahuan"
     ],
@@ -803,9 +803,9 @@
     "text": "Di tim kerja Anda bergabung seorang pegawai baru yang masih canggung berinteraksi dengan rekan lain. Sebagai rekan satu tim, apa yang sebaiknya Anda lakukan?",
     "options": [
       "Membiarkannya beradaptasi sendiri agar ia belajar mandiri",
-      "Menyapa ramah saat berpapasan dan siap menjawab apabila ia menanyakan hal teknis pekerjaan",
-      "Memperkenalkannya secara hangat ke rekan tim lain, menjelaskan alur kerja tim, dan mengajaknya berdiskusi santai saat istirahat",
-      "Memberinya salinan SOP, daftar kontak tim, dan panduan alur tugas agar dipelajari sendiri di meja",
+      "Menyapa ramah setiap kali berpapasan di ruang kerja dan bersedia menjawab apabila ia datang menanyakan hal teknis pekerjaan",
+      "Memperkenalkannya hangat ke seluruh rekan tim, menjelaskan alur kerja secara ringkas, dan mengajaknya berdiskusi saat istirahat",
+      "Memberikannya salinan dokumen SOP, daftar kontak anggota tim, dan panduan alur tugas agar ia mempelajarinya mandiri di meja",
       "Meminta atasan yang mengurus proses adaptasinya"
     ],
     "weights": [
@@ -826,11 +826,11 @@
     "aspect": "Sosial Budaya",
     "text": "Anda ditempatkan di daerah baru yang memiliki tradisi musyawarah adat cukup kuat sebelum program pemerintah dilaksanakan di desa. Sikap Anda sebagai ASN adalah...",
     "options": [
-      "Menghormati tradisi lokal dan melibatkan tokoh adat dalam sosialisasi program agar berjalan harmonis",
+      "Menghormati tradisi musyawarah setempat, mempelajari tata krama lokal, dan melibatkan tokoh adat dalam sosialisasi program",
       "Tetap menjalankan program sesuai jadwal pusat tanpa perlu melibatkan tokoh masyarakat",
-      "Mengikuti forum musyawarah adat setempat apabila menerima undangan resmi dari pemerintah desa dan sudah mendapat persetujuan atasan langsung",
+      "Menghadiri forum musyawarah adat setempat apabila menerima undangan resmi dari pemerintah desa dan izin atasan langsung",
       "Meminta warga mengubah tradisinya agar lebih cepat dan modern",
-      "Meminta rekan kerja yang berasal dari daerah setempat untuk memimpin seluruh proses musyawarah adat agar penyampaian program pemerintah lebih mudah diterima warga"
+      "Meminta rekan kerja yang berasal dari daerah setempat memimpin seluruh musyawarah adat agar program lebih cepat diterima warga"
     ],
     "weights": [
       5,
@@ -852,9 +852,9 @@
     "options": [
       "Mendukung rekan yang berasal dari daerah yang sama dengan Anda",
       "Menjauh dari lokasi agar tidak ikut terlibat perdebatan",
-      "Menjadi penengah objektif, mengajak fokus pada kebersamaan, dan membagi tugas secara adil",
-      "Mengamati diskusi dari dekat dan membiarkan mereka menyelesaikannya kekeluargaan selama kerja bakti lancar",
-      "Mengusulkan kepada koordinator kerja bakti agar kelompok kerja kedua pihak dipisahkan di area berbeda supaya suasana kegiatan kembali kondusif"
+      "Menjadi penengah yang netral, mengajak semua pihak fokus pada kebersamaan, dan membagi tugas kerja bakti secara adil",
+      "Mengamati diskusi mereka dari dekat dan membiarkan keduanya berdamai secara kekeluargaan selama kerja bakti tetap berjalan",
+      "Mengusulkan kepada koordinator kerja bakti agar kedua pihak ditempatkan di area tugas terpisah supaya suasana tetap kondusif"
     ],
     "weights": [
       1,
@@ -874,10 +874,10 @@
     "aspect": "Teknologi Informasi (TIK)",
     "text": "Instansi Anda mulai menerapkan aplikasi persuratan elektronik baru untuk menggantikan proses manual. Beberapa rekan senior terlihat kesulitan menggunakannya. Tindakan Anda adalah...",
     "options": [
-      "Mempelajari fitur aplikasi tersebut dengan cepat, menerapkannya dalam pekerjaan, serta membuat panduan singkat dan membantu rekan senior yang kesulitan",
+      "Mempelajari fitur aplikasi baru dengan cepat, menerapkannya harian, serta menyusun panduan singkat untuk mendampingi rekan senior",
       "Tetap menggunakan cara manual karena merasa lebih cepat dan familiar",
-      "Langsung memakai aplikasi untuk tugas sendiri sambil menunggu bagian TI menerbitkan modul panduan senior",
-      "Menunggu jadwal pelatihan resmi dan petunjuk dari bagian TI agar seluruh pegawai belajar serentak",
+      "Langsung menerapkan aplikasi persuratan elektronik pada pekerjaan sendiri sambil menunggu bagian TI merilis panduan bagi senior",
+      "Menunggu jadwal pelatihan resmi dan petunjuk operasional dari bagian TI agar seluruh pegawai dapat belajar serentak tanpa keliru",
       "Meminta rekan senior tetap memakai cara manual sementara Anda memakai aplikasi"
     ],
     "weights": [
@@ -898,10 +898,10 @@
     "aspect": "Profesionalisme",
     "text": "Dua jam sebelum tenggat pengumpulan laporan triwulan, Anda menemukan kesalahan perhitungan pada bagian data yang Anda olah. Sikap yang paling mencerminkan profesionalisme adalah...",
     "options": [
-      "Tetap mengumpulkan draf laporan tepat waktu sesuai jadwal lalu menyertakan catatan bahwa bagian perhitungan tertentu masih memerlukan verifikasi lanjutan",
-      "Segera melapor ke atasan dan memfokuskan waktu tersisa untuk memperbaiki data hingga laporan akurat",
+      "Tetap mengumpulkan draf laporan tepat waktu sesuai jadwal disertai catatan bahwa sebagian angka masih perlu verifikasi ulang",
+      "Segera melapor kepada atasan dan memfokuskan waktu tersisa untuk memperbaiki perhitungan hingga laporan diserahkan akurat",
       "Menyalahkan sumber data dari unit lain jika kesalahan diketahui nanti",
-      "Mengajukan permohonan perpanjangan waktu pengumpulan laporan secara resmi kepada atasan sambil mengecek ulang seluruh lembar kerja agar tidak ada angka yang terlewat",
+      "Mengajukan permohonan perpanjangan waktu secara resmi kepada atasan sambil mengecek ulang seluruh lembar kerja hingga tuntas",
       "Menghapus bagian data yang keliru agar tidak terlihat mencolok"
     ],
     "weights": [
@@ -923,9 +923,9 @@
     "text": "Atasan memberikan tugas tambahan mendadak yang membutuhkan keterampilan analisis data tingkat lanjut yang belum sepenuhnya Anda kuasai. Respons Anda adalah...",
     "options": [
       "Menolak tugas tersebut karena berada di luar keahlian Anda saat ini",
-      "Menerima tugas terbuka, segera belajar metode baru secara mandiri atau berdiskusi, lalu mengerjakannya optimal",
-      "Menerima tugas tersebut lalu meminta bantuan rekan yang lebih mahir untuk mengerjakan bagian analisis lanjutan sementara Anda menyusun laporan narasinya",
-      "Menerima tugas tambahan tersebut dan mengolah data memakai metode yang sudah dikuasai agar tepat waktu",
+      "Menerima tugas secara terbuka, segera mempelajari metode analisis baru secara mandiri atau berdiskusi, lalu mengerjakannya optimal",
+      "Menerima tugas lalu meminta bantuan rekan yang lebih mahir menangani analisis lanjutan sementara Anda menyusun laporan narasinya",
+      "Menerima tugas tambahan dengan penuh tanggung jawab dan langsung mengolah data memakai teknik yang sudah dikuasai agar tepat waktu",
       "Meminta atasan memindahkan tugas itu kepada pegawai lain saja"
     ],
     "weights": [
@@ -947,9 +947,9 @@
     "text": "Di grup percakapan informal rekan sekantor, seseorang membagikan tautan artikel yang berisi ujaran kebencian dan ajakan menolak ideologi Pancasila. Tindakan terbaik Anda adalah...",
     "options": [
       "Ikut menyebarkan agar orang lain tahu isi artikel tersebut",
-      "Tidak menanggapi tautan itu karena grup bersifat informal, lalu menghapus riwayat pesan pribadi",
-      "Menyampaikan secara santun dan tegas di grup bahwa konten tersebut bertentangan dengan nilai kebangsaan serta kode etik ASN, lalu mengingatkan untuk menyaring informasi",
-      "Menghubungi admin grup secara pribadi agar tautan dihapus dan aturan etika bermedsos diingatkan",
+      "Memilih tidak menanggapi tautan tersebut karena grup bersifat informal lalu menghapus riwayat pesan itu di perangkat pribadi",
+      "Menyampaikan santun di grup bahwa konten itu melanggar nilai Pancasila dan kode etik ASN serta mengajak saring informasi",
+      "Menghubungi admin grup secara pribadi agar tautan tersebut segera dihapus dan aturan etika bermedia sosial kembali diingatkan",
       "Membalas dengan kata-kata kasar agar pengirimnya merasa malu"
     ],
     "weights": [
@@ -970,11 +970,11 @@
     "aspect": "Sosial Budaya",
     "text": "Ibu Anda merasa terganggu dengan mahasiswa yang indekos di dekat rumah karena melakukan ibadah dengan membakar dupa yang menimbulkan asap cukup pekat. Ibu Anda meminta Anda memberitahu mereka agar tidak melakukan hal itu. Tindakan Anda adalah...",
     "options": [
-      "Mencoba menenangkan ibu dengan menutup jendela rumah yang mengarah ke tempat indekos tersebut agar asap dupa tidak terlalu mengganggu kenyamanan di dalam rumah",
-      "Menolak permintaan ibu secara halus karena setiap warga memiliki hak menjalankan ibadah sesuai keyakinannya tanpa perlu melarang aktivitas mahasiswa di sebelah rumah",
+      "Menenangkan ibu dengan menutup jendela yang menghadap tempat indekos agar asap dupa tidak terlalu masuk ke dalam rumah",
+      "Menolak permintaan ibu dengan halus karena setiap warga berhak beribadah sesuai keyakinannya tanpa melarang penghuni indekos",
       "Melakukan apa yang ibu saya minta agar ibu tenang",
       "Merasa terganggu juga dengan aktivitas ibadah mahasiswa tersebut",
-      "Menolak santun dan memberi pengertian kepada ibu untuk menghormati kebebasan ibadah orang lain"
+      "Menolak permintaan ibu secara santun sekaligus memberinya pengertian untuk menghormati kebebasan ibadah orang lain"
     ],
     "weights": [
       3,
@@ -994,11 +994,11 @@
     "aspect": "Profesionalisme",
     "text": "Ratna ditugaskan instansinya mengikuti pelatihan kompetensi selama tiga bulan. Namun pada saat yang sama, ibu Ratna sedang sakit di rumah. Sikap terbaik Ratna adalah...",
     "options": [
-      "Tetap mengikuti pelatihan hingga tuntas sesuai surat tugas sambil rutin memantau kondisi ibu via telepon",
-      "Mengajukan permohonan penyesuaian jadwal keberangkatan pelatihan kepada bagian kepegawaian agar dapat mendampingi ibu terlebih dahulu sampai kondisinya membaik",
+      "Tetap melaksanakan pelatihan hingga tuntas sesuai surat tugas instansi sambil rutin memantau kesehatan ibu lewat telepon keluarga",
+      "Mengajukan permohonan penyesuaian jadwal keberangkatan pelatihan ke kepegawaian agar dapat mendampingi ibu sampai pulih",
       "Menolak pelatihan tersebut karena keluarga lebih diutamakan",
       "Menyuruh rekan kerja lain menggantikan pelatihan tersebut",
-      "Tetap mengikuti pelatihan dengan penuh tanggung jawab dan pulang saat libur untuk merawat ibu"
+      "Tetap mengikuti pelatihan kompetensi dengan penuh tanggung jawab dan menyempatkan pulang saat hari libur untuk merawat ibu"
     ],
     "weights": [
       4,
@@ -1020,9 +1020,9 @@
     "options": [
       "Ikut diam dan tidak mau mengambil risiko",
       "Takut menasihatinya karena khawatir dimutasi",
-      "Mengajak rekan senior di tim agar bersama menyampaikan masukan perbaikan prosedur dalam rapat evaluasi",
+      "Berkoordinasi dengan rekan kerja yang lebih senior di tim agar bersama menyampaikan masukan perbaikan prosedur dalam rapat evaluasi",
       "Memberitahu dan mengingatkannya secara sopan, pribadi, dan berbasis fakta agar segera memperbaiki prosedur demi kebaikan kinerja tim",
-      "Mencatat dampak kesalahan prosedur dalam evaluasi internal dengan harapan koordinator menyadarinya sendiri"
+      "Mencatat dampak kesalahan prosedur tersebut dalam laporan evaluasi internal dengan harapan koordinator menyadari kekeliruannya"
     ],
     "weights": [
       1,
@@ -1042,11 +1042,11 @@
     "aspect": "Teknologi Informasi (TIK)",
     "text": "Anda sedang mengerjakan tugas penting di perpustakaan yang harus selesai dalam satu jam. Tiba-tiba seorang teman menanyakan letak suatu buku referensi. Apa yang sebaiknya Anda lakukan?",
     "options": [
-      "Menyarankannya memakai komputer katalog pencarian (OPAC) agar letak buku cepat ditemukan",
+      "Menyarankannya memanfaatkan komputer katalog pencarian (OPAC) perpustakaan agar letak buku cepat ditemukan tanpa ganggu tugas",
       "Menyampaikan bahwa Anda sedang sangat sibuk mengerjakan tugas",
-      "Memberikan perkiraan nomor rak berdasarkan ingatan singkat lalu menyarankannya menanyakan detail lokasi buku kepada petugas jaga di meja depan",
+      "Memberikan perkiraan nomor rak berdasarkan ingatan singkat lalu mengarahkannya bertanya detail lokasi ke petugas meja depan",
       "Meninggalkan pekerjaan Anda cukup lama untuk berkeliling mencarikan buku tersebut",
-      "Menyarankannya mencari langsung berdasarkan daftar klasifikasi kategori buku di papan petunjuk rak perpustakaan sambil tetap fokus menyelesaikan tugas Anda"
+      "Menyarankannya menelusuri sendiri berdasarkan papan daftar klasifikasi kategori rak perpustakaan sambil Anda tetap menyelesaikan tugas"
     ],
     "weights": [
       5,
@@ -1066,11 +1066,11 @@
     "aspect": "Pelayanan Publik",
     "text": "Saat Anda sedang fokus mengerjakan tugas laporan dari atasan, tiba-tiba datang seorang tamu yang membutuhkan informasi terkait layanan unit Anda. Sikap Anda adalah...",
     "options": [
-      "Meminta tamu menunggu sebentar di kursi ruang tamu sampai bagian analisis laporan yang sedang dikerjakan selesai disimpan agar tidak terjadi kesalahan input",
+      "Meminta tamu menunggu sebentar di kursi ruang tamu sampai bagian laporan yang sedang diketik tersimpan rapi tanpa kesalahan",
       "Meminta orang lain yang sedang lewat untuk melayani tamu tersebut",
-      "Menyapa tamu ramah lalu menghubungi petugas informasi atau bagian berwenang agar segera melayaninya",
+      "Menyapa tamu dengan sopan lalu menghubungi petugas loket informasi atau bagian berwenang agar segera datang melayaninya lengkap",
       "Mengacuhkannya sampai ia keluar dari ruangan dengan sendirinya",
-      "Memberikan informasi layanan yang dibutuhkan tamu dengan jelas lalu kembali melanjutkan laporan"
+      "Menyapa ramah dan memberikan informasi layanan yang dibutuhkan tamu sejelas mungkin, lalu segera kembali melanjutkan laporan"
     ],
     "weights": [
       3,
@@ -1091,10 +1091,10 @@
     "text": "Anda ditawari oleh pimpinan untuk melanjutkan studi di provinsi lain atas biaya kantor. Namun saat ini Anda baru saja dikaruniai bayi kembar yang masih membutuhkan perhatian. Keputusan terbaik Anda adalah...",
     "options": [
       "Menolak tawaran tersebut secara langsung dengan alasan bayi kembar",
-      "Menerima tawaran tugas belajar dengan penuh tanggung jawab serta memboyong keluarga mendampingi atas biaya dan pengaturan pribadi",
-      "Menerima tawaran tugas belajar sekaligus mengajukan permohonan fasilitas tempat tinggal keluarga ke pimpinan",
+      "Menerima tawaran tugas belajar dengan penuh komitmen serta mengikutsertakan keluarga atas biaya dan tanggung jawab pribadi",
+      "Menerima tawaran tugas belajar tersebut sekaligus mengajukan permohonan resmi ke pimpinan terkait kemungkinan dukungan tempat tinggal",
       "Menolak tawaran namun memohon kebijakan pimpinan agar diikutkan di kesempatan lain",
-      "Menerima tawaran studi dan mengatur jadwal pulang bulanan sambil menitipkan bayi pada pasangan dan keluarga"
+      "Menerima tawaran studi dan mengatur jadwal pulang rutin tiap bulan sambil menitipkan perawatan bayi kepada pasangan serta keluarga"
     ],
     "weights": [
       1,
@@ -1116,9 +1116,9 @@
     "options": [
       "Diam-diam keluar kantor menjemput anak lalu kembali tanpa melapor",
       "Menolak permintaan pasangan karena menganggap itu kewajibannya",
-      "Meminta izin resmi atasan untuk menjemput anak sebentar lalu kembali menuntaskan lembur",
-      "Menuntaskan terlebih dahulu target pekerjaan lembur yang sangat mendesak hingga selesai, lalu segera menjemput anak dan menghubungi tuan rumah agar tidak khawatir",
-      "Meminta izin kepada rekan lembur untuk pulang menjemput anak terlebih dahulu, kemudian melanjutkan sisa pekerjaan yang belum selesai dari rumah secara daring"
+      "Meminta izin resmi kepada atasan untuk menjemput anak sebentar lalu segera kembali ke kantor menuntaskan pekerjaan lembur",
+      "Menuntaskan terlebih dahulu target lembur yang paling mendesak hingga selesai, lalu menjemput anak setelah menghubungi tuan rumah",
+      "Meminta izin kepada rekan lembur untuk pulang menjemput anak dulu kemudian melanjutkan sisa pekerjaan dari rumah secara daring"
     ],
     "weights": [
       1,
@@ -1138,10 +1138,10 @@
     "aspect": "Jejaring Kerja",
     "text": "Tim bola voli unit kerja Anda diperkirakan akan kalah melawan tim dari unit lain yang lebih kuat dalam turnamen antarunit instansi. Sikap Anda saat pertandingan berlangsung adalah...",
     "options": [
-      "Menonton jalannya pertandingan dengan tenang dari tribun tanpa banyak bersorak karena menyadari perbedaan kekuatan antara kedua tim yang bertanding",
+      "Menonton pertandingan dengan tenang dari kursi tribun tanpa banyak bersorak karena menyadari perbedaan kekuatan kedua tim",
       "Berusaha menjauh agar tidak diketahui sebagai pendukung tim yang lemah",
-      "Tetap hadir mendukung tim unit sendiri dengan penuh semangat dan menjunjung sportivitas",
-      "Tetap menonton pertandingan hingga selesai untuk menghargai usaha rekan-rekan meskipun sudah memperkirakan peluang menang tim sendiri cukup tipis",
+      "Tetap hadir di lapangan memberikan dukungan kepada tim unit sendiri dengan penuh semangat dan menjunjung tinggi sportivitas",
+      "Tetap menonton jalannya pertandingan sampai selesai untuk menghargai perjuangan rekan meski peluang menang dinilai cukup tipis",
       "Memberikan dukungan sekadarnya supaya tidak dicap kurang setia kawan"
     ],
     "weights": [
@@ -1164,9 +1164,9 @@
     "options": [
       "Memenuhi semua keinginan setiap penumpang tanpa terkecuali",
       "Mengusulkan jalur antrean khusus untuk ibu hamil saja",
-      "Mengusulkan potongan tarif berkala pada jam sepi dan hari libur untuk menarik minat penumpang baru",
+      "Mengusulkan program potongan tarif berkala pada jam sepi penumpang dan hari libur nasional untuk menarik minat pengguna baru",
       "Mengusulkan penyediaan fasilitas prioritas yang nyaman dan inklusif bagi ibu hamil, ibu menyusui, lansia, serta penyandang disabilitas",
-      "Mengusulkan penambahan petugas kebersihan serta perawatan rutin ruang tunggu dan armada angkutan"
+      "Mengusulkan penambahan petugas kebersihan serta perawatan rutin ruang tunggu dan armada agar seluruh penumpang makin nyaman"
     ],
     "weights": [
       1,
@@ -1186,11 +1186,11 @@
     "aspect": "Pelayanan Publik",
     "text": "Anda sedang bertugas menginput data dan mengurus berkas pendaftaran publik. Ketika warga lain mengantre dengan tertib, tiba-tiba ada satu orang yang langsung menerobos ke depan meja layanan. Sikap terbaik Anda adalah...",
     "options": [
-      "Mendekatinya, menanyakan keperluannya secara sopan, lalu mengarahkan sesuai prosedur",
-      "Langsung mengarahkannya kembali ke barisan belakang antrean dengan sopan tanpa menanyakan keperluannya terlebih dahulu demi menjaga keadilan antrean",
+      "Mendekatinya secara santun untuk menanyakan keperluannya terlebih dahulu sebelum mengarahkannya kembali sesuai prosedur antrean",
+      "Langsung mengarahkannya kembali ke barisan belakang antrean dengan sopan tanpa menanyakan keperluannya demi keadilan bersama",
       "Membiarkannya karena warga lain yang mengantre pasti akan menegurnya",
       "Memberi isyarat kepada petugas lain agar tidak melayani orang tersebut",
-      "Mendekatinya untuk menanyakan maksud kedatangannya sekaligus mengingatkan dengan nada tegas di depan loket agar tetap menghormati warga lain yang sedang mengantre"
+      "Mendekatinya untuk menanyakan maksud kedatangannya sekaligus mengingatkan tegas di depan loket agar menghormati antrean warga lain"
     ],
     "weights": [
       5,
@@ -1551,9 +1551,9 @@
     "text": "Saat bertugas di loket pelayanan administrasi kependudukan, Anda mendapati seorang warga lansia dari daerah terpencil datang menjelang jam tutup loket untuk mengurus dokumen jaminan kesehatan darurat, namun berkas fotokopi kartu keluarganya tertinggal di rumah. Warga tersebut tampak panik dan kelelahan. Tindakan yang sebaiknya Anda lakukan adalah...",
     "options": [
       "Meminta warga tersebut pulang terlebih dahulu dan kembali lagi besok pagi dengan berkas lengkap sesuai SOP",
-      "Mengecek data digital lewat NIK, mencetakkan salinan KK, dan memproses layanannya hari itu juga",
-      "Menerima berkas lain yang ada lalu meminta keluarga mengirim foto kartu keluarga besok agar diproses cepat",
-      "Mengarahkan warga tersebut ke meja informasi agar dibantu mencari jasa fotokopi terdekat di luar kompleks kantor sebelum loket ditutup",
+      "Mengecek data kependudukan secara digital lewat NIK, mencetakkan salinan KK, dan memproses layanannya hari itu juga",
+      "Menerima seluruh berkas lain yang sudah dibawa pemohon lalu meminta keluarganya mengirim foto KK besok agar diproses tanpa antre",
+      "Mengarahkan warga tersebut ke meja informasi agar dibantu mencari jasa fotokopi terdekat di luar kompleks sebelum loket tutup",
       "Menjelaskan secara sopan bahwa sistem verifikasi tidak dapat dilanjutkan tanpa dokumen fisik sehingga permohonan ditunda"
     ],
     "weights": [
@@ -1574,10 +1574,10 @@
     "text": "Sistem antrean daring di unit pelayanan perizinan yang Anda kelola tiba-tiba mengalami gangguan server selama satu jam sehingga puluhan pemohon yang sudah hadir sesuai jadwal mulai meluapkan kekecewaan dengan nada tinggi. Langkah paling tepat yang harus Anda lakukan adalah...",
     "options": [
       "Menutup sementara ruang tunggu pelayanan hingga tim TI memastikan server pulih sepenuhnya",
-      "Segera menemui para pemohon, menyampaikan permohonan maaf secara terbuka, menjelaskan estimasi perbaikan, serta menerapkan pencatatan antrean manual sementara",
+      "Segera menemui para pemohon, meminta maaf secara terbuka, menjelaskan estimasi perbaikan server, serta membuka pencatatan antrean manual",
       "Meminta petugas keamanan menertibkan pemohon yang berbicara dengan nada tinggi agar ruang tunggu kembali tenang",
-      "Memasang pengumuman tertulis kendala server di pintu tunggu sambil melayani pertanyaan warga satu per satu",
-      "Menemui pemohon untuk meminta maaf lalu menawarkan penjadwalan ulang prioritas pada hari kerja berikutnya"
+      "Memasang pengumuman tertulis mengenai kendala server di pintu ruang tunggu sambil melayani pertanyaan pemohon satu per satu",
+      "Menemui pemohon untuk menyampaikan permohonan maaf atas gangguan server lalu menawarkan penjadwalan ulang prioritas esok hari"
     ],
     "weights": [
       1,
@@ -1597,10 +1597,10 @@
     "text": "Ketika memimpin tim lintas divisi untuk menyelenggarakan forum konsultasi publik nasional, terjadi kesalahpahaman komunikasi antara divisi acara dan divisi logistik mengenai tata letak ruang diskusi sehingga persiapan terlambat dua jam dari jadwal gladi bersih. Sikap Anda adalah...",
     "options": [
       "Mencari tahu divisi mana yang paling bertanggung jawab atas kelalaian tersebut untuk dicatat dalam evaluasi kinerja",
-      "Mengumpulkan kedua ketua divisi, menyepakati tata letak realistis, dan membantu koordinasi lapangan",
-      "Mengambil alih seluruh kendali teknis dari kedua divisi dan meminta seluruh anggota tim bekerja mengikuti satu komando instruksi agar lebih cepat",
+      "Mengumpulkan kedua ketua divisi, menyepakati penyesuaian tata letak realistis, dan turun langsung membantu koordinasi lapangan",
+      "Mengambil alih sementara kendali teknis kedua divisi dan meminta seluruh anggota mengikuti satu komando agar persiapan lebih cepat",
       "Memundurkan jadwal pembukaan forum nasional selama dua jam agar seluruh dekorasi sesuai rencana awal",
-      "Meminta masing-masing ketua divisi segera menyesuaikan pembagian kerja di area tugasnya sendiri agar persiapan gladi bersih tetap berjalan tanpa saling menyalahkan"
+      "Meminta masing-masing ketua divisi segera menyesuaikan pembagian kerja di area tugasnya sendiri agar gladi bersih tetap terlaksana"
     ],
     "weights": [
       1,
@@ -1619,11 +1619,11 @@
     "aspect": "Jejaring Kerja · Kemitraan Riset Akuntabel",
     "text": "Sebagai perwakilan instansi dalam asosiasi profesi nasional, Anda sering berinteraksi dengan praktisi dan akademisi. Suatu hari, seorang akademisi menawarkan kerja sama riset kebijakan tanpa biaya untuk membantu mengevaluasi program instansi Anda. Respon paling tepat adalah...",
     "options": [
-      "Menyambut baik, menyusun kerangka kerja sama akuntabel, lalu mengajukannya ke pimpinan secara resmi",
+      "Menyambut baik inisiatif tersebut, mendiskusikan kerangka kerja sama akuntabel, lalu mengajukannya ke pimpinan secara resmi",
       "Langsung menyerahkan seluruh data mentah instansi agar riset bisa segera dimulai minggu ini juga",
       "Menolak tawaran tersebut karena khawatir hasil riset akademisi akan mengkritik kinerja instansi",
-      "Menyampaikan ketertarikan instansi dan meminta akademisi mengirim proposal resmi sebelum pembahasan teknis",
-      "Menerima tawaran evaluasi awal secara informal menggunakan data publikasi terbuka instansi agar hasil awal dapat dilihat sebelum memproses surat kerja sama"
+      "Menyampaikan ketertarikan instansi atas tawaran tersebut dan meminta akademisi mengirim proposal resmi sebelum pembahasan teknis",
+      "Menerima evaluasi awal secara informal memakai data publikasi terbuka instansi guna melihat hasil awal sebelum membuat surat resmi"
     ],
     "weights": [
       5,
@@ -1645,8 +1645,8 @@
       "Mencicipi hidangan tradisional tersebut secukupnya dengan penuh penghargaan sebagai bentuk penghormatan atas keramahan masyarakat tuan rumah",
       "Menolak hidangan tersebut secara langsung sambil menjelaskan bahwa pencernaan Anda tidak terbiasa makanan daerah",
       "Meminta panitia lokal mengganti hidangan tersebut dengan menu makanan cepat saji dari kota",
-      "Mengambil porsi kecil bersama lauk pendamping lain sambil menikmati minuman hangat hingga acara selesai",
-      "Menanyakan bahan pengolahan hidangan secara sopan kepada tuan rumah lalu mencicipinya sedikit sebagai apresiasi"
+      "Mengambil porsi kecil bersama hidangan pendamping lainnya sambil menikmati minuman hangat agar tetap menghargai jamuan sampai usai",
+      "Menanyakan bahan serta cara pengolahan hidangan secara sopan kepada tuan rumah lalu mencicipinya sedikit sebagai bentuk apresiasi"
     ],
     "weights": [
       5,
@@ -1665,11 +1665,11 @@
     "aspect": "Sosial Budaya · Etika Bahasa di Ruang Kerja",
     "text": "Di ruang kerja terbuka, dua rekan pegawai kerap berbincang menggunakan bahasa daerah mereka dengan suara cukup keras saat jam kerja sehingga rekan lain dari daerah berbeda merasa kurang nyaman dan sulit berkonsentrasi. Tindakan Anda adalah...",
     "options": [
-      "Menyapa keduanya santun saat istirahat untuk mengingatkan ketenangan ruang kerja dan etika bahasa",
+      "Mengajak keduanya berbincang santun saat istirahat mengenai ketenangan ruang kerja bersama dan penggunaan bahasa Indonesia saat dinas",
       "Memasang papan peringatan besar bertuliskan \"Dilarang Menggunakan Bahasa Daerah di Ruang Kerja\"",
       "Membalas berbicara menggunakan bahasa daerah Anda sendiri dengan suara yang sama kerasnya",
-      "Tetap menghormati kebiasaan komunikasi mereka di ruang kerja dan menggunakan penyumbat telinga agar konsentrasi pekerjaan pribadi tetap terjaga tanpa konflik",
-      "Menyampaikan masukan secara umum pada rapat koordinasi mingguan unit mengenai pentingnya menjaga ketenangan ruang kerja bersama dan penggunaan bahasa Indonesia saat dinas"
+      "Tetap menghormati kebiasaan komunikasi mereka di ruang kerja dan memakai penyumbat telinga agar konsentrasi pribadi terjaga tanpa konflik",
+      "Menyampaikan masukan secara umum dalam rapat mingguan unit mengenai etika kenyamanan ruang kerja bersama serta penggunaan bahasa formal"
     ],
     "weights": [
       5,
@@ -1688,11 +1688,11 @@
     "aspect": "Teknologi Informasi (TIK) · Rapat Daring Inklusif",
     "text": "Dalam rapat koordinasi daring lintas provinsi yang Anda pimpin, beberapa peserta dari daerah terpencil mengalami kendala koneksi internet tidak stabil sehingga suara mereka sering terputus saat memaparkan laporan. Langkah Anda adalah...",
     "options": [
-      "Menyarankan mematikan kamera, membuka ringkasan di kolom chat, dan membagikan rekaman serta notula",
+      "Menyarankan mematikan kamera untuk hemat bandwidth, membuka ringkasan di kolom chat, serta membagikan rekaman dan notula rapat",
       "Menunda giliran presentasi peserta daerah terpencil hingga rapat evaluasi bulan berikutnya",
-      "Memberikan jeda waktu tambahan beberapa menit agar peserta daerah terpencil dapat berpindah lokasi mencari sinyal internet yang lebih stabil sebelum melanjutkan paparan",
+      "Memberikan jeda beberapa menit agar peserta daerah terpencil dapat berpindah lokasi mencari sinyal lebih stabil sebelum lanjut paparan",
       "Membacakan sendiri seluruh laporan daerah terpencil agar durasi rapat tidak terhambat",
-      "Meminta unit yang terkendala sinyal mengirimkan poin utama laporan secara tertulis melalui surat elektronik agar tetap dapat dibacakan dan dicatat dalam notula rapat"
+      "Meminta unit yang terkendala sinyal mengirim poin utama laporan lewat surel resmi agar tetap dibacakan dan dicatat dalam notula rapat"
     ],
     "weights": [
       5,
@@ -1711,11 +1711,11 @@
     "aspect": "Profesionalisme · Akuntabilitas Koreksi Data",
     "text": "Saat mempresentasikan hasil kajian kebijakan di hadapan pimpinan kementerian, Anda menyadari terdapat kekeliruan rumus perhitungan proyeksi pada salah satu slide tabel yang baru saja ditayangkan. Tindakan paling profesional yang harus Anda ambil adalah...",
     "options": [
-      "Segera mengakui kekeliruan angka tersebut secara terbuka dan lugas di forum, memaparkan angka koreksi yang tepat, dan memperbarui salinan materi presentasi setelah rapat",
+      "Segera mengakui kekeliruan angka tersebut secara terbuka dan lugas di forum, memaparkan koreksinya, lalu memperbarui materi setelah rapat",
       "Melanjutkan presentasi seolah-olah tidak terjadi kesalahan agar tidak merusak kredibilitas tim",
       "Menyalahkan staf pengolah data yang menyusun tabel lampiran tersebut sebelum rapat dimulai",
-      "Melewati slide tabel yang keliru dengan cepat dan hanya memaparkan garis besar tren kualitatif saja",
-      "Menyelesaikan paparan narasi terlebih dahulu lalu segera mengirim file revisi beserta catatannya via surel"
+      "Melewati slide tabel yang keliru dengan cepat dan fokus menjelaskan tren kualitatif utama agar alur diskusi pimpinan tidak terhenti",
+      "Menyelesaikan paparan bagian narasi terlebih dahulu lalu segera mengirimkan file revisi beserta catatan koreksi resmi melalui surel"
     ],
     "weights": [
       5,
@@ -1734,11 +1734,11 @@
     "aspect": "Anti-Radikalisme · Moderasi Forum Publik",
     "text": "Sebagai moderator seminar kepemudaan yang diselenggarakan instansi, Anda mendapati salah satu peserta mengajukan pertanyaan bernada provokatif yang mendiskreditkan kelompok minoritas tertentu dan membenarkan tindakan intoleran. Langkah Anda adalah...",
     "options": [
-      "Mengambil kendali tenang, meluruskan berdasar kebinekaan dan hukum, lalu mengarahkan ke solusi",
+      "Mengambil alih forum dengan tenang, meluruskan narasi berdasarkan kebinekaan dan hukum, lalu mengarahkan ke solusi konstruktif",
       "Segera mematikan mikrofon peserta tersebut dan memintanya keluar dari ruang seminar saat itu juga",
       "Membiarkan peserta lain membalas dengan perdebatan emosional agar suasana forum menjadi dinamis",
-      "Mencatat pertanyaan tersebut tanpa membacakan ulang bagian yang provokatif dan langsung mempercepat penutupan sesi tanya jawab agar suasana forum tetap terkendali",
-      "Menanggapi secara singkat bahwa forum seminar hanya berfokus pada gagasan kolaboratif tanpa membahas isu sensitif tertentu, lalu mempersilakan penanya berikutnya berbicara"
+      "Mencatat pertanyaan tersebut tanpa membacakan ulang bagian provokatif dan mempercepat penutupan sesi tanya jawab agar suasana tenang",
+      "Menanggapi singkat bahwa forum seminar hanya berfokus pada gagasan kolaboratif tanpa isu sensitif, lalu mempersilakan penanya berikutnya"
     ],
     "weights": [
       5,
@@ -1757,11 +1757,11 @@
     "aspect": "Anti-Radikalisme · Deteksi Dini & Pembinaan SDM",
     "text": "Di lingkungan kantor, Anda mengamati munculnya kelompok eksklusif kecil yang menolak mengikuti upacara bendera hari besar nasional dengan alasan prosedural yang dicari-cari serta enggan bergaul dengan rekan kerja di luar kelompoknya. Tindakan Anda adalah...",
     "options": [
-      "Mengajak dialog inklusif dalam tim, mengamati objektif, dan berkoordinasi dengan pembinaan SDM",
+      "Mengajak mereka berdialog inklusif dalam tim, mengamati pola perilaku objektif, dan berkoordinasi dengan bagian pembinaan SDM",
       "Memberikan label radikal secara terbuka kepada kelompok tersebut di hadapan pegawai lain agar terisolasi",
       "Mengabaikan perilaku tersebut selama target pekerjaan administratif harian mereka tetap terpenuhi",
-      "Mengusulkan perotasian penugasan rutin antartim kepada pengelola kepegawaian supaya anggota kelompok tersebut terbiasa berinteraksi dengan pegawai dari unit kerja lain",
-      "Menyampaikan catatan pengamatan awal secara tertutup ke atasan agar ditindaklanjuti sesuai kewenangan"
+      "Mengusulkan perotasian penugasan rutin antartim kepada pengelola kepegawaian supaya mereka terbiasa berinteraksi dengan unit lain",
+      "Menyampaikan catatan pengamatan awal secara tertutup kepada atasan langsung mengenai perilaku eksklusif agar ditindaklanjuti resmi"
     ],
     "weights": [
       5,
@@ -2142,10 +2142,10 @@
     "text": "Anda bertugas di loket layanan kependudukan. Seorang warga penyandang disabilitas tunanetra datang seorang diri untuk mengurus pembaruan kartu keluarga. Sikap yang paling mencerminkan pelayanan publik yang inklusif adalah...",
     "options": [
       "Meminta warga tersebut pulang dan kembali bersama anggota keluarganya untuk mengisi formulir",
-      "Menyambut dengan ramah, membacakan isi formulir dengan jelas, membantu mengisikan sesuai keterangan pemohon, dan memprioritaskan proses pelayanannya",
+      "Menyambut ramah, membacakan isi formulir dengan jelas, membantu mengisikan sesuai keterangan pemohon, dan memprioritaskan layanannya",
       "Memberikan formulir cetak biasa dan memintanya mencari bantuan pengunjung lain di ruang tunggu",
-      "Menjelaskan persyaratan pembaruan KK pelan secara lisan dan menyarankan fitur suara di layanan daring",
-      "Menyambut ramah di ruang tunggu lalu mencatat kontaknya agar petugas pendamping menuntaskannya terjadwal"
+      "Menjelaskan seluruh syarat pembaruan KK secara lisan dengan pelan dan menyarankan pemanfaatan fitur suara di layanan daring instansi",
+      "Menyambut pemohon dengan ramah di kursi tunggu lalu mencatat identitas dan kontaknya agar petugas pendamping menuntaskannya terjadwal"
     ],
     "weights": [
       2,
@@ -2165,11 +2165,11 @@
     "aspect": "Pelayanan Publik · Inovasi Checklist UMKM",
     "text": "Anda bertugas di unit pelayanan perizinan usaha mikro. Banyak pelaku UMKM datang membawa berkas fisik yang belum tertata sehingga memperlambat proses verifikasi di loket. Inovasi sederhana yang sebaiknya Anda usulkan adalah...",
     "options": [
-      "Menyediakan checklist kelengkapan berkas di ruang tunggu dan media sosial sebelum pemohon dipanggil",
+      "Menyediakan checklist kelengkapan berkas di area tunggu dan media sosial instansi agar pemohon menata berkas sebelum dipanggil",
       "Menolak langsung setiap pemohon yang berkasnya tidak disusun sesuai urutan",
       "Meminta pemohon menyewa jasa biro perizinan agar berkasnya rapi",
-      "Menempatkan papan informasi tata urutan dokumen berukuran besar di depan pintu masuk gedung agar pemohon yang sempat membaca dapat menyiapkan berkasnya lebih dahulu",
-      "Membantu merapikan urutan berkas pelaku UMKM satu per satu secara sabar di loket verifikasi sambil menjelaskan lisan urutan dokumen yang benar untuk pengajuan berikutnya"
+      "Menempatkan papan informasi tata urutan dokumen berukuran besar di pintu masuk gedung agar pemohon menyiapkan berkas lebih dulu",
+      "Membantu merapikan urutan berkas pelaku UMKM satu per satu dengan sabar di loket sambil menjelaskan urutan benar untuk pengajuan berikut"
     ],
     "weights": [
       5,
@@ -2190,10 +2190,10 @@
     "text": "Anda melihat seorang warga lanjut usia tampak kebingungan dan salah memasuki ruangan, padahal ia hendak mengurus layanan di gedung dinas sebelah yang berjarak cukup jauh. Sikap Anda adalah...",
     "options": [
       "Memberi tahu bahwa ruangan tersebut salah dan memintanya keluar gedung",
-      "Mempersilakannya duduk sejenak, menjelaskan arah dengan ramah, dan meminta petugas mengantarnya",
+      "Mempersilakannya duduk sejenak, menjelaskan arah gedung tujuan dengan ramah, dan meminta petugas pendamping mengantarkannya",
       "Menunjuk ke arah jendela agar warga tersebut melihat lokasi gedung sebelah",
-      "Membantu warga lansia tersebut duduk di ruang tunggu sambil menawarkan bantuan menelepon anggota keluarganya agar dapat mendampingi menuju gedung layanan yang dituju",
-      "Menjelaskan rute jalan kaki tercepat ke gedung sebelah dengan pelan dan jelas agar warga mudah mengingat"
+      "Membantu warga lansia duduk di ruang tunggu sambil menawarkan menelepon keluarganya agar dapat mendampingi ke gedung sebelah",
+      "Menjelaskan rute jalan kaki tercepat menuju gedung dinas sebelah secara pelan dan berulang agar warga lansia mudah mengingatnya"
     ],
     "weights": [
       1,
@@ -2215,8 +2215,8 @@
     "options": [
       "Menawarkan berbagi templat dan mengadakan sesi berbagi singkat (sharing session) kepada unit lain agar kinerja instansi meningkat bersama",
       "Menyimpan metode tersebut khusus untuk unit sendiri agar unit Anda selalu mendapat predikat terbaik",
-      "Melaporkan keberadaan metode baru ke pimpinan dan menunggu permintaan resmi dari unit lain yang butuh",
-      "Mengirimkan file templat rekapitulasi beserta catatan ringkas ke grup koordinator unit agar dicoba sendiri",
+      "Melaporkan keberadaan metode rekapitulasi baru ke pimpinan lalu menunggu permintaan resmi dari unit lain yang ingin mempelajarinya",
+      "Mengirimkan file templat rekapitulasi data beserta catatan ringkas cara pakainya ke grup koordinator unit agar dapat dicoba sendiri",
       "Melaporkan keterlambatan unit lain kepada pimpinan agar mereka segera berbenah"
     ],
     "weights": [
@@ -2237,11 +2237,11 @@
     "aspect": "Jejaring Kerja · Mengatasi Rekan Kerja Pasif",
     "text": "Dalam proyek penyusunan laporan tahunan bersama, salah satu rekan tim dari divisi lain cenderung pasif dan belum mengirimkan bagian datanya hingga mendekati tenggat waktu. Langkah paling efektif yang Anda ambil adalah...",
     "options": [
-      "Menghubunginya personal untuk menanyakan kendala, menawarkan bantuan teknis, dan menyepakati jadwal",
+      "Menghubunginya secara personal untuk menanyakan kendala, menawarkan bantuan teknis bila perlu, dan menyepakati jadwal kirim",
       "Langsung melaporkan ketidaksigapannya kepada kepala divisi agar ia mendapat teguran",
-      "Menyusun sementara kerangka bagian datanya berdasarkan laporan bulan lalu agar progres tetap berjalan sambil menunggu kiriman data terbaru dari divisi tersebut",
+      "Menyusun sementara kerangka bagian datanya dari laporan periode lalu agar progres tetap berjalan sambil menunggu kiriman data terbaru",
       "Membiarkan bagiannya kosong di laporan akhir supaya terlihat jelas siapa yang lalai",
-      "Mengirimkan pesan pengingat yang jelas di grup koordinasi proyek dengan mencantumkan daftar unit yang belum menyetor data agar seluruh tim segera menyelesaikan bagiannya"
+      "Mengirimkan pesan pengingat jelas di grup koordinasi proyek berisi daftar unit yang belum menyetor data agar tim segera melengkapinya"
     ],
     "weights": [
       5,
@@ -2261,11 +2261,11 @@
     "aspect": "Sosial Budaya · Toleransi Waktu Ibadah",
     "text": "Sebagai ketua panitia kegiatan rapat kerja selama tiga hari yang diikuti pegawai dari berbagai latar belakang agama, cara Anda menyusun jadwal kegiatan agar mencerminkan toleransi aktif adalah...",
     "options": [
-      "Mengatur jeda fleksibel sesuai waktu ibadah tiap agama dan menyediakan ruang ibadah yang layak",
+      "Mengatur jeda istirahat fleksibel sesuai waktu ibadah setiap agama dan menyediakan ruang ibadah yang layak di lokasi kegiatan",
       "Menyusun jadwal padat tanpa jeda agar rapat selesai lebih cepat sehingga peserta bisa beribadah di rumah",
       "Memberikan waktu ibadah hanya untuk kelompok agama mayoritas demi efisiensi waktu",
-      "Mempersilakan peserta izin keluar mandiri saat waktu ibadah tanpa mengubah jadwal rapat yang tercetak",
-      "Mengosongkan jadwal diskusi pada jam ibadah utama di siang hari sambil menyerahkan pengaturan waktu ibadah lainnya kepada kesepakatan masing-masing kelompok diskusi"
+      "Mempersilakan setiap peserta mengatur izin keluar ruangan secara mandiri saat waktu ibadah tanpa mengubah susunan jadwal rapat tercetak",
+      "Mengosongkan jadwal diskusi pada jam ibadah siang utama sambil menyerahkan waktu ibadah lain kepada kesepakatan tiap kelompok diskusi"
     ],
     "weights": [
       5,
@@ -2285,11 +2285,11 @@
     "aspect": "Sosial Budaya · Pendekatan Kultural & Tokoh Lokal",
     "text": "Anda ditugaskan menyosialisasikan program sanitasi sehat di desa terpencil, namun sebagian warga awalnya menolak karena menganggap program tersebut bertentangan dengan kebiasaan turun-temurun mereka. Pendekatan paling tepat adalah...",
     "options": [
-      "Berdialog hangat dengan tokoh adat dan pemuka masyarakat setempat, mendengarkan kekhawatiran warga, serta menjelaskan manfaat kesehatan dengan bahasa kultural yang mudah diterima",
+      "Berdialog hangat dengan tokoh adat dan pemuka masyarakat, mendengarkan kekhawatiran warga, serta menjelaskan manfaat kesehatan secara kultural",
       "Meminta aparat desa mewajibkan warga mengikuti program dengan ancaman pencabutan bantuan sosial",
       "Meninggalkan desa tersebut dan memindahkan alokasi program ke desa lain yang lebih modern",
-      "Mengadakan penyuluhan di balai desa sambil membagikan lembar bergambar manfaat sanitasi sehat ke warga",
-      "Mengawali sosialisasi bersama pemuda dan kader kesehatan desa agar menjadi contoh bertahap bagi warga lain"
+      "Mengadakan penyuluhan terbuka di balai desa sambil membagikan lembar bergambar manfaat sanitasi sehat untuk dipelajari di rumah",
+      "Mengawali sosialisasi bersama kelompok pemuda dan kader kesehatan desa agar menjadi teladan bertahap bagi masyarakat desa lainnya"
     ],
     "weights": [
       5,
@@ -2309,11 +2309,11 @@
     "aspect": "Teknologi Informasi (TIK) · Cyber Hygiene",
     "text": "Saat sedang dinas luar kota dan menunggu jadwal penerbangan di ruang tunggu bandara, Anda perlu segera mengirimkan dokumen rancangan anggaran instansi yang bersifat rahasia. Di bandara tersedia Wi-Fi publik gratis tanpa kata sandi. Tindakan paling tepat adalah...",
     "options": [
-      "Menggunakan tethering seluler pribadi atau VPN resmi instansi sebelum mengirim dokumen terenkripsi",
+      "Menggunakan jaringan tethering seluler pribadi atau VPN resmi instansi sebelum mengirimkan dokumen rancangan anggaran terenkripsi",
       "Langsung memakai Wi-Fi publik bandara agar hemat kuota dan file cepat terkirim",
       "Meminta rekan di bandara untuk meminjamkan laptop dan jaringannya",
-      "Menunda pengiriman dokumen rahasia hingga tiba di hotel tempat menginap yang menyediakan jaringan internet pribadi berbayar meskipun waktunya sedikit lebih malam",
-      "Mengirimkan dokumen terenkripsi tersebut melalui jaringan yang tersedia dengan mengaktifkan kata sandi berkas terlebih dahulu lalu segera membersihkan riwayat peramban setelah terkirim"
+      "Mengirimkan berkas lewat jaringan Wi-Fi bandara setelah mengunci dokumen dengan kata sandi lalu langsung menghapus riwayat peramban",
+      "Menunda pengiriman beberapa jam hingga tiba di hotel tempat menginap yang menyediakan jaringan privat berbayar meski melampaui jam kerja"
     ],
     "weights": [
       5,
@@ -2333,11 +2333,11 @@
     "aspect": "Teknologi Informasi (TIK) · Deteksi Phishing",
     "text": "Anda menerima surel masuk yang mengaku dari admin pusat kepegawaian meminta Anda segera mengeklik tautan eksternal mencurigakan dan memasukkan NIP beserta kata sandi akun ASN dalam waktu 2 jam agar akun tidak diblokir. Tindakan Anda adalah...",
     "options": [
-      "Tidak mengeklik tautan, melaporkannya ke tim TI instansi, dan mengingatkan rekan kerja agar waspada",
+      "Tidak mengeklik tautan, memverifikasi alamat pengirim, melaporkannya ke tim TI instansi, dan mengingatkan rekan kerja agar waspada",
       "Segera mengeklik tautan dan mengisi data karena khawatir akun kepegawaian terblokir",
-      "Segera menghapus surel mencurigakan tersebut dari kotak masuk dan menandainya sebagai spam di akun pribadi agar tidak terklik secara tidak sengaja di kemudian hari",
+      "Segera menghapus surel mencurigakan tersebut dari kotak masuk dan menandainya sebagai spam di akun pribadi agar tidak terklik nanti",
       "Meneruskan surel tersebut ke grup kantor sambil menanyakan apakah ada yang sudah mengisi",
-      "Tidak mengeklik tautan tersebut lalu langsung mengonfirmasi kebenaran informasi lewat telepon resmi kantor"
+      "Tidak mengeklik tautan mencurigakan tersebut lalu langsung mengonfirmasi kebenaran informasi pembaruan akun lewat telepon resmi kantor"
     ],
     "weights": [
       5,
@@ -2357,11 +2357,11 @@
     "aspect": "Anti-Radikalisme · Pendekatan Keluarga & Moderasi",
     "text": "Anda mengetahui bahwa salah satu anggota keluarga dekat mulai aktif mengikuti kajian tertutup daring yang mengajarkan bahwa bekerja sama dengan warga negara yang berbeda keyakinan adalah hal terlarang. Sikap paling bijak yang Anda lakukan adalah...",
     "options": [
-      "Membangun komunikasi kekeluargaan yang hangat tanpa menghakimi, mengajaknya berdiskusi dengan tokoh agama moderat yang kredibel, serta mendampinginya menyaring informasi ekstrem secara bertahap",
+      "Membangun komunikasi keluarga yang hangat tanpa menghakimi, mengenalkan rujukan tokoh moderat, dan mendampinginya bertahap",
       "Memutuskan hubungan komunikasi dengan anggota keluarga tersebut sebagai bentuk ketegasan sikap",
       "Membiarkan pilihan tersebut karena menyangkut urusan pribadi orang dewasa",
-      "Menyampaikan kekhawatiran ke orang tua dan sesepuh keluarga agar bersama-sama menasihatinya kekeluargaan",
-      "Mengajaknya berdiskusi empat mata bahwa larangan bekerja sama lintas keyakinan menyalahi nilai kebangsaan"
+      "Menyampaikan kekhawatiran kepada orang tua dan anggota keluarga yang dituakan agar keluarga besar menasihatinya secara kekeluargaan",
+      "Mengajaknya berdiskusi serius empat mata untuk mengingatkan bahwa larangan bekerja sama lintas keyakinan menyalahi nilai kebangsaan"
     ],
     "weights": [
       5,
@@ -2742,11 +2742,11 @@
     "aspect": "Jejaring Kerja · Fleksibilitas Kemitraan Desa",
     "text": "Dalam kerja sama penyelenggaraan pelatihan masyarakat desa, mitra lembaga swadaya masyarakat mengusulkan perubahan jadwal kegiatan secara mendadak karena bertepatan dengan musim panen raya warga setempat. Respon Anda selaku penanggung jawab kegiatan adalah...",
     "options": [
-      "Mengkaji dampak anggaran, melapor ke pimpinan, dan menyesuaikan jadwal agar warga tetap hadir",
+      "Mengkaji dampak anggaran, berkoordinasi dengan pimpinan, dan menyesuaikan jadwal agar partisipasi masyarakat desa tetap optimal",
       "Menolak perubahan jadwal tersebut karena kontrak kerja sama dan pemesanan fasilitas sudah ditetapkan sejak bulan lalu",
-      "Tetap menjalankan pelatihan sesuai jadwal awal bagi warga yang sempat hadir sambil menjadwalkan sesi ringkasan materi susulan setelah musim panen raya selesai",
+      "Tetap menjalankan pelatihan sesuai jadwal awal bagi warga yang hadir sambil menjadwalkan sesi ringkasan susulan seusai panen raya",
       "Membatalkan kerja sama dengan mitra tersebut dan mencari desa lain yang siap mengikuti jadwal instansi",
-      "Menerima masukan penjadwalan ulang dari mitra dan meminta mereka mengajukan surat permohonan resmi disertai rencana kehadiran peserta sebelum memutuskan perubahan tanggal"
+      "Menerima masukan penjadwalan ulang dari mitra lalu meminta surat permohonan resmi beserta rencana kehadiran sebelum mengubah tanggal"
     ],
     "weights": [
       5,
@@ -2766,11 +2766,11 @@
     "aspect": "Sosial Budaya · Adaptasi Bahasa Daerah Layanan",
     "text": "Saat ditempatkan di unit pelayanan daerah yang mayoritas penduduknya menggunakan bahasa daerah setempat, Anda yang berasal dari pulau berbeda menyadari bahwa warga lansia sering kesulitan memahami penjelasan prosedur dalam bahasa Indonesia formal. Langkah adaptif Anda adalah...",
     "options": [
-      "Aktif belajar kosakata dasar bahasa daerah sambil bersinergi dengan rekan lokal melayani lansia",
+      "Mempelajari kosakata dasar bahasa daerah setempat secara aktif sekaligus bersinergi dengan rekan lokal saat melayani warga lansia",
       "Tetap menjelaskan dengan bahasa Indonesia formal yang cepat agar warga terbiasa",
       "Meminta warga lansia selalu membawa penerjemah dari keluarga setiap kali datang",
-      "Meminta bantuan rekan kerja yang menguasai bahasa daerah setempat setiap kali melayani warga lansia agar informasi prosedur tersampaikan tanpa salah tafsir",
-      "Menyusun panduan visual bergambar berbahasa Indonesia sangat sederhana di ruang tunggu bagi warga lansia"
+      "Meminta bantuan rekan kerja yang menguasai bahasa daerah setempat setiap kali melayani warga lansia agar tidak terjadi salah tafsir",
+      "Menyusun panduan visual bergambar dengan kalimat bahasa Indonesia sangat sederhana di ruang tunggu agar mudah dipahami warga lansia"
     ],
     "weights": [
       5,
@@ -2793,8 +2793,8 @@
       "Menyapanya lebih dulu dengan ramah, memperkenalkannya kepada rekan lintas unit, dan mengajaknya berdiskusi santai mengenai alur kerja tim",
       "Menunggu hingga ia berinisiatif menyapa dan memperkenalkan diri terlebih dahulu",
       "Hanya berbicara dengannya jika ada urusan pekerjaan mendesak yang berkaitan langsung",
-      "Mengusulkan ke koordinator tim agar menggelar sesi perkenalan resmi pada rapat mingguan unit kerja",
-      "Memberinya panduan kerja unit serta daftar nama tim sambil menyapanya setiap kali bertemu di kantor"
+      "Mengusulkan kepada koordinator tim agar menggelar sesi perkenalan resmi pada rapat mingguan supaya adaptasi berjalan lebih terstruktur",
+      "Memberinya buku panduan kerja unit serta daftar nama anggota tim agar cepat mengenal struktur sambil menyapanya setiap kali bertemu"
     ],
     "weights": [
       5,
@@ -2814,11 +2814,11 @@
     "aspect": "Sosial Budaya · Kepekaan Diet & Keyakinan",
     "text": "Anda ditugaskan menyiapkan konsumsi rapat kerja nasional yang dihadiri perwakilan dari seluruh provinsi dengan beragam latar belakang agama dan pantangan makanan. Langkah paling bijak yang Anda lakukan adalah...",
     "options": [
-      "Mendata pantangan makanan peserta sejak registrasi dan memberi label bahan jelas di tiap hidangan",
+      "Mendata kebutuhan khusus dan pantangan makanan peserta sejak registrasi serta memberi label keterangan bahan pada tiap hidangan",
       "Memesan satu jenis menu standar yang paling umum disukai mayoritas peserta demi kepraktisan",
       "Meminta peserta yang memiliki pantangan khusus membawa bekal sendiri dari penginapan",
-      "Menyediakan variasi menu umum yang ramah mayoritas peserta ditambah pilihan menu vegetarian terpisah, lalu mempersilakan peserta memilih sendiri di meja prasmanan",
-      "Menanyakan preferensi serta pantangan makanan peserta saat registrasi ulang di hari pertama agar pihak katering dapat menyesuaikan menu pada hari rapat berikutnya"
+      "Menyediakan variasi menu umum ramah mayoritas ditambah pilihan menu vegetarian terpisah, lalu mempersilakan peserta memilih sendiri",
+      "Menanyakan preferensi serta pantangan makanan peserta saat registrasi hari pertama agar katering menyesuaikan menu hari berikutnya"
     ],
     "weights": [
       5,
@@ -2838,11 +2838,11 @@
     "aspect": "Pelayanan Publik · Respons Cepat Aduan Medsos",
     "text": "Akun media sosial resmi instansi Anda dibanjiri komentar keluhan warga mengenai formulir layanan daring yang gagal diunggah sejak pagi. Meskipun hari itu Anda sedang fokus menyelesaikan laporan internal, Anda merupakan bagian dari tim layanan publik. Tindakan Anda adalah...",
     "options": [
-      "Lapor cepat ke tim TI, beri tanggapan menenangkan disertai kanal alternatif, dan pantau hingga pulih",
+      "Segera melapor ke tim TI, memberi tanggapan resmi menenangkan disertai kanal alternatif sementara, dan memantau hingga pulih",
       "Mematikan kolom komentar sementara agar keluhan warga tidak semakin ramai",
       "Mengabaikan komentar tersebut karena pengaduan resmi seharusnya dikirim lewat surat tertulis",
-      "Membalas komentar warga sopan bahwa gangguan sedang ditangani dan meminta mereka mencoba berkala lagi",
-      "Merekap seluruh tangkapan layar keluhan warga di media sosial untuk dilaporkan dalam rapat koordinasi pimpinan keesokan paginya agar ditetapkan langkah perbaikan resmi"
+      "Segera membalas komentar warga di media sosial dengan sopan bahwa gangguan sedang ditangani dan meminta mereka mencoba berkala",
+      "Merekap seluruh tangkapan layar keluhan warga di media sosial untuk dilaporkan dalam rapat pimpinan esok pagi agar diambil langkah"
     ],
     "weights": [
       5,
@@ -2862,11 +2862,11 @@
     "aspect": "Teknologi Informasi (TIK) · Otomasi Alur Kerja",
     "text": "Setiap akhir bulan tim Anda menghabiskan waktu tiga hari penuh hanya untuk menyalin data absensi dan kinerja secara manual dari 15 file terpisah, sehingga sering terjadi salah ketik. Inisiatif TIK terbaik yang Anda lakukan adalah...",
     "options": [
-      "Merancang templat spreadsheet terintegrasi dengan rumus otomatis, mengujinya bersama tim, dan mendokumentasikan panduan singkat penggunaannya agar pekerjaan jauh lebih cepat dan akurat",
+      "Merancang templat spreadsheet terintegrasi dengan rumus otomatis, mengujinya bersama tim, dan menyusun panduan singkat penggunaannya",
       "Tetap mengerjakan secara manual seperti biasa agar tidak menyalahi kebiasaan lama tim",
       "Meminta tambahan dua orang staf honorer khusus untuk membantu menyalin data setiap bulan",
-      "Membuat rumus otomatis di bagian sendiri dulu guna membuktikan akurasinya sebelum dibagikan ke tim",
-      "Mengusulkan ke pimpinan pengadaan perangkat lunak rekapitulasi terintegrasi pada anggaran tahun depan"
+      "Membuat rumus otomatis untuk mempermudah pengolahan data di bagian sendiri dulu guna membuktikan akurasinya sebelum dibagikan ke tim",
+      "Mengusulkan kepada pimpinan pengadaan perangkat lunak rekapitulasi absensi terintegrasi pada anggaran tahun depan agar lebih efisien"
     ],
     "weights": [
       5,
@@ -2886,11 +2886,11 @@
     "aspect": "Profesionalisme · Menjaga Netralitas ASN",
     "text": "Menjelang pemilihan kepala daerah, seorang kerabat dekat yang mencalonkan diri meminta Anda membagikan poster kampanyenya di status WhatsApp pribadi Anda karena merasa akun tersebut bukan akun resmi kantor. Sikap profesional Anda sebagai ASN adalah...",
     "options": [
-      "Menolak santun dengan menjelaskan aturan netralitas ASN di media sosial sambil menjaga silaturahmi",
+      "Menolak santun dengan menjelaskan kewajiban netralitas ASN di media sosial sesuai aturan sambil tetap menjaga silaturahmi keluarga",
       "Membagikannya sebentar saja lalu menghapusnya setelah 1 jam agar kerabat tidak kecewa",
       "Membagikannya menggunakan akun media sosial kedua yang tidak menampilkan nama asli Anda",
-      "Menjelaskan bahwa sebagai ASN Anda tidak dapat membagikan poster kampanye di status terbuka, namun tetap mendoakan kelancaran usahanya secara pribadi lewat pesan singkat",
-      "Menolak permintaan tersebut secara halus dengan menyampaikan bahwa akun pribadi tidak pernah dipakai untuk konten politik agar tidak memicu perdebatan di lingkup keluarga"
+      "Menjelaskan bahwa Anda tidak bisa memasang poster kampanye di status terbuka namun bersedia ikut meneruskannya di grup keluarga inti",
+      "Menolak permintaan tersebut secara halus dengan alasan akun pribadi tidak dipakai untuk konten politik agar tidak memicu perdebatan"
     ],
     "weights": [
       5,
@@ -2910,11 +2910,11 @@
     "aspect": "Profesionalisme · Manajemen Konflik Beban Kerja",
     "text": "Anda diberikan tiga tugas prioritas dengan tenggat waktu bersamaan dalam minggu ini: telaah regulasi, bahan paparan pimpinan, dan laporan evaluasi triwulan. Strategi pengelolaan kerja paling profesional adalah...",
     "options": [
-      "Menyusun matriks urgensi, menjadwalkan blok fokus tiap tugas, dan melapor progres ke atasan",
-      "Mengerjakan ketiga tugas secara bergantian sesuai tingkat kesulitan tiap hari dengan target menuntaskan draf awal seluruhnya sebelum melakukan penyempurnaan akhir",
+      "Menyusun matriks urgensi dan dampak, menjadwalkan blok fokus tiap tugas, serta mengomunikasikan linimasa progres ke atasan",
+      "Mengerjakan ketiga tugas bergantian tiap hari dengan target menuntaskan seluruh draf awal lebih dulu sebelum penyempurnaan akhir",
       "Mengeluh kepada rekan kerja bahwa pembagian tugas atasan tidak masuk akal",
       "Memilih mengerjakan tugas yang paling mudah saja dan membiarkan dua tugas lain terlambat",
-      "Meminta arahan prioritas dari atasan serta kemungkinan bantuan data rekan satu bidang agar tepat waktu"
+      "Meminta arahan langsung dari atasan mengenai urutan prioritas ketiga tugas tersebut beserta kemungkinan bantuan data rekan satu bidang"
     ],
     "weights": [
       5,
@@ -2934,11 +2934,11 @@
     "aspect": "Anti-Radikalisme · Literasi Kritis Generasi Muda",
     "text": "Anda diminta mengisi sesi pembekalan wawasan kebangsaan bagi peserta magang mahasiswa di instansi Anda, di tengah maraknya konten media sosial yang mengajak membenci kelompok berbeda. Pendekatan materi paling efektif adalah...",
     "options": [
-      "Melatih daya nalar kritis dan literasi verifikasi informasi, berdiskusi studi kasus nyata tentang dampak polarisasi, serta memperkuat nilai kemanusiaan dan kebinekaan",
+      "Melatih daya nalar kritis verifikasi informasi lewat studi kasus dampak polarisasi serta penguatan nilai kemanusiaan dan kebinekaan",
       "Melarang seluruh peserta magang menggunakan media sosial selama masa magang berlangsung",
-      "Menjelaskan aturan UU ITE dan sanksi ujaran kebencian agar mahasiswa lebih berhati-hati bermedsos",
+      "Menjelaskan ketentuan peraturan perundang-undangan tentang informasi elektronik beserta sanksi ujaran kebencian agar mahasiswa hati-hati",
       "Menghindari pembahasan isu media sosial agar suasana pembekalan tetap ringan",
-      "Memaparkan sejarah Pancasila dan nilai konstitusi disertai contoh etika bermedia sosial bagi generasi muda"
+      "Memaparkan materi sejarah perumusan Pancasila dan nilai konstitusi secara interaktif disertai contoh etika bermedia sosial anak muda"
     ],
     "weights": [
       5,
@@ -2958,11 +2958,11 @@
     "aspect": "Anti-Radikalisme · Agen Penyejuk Hoaks SARA",
     "text": "Ketika terjadi ketegangan sosial di daerah asal Anda akibat beredarnya berita bohong bernuansa SARA di grup warga daring, Anda diminta memberikan pandangan. Pesan paling konstruktif yang Anda sampaikan adalah...",
     "options": [
-      "Mengajak warga menahan diri, memverifikasi fakta, mempercayakan proses hukum, dan berdialog damai",
+      "Mengajak warga menahan diri, memverifikasi fakta, mempercayakan proses hukum ke aparat, serta memperkuat dialog antartokoh",
       "Mengimbau warga dari kelompok sendiri untuk bersiaga penuh menghadapi kemungkinan serangan luar",
       "Membagikan informasi balik mengenai sejarah konflik masa lalu agar warga memahami akar persoalan",
-      "Menyarankan pengurus grup warga menonaktifkan sementara fitur kirim pesan bagi anggota sampai situasi mereda dan klarifikasi resmi dari aparat setempat keluar",
-      "Mengingatkan anggota grup agar tidak ikut meneruskan pesan berantai yang belum jelas sumbernya serta menyarankan pengecekan berita melalui kanal resmi pemerintah daerah"
+      "Menyarankan pengurus grup warga menonaktifkan sementara fitur kirim pesan anggota sampai klarifikasi resmi dari aparat setempat terbit",
+      "Mengingatkan anggota grup agar tidak meneruskan pesan berantai tanpa sumber jelas serta menyarankan cek berita di kanal resmi pemda"
     ],
     "weights": [
       5,
@@ -3344,11 +3344,11 @@
     "aspect": "Sosial Budaya · Iuran Sukarela Tanpa Paksaan",
     "text": "Di kantor Anda terdapat kebiasaan mengumpulkan iuran sukarela setiap kali ada rekan pegawai yang mengalami musibah atau kelahiran anak. Seorang pegawai baru tampak ragu berpartisipasi karena kondisi keuangan keluarganya sedang ketat. Sikap Anda selaku koordinator sosial unit kerja adalah...",
     "options": [
-      "Menegaskan iuran murni sukarela tanpa nominal minimal dan mengajak wujud empati non-materi bersama",
+      "Menegaskan iuran murni sukarela tanpa nominal minimal sekaligus menumbuhkan empati non-materi seperti doa bersama",
       "Mencatat daftar nama penyumbang beserta nominalnya di papan pengumuman unit kerja",
-      "Menawarkan bantuan menalangi sementara iuran sosial pegawai baru tersebut tanpa mempublikasikannya agar ia tetap merasa menjadi bagian dari kekompakan unit",
+      "Menawarkan bantuan menalangi sementara iuran sosial pegawai baru tanpa diumumkan agar ia tetap merasa bagian dari tim",
       "Menetapkan iuran wajib nominal kecil yang dipotong langsung dari tunjangan setiap bulan",
-      "Menyampaikan secara pribadi kepadanya bahwa ia tidak perlu merasa terbebani menyumbang uang kali ini dan cukup membantu persiapan logistik bila bersedia"
+      "Menyampaikan secara pribadi kepadanya agar tidak terbebani menyumbang uang dan cukup membantu logistik bila bersedia"
     ],
     "weights": [
       5,
@@ -3368,11 +3368,11 @@
     "aspect": "Teknologi Informasi (TIK) · Otomasi & Sentuhan Manusia",
     "text": "Volume pertanyaan masyarakat di kanal layanan pesan instansi meningkat tiga kali lipat sehingga tim kewalahan menjawab pertanyaan berulang tentang syarat administrasi, sementara kasus aduan kompleks menjadi tertunda. Solusi TIK paling optimal adalah...",
     "options": [
-      "Menerapkan asisten otomatis (chatbot/FAQ interaktif) untuk menjawab pertanyaan administratif berulang secara instan, sekaligus mengalihkan kasus kompleks kepada petugas analis manusia",
+      "Menerapkan asisten otomatis (chatbot/FAQ) untuk menjawab pertanyaan administratif berulang sekaligus mengalihkan aduan kompleks ke analis",
       "Menyerahkan 100% seluruh keluhan warga termasuk sengketa hukum kompleks kepada balasan bot otomatis",
       "Menutup kanal layanan pesan daring dan mewajibkan warga datang langsung ke kantor",
-      "Membagi jadwal piket bergantian berdasarkan urutan pesan masuk dan mendahulukan pertanyaan tersingkat",
-      "Menyusun halaman panduan tanya-jawab di situs resmi lalu membagikan tautannya di setiap balasan pesan"
+      "Membagi jadwal piket bergantian bagi petugas pesan berdasarkan urutan masuk serta memprioritaskan pertanyaan yang paling ringkas",
+      "Menyusun halaman panduan tanya-jawab lengkap di situs resmi instansi lalu membagikan tautannya di setiap balasan pesan warga"
     ],
     "weights": [
       5,
@@ -3392,11 +3392,11 @@
     "aspect": "Teknologi Informasi (TIK) · Tata Kelola Perangkat Dinas",
     "text": "Anda diberikan laptop inventaris dinas yang berisi data layanan masyarakat dan akses sistem kepegawaian. Saat akhir pekan di rumah, anggota keluarga Anda meminjam laptop tersebut untuk mengunduh gim dan menonton film dari situs tidak resmi. Sikap Anda adalah...",
     "options": [
-      "Menolak halus dengan menjelaskan keamanan data dinas, lalu menawarkan perangkat pribadi bila ada",
+      "Menolak secara halus dengan menjelaskan keamanan data pada perangkat dinas, lalu menawarkan perangkat pribadi bila tersedia",
       "Meminjamkannya sebentar asalkan tidak membuka folder dokumen kantor",
-      "Mengizinkan pemakaian hanya sebentar di bawah pengawasan langsung sambil membuatkan akun tamu terpisah agar berkas dan aplikasi kantor tidak tersentuh",
+      "Mengizinkan pemakaian sebentar di bawah pengawasan langsung dengan membuatkan akun tamu terpisah agar berkas kantor aman",
       "Membiarkannya menggunakan laptop dinas asal antivirus dalam keadaan aktif",
-      "Menyimpan laptop inventaris dinas di lemari kerja terkunci setiap pulang kantor dan menjelaskan singkat kepada keluarga bahwa perangkat kantor tidak boleh dipinjam"
+      "Menyimpan laptop inventaris di lemari terkunci sepulang kerja dan menjelaskan singkat bahwa aset kantor tidak boleh dipinjam"
     ],
     "weights": [
       5,
@@ -3416,11 +3416,11 @@
     "aspect": "Pelayanan Publik · Kontinuitas Layanan Saat Darurat",
     "text": "Anda adalah petugas verifikasi berkas izin yang jadwalnya terbit hari ini, namun tiba-tiba Anda mengalami kendala kesehatan mendadak sehingga harus segera ke klinik. Agar hak pemohon tidak tertunda, langkah terbaik Anda adalah...",
     "options": [
-      "Segera melapor ke atasan dan menyerahkan status berkas serta akses verifikasi ke rekan pengganti",
+      "Segera berkoordinasi dengan atasan lalu menyerahkan catatan status berkas serta akses verifikasi resmi ke rekan pengganti",
       "Menunda seluruh penerbitan izin hingga Anda sembuh dan masuk kantor kembali minggu depan",
-      "Mengirimkan pesan pemberitahuan kepada atasan mengenai kondisi kesehatan Anda lalu membawa catatan daftar berkas untuk dipantau dari ponsel selama di klinik",
+      "Mengirimkan pesan pemberitahuan kondisi kesehatan ke atasan lalu membawa daftar berkas untuk dipantau lewat ponsel di klinik",
       "Meminta pemohon mengajukan ulang permohonan baru ke petugas loket lain",
-      "Menghubungi rekan satu tim via telepon untuk menitipkan kelanjutan verifikasi berkas saat menuju klinik"
+      "Menghubungi rekan satu tim langsung lewat telepon untuk menitipkan kelanjutan verifikasi berkas pemohon saat menuju klinik"
     ],
     "weights": [
       5,
@@ -3440,11 +3440,11 @@
     "aspect": "Pelayanan Publik · Fasilitas Ramah Anak",
     "text": "Banyak pemohon layanan membawa anak balita ke ruang tunggu kantor yang antreannya cukup panjang sehingga anak sering rewel dan membuat orang tua maupun pengunjung lain tidak nyaman. Usulan perbaikan layanan yang paling tepat adalah...",
     "options": [
-      "Mengusulkan penyediaan pojok bermain ramah anak dan ruang laktasi sederhana di area tunggu agar orang tua merasa nyaman tanpa mengganggu keadilan nomor antrean",
+      "Mengusulkan pojok bermain ramah anak dan ruang laktasi di area tunggu agar keluarga nyaman tanpa ubah urutan antrean",
       "Melarang pemohon membawa anak kecil ke dalam ruang tunggu kantor pelayanan",
-      "Mempertimbangkan percepatan antrean bagi orang tua berbalita rewel agar ruang tunggu kembali kondusif",
+      "Mempertimbangkan percepatan antrean bagi orang tua yang membawa balita rewel supaya suasana ruang tunggu segera kondusif",
       "Meminta petugas keamanan menegur orang tua yang anaknya menangis di ruang tunggu",
-      "Mengusulkan tambahan kursi lega di sisi ruang tunggu serta menayangkan hiburan anak di layar televisi"
+      "Mengusulkan penambahan tempat duduk lega di sisi ruang tunggu disertai tayangan edukasi anak di layar televisi agar balita tenang"
     ],
     "weights": [
       5,
@@ -3464,11 +3464,11 @@
     "aspect": "Pelayanan Publik · Uji Coba Aplikasi Bersama Warga",
     "text": "Instansi Anda baru saja menyelesaikan pengembangan aplikasi antrean layanan berbasis ponsel. Sebelum diluncurkan secara resmi ke seluruh kabupaten, langkah terbaik agar aplikasi benar-benar mudah dipakai masyarakat adalah...",
     "options": [
-      "Mengadakan uji coba terbatas bersama perwakilan pengguna lintas usia untuk menampung masukan tampilan",
+      "Mengadakan uji coba terbatas bersama perwakilan pengguna lintas usia untuk menampung masukan dan memperbaiki kendala tampilan",
       "Langsung mewajibkan seluruh warga menggunakan aplikasi esok hari agar cepat terbiasa",
-      "Meminta tim pengembang dan beberapa staf loket pelayanan melakukan simulasi pendaftaran berulang kali di lingkungan kantor sebelum aplikasi dibuka untuk umum",
+      "Meminta tim pengembang bersama staf loket melakukan simulasi pendaftaran berulang di kantor sebelum aplikasi dibuka bagi warga",
       "Menunda peluncuran tanpa batas waktu karena khawatir muncul keluhan warga",
-      "Menyiapkan video tutorial singkat dan poster petunjuk penggunaan aplikasi yang dibagikan di media sosial serta ruang tunggu kantor menjelang hari peluncuran resmi"
+      "Menyiapkan video tutorial singkat dan poster panduan aplikasi yang dibagikan di media sosial serta ruang tunggu jelang peluncuran"
     ],
     "weights": [
       5,
@@ -3488,11 +3488,11 @@
     "aspect": "Profesionalisme · Koreksi Dokumen Sebelum Disahkan",
     "text": "Anda diminta mereviu draf akhir kontrak pengadaan yang sudah diparaf oleh dua jenjang pejabat sebelumnya sebelum ditandatangani pimpinan. Anda menemukan kekeliruan klausul pembayaran yang berpotensi merugikan keuangan negara. Tindakan Anda adalah...",
     "options": [
-      "Menyampaikan catatan koreksi tertulis berbasis regulasi secara santun ke pejabat terkait dan pimpinan",
+      "Menyampaikan catatan koreksi tertulis berbasis regulasi secara santun kepada pejabat terkait dan pimpinan sebelum disahkan",
       "Langsung meneruskan berkas untuk ditandatangani karena sudah diperiksa pejabat lebih senior",
       "Membiarkannya lalu mencatat di buku pribadi agar punya bukti jika kelak diaudit",
-      "Menahan sementara penerusan berkas ke pimpinan sambil menyiapkan draf perbaikan redaksi klausul untuk didiskusikan pada rapat koordinasi bidang keesokan harinya",
-      "Menghubungi langsung pejabat penyusun kontrak secara informal untuk mengonfirmasi kekeliruan klausul pembayaran tersebut sebelum berkas naik ke meja pimpinan"
+      "Menahan sementara penerusan berkas ke pimpinan sambil menyiapkan draf revisi klausul untuk dibahas pada rapat bidang besok",
+      "Menghubungi langsung pejabat penyusun kontrak secara informal untuk mengonfirmasi kekeliruan klausul sebelum naik ke pimpinan"
     ],
     "weights": [
       5,
@@ -3512,11 +3512,11 @@
     "aspect": "Jejaring Kerja · Memecah Kebuntuan Diskusi Tim",
     "text": "Dalam rapat lintas bidang yang Anda fasilitasi, dua kelompok memiliki usulan program berbeda dan perdebatan mulai memanas tanpa titik temu. Langkah konstruktif Anda untuk memecah kebuntuan adalah...",
     "options": [
-      "Menenangkan suasana, merangkum keunggulan masing-masing usulan di papan tulis, lalu mengajak tim menilai keduanya berdasarkan kriteria objektif (dampak, anggaran, dan tenggat)",
+      "Menenangkan suasana, merangkum keunggulan kedua usulan, lalu mengajak tim menilai keduanya berdasarkan dampak, anggaran, dan tenggat",
       "Memihak kelompok yang jumlah anggotanya paling banyak agar rapat segera selesai",
-      "Menunda rapat hingga esok hari agar kedua kelompok dapat membawa data pendukung tambahan lebih lengkap",
+      "Menghentikan pembahasan sementara dan menjadwalkan rapat lanjutan esok hari agar kedua kelompok membawa data pendukung tambahan",
       "Mengabaikan kedua usulan dan memaksakan ide pribadi Anda sebagai keputusan final",
-      "Memberi jeda singkat lalu meminta perwakilan tiap kelompok merangkum argumen sebelum pemungutan suara"
+      "Memberikan jeda istirahat singkat agar suasana cair lalu meminta perwakilan tiap kelompok merangkum argumen sebelum pemungutan suara"
     ],
     "weights": [
       5,
@@ -3536,11 +3536,11 @@
     "aspect": "Profesionalisme · Kesiapsiagaan Menggantikan Narasumber",
     "text": "Lima belas menit sebelum lokakarya pelayanan publik dimulai, narasumber utama dari unit Anda mendadak berhalangan hadir karena kecelakaan ringan di jalan. Anda memahami substansi materi karena ikut menyusunnya. Sikap Anda adalah...",
     "options": [
-      "Tetap tenang, berkoordinasi dengan panitia dan pimpinan, lalu mengambil alih pemaparan profesional",
+      "Tetap tenang, segera berkoordinasi dengan panitia dan pimpinan, mempelajari poin kunci materi, lalu mengambil alih pemaparan",
       "Menolak keras karena nama Anda tidak tercantum sebagai narasumber pada spanduk acara",
       "Meminta panitia membatalkan acara meskipun ratusan peserta sudah hadir di ruangan",
-      "Menyatakan kesediaan maju menggantikan narasumber dengan membacakan poin-poin utama pada salindia materi secara runtut sambil mengumpulkan pertanyaan peserta secara tertulis",
-      "Berkoordinasi dengan panitia untuk menukar urutan sesi acara terlebih dahulu agar tersedia waktu tambahan menghubungi pejabat pengganti lain dari unit kerja yang sama"
+      "Menyatakan bersedia menggantikan narasumber dengan membacakan poin utama salindia secara runtut serta menampung pertanyaan tertulis",
+      "Berkoordinasi dengan panitia menukar urutan sesi acara dulu agar tersedia waktu mencari pejabat pengganti dari unit yang sama"
     ],
     "weights": [
       5,
@@ -3560,11 +3560,11 @@
     "aspect": "Anti-Radikalisme · Menjaga Ruang Digital Instansi",
     "text": "Di grup percakapan informal pegawai unit kerja, seorang rekan meneruskan pesan berantai tanpa sumber jelas yang mengajak memboikot kegiatan kebangsaan dan merendahkan pemeluk agama lain. Tindakan Anda yang paling tepat adalah...",
     "options": [
-      "Meluruskan sejuk di grup sesuai fakta dan kode etik ASN, lalu mengajak rekan berdialog personal",
+      "Meluruskan dengan bahasa sejuk di grup sesuai fakta dan kode etik ASN, lalu mengajak rekan tersebut berdialog personal",
       "Langsung membalas dengan kata-kata kasar agar rekan tersebut merasa kapok di depan grup",
       "Diam saja dan langsung keluar dari grup agar tidak ikut campur urusan orang lain",
-      "Mengirimkan tautan klarifikasi resmi dari lembaga pemerintah terkait di grup tersebut tanpa menyebut nama pengirim agar informasi yang keliru dapat terimbangi",
-      "Meminta admin grup menghapus pesan berantai disertai imbauan singkat agar anggota menyaring sumber berita"
+      "Mengirimkan tautan klarifikasi resmi dari lembaga pemerintah terkait di grup tanpa menyebut nama pengirim agar berita berimbang",
+      "Meminta admin grup segera menghapus pesan berantai disertai imbauan singkat agar seluruh anggota menyaring sumber berita"
     ],
     "weights": [
       5,
@@ -3947,10 +3947,10 @@
     "text": "Anda bertugas di loket pelayanan administrasi kependudukan. Menjelang jam istirahat siang, antrean pemohon masih cukup panjang dan seorang lansia terlihat kebingungan mengisi formulir digital melalui ponselnya. Tindakan terbaik Anda adalah...",
     "options": [
       "Meminta lansia tersebut pulang dan kembali lagi setelah jam istirahat selesai",
-      "Tetap melayani antrean reguler terlebih dahulu lalu berjanji membantu lansia itu setelah antrean selesai",
+      "Tetap melayani pemohon lain sesuai urutan antrean reguler dulu lalu menjanjikan bantuan pengisian formulir setelah antrean selesai",
       "Menyapa dengan hangat dan segera membantu lansia tersebut mengisi formulir digital hingga tuntas sebelum menutup loket jam istirahat",
       "Mengarahkan lansia tersebut untuk meminta bantuan pengunjung lain di ruang tunggu",
-      "Meminta petugas informasi di area depan mendampingi lansia tersebut sambil Anda menyelesaikan sisa antrean"
+      "Meminta petugas informasi di area depan untuk mendampingi lansia mengisi formulir sementara Anda menuntaskan sisa antrean loket"
     ],
     "weights": [
       1,
@@ -3971,10 +3971,10 @@
     "text": "Dalam menyusun laporan analisis kinerja tahunan yang memuat ribuan baris data transaksi pelayanan, Anda diminta menyajikan ringkasan tren yang mudah dipahami pimpinan. Pemanfaatan TIK paling efektif adalah...",
     "options": [
       "Menyalin seluruh tabel mentah ribuan baris ke dalam dokumen laporan",
-      "Mengolah data lewat perangkat analitik dan menyajikannya dalam dasbor grafik yang mudah dibaca",
+      "Mengolah data memakai perangkat analitik (spreadsheet/BI) dan menyajikannya dalam dasbor grafik yang mudah dipahami pimpinan",
       "Menghitung rata-rata data secara manual menggunakan kalkulator agar lebih teliti",
-      "Menyusun laporan naratif singkat mengenai kecenderungan kenaikan dan penurunan transaksi berdasarkan pengamatan umum sambil melampirkan file data mentah secara terpisah",
-      "Menyusun ringkasan tabel rekapitulasi bulanan yang rapi pada perangkat pengolah angka lalu melampirkan tangkapan layar angka kuncinya ke dalam salindia presentasi"
+      "Menyusun laporan naratif singkat mengenai tren kenaikan transaksi berdasarkan pengamatan umum sambil melampirkan data mentah",
+      "Menyusun ringkasan tabel rekapitulasi bulanan rapi di perangkat pengolah angka lalu melampirkan tangkapan layarnya ke salindia"
     ],
     "weights": [
       2,
@@ -3995,10 +3995,10 @@
     "text": "Ketika rapat koordinasi daring berlangsung, koneksi internet di tempat Anda tiba-tiba tidak stabil sehingga suara dan gambar Anda terputus-putus saat giliran memaparkan materi. Sikap profesional Anda adalah...",
     "options": [
       "Langsung keluar dari ruang rapat daring tanpa pemberitahuan",
-      "Mematikan kamera, menyampaikan inti lewat suara atau chat, dan mengirim file materi ke moderator",
-      "Tetap melanjutkan paparan dengan kecepatan bicara lebih pelan sambil menyalakan kamera dan sesekali mengulang kalimat yang tidak terdengar jelas oleh peserta rapat",
+      "Mematikan kamera untuk hemat bandwidth, menyampaikan inti lewat suara atau chat, dan mengirim file materi ke moderator",
+      "Tetap melanjutkan paparan dengan tempo bicara lebih pelan sambil menyalakan kamera dan mengulang bagian yang tidak terdengar jelas",
       "Meminta seluruh peserta rapat menunggu selama 30 menit hingga internet Anda lancar",
-      "Meminta izin moderator menunda giliran paparan beberapa menit untuk beralih ke jaringan seluler pribadi"
+      "Meminta izin moderator menunda giliran paparan beberapa menit agar dapat berpindah tempat atau beralih ke jaringan seluler pribadi"
     ],
     "weights": [
       1,
@@ -4019,9 +4019,9 @@
     "text": "Anda ditawari beasiswa pelatihan intensif di bidang manajemen proyek yang selaras dengan kebutuhan pengembangan instansi Anda, namun jadwalnya cukup padat. Sikap yang mencerminkan profesionalisme adalah...",
     "options": [
       "Menolak tawaran tersebut karena merasa kompetensi saat ini sudah sangat mencukupi",
-      "Mengambil kesempatan tersebut dengan penuh komitmen untuk meningkatkan kapabilitas diri dan menerapkannya bagi kemajuan organisasi",
-      "Mengikuti pelatihan untuk menambah wawasan manajemen proyek sekaligus meraih sertifikat bagi karier",
-      "Menyambut tawaran beasiswa sambil meminta penyesuaian beban kerja rutin ke atasan agar jadwal seimbang",
+      "Mengambil kesempatan beasiswa tersebut dengan penuh komitmen untuk meningkatkan kapabilitas diri dan menerapkannya bagi organisasi",
+      "Mengikuti pelatihan intensif tersebut untuk menambah wawasan manajemen proyek sekaligus meraih sertifikat bagi pengembangan karier",
+      "Menyambut baik tawaran beasiswa sambil meminta penyesuaian beban pekerjaan rutin kepada atasan agar seluruh jadwal tetap seimbang",
       "Mengikuti pelatihan sambil meninggalkan kewajiban utama tanpa koordinasi atasan"
     ],
     "weights": [
@@ -4043,9 +4043,9 @@
     "text": "Anda mendapati grup percakapan daring internal alumni pelatihan mulai disusupi konten provokatif yang mengarah pada intoleransi dan pembenaran kekerasan. Tindakan pencegahan paling tepat adalah...",
     "options": [
       "Diam saja karena merasa bukan admin grup tersebut",
-      "Mengingatkan anggota santun agar bijak bermedsos dan berkoordinasi dengan admin menertibkan grup",
-      "Mengirimkan artikel edukatif tentang literasi digital dan toleransi di grup sebagai pengingat tidak langsung tanpa menanggapi unggahan provokatif secara terbuka",
-      "Menghubungi admin grup alumni secara pribadi untuk melaporkan munculnya konten provokatif tersebut agar pengurus grup segera mengambil tindakan penghapusan dan peringatan",
+      "Mengingatkan anggota grup secara santun agar bijak bermedia sosial serta berkoordinasi dengan admin menertibkan aturan grup",
+      "Mengirimkan artikel edukatif tentang literasi digital dan toleransi di grup sebagai pengingat halus tanpa menanggapi unggahan itu",
+      "Menghubungi admin grup alumni secara pribadi untuk melaporkan konten provokatif agar pengurus segera menghapus dan memperingatkan",
       "Meneruskan konten tersebut ke grup lain agar banyak orang tahu"
     ],
     "weights": [
@@ -4067,10 +4067,10 @@
     "text": "Anda menerima informasi bahwa salah satu calon mitra pengadaan terindikasi terafiliasi dengan jaringan organisasi terlarang yang bertentangan dengan ideologi Pancasila. Sikap profesional dan waspada yang harus Anda ambil adalah...",
     "options": [
       "Tetap meloloskan calon mitra tersebut selama penawaran harganya paling murah",
-      "Memverifikasi rekam jejak secara resmi dan melaporkannya ke tim evaluasi serta pimpinan sesuai hukum",
-      "Menunda sementara tahapan penetapan pemenang tender sambil mencari informasi tambahan secara informal dari instansi lain yang pernah bekerja sama dengan mitra tersebut",
+      "Melakukan verifikasi mendalam berdasarkan rekam jejak resmi dan melaporkan temuan ke tim evaluasi serta pimpinan sesuai hukum",
+      "Menunda sementara penetapan pemenang tender sambil mencari informasi tambahan secara informal dari instansi lain yang pernah bermitra",
       "Menyebarkan rumor tersebut kepada peserta tender lainnya",
-      "Mencatat informasi awal di berita acara klarifikasi dan meminta mitra melampirkan pernyataan kesetiaan NKRI"
+      "Mencatat informasi awal tersebut pada berita acara klarifikasi internal dan meminta mitra melampirkan surat kesetiaan pada NKRI"
     ],
     "weights": [
       1,
@@ -4091,10 +4091,10 @@
     "text": "Anda berhasil menyelesaikan seluruh target pekerjaan mingguan dua hari lebih cepat dari jadwal dengan kualitas sangat baik. Pemanfaatan waktu luang yang paling profesional adalah...",
     "options": [
       "Bersantai dan bermain gim di ruang kerja karena seluruh target telah tercapai",
-      "Melakukan evaluasi ulang kualitas hasil kerja, merapikan dokumentasi arsip, dan menawarkan bantuan kepada rekan tim yang masih mengejar tenggat",
-      "Memanfaatkan waktu luang untuk membaca regulasi terbaru bidang tugas dan menyusun rencana pekan depan",
+      "Melakukan evaluasi ulang kualitas hasil kerja, merapikan dokumentasi arsip, dan menawarkan bantuan kepada rekan yang mengejar tenggat",
+      "Memanfaatkan waktu tersisa di meja kerja untuk membaca regulasi terbaru bidang tugas instansi serta menyusun rencana pekan depan",
       "Menunda penyerahan hasil kerja sampai hari Jumat agar tidak diberi tugas baru",
-      "Meninjau ulang hasil kerja lalu melapor lebih awal ke atasan sambil menunggu arahan tugas tambahan lain"
+      "Meninjau ulang pekerjaan yang sudah selesai lalu melapor lebih awal ke atasan sambil menunggu arahan penugasan prioritas lain"
     ],
     "weights": [
       1,
@@ -4115,10 +4115,10 @@
     "text": "Anda menerima keluhan dari seorang warga yang merasa proses penerbitan izin usahanya terhambat akibat kurangnya informasi mengenai perubahan persyaratan terbaru. Sikap Anda yang paling tepat adalah...",
     "options": [
       "Menyalahkan warga karena tidak rajin membaca papan pengumuman kantor",
-      "Meminta maaf, menjelaskan syarat baru, memeriksa berkasnya, dan mengusulkan pembaruan info digital",
-      "Menerangkan secara sopan bahwa perubahan persyaratan merupakan kebijakan baru dari instansi pusat sehingga seluruh pemohon wajib menyesuaikan berkas sesuai ketentuan terkini",
+      "Meminta maaf, menjelaskan rincian syarat baru, memeriksa berkasnya, dan mengusulkan pembaruan informasi di kanal digital",
+      "Menerangkan secara sopan bahwa perubahan persyaratan berasal dari kebijakan instansi pusat sehingga pemohon wajib menyesuaikan berkas",
       "Menyuruh warga mencari sendiri salinan peraturannya di internet",
-      "Menjelaskan rincian perubahan persyaratan terbaru secara ramah dan terstruktur kepada warga lalu membantu mencatat kekurangan dokumen yang masih harus dilengkapi pada kunjungan berikutnya"
+      "Menjelaskan rincian perubahan syarat terbaru secara ramah dan terstruktur lalu membantu mencatat berkas untuk kunjungan berikutnya"
     ],
     "weights": [
       1,
@@ -4138,11 +4138,11 @@
     "aspect": "Jejaring Kerja · Membangun Komunitas Praktisi",
     "text": "Anda melihat banyak pegawai muda di beberapa instansi daerah memiliki minat sama dalam pengembangan analisis data pelayanan publik, tetapi belum saling mengenal. Inisiatif jejaring kerja terbaik yang dapat Anda lakukan adalah...",
     "options": [
-      "Menginisiasi forum berbagi praktik baik daring lintas instansi secara terstruktur dengan izin pimpinan",
+      "Menginisiasi forum berbagi praktik baik daring lintas instansi secara terstruktur dan terbuka dengan sepengetahuan pimpinan",
       "Menyimpan seluruh materi analisis data untuk diri sendiri agar unggul dalam promosi jabatan",
       "Hanya berteman dengan pegawai yang berasal dari satu universitas yang sama",
-      "Menyampaikan usulan pembentukan jejaring praktisi analisis data kepada atasan langsung lalu menunggu adanya surat edaran resmi lintas instansi agar kegiatannya legal",
-      "Membuat grup obrolan daring informal antarpegawai muda peminat data sebagai wadah awal bertukar materi"
+      "Menyampaikan usulan pembentukan jejaring praktisi data ke atasan lalu menunggu surat edaran resmi lintas instansi agar legal",
+      "Membuat grup obrolan daring informal antarpegawai muda peminat analisis data sebagai wadah awal saling berkenalan dan berbagi materi"
     ],
     "weights": [
       5,
@@ -4162,11 +4162,11 @@
     "aspect": "Sosial Budaya · Menghormati Tradisi Gotong Royong",
     "text": "Saat Anda baru bertugas di daerah penempatan baru, warga desa sekitar kantor mengadakan kerja bakti rutin membersihkan saluran air menjelang musim hujan pada hari Minggu pagi. Sikap adaptif Anda adalah...",
     "options": [
-      "Turut serta hadir dan berbaur membantu kerja bakti bersama warga sebagai wujud kepedulian sosial dan adaptasi dengan lingkungan baru",
+      "Hadir langsung dan berbaur membantu kerja bakti bersama warga sebagai wujud kepedulian sosial serta adaptasi lingkungan baru",
       "Tetap tinggal di rumah dinas karena hari Minggu adalah hak istirahat penuh pegawai",
-      "Menyumbangkan konsumsi ringan bagi warga yang bergotong royong serta menyempatkan menyapa ketua RT",
+      "Menyumbangkan konsumsi ringan dan minuman bagi warga yang bergotong royong serta menyempatkan hadir sebentar menyapa ketua RT",
       "Mengamati dari teras rumah sambil mencatat warga yang tidak hadir",
-      "Menyapa warga yang kerja bakti sambil meminta izin karena baru tiba dan masih merapikan rumah dinas"
+      "Menyapa warga yang sedang kerja bakti di sekitar rumah dinas sambil meminta izin karena baru tiba dan masih merapikan perlengkapan"
     ],
     "weights": [
       5,
@@ -4525,9 +4525,9 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Agus Setiawan bertugas di unit pelayanan perizinan terpadu. Seorang pemohon datang menjelang loket tutup dengan dokumen yang hampir lengkap, namun masih kurang satu lembar fotokopi KTP sementara mesin fotokopi di luar gedung sudah tutup. Sikap Agus yang paling mencerminkan pelayanan prima adalah...",
     "options": [
-      "Menjelaskan dengan ramah bahwa salinan KTP tetap wajib dilampirkan hari ini dan menginformasikan perkiraan lokasi tempat fotokopi yang biasanya masih buka di sekitar jalan utama",
-      "Membantu memindai atau mencetakkan KTP memakai fasilitas kantor agar permohonan langsung diproses",
-      "Menerima dan memeriksa kelengkapan seluruh dokumen lainnya terlebih dahulu lalu memberikan tanda terima khusus agar pemohon cukup menyerahkan fotokopi KTP esok pagi tanpa mengantre ulang",
+      "Menjelaskan ramah bahwa salinan KTP tetap wajib dilampirkan hari ini dan memberi info tempat fotokopi yang biasanya masih buka",
+      "Membantu memindai atau mencetakkan KTP pemohon menggunakan fasilitas kantor agar permohonan langsung diproses hari itu juga",
+      "Memeriksa kelengkapan dokumen lainnya terlebih dahulu lalu memberi tanda terima khusus agar pemohon cukup menyerahkan KTP esok pagi",
       "Menerima berkas tanpa KTP dan berjanji akan melengkapinya sendiri minggu depan",
       "Meminta pemohon menitipkan berkasnya kepada petugas keamanan"
     ],
@@ -4549,10 +4549,10 @@
     "text": "Rudi Hermawan menerima telepon dari seorang warga yang menanyakan status pengajuan sertifikat tanahnya, namun nomor berkas yang disebutkan warga tidak ditemukan dalam sistem unit kerja Rudi karena ternyata merupakan kewenangan instansi lain. Tindakan Rudi adalah...",
     "options": [
       "Menyampaikan bahwa nomor tersebut salah dan segera menutup telepon",
-      "Menjelaskan ramah kewenangan instansi lain dan memberikan nomor kontak layanan informasi terkait",
-      "Menjelaskan sopan urusan sertifikat di luar kewenangan unit lalu menyarankan cek alamat instansi terkait",
+      "Menjelaskan dengan ramah bahwa layanan tersebut wewenang instansi lain serta memberikan nomor kontak layanan informasi terkait",
+      "Menjelaskan secara sopan bahwa pengurusan sertifikat tanah di luar kewenangan unit lalu menyarankan cek alamat di laman pemerintah",
       "Menyuruh warga mencari sendiri informasi melalui mesin pencari internet",
-      "Mencatat nomor berkas serta keluhan warga terlebih dahulu untuk diteruskan kepada bagian informasi agar dicari tahu ke instansi mana pemohon seharusnya menghubungi"
+      "Mencatat nomor berkas serta keluhan warga terlebih dahulu untuk diteruskan ke bagian informasi guna mencarikan instansi tujuan"
     ],
     "explanation": "Pelayanan publik yang baik tetap membantu mengarahkan masyarakat ke unit/instansi yang tepat dengan informasi kontak yang jelas.",
     "weights": [
@@ -4573,9 +4573,9 @@
     "options": [
       "Tetap memanggil nomor antrean sesuai urutan mesin agar adil bagi semua pengunjung",
       "Mengarahkan ibu hamil tersebut ke kursi prioritas yang nyaman dan memfasilitasi layanan melalui jalur prioritas sesuai standar operasional",
-      "Mempersilakan ibu hamil duduk dekat loket sambil meminta kesediaan pengunjung muda memberi ruang istirahat",
+      "Mempersilakan ibu hamil duduk di kursi dekat loket sambil meminta kesediaan pengunjung muda memberi ruang istirahat sementara",
       "Menyarankan ibu hamil tersebut pulang dan datang kembali saat antrean sepi",
-      "Melaporkan kepadatan ruang tunggu ke koordinator agar ditambah kursi cadangan dan antrean dipercepat"
+      "Melaporkan kepadatan ruang tunggu kepada koordinator layanan agar segera ditambah kursi cadangan serta antrean loket dipercepat"
     ],
     "explanation": "Memprioritaskan kelompok rentan (ibu hamil, lansia, disabilitas) sesuai standar pelayanan publik merupakan indikator utama pelayanan prima.",
     "weights": [
@@ -4595,10 +4595,10 @@
     "text": "Wahyu Hidayat bertugas mengelola meja bantuan (helpdesk) layanan pajak daerah. Banyak wajib pajak mengeluhkan istilah-istilah teknis pada formulir yang sulit dipahami orang awam. Inisiatif terbaik yang dapat dilakukan Wahyu adalah...",
     "options": [
       "Meminta wajib pajak mempelajari peraturan perundang-undangan perpajakan terlebih dahulu",
-      "Membuat lembar panduan berbahasa sederhana dengan contoh pengisian dan mengusulkan revisi formulir",
-      "Membantu menjelaskan makna setiap istilah teknis pajak secara sabar satu per satu di meja bantuan serta membantu mengisikan kolom yang sering membingungkan wajib pajak",
+      "Membuat lembar panduan pengisian berbahasa sederhana disertai contoh di meja bantuan dan mengusulkan penyederhanaan formulir",
+      "Membantu menjelaskan makna setiap istilah teknis pajak dengan sabar satu per satu di meja bantuan sekaligus memandu pengisiannya",
       "Mengabaikan keluhan karena format formulir sudah ditetapkan sejak lama",
-      "Mengumpulkan daftar pertanyaan yang paling sering diajukan wajib pajak selama sebulan untuk dilampirkan dalam laporan evaluasi triwulan kepada kepala bidang"
+      "Mengumpulkan daftar pertanyaan yang paling sering diajukan wajib pajak selama sebulan untuk dilampirkan dalam laporan evaluasi"
     ],
     "explanation": "Inovasi sederhana berupa panduan informatif yang mudah dipahami meningkatkan kemandirian dan kepuasan masyarakat.",
     "weights": [
@@ -4618,10 +4618,10 @@
     "text": "Siti Rahmawati melihat seorang pemohon layanan tampak kesal karena berkasnya dikembalikan akibat kesalahan penulisan data oleh petugas sebelumnya. Sebagai petugas yang menerima berkas koreksi tersebut, sikap Siti seharusnya...",
     "options": [
       "Menyalahkan rekan petugas sebelumnya agar pemohon tahu bukan dirinya yang keliru",
-      "Meminta maaf atas nama instansi, segera memperbaiki data dengan teliti, dan mempercepat prosesnya",
-      "Menjelaskan secara sopan bahwa perbaikan data tetap memerlukan verifikasi ulang sesuai prosedur standar lalu memproses berkas koreksi tersebut setelah antrean saat ini selesai",
+      "Meminta maaf atas kekeliruan instansi, segera memperbaiki data dengan teliti, dan memastikan proses berjalan cepat",
+      "Menjelaskan sopan bahwa perbaikan data tetap memerlukan verifikasi ulang sesuai prosedur standar setelah antrean saat ini tuntas",
       "Menjelaskan bahwa kesalahan penulisan adalah hal wajar saat beban kerja tinggi",
-      "Menenangkan pemohon dengan ramah lalu langsung berkoordinasi dengan petugas sebelumnya untuk mencocokkan data asli sebelum melakukan koreksi berkas pada sistem layanan"
+      "Menenangkan pemohon dengan ramah lalu berkoordinasi dengan petugas sebelumnya untuk mencocokkan data asli sebelum mengoreksi sistem"
     ],
     "explanation": "Mengakui kekeliruan secara institusional dengan santun dan segera memperbaikinya mencerminkan tanggung jawab pelayanan publik.",
     "weights": [
@@ -4642,9 +4642,9 @@
     "options": [
       "Mempertanyakan objektivitas responden yang mengisi survei kepuasan masyarakat",
       "Memetakan titik hambatan (bottleneck) dalam alur kerja layanan serta mengusulkan pemangkasan tahapan birokrasi berulang secara terukur",
-      "Mengusulkan penambahan jam layanan sementara dan giliran lembur pegawai pada hari-hari antrean padat",
+      "Mengusulkan penambahan jam layanan sementara dan pembagian giliran lembur pegawai pada hari sibuk guna mengejar tunggakan berkas",
       "Membatasi kuota harian jumlah pemohon yang dilayani agar selesai tepat waktu",
-      "Mengusulkan penyesuaian estimasi waktu maklumat pelayanan agar realistis dengan jumlah petugas saat ini"
+      "Mengusulkan penyesuaian ulang estimasi waktu dalam maklumat pelayanan agar realistis dengan jumlah petugas dan beban kerja saat ini"
     ],
     "explanation": "Evaluasi alur proses bisnis untuk memangkas hambatan adalah solusi berkelanjutan dalam meningkatkan kecepatan layanan publik.",
     "weights": [
@@ -4663,11 +4663,11 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Teguh Santoso menerima permohonan informasi publik dari seorang jurnalis terkait realisasi anggaran program bantuan sosial. Informasi tersebut termasuk kategori informasi terbuka, namun membutuhkan waktu 2 hari untuk menghimpun data dari beberapa bidang. Sikap Teguh adalah...",
     "options": [
-      "Menjelaskan bahwa data realisasi anggaran sedang dihimpun lintas bidang sehingga jurnalis diminta menghubungi kembali dua hari kemudian untuk menanyakan kesiapannya",
-      "Mencatat permohonan resmi, menjelaskan estimasi waktu sesuai UU KIP, dan menyerahkannya tepat waktu",
+      "Menjelaskan bahwa data realisasi anggaran sedang dihimpun lintas bidang sehingga jurnalis diminta menghubungi ulang dua hari lagi",
+      "Mencatat permohonan secara resmi, menjelaskan estimasi waktu penyediaan data sesuai UU KIP, dan menyerahkannya tepat waktu",
       "Memberikan data perkiraan sementara yang belum tervalidasi agar jurnalis cepat pulang",
       "Meminta jurnalis mencari data tersebut melalui pemberitaan media tahun lalu",
-      "Menerima surat permohonan informasi tersebut dengan ramah lalu meneruskannya kepada pejabat pengelola informasi dan dokumentasi untuk diproses sesuai antrean layanan data"
+      "Menerima surat permohonan informasi dengan ramah lalu meneruskannya ke pejabat pengelola informasi untuk diproses sesuai antrean"
     ],
     "explanation": "Keterbukaan informasi yang akuntabel, transparan mengenai estimasi waktu, dan akurat merupakan standar layanan informasi publik.",
     "weights": [
@@ -4686,10 +4686,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Ketika terjadi pemadaman listrik mendadak yang menyebabkan sistem antrean elektronik mati, Rina Marlina yang bertugas di ruang pelayanan sebaiknya...",
     "options": [
-      "Menghentikan sementara pemanggilan nomor antrean baru sambil menuntaskan berkas warga yang sudah berada di meja loket hingga pasokan listrik kantor kembali normal",
-      "Segera mencatat nomor antrean secara manual dan mengatur pemanggilan tertib agar layanan berlanjut",
+      "Menghentikan sementara pemanggilan nomor antrean baru sambil menuntaskan berkas warga di meja loket hingga pasokan listrik pulih",
+      "Segera beralih mencatat nomor antrean secara manual dan mengatur pemanggilan dengan tertib agar pelayanan tetap berjalan",
       "Meminta masyarakat pulang dan kembali lagi pada hari berikutnya",
-      "Mengumumkan kendala listrik kepada warga di ruang tunggu sambil mengecek perkiraan menyalanya genset",
+      "Segera mengumumkan kendala listrik kepada warga di ruang tunggu sambil berkoordinasi dengan teknisi terkait waktu nyala genset",
       "Melayani pemohon yang berdiri paling dekat dengan meja petugas terlebih dahulu"
     ],
     "explanation": "Kesiapsiagaan dan rencana kontingensi (manual backup) menjamin keberlangsungan pelayanan publik dalam situasi darurat.",
@@ -4709,11 +4709,11 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Bambang Suryadi bertugas di layanan pengaduan konsumen. Seorang warga lanjut usia melaporkan kerugian akibat penipuan daring, meskipun kasus tersebut sebenarnya merupakan ranah kepolisian bukan dinas tempatnya bekerja. Sikap Bambang yang paling tepat adalah...",
     "options": [
-      "Mencatat keluhan warga pada buku pengaduan lalu menyarankan keluarganya membantu melapor ke polisi",
-      "Mendengarkan keluhannya dengan empati, membantu menenangkan, serta memberikan panduan langkah pelaporan ke unit siber kepolisian terdekat",
+      "Mencatat rincian keluhan warga tersebut di buku pengaduan lalu menyarankannya meminta bantuan keluarga untuk melapor ke polisi",
+      "Mendengarkan keluhannya dengan empati, membantu menenangkan, lalu memberi panduan pelaporan ke unit siber kepolisian terdekat",
       "Mencatat laporan tersebut seolah-olah akan ditindaklanjuti oleh dinasnya",
       "Menyalahkan kelalaian warga tersebut karena mudah percaya pada penawaran daring",
-      "Mendengarkan kronologi kejadian sabar lalu menjelaskan sopan bahwa penipuan daring ditangani polres setempat"
+      "Mendengarkan kronologi kejadian dengan sabar lalu menjelaskan sopan bahwa kasus penipuan daring ditangani oleh pihak polres setempat"
     ],
     "explanation": "Empati dan pendampingan informasi yang akurat bagi masyarakat yang membutuhkan bantuan menunjukkan kualitas pelayanan publik yang humanis.",
     "weights": [
@@ -4732,9 +4732,9 @@
     "aspect": "Jejaring Kerja · Arsip Lokal",
     "text": "Nadia Putri ditugaskan menjadi ketua tim penyusun kajian strategis yang beranggotakan pegawai dari lima direktorat berbeda. Pada awal kerja, komunikasi antaranggota terasa kaku sehingga pengumpulan data berjalan lambat. Langkah paling efektif yang diambil Nadia adalah...",
     "options": [
-      "Menyusun pembagian tugas dan jadwal pengumpulan data secara tertulis melalui surat dinas resmi agar setiap perwakilan direktorat memahami target dan tenggat masing-masing",
-      "Mengadakan pertemuan penyamaan visi yang cair, membuka kanal kolaborasi, dan menyepakati jadwal",
-      "Menghubungi perwakilan direktorat yang paling kooperatif terlebih dahulu untuk menyusun kerangka awal kajian sambil menunggu masukan tertulis dari direktorat lainnya",
+      "Menyusun pembagian tugas dan jadwal pengumpulan data secara tertulis melalui surat dinas agar tiap direktorat paham tenggatnya",
+      "Mengadakan pertemuan penyamaan visi yang cair, membuka kanal komunikasi kolaboratif, dan menyepakati jadwal capaian bersama",
+      "Menghubungi perwakilan direktorat yang paling kooperatif dulu untuk menyusun kerangka awal kajian sambil menunggu masukan lainnya",
       "Melaporkan anggota yang lambat mengirimkan data kepada pimpinan masing-masing",
       "Mengganti anggota tim dengan rekan-rekan dari direktoratnya sendiri"
     ],
@@ -5095,10 +5095,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Maulana Yusuf bertugas di loket pengesahan dokumen kependudukan. Menjelang jam istirahat siang, masih ada tiga warga yang sedang mengantre setelah menempuh perjalanan jauh dari kecamatan luar. Sikap Maulana yang paling tepat adalah...",
     "options": [
-      "Menyelesaikan layanan ketiga warga tersebut dengan ramah terlebih dahulu sebelum bergantian istirahat",
-      "Menyampaikan ramah jam istirahat tiba lalu meminta mereka menunggu nyaman agar dipanggil pertama pukul 13.00",
+      "Menyelesaikan pelayanan bagi ketiga warga tersebut terlebih dahulu dengan ramah sebelum bergantian mengambil jam istirahat",
+      "Menyampaikan secara ramah bahwa waktu istirahat tiba lalu meminta mereka menunggu nyaman agar dipanggil pertama pukul 13.00",
       "Meminta rekan bagian kebersihan menjaga loket sementara dirinya makan siang",
-      "Memproses satu berkas warga yang antre paling depan terlebih dahulu lalu memberikan nomor prioritas sesi siang bagi dua warga lainnya agar tetap pasti terlayani",
+      "Memproses satu berkas warga paling depan terlebih dahulu lalu memberikan nomor prioritas sesi siang bagi dua warga berikutnya",
       "Menyuruh warga menitipkan berkas tanpa tanda terima resmi"
     ],
     "explanation": "Komitmen menyelesaikan pelayanan bagi masyarakat yang sudah hadir di antrean mencerminkan dedikasi pelayanan publik.",
@@ -5119,10 +5119,10 @@
     "text": "Hendra Gunawan menerima pengaduan seorang warga yang merasa dirugikan oleh kesalahan input nomor induk pada kartu layanan daerah. Sikap Hendra yang paling profesional adalah...",
     "options": [
       "Meminta maaf dengan tulus, segera memverifikasi dokumen asli warga, dan menerbitkan kartu perbaikan pada hari yang sama tanpa pungutan biaya",
-      "Menerima aduan sopan, meminta warga mengisi formulir koreksi resmi, lalu mencetak ulang sesuai antrean harian",
+      "Menerima aduan dengan sopan, meminta warga mengisi formulir permohonan koreksi data resmi, lalu mencetak ulang sesuai antrean harian",
       "Menyalahkan warga karena tidak memeriksa ulang kartu saat pertama kali dicetak",
       "Menyarankan warga menggunakan kartu yang salah tersebut selama masih terbaca",
-      "Mencatat nomor induk yang keliru dan meminta surat pengantar kelurahan terbaru sebagai dasar cetak ulang"
+      "Mencatat nomor induk yang keliru pada buku pengaduan dan meminta warga melampirkan surat pengantar kelurahan sebagai dasar cetak"
     ],
     "explanation": "Pemulihan layanan (service recovery) yang cepat dan tanpa membebani warga memperbaiki kepercayaan masyarakat.",
     "weights": [
@@ -5141,10 +5141,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Sebagai petugas layanan informasi pariwisata dan investasi daerah, Ferry Kurniawan menerima kunjungan investor asing yang kurang fasih berbahasa Indonesia. Tindakan Ferry adalah...",
     "options": [
-      "Berkomunikasi dalam bahasa Inggris, memberi brosur Inggris, dan menghubungkannya ke tim investasi",
-      "Menghubungi staf dari bidang lain yang lebih fasih berbahasa asing sambil mempersilakan investor menunggu di ruang tamu dengan suguhan minuman serta profil cetak daerah",
+      "Berkomunikasi menggunakan bahasa Inggris yang jelas, memberi brosur berbahasa Inggris, dan menghubungkannya ke tim investasi",
+      "Menghubungi staf bidang lain yang lebih fasih berbahasa asing sambil mempersilakan investor menunggu di ruang tamu yang nyaman",
       "Menggunakan bahasa Indonesia cepat agar tamu segera memahami aturan lokal",
-      "Menyambut tamu dengan ramah dan memberikan paket brosur profil investasi daerah berbahasa Indonesia sambil membantu menerjemahkan poin utamanya menggunakan aplikasi penerjemah",
+      "Menyambut tamu dengan ramah sambil memberi brosur profil daerah berbahasa Indonesia dan menerjemahkan poin utamanya via aplikasi",
       "Meminta staf keamanan menemani tamu tersebut berkeliling gedung"
     ],
     "explanation": "Kesiapan berkomunikasi lintas bahasa dan penyediaan informasi terstruktur mendukung kualitas pelayanan publik berdaya saing.",
@@ -5164,10 +5164,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Budi Santoso bertugas di bagian pelayanan perizinan kesehatan. Banyak pemohon yang menanyakan syarat perpanjangan izin praktik tenaga kesehatan melalui telepon sehingga saluran telepon kantor sering sibuk. Usulan perbaikan pelayanan yang paling efektif dari Budi adalah...",
     "options": [
-      "Menyusun laman FAQ interaktif dan layanan pesan otomatis resmi berisi syarat, alur, serta estimasi",
+      "Menyusun laman FAQ interaktif dan layanan pesan otomatis resmi yang memuat daftar syarat, alur, serta estimasi biaya lengkap",
       "Mematikan dering telepon kantor pada jam sibuk agar petugas dapat bekerja tenang",
-      "Menerbitkan buku saku persyaratan perpanjangan izin yang dibagikan melalui organisasi profesi kesehatan serta ditempel pada papan pengumuman di ruang pelayanan kantor",
-      "Menambah satu saluran telepon khusus informasi perpanjangan izin dan menyusun naskah jawaban standar agar durasi tiap panggilan menjadi lebih singkat dan efisien",
+      "Menerbitkan buku saku persyaratan perpanjangan izin lewat organisasi profesi kesehatan dan menempelkannya di papan pengumuman kantor",
+      "Menambah satu saluran telepon khusus informasi perpanjangan izin disertai naskah jawaban standar agar durasi panggilan lebih singkat",
       "Menjawab pertanyaan secara singkat tanpa menjelaskan rincian persyaratan"
     ],
     "explanation": "Penyediaan kanal informasi mandiri yang komprehensif meningkatkan aksesibilitas informasi publik.",
@@ -5187,10 +5187,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Saat bertugas di posko pelayanan mudik dan arus balik terpadu, Cahyo Wibowo mendapati seorang pemudik kehilangan dompet berisi kartu identitas dan tiket perjalanan. Sikap responsif Cahyo adalah...",
     "options": [
-      "Menenangkan pemudik tersebut, membantu membuatkan berita acara kehilangan sementara, dan berkoordinasi dengan petugas kepolisian serta pengelola terminal",
+      "Menenangkan pemudik tersebut, membantu membuatkan berita acara kehilangan sementara, dan berkoordinasi dengan polisi serta pengelola terminal",
       "Menyampaikan bahwa kehilangan barang pribadi merupakan tanggung jawab pemudik sepenuhnya",
-      "Mengumumkan kehilangan dompet lewat pengeras suara posko sambil membantu menyusuri area ruang tunggu",
-      "Menenangkan pemudik, meminjamkan telepon posko untuk hubungi keluarga, lalu mengarahkan ke pos polisi",
+      "Mengumumkan informasi kehilangan dompet secara berkala melalui pengeras suara posko mudik sambil membantu menyusuri ruang tunggu",
+      "Membantu menenangkan pemudik sambil meminjamkan telepon posko untuk menghubungi keluarganya lalu mengarahkannya menuju pos polisi",
       "Menyarankan pemudik pulang kembali ke kota asal"
     ],
     "explanation": "Koordinasi lintas petugas untuk memberikan solusi darurat bagi warga yang tertimpa musibah adalah wujud nyata pelayanan publik.",
@@ -5210,11 +5210,11 @@
     "aspect": "Teknologi Informasi (TIK) · Arsip Lokal",
     "text": "Guntur Saputra menemukan bahwa formulir permohonan bantuan usaha kecil di instansinya masih meminta lampiran surat keterangan yang sebenarnya datanya sudah terintegrasi dalam sistem kependudukan. Langkah perbaikan yang diusulkan Guntur adalah...",
     "options": [
-      "Mengusulkan penyederhanaan syarat memakai integrasi data NIK agar warga tidak mengurus surat berulang",
-      "Mengumpulkan masukan dari para pemohon mengenai berkas yang terasa tumpang tindih untuk dibahas bersama kepala bidang saat agenda evaluasi tahunan peraturan bantuan",
+      "Mengusulkan penyederhanaan syarat dengan memanfaatkan integrasi data NIK agar pemohon tidak perlu mengurus surat berulang",
+      "Mengumpulkan masukan pemohon mengenai berkas yang terasa tumpang tindih untuk dibahas bersama kepala bidang saat evaluasi tahunan",
       "Mewajibkan pemohon melampirkan fotokopi dokumen sebanyak lima rangkap",
       "Menghapus seluruh tahapan verifikasi data pemohon tanpa pengecekan sistem",
-      "Mengusulkan agar petugas verifikasi tetap memeriksa kecocokan data melalui sistem kependudukan daring sambil memperbolehkan pemohon melampirkan tangkapan layar data pribadinya"
+      "Mengusulkan petugas verifikasi memeriksa kecocokan data lewat sistem daring sambil membolehkan pemohon melampirkan tangkapan layar"
     ],
     "explanation": "Pemangkasan syarat administratif yang tumpang tindih melalui integrasi data mewujudkan birokrasi yang lincah dan melayani.",
     "weights": [
@@ -5233,11 +5233,11 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Farhan Hakim melayani seorang warga yang menyampaikan keluhan dengan bahasa daerah yang tidak dipahami Farhan, sementara warga tersebut tampak cemas. Tindakan Farhan adalah...",
     "options": [
-      "Menyambut ramah, memanggil rekan yang menguasai bahasa daerah itu, dan memastikan layanan tuntas",
+      "Menyambut dengan bahasa tubuh ramah, memanggil rekan yang menguasai bahasa daerah itu, dan memastikan layanan warga tuntas",
       "Meminta warga tersebut berbicara dalam bahasa Indonesia baku agar dapat dilayani",
       "Mengangguk-angguk saja lalu memberikan formulir secara acak",
-      "Mendengarkan dengan tenang menggunakan bahasa tubuh ramah serta memanfaatkan aplikasi penerjemah daring di ponsel kantor untuk menangkap maksud keluhan warga tersebut",
-      "Mempersilakan warga duduk dengan nyaman sambil menanyakan secara perlahan apakah ada anggota keluarga atau pendamping yang ikut datang untuk membantu menjelaskan keperluannya"
+      "Mendengarkan dengan tenang menggunakan gestur ramah serta memakai aplikasi penerjemah daring di ponsel kantor untuk memahami maksudnya",
+      "Mempersilakan warga duduk nyaman sambil menanyakan perlahan apakah ada anggota keluarga yang ikut datang untuk membantu menerjemahkan"
     ],
     "explanation": "Mengatasi hambatan bahasa secara kolaboratif menjamin hak setiap warga negara memperoleh pelayanan yang setara.",
     "weights": [
@@ -5257,9 +5257,9 @@
     "text": "Dalam evaluasi mingguan unit pelayanan publik, Prasetyo Utomo melihat tren peningkatan waktu tunggu pada hari Senin pagi dibandingkan hari-hari lainnya. Solusi manajerial yang paling tepat adalah...",
     "options": [
       "Menambah jumlah petugas loket aktif dan membuka loket ekspres khusus pengambilan dokumen jadi pada hari Senin pagi sesuai pola beban",
-      "Mengimbau masyarakat di media sosial tentang jam kunjungan lengang di tengah pekan agar antrean terbagi",
+      "Menyampaikan imbauan di media sosial dan papan pengumuman tentang jam kunjungan lengang di tengah pekan agar antrean lebih terbagi",
       "Mengurangi jumlah berkas yang diterima pada hari Senin pagi",
-      "Memperpanjang jam operasional loket hari Senin hingga sore tanpa mengubah pembagian jumlah petugas meja",
+      "Memperpanjang sementara jam operasional loket hari Senin hingga sore hari tanpa mengubah pembagian jumlah petugas di setiap meja",
       "Menutup layanan konsultasi setiap hari Senin"
     ],
     "explanation": "Penyesuaian alokasi kapasitas petugas berdasarkan pola beban layanan (peak hours) menjaga standar kecepatan pelayanan.",
@@ -5279,11 +5279,11 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Antonius Putra bertugas di layanan perpustakaan dan arsip daerah. Seorang peneliti mahasiswa kesulitan menemukan referensi sejarah lokal karena sebagian katalog masih berbentuk kartu fisik lama. Sikap Antonius adalah...",
     "options": [
-      "Membantu menelusuri katalog fisik bersama mahasiswa, menyiapkan arsip, dan mencatatnya untuk digitalisasi",
-      "Menjelaskan tata cara membaca kode klasifikasi pada lemari katalog kartu fisik secara rinci agar mahasiswa tersebut dapat menelusuri sendiri referensi sejarah yang dibutuhkan",
+      "Membantu menelusuri katalog fisik bersama mahasiswa, menyiapkan dokumen arsip relevan, dan mencatatnya untuk digitalisasi",
+      "Menjelaskan tata cara membaca kode klasifikasi pada lemari katalog kartu fisik secara rinci agar mahasiswa dapat menelusuri sendiri",
       "Menyampaikan bahwa koleksi lama tidak dapat diakses oleh mahasiswa sarjana",
       "Menyarankan mahasiswa mengganti topik penelitiannya",
-      "Mencatat daftar topik penelitian yang dicari mahasiswa tersebut agar tim arsip dapat menelusurinya di waktu luang lalu menghubunginya kembali beberapa hari kemudian"
+      "Mencatat daftar topik penelitian yang dicari mahasiswa agar tim arsip menelusurinya di waktu luang lalu menghubunginya beberapa hari lagi"
     ],
     "explanation": "Pelayanan prima disertai inisiatif perbaikan sistemik meningkatkan mutu layanan informasi publik.",
     "weights": [
@@ -5302,11 +5302,11 @@
     "aspect": "Jejaring Kerja · Arsip Lokal",
     "text": "Galang Permana ditugaskan menjalin koordinasi dengan badan penanggulangan bencana daerah (BPBD) dan organisasi relawan kemanusiaan untuk menyusun simulasi evakuasi bencana di gedung perkantoran. Langkah paling efektif adalah...",
     "options": [
-      "Membentuk tim kerja gabungan untuk menyusun skenario evakuasi, titik kumpul, dan pembagian peran lantai",
+      "Membentuk tim kerja gabungan untuk menyusun skenario jalur evakuasi, titik kumpul, dan pembagian peran petugas lantai terpadu",
       "Menyerahkan sepenuhnya pelaksanaan simulasi kepada BPBD tanpa melibatkan pegawai kantor",
       "Mengadakan simulasi secara mendadak tanpa berkoordinasi dengan pengelola gedung sekitar",
-      "Meminta bahan panduan standar evakuasi bencana dari BPBD untuk dicetak menjadi poster jalur darurat di setiap lantai sebelum menjadwalkan latihan lapangan tahun depan",
-      "Berkoordinasi dulu dengan keamanan gedung dan BPBD untuk menyusun pelatihan tim tanggap darurat kantor"
+      "Meminta bahan panduan standar evakuasi dari BPBD untuk dicetak menjadi poster jalur darurat tiap lantai sebelum latihan tahun depan",
+      "Mengadakan rapat koordinasi bersama keamanan gedung dan BPBD lebih dulu guna menyusun pelatihan tim tanggap darurat internal kantor"
     ],
     "explanation": "Kolaborasi terstruktur antara instansi dan mitra teknis memastikan kesiapsiagaan bencana berjalan efektif.",
     "weights": [
@@ -5665,10 +5665,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Sigit Purnomo bertugas di unit layanan bantuan hukum gratis bagi masyarakat tidak mampu. Seorang warga datang dengan membawa surat keterangan tidak mampu yang masa berlakunya habis dua hari lalu karena sakit. Sikap Sigit yang paling humanis dan solutif adalah...",
     "options": [
-      "Tetap memberikan konsultasi hukum awal hari itu juga sambil memandu warga mengurus pembaruan surat keterangan secara daring ke kelurahan",
-      "Menjelaskan sopan bahwa layanan gratis mensyaratkan SKTM aktif sehingga pendaftaran menunggu pembaruan",
+      "Tetap memberikan konsultasi hukum awal hari itu sambil memandu warga mengurus pembaruan surat keterangan secara daring",
+      "Menjelaskan dengan sopan bahwa layanan bantuan hukum gratis mensyaratkan SKTM aktif sehingga pendaftaran menunggu surat baru terbit",
       "Meminta warga membayar tarif konsultasi komersial karena suratnya kedaluwarsa",
-      "Mendengarkan pokok persoalannya singkat lalu memintanya memperbarui SKTM ke kelurahan sebelum daftar resmi",
+      "Menerima warga ramah untuk mendengar pokok persoalannya singkat lalu memintanya memperbarui SKTM di kelurahan sebelum daftar resmi",
       "Mengabaikan berkas warga tersebut di meja pendaftaran"
     ],
     "explanation": "Memberikan pelayanan substansial sambil memfasilitasi pemenuhan syarat administratif menunjukkan empati tinggi dalam pelayanan publik.",
@@ -5688,10 +5688,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Pramono Hadi menerima panggilan telepon dari seorang warga yang menanyakan syarat pengurusan izin penelitian lapangan di daerah. Setelah menjelaskan rinciannya, warga tersebut tampak masih kesulitan mencatat seluruh poin persyaratan. Tindakan Pramono adalah...",
     "options": [
-      "Menawarkan mengirim daftar rincian syarat dan tautan formulir ke pesan singkat atau surel warga",
-      "Membacakan ulang seluruh daftar persyaratan secara lebih perlahan dari awal setelah memastikan warga sudah menyiapkan pulpen dan kertas untuk mencatat poin-poinnya",
+      "Menawarkan pengiriman daftar rincian syarat beserta tautan formulir langsung ke nomor pesan singkat atau surel warga tersebut",
+      "Membacakan ulang seluruh daftar persyaratan secara perlahan dari awal setelah memastikan warga menyiapkan kertas serta pulpen",
       "Mengulangi bacaan syarat dengan tempo lebih cepat agar menghemat pulsa",
-      "Menyarankan warga mengunjungi situs resmi instansi atau mengambil lembar panduan cetak di meja informasi kantor agar tidak ada satu pun dokumen persyaratan yang terlewat",
+      "Menyarankan warga membuka situs resmi instansi atau mengambil lembar panduan cetak di meja informasi agar tidak ada syarat terlewat",
       "Mengakhiri panggilan karena merasa sudah menjelaskan dengan lengkap"
     ],
     "explanation": "Tindak lanjut informasi tertulis memastikan warga mendapatkan panduan akurat tanpa bolak-balik bertanya.",
@@ -5711,11 +5711,11 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Sebagai petugas loket pelayanan Samsat daerah, Zainal Abidin mendapati seorang wajib pajak lansia mengalami kesulitan saat melakukan pemindaian kode pembayaran nontunai di ponselnya. Sikap Zainal yang tepat adalah...",
     "options": [
-      "Memandu langkah pemindaian pembayaran di ponsel wajib pajak secara sabar dan transparan di depannya",
+      "Memandu langkah demi langkah pemindaian pembayaran pada ponsel wajib pajak secara sabar dan transparan di hadapannya",
       "Meminta wajib pajak tersebut keluar dari antrean untuk mencari bantuan orang lain",
       "Menyarankan pembayaran tunai melalui perantara di luar gedung",
-      "Membantu langsung pemindaian pembayaran di ponsel wajib pajak agar antrean loket Samsat bergerak cepat",
-      "Mempersilakan wajib pajak lansia tersebut menepi sebentar di kursi sebelah loket sambil menunggu petugas informasi datang membantu memandu transaksi nontunai di ponselnya"
+      "Membantu langsung proses pemindaian kode pembayaran melalui ponsel wajib pajak dengan cepat agar antrean loket tetap lancar",
+      "Mempersilakan wajib pajak lansia menepi sebentar di kursi sebelah loket sambil menunggu petugas informasi memandu transaksi daringnya"
     ],
     "explanation": "Pendampingan literasi transaksi digital secara transparan membantu kelompok lansia beradaptasi dengan layanan modern.",
     "weights": [
@@ -5735,8 +5735,8 @@
     "text": "Rian Saputra bertugas mengelola ruang laktasi dan area ramah anak di gedung pelayanan publik terpadu. Saat mengetahui pendingin ruangan di ruang laktasi mengalami kerusakan sementara jumlah pengunjung ibu menyusui cukup banyak, langkah cepat Rian adalah...",
     "options": [
       "Segera menghubungi teknisi pemeliharaan gedung untuk perbaikan darurat serta menyiapkan ruangan cadangan sementara yang nyaman dan tertutup",
-      "Memasang info kerusakan pendingin di pintu ruang laktasi sambil mengarahkan ke pojok ruang tunggu sejuk",
-      "Melapor ke pemeliharaan gedung sambil memindahkan kipas angin cadangan ke ruang laktasi untuk sementara",
+      "Memasang pemberitahuan kerusakan pendingin di pintu ruang laktasi sambil mengarahkan ibu menyusui ke pojok ruang tunggu yang sejuk",
+      "Segera melapor kepada bagian pemeliharaan gedung sambil memindahkan kipas angin cadangan ke ruang laktasi agar tetap dapat digunakan",
       "Menunggu rapat evaluasi bulanan untuk mengusulkan anggaran perbaikan",
       "Mengabaikan keluhan pengunjung karena fasilitas tersebut bersifat gratis"
     ],
@@ -5757,10 +5757,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Wawan Hermawan melihat antrean pengambilan nomor urut di pintu masuk kantor pelayanan menjadi padat karena mesin pencetak tiket kehabisan kertas gulung. Tindakan sigap Wawan yang bertugas di area depan adalah...",
     "options": [
-      "Segera mengganti gulungan kertas mesin tiket dan menata kembali antrean pengunjung agar tertib",
-      "Menghubungi bagian perlengkapan untuk segera mengantarkan kertas gulung cadangan sambil membantu menjawab pertanyaan singkat pengunjung yang berada paling dekat dengan meja depan",
+      "Segera mengganti gulungan kertas mesin tiket dan membantu mengarahkan pengunjung yang sempat menumpuk agar kembali tertib",
+      "Menghubungi bagian perlengkapan agar segera mengantar kertas cadangan sambil menjawab pertanyaan pengunjung terdekat di meja depan",
       "Meminta pengunjung masuk langsung ke loket tanpa nomor antrean",
-      "Segera menginformasikan kepada pengunjung di pintu masuk bahwa mesin tiket sedang kehabisan kertas sambil meminta mereka menunggu tertib hingga petugas perlengkapan tiba",
+      "Segera menginformasikan ke pengunjung di pintu masuk bahwa kertas mesin habis sambil meminta mereka menunggu hingga perlengkapan tiba",
       "Menutup sementara pintu masuk utama gedung pelayanan"
     ],
     "explanation": "Inisiatif cepat mengatasi kendala teknis operasional menjaga kelancaran alur pelayanan publik.",
@@ -5780,10 +5780,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Dalam forum dengar pendapat publik mengenai kualitas layanan air bersih daerah, Gunawan Wibisono menerima banyak keluhan warga terkait jadwal distribusi air yang sering berubah tanpa pemberitahuan. Usulan perbaikan layanan yang paling tepat dari Gunawan adalah...",
     "options": [
-      "Membangun notifikasi jadwal distribusi dan gangguan pipa secara real-time lewat kanal pesan dan kelurahan",
-      "Menerbitkan surat edaran berkala kepada ketua RT agar mengingatkan warga menyiapkan bak penampungan air cadangan sebagai antisipasi apabila terjadi perbaikan pipa mendadak",
+      "Membangun sistem notifikasi jadwal distribusi dan gangguan pipa secara real-time lewat saluran pesan resmi serta kelurahan",
+      "Menerbitkan surat edaran berkala kepada ketua RT agar mengingatkan warga menyiapkan bak penampungan air cadangan saat perbaikan pipa",
       "Menjelaskan bahwa perbaikan pipa adalah hal teknis yang sulit diprediksi",
-      "Membuka nomor aduan pelanggan pada jam kerja serta memasang jadwal perkiraan distribusi di kantor kelurahan",
+      "Membuka nomor layanan pengaduan pelanggan khusus pada jam kerja disertai pemasangan jadwal perkiraan distribusi di kantor kelurahan",
       "Mengimbau warga tidak menyampaikan keluhan secara terbuka di media sosial"
     ],
     "explanation": "Keterbukaan informasi jadwal dan gangguan layanan membantu masyarakat melakukan antisipasi secara mandiri.",
@@ -5803,10 +5803,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Nanda Pratama bertugas melayani pengambilan paspor atau dokumen identitas resmi. Seorang pemohon datang dengan membawa surat kuasa dari saudaranya yang sedang dirawat di rumah sakit, namun format surat kuasanya belum dilengkapi meterai. Sikap Nanda adalah...",
     "options": [
-      "Menjelaskan ketentuan keabsahan surat kuasa secara santun dan mengarahkan pemohon ke loket layanan pos di gedung yang sama untuk melengkapi meterai agar dokumen dapat segera diambil",
-      "Memeriksa kartu identitas kedua pihak dulu sambil menjelaskan pengambilan ditunda sampai ada meterai",
+      "Menjelaskan ketentuan keabsahan surat kuasa santun lalu mengarahkan ke loket pos di gedung yang sama untuk melengkapi meterai",
+      "Memeriksa kartu identitas kedua pihak dulu sambil menjelaskan pengambilan dokumen ditunda sampai surat kuasa bermeterai diserahkan",
       "Menyerahkan dokumen tanpa surat kuasa karena merasa kasihan",
-      "Menjelaskan sopan surat kuasa wajib bermeterai lalu mempersilakan pemohon melengkapinya esok hari",
+      "Menjelaskan secara sopan bahwa surat kuasa wajib bermeterai sesuai aturan hukum lalu mempersilakan pemohon melengkapinya esok hari",
       "Menyimpan dokumen tersebut di laci pribadi hingga pemiliknya sembuh"
     ],
     "explanation": "Menjaga kepatuhan prosedur hukum sekaligus memberikan solusi praktis terdekat mencerminkan pelayanan prima.",
@@ -5826,10 +5826,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Aldi Firmansyah mendapati kotak saran fisik di ruang tunggu pelayanan jarang diisi oleh masyarakat karena lokasi penempatannya tersembunyi dan tidak tersedia alat tulis. Langkah perbaikan sederhana yang dapat dilakukan Aldi adalah...",
     "options": [
-      "Memindahkan kotak saran ke area keluar yang terlihat, melengkapi alat tulis, dan menambah QR survei",
-      "Mengusulkan penggantian kotak saran fisik sepenuhnya dengan tautan formulir survei kepuasan daring yang dicantumkan pada lembar tanda terima berkas setiap pengunjung",
+      "Memindahkan kotak saran ke area keluar yang mudah terlihat, melengkapinya alat tulis, dan menambah kode QR survei digital",
+      "Mengusulkan penggantian kotak saran fisik sepenuhnya dengan tautan survei kepuasan daring yang dicetak pada tanda terima pengunjung",
       "Meminta petugas loket mewajibkan setiap pengunjung menulis pujian di kotak saran",
-      "Menempatkan papan penunjuk arah menuju lokasi kotak saran yang sudah ada serta menugaskan petugas jaga mengingatkan pengunjung mengisi saran saat pengambilan berkas",
+      "Menempatkan papan penunjuk arah menuju kotak saran yang ada serta menugaskan petugas jaga mengingatkan pengunjung mengisi saran",
       "Membuka kotak saran hanya setahun sekali saat audit eksternal"
     ],
     "explanation": "Memudahkan akses umpan balik masyarakat menjadi dasar perbaikan kualitas layanan yang berkelanjutan.",
@@ -5849,10 +5849,10 @@
     "aspect": "Pelayanan Publik · Arsip Lokal",
     "text": "Saat bertugas di posko layanan kesehatan gratis di pasar tradisional, Rahmat Hidayat melihat seorang pedagang tampak ragu memeriksakan tekanan darahnya karena takut meninggalkan lapak dagangannya terlalu lama. Sikap Rahmat adalah...",
     "options": [
-      "Menawarkan pemeriksaan cepat di tempat atau antrean prioritas agar pedagang lekas kembali ke lapaknya",
-      "Menyapa ramah dan menginfokan antrean posko singkat agar pedagang bisa bergantian jaga lapak sebentar",
+      "Menawarkan pemeriksaan cepat di tempat atau menjaga antrean prioritas agar pedagang bisa kembali ke lapaknya dalam beberapa menit",
+      "Menyapa pedagang dengan ramah dan menginformasikan waktu antrean posko yang singkat agar ia bisa bergantian menjaga lapak sebentar",
       "Menyampaikan bahwa pemeriksaan kesehatan hanya untuk pengunjung pasar, bukan pedagang",
-      "Memberikan kartu informasi jadwal layanan kesehatan gratis di puskesmas kecamatan terdekat agar pedagang dapat memeriksakan tekanan darahnya sepulang berjualan di pasar",
+      "Memberikan kartu informasi jadwal pemeriksaan kesehatan gratis di puskesmas kecamatan terdekat agar ia dapat mampir sepulang berjualan",
       "Mengabaikan pedagang tersebut karena masih banyak peserta lain yang mengantre"
     ],
     "explanation": "Fleksibilitas pelayanan jemput bola memperluas jangkauan manfaat program pemerintah kepada masyarakat pekerja.",
@@ -5875,8 +5875,8 @@
       "Menyusun jadwal terpadu bersama kepala sekolah dan puskesmas setempat serta membagi peran penyiapan ruang dan tenaga medis secara jelas",
       "Mengirimkan tim medis ke sekolah secara mendadak tanpa pemberitahuan sebelumnya",
       "Meminta seluruh siswa datang secara bersamaan ke kantor dinas kesehatan",
-      "Mengirim surat edaran rencana pemeriksaan ke seluruh puskesmas agar langsung berkoordinasi ke sekolah",
-      "Mengadakan uji coba pemeriksaan mata pada sekolah terdekat dulu sebelum menjadwalkan sekolah lainnya"
+      "Mengirimkan surat edaran rencana jadwal pemeriksaan mata ke seluruh puskesmas agar langsung berkoordinasi dengan sekolah binaannya",
+      "Melaksanakan tahap uji coba pemeriksaan mata di beberapa sekolah terdekat dulu sebelum menyusun jadwal bagi seluruh sekolah lain"
     ],
     "explanation": "Perencanaan jadwal bersama lintas instansi memastikan program lapangan berjalan tertib dan tepat sasaran.",
     "weights": [
@@ -6235,9 +6235,9 @@
     "text": "Fajar bertugas di loket layanan kependudukan kelurahan. Seorang ibu membawa bayi datang untuk mengurus akta kelahiran, namun berkas pengantar RT yang dibawanya belum ditandatangani karena ketua RT sedang berada di luar kota. Tindakan terbaik Fajar adalah...",
     "options": [
       "Langsung menolak berkas dan memanggil nomor antrean berikutnya karena syarat administrasi belum lengkap",
-      "Menjelaskan aturan secara santun, mengecek opsi pengantar pengganti dari sekretaris RT, lalu memverifikasi berkas lain dulu",
-      "Menyampaikan dengan ramah bahwa berkas belum dapat diproses tanpa tanda tangan ketua RT dan menyarankannya kembali minggu depan saat ketua RT sudah pulang ke rumah",
-      "Menerima seluruh berkas yang sudah ada untuk diperiksa kelengkapannya terlebih dahulu, kemudian meminta warga tersebut melengkapi tanda tangan pengantar RT di hari berikutnya agar tidak perlu mengantre dari awal",
+      "Menjelaskan aturan santun, mengecek opsi pengantar pengganti dari sekretaris RT, lalu memverifikasi berkas lainnya dulu",
+      "Menyampaikan ramah bahwa berkas belum dapat diproses tanpa tanda tangan ketua RT dan menyarankannya kembali minggu depan",
+      "Memeriksa kelengkapan seluruh berkas yang ada dulu lalu meminta warga melengkapi tanda tangan pengantar RT esok tanpa antre",
       "Meminta warga menunggu di ruang tunggu sampai ia berhasil menghubungi ketua RT melalui telepon untuk memastikan keabsahan data domisilinya"
     ],
     "explanation": "Pelayanan publik prima memadukan kepatuhan prosedur dengan solusi praktis yang memudahkan warga tanpa memaksa pelanggaran aturan.",
@@ -6259,8 +6259,8 @@
     "options": [
       "Menyarankan warga pulang dulu dan datang kembali bersama penerjemah bahasa isyarat",
       "Menyambut hangat, berkomunikasi lewat tulisan atau aplikasi teks-ke-suara dengan sabar, dan mendampingi hingga tuntas",
-      "Meminta warga tersebut menelepon anggota keluarga atau pendamping yang bisa mendengar agar komunikasi di meja layanan dapat berlangsung lebih cepat tanpa salah paham",
-      "Menyediakan kertas dan pulpen agar warga menulis keperluannya lalu meneruskannya ke loket reguler",
+      "Meminta warga tersebut menghubungi anggota keluarga yang bisa mendengar agar komunikasi pendaftaran lebih cepat dan jelas",
+      "Menyediakan kertas dan pulpen di meja layanan agar warga menuliskan keperluannya lalu meneruskannya ke loket pendaftaran",
       "Memberikan brosur alur pendaftaran bantuan pendidikan dan menunjuk bagian persyaratan agar ia membacanya sendiri di ruang tunggu"
     ],
     "explanation": "Pelayanan publik yang inklusif memastikan penyandang disabilitas tetap memperoleh akses informasi dan layanan setara melalui media komunikasi alternatif.",
@@ -6280,10 +6280,10 @@
     "aspect": "Pelayanan Publik · Arsip 2026",
     "text": "Sebagai petugas layanan pengaduan publik, Wibowo Kusumo mendapati banyak masyarakat yang mengeluhkan lambatnya respons sistem informasi layanan daring. Langkah strategis yang dapat diusulkan Wibowo adalah...",
     "options": [
-      "Menyarankan pelapor mengakses di luar jam sibuk serta menyampaikan keluhan lisan ke rekan divisi TI",
+      "Menyarankan pelapor mengakses layanan di luar jam sibuk sambil menyampaikan keluhan tersebut secara lisan kepada rekan divisi TI",
       "Mencatat seluruh keluhan masyarakat secara sistematis dan menyusunnya menjadi laporan evaluasi berkala kepada pimpinan serta tim TI",
       "Menyarankan masyarakat untuk datang langsung ke kantor daripada menggunakan layanan daring",
-      "Menyiapkan format balasan sopan bagi aduan masuk sambil mengumpulkan kendala utama untuk rapat bulanan",
+      "Menyiapkan format balasan sopan bagi setiap aduan masuk sambil mengumpulkan daftar kendala utama untuk dibahas di rapat bulanan",
       "Menyampaikan kepada masyarakat bahwa anggaran peningkatan sistem belum tersedia"
     ],
     "explanation": "Proaktif mendokumentasikan umpan balik pengguna untuk perbaikan layanan berkelanjutan adalah indikator tinggi pada aspek pelayanan publik.",
@@ -6303,10 +6303,10 @@
     "aspect": "Pelayanan Publik · Arsip 2026",
     "text": "Faisal Rahman bertugas sebagai petugas informasi di rumah sakit daerah. Seorang keluarga pasien datang dengan nada tinggi karena ruang perawatan penuh. Respon yang paling profesional dari Faisal adalah...",
     "options": [
-      "Menjelaskan tenang kondisi kamar dan mencarikan alternatif rujukan rumah sakit terdekat yang bekerja sama",
+      "Menjelaskan tenang kondisi ketersediaan kamar dan segera mencarikan alternatif rujukan rumah sakit terdekat yang bekerja sama",
       "Membalas dengan nada tegas agar keluarga pasien menjaga ketertiban di area rumah sakit",
-      "Menjelaskan dengan sopan bahwa seluruh ruang perawatan sedang penuh dan menawarkan pencatatan pada daftar tunggu prioritas apabila ada pasien yang segera dipulangkan",
-      "Mendengarkan keluhan keluarga pasien dengan sabar lalu segera memanggil perawat jaga atau koordinator piket agar dapat memberikan penjelasan medis dan opsi perawatan lanjutan",
+      "Menjelaskan dengan sopan bahwa seluruh ruang perawatan penuh lalu menawarkan pencatatan pada daftar tunggu prioritas harian",
+      "Mendengarkan keluhan keluarga pasien dengan sabar lalu segera memanggil perawat jaga agar memberi penjelasan medis serta opsi lain",
       "Menyatakan bahwa penuhnya kamar bukan merupakan kesalahan manajemen rumah sakit"
     ],
     "explanation": "Meredam emosi pengguna layanan dengan ketenangan dan memberikan solusi konkret (informasi rujukan) merupakan standar pelayanan publik prima.",
@@ -6327,10 +6327,10 @@
     "text": "Niko Permadi melihat rekan kerjanya memberikan pelayanan prioritas kepada kerabatnya sendiri dengan melewati antrean warga yang sudah menunggu sejak pagi. Sikap Niko seharusnya...",
     "options": [
       "Membiarkannya karena tidak ingin merusak hubungan baik antarrekan kerja",
-      "Menegur rekan secara halus dan mengingatkan agar tetap mematuhi nomor antrean demi keadilan",
+      "Menegur rekan kerja secara halus dan pribadi untuk mengingatkan agar tetap mematuhi nomor antrean demi keadilan layanan",
       "Melaporkan kejadian tersebut secara terbuka di depan seluruh masyarakat yang mengantre",
-      "Mempercepat layanan di loket sendiri sambil memberi isyarat kepada rekan agar kembali ke urutan antrean",
-      "Mencatat kejadian tersebut dan menyampaikan masukan secara umum mengenai disiplin nomor antrean dalam rapat evaluasi harian unit tanpa menyebut nama rekan yang bersangkutan"
+      "Berupaya mempercepat pelayanan di loket sendiri bagi warga yang mengantre sambil memberi isyarat kepada rekan agar tertib antrean",
+      "Mencatat kejadian tersebut dan menyampaikan masukan umum tentang disiplin antrean dalam rapat evaluasi unit tanpa menyebut nama"
     ],
     "explanation": "Menjaga integritas dan keadilan dalam pelayanan publik dengan menegur rekan kerja secara etis dan tidak mempermalukannya di depan umum.",
     "weights": [
@@ -6351,9 +6351,9 @@
     "options": [
       "Tetap mewajibkan pendaftaran sepenuhnya melalui aplikasi ponsel pintar",
       "Mengombinasikan layanan jemput bola keliling secara berkala dengan loket manual terpadu di tingkat kecamatan agar menjangkau seluruh warga",
-      "Menyediakan loket manual di pusat kabupaten disertai jadwal buka akhir pekan bagi warga daerah terpencil",
+      "Menyediakan loket manual terpadu di ibu kota kabupaten dengan tambahan jam buka akhir pekan bagi warga dari daerah terpencil",
       "Menunda penerapan standar pelayanan hingga jaringan internet merata",
-      "Melimpahkan pengumpulan berkas awal ke kantor desa terdekat dengan panduan tertulis agar warga tak jauh"
+      "Melimpahkan tahap pengumpulan berkas awal kepada kantor desa terdekat disertai panduan tertulis agar warga tidak perlu jauh ke kota"
     ],
     "explanation": "Pelayanan publik harus adaptif terhadap kondisi masyarakat (jemput bola/ layanan terpadu) agar hak warga negara tetap terpenuhi.",
     "weights": [
@@ -6372,11 +6372,11 @@
     "aspect": "Pelayanan Publik · Arsip 2026",
     "text": "Yudha Pratama menerima permohonan bantuan hukum gratis dari seorang warga kurang mampu, namun dokumen surat keterangan tidak mampu yang dibawa belum lengkap. Sikap Yudha adalah...",
     "options": [
-      "Menolak pendaftaran secara administratif terlebih dahulu sesuai ketentuan bantuan hukum gratis sambil meminta warga kembali ke loket setelah seluruh berkas dari kelurahan lengkap",
-      "Memberi daftar rincian kekurangan dokumen dan mengarahkan langkah mudah untuk segera melengkapinya",
+      "Menolak pendaftaran secara administratif dulu sesuai aturan bantuan hukum gratis dan meminta warga kembali saat berkasnya lengkap",
+      "Memberikan daftar rincian kekurangan dokumen secara jelas dan mengarahkan langkah mudah untuk segera melengkapinya di kelurahan",
       "Meminta warga tersebut mencari lembaga bantuan hukum swasta",
       "Menerima berkas tersebut dan memprosesnya meskipun melanggar syarat administrasi",
-      "Menjelaskan secara ramah bagian dokumen yang masih kurang sambil memberikan brosur panduan pengurusan surat keterangan tidak mampu agar warga dapat mempelajarinya bersama keluarga"
+      "Menjelaskan ramah bagian berkas yang masih kurang sambil memberi brosur panduan pengurusan SKTM agar dipelajari bersama keluarga"
     ],
     "explanation": "Memberikan panduan yang jelas dan memudahkan pemohon tanpa melanggar ketentuan hukum adalah nilai utama pelayanan publik.",
     "weights": [
@@ -6396,10 +6396,10 @@
     "text": "Ketika instansi tempat Joko Purnomo bekerja meluncurkan sistem antrean daring baru, banyak pemohon yang masih bingung menggunakannya sehingga terjadi penumpukan di lobi. Tindakan cepat yang perlu diambil Joko adalah...",
     "options": [
       "Menunggu instruksi resmi dari kepala kantor sebelum bertindak",
-      "Berinisiatif membuka meja pendampingan sementara di lobi untuk memandu pemohon mendaftar",
+      "Berinisiatif membuka meja pendampingan sementara di lobi untuk memandu pemohon mendaftar pada sistem antrean daring baru",
       "Mematikan sistem daring dan kembali sepenuhnya ke sistem manual",
-      "Segera memasang papan panduan langkah pendaftaran berukuran besar yang mudah dibaca di pintu masuk lobi serta meminta petugas keamanan mengarahkan pengunjung membacanya",
-      "Menginformasikan kepada para pengunjung di lobi agar menonton video panduan singkat penggunaan sistem antrean daring yang telah diunggah di kanal media sosial resmi instansi"
+      "Segera memasang papan panduan langkah pendaftaran berukuran besar di pintu masuk lobi serta meminta petugas keamanan mengarahkan",
+      "Menginformasikan kepada pengunjung di lobi agar menonton video panduan singkat penggunaan sistem antrean di media sosial instansi"
     ],
     "explanation": "Inisiatif memberikan pendampingan langsung saat masa transisi sistem menunjukkan orientasi kuat terhadap kepuasan dan kemudahan pengguna.",
     "weights": [
@@ -6419,10 +6419,10 @@
     "text": "Rama Kusuma menerima kritik pedas dari masyarakat melalui kolom komentar media sosial resmi instansi terkait lamanya waktu pengurusan dokumen. Sebagai admin media sosial instansi, Rama sebaiknya...",
     "options": [
       "Menghapus komentar tersebut agar tidak merusak citra positif instansi",
-      "Menanggapi komentar dengan bahasa santun, berterima kasih atas masukan, dan menyediakan kanal bantuan tindak lanjut secara terbuka",
+      "Menanggapi komentar dengan bahasa yang santun, berterima kasih atas masukan, dan menyediakan kanal bantuan tindak lanjut secara terbuka",
       "Memblokir akun warga tersebut karena dianggap menyebarkan sentimen negatif",
-      "Mencatat keluhan untuk unit terkait serta membalas singkat bahwa instansi terus berupaya memperbaiki mutu",
-      "Menjelaskan umum di kolom komentar bahwa lamanya proses juga dipengaruhi kelengkapan berkas pemohon"
+      "Mencatat keluhan tersebut untuk diteruskan ke unit terkait serta membalas singkat bahwa instansi terus berupaya memperbaiki layanan",
+      "Memberikan penjelasan umum di kolom komentar bahwa kecepatan pengurusan dokumen juga bergantung pada kelengkapan berkas pemohon"
     ],
     "explanation": "Keterbukaan terhadap kritik publik dan respons yang solutif serta santun meningkatkan kepercayaan masyarakat terhadap institusi.",
     "weights": [
@@ -6441,9 +6441,9 @@
     "aspect": "Jejaring Kerja · Arsip 2026",
     "text": "Jaya Saputra ditunjuk menjadi koordinator proyek lintas kementerian yang melibatkan anggota dari berbagai instansi dengan budaya kerja berbeda. Pada rapat perdana, terjadi perdebatan mengenai pembagian kewenangan. Langkah paling konstruktif yang dilakukan Jaya adalah...",
     "options": [
-      "Menyusun usulan pembagian tugas berdasarkan surat keputusan pembentukan tim lalu langsung menetapkannya agar seluruh peserta dapat segera mulai bekerja sesuai jadwal",
-      "Memfasilitasi diskusi terbuka untuk menyepakati tujuan bersama dan menyusun matriks peran yang jelas",
-      "Meminta masukan dari perwakilan kementerian yang paling berpengalaman untuk merumuskan draf pembagian kewenangan agar segera disepakati bersama dalam rapat perdana tersebut",
+      "Menyusun usulan pembagian tugas berdasarkan surat keputusan tim lalu langsung menetapkannya agar seluruh anggota segera bekerja",
+      "Memfasilitasi diskusi terbuka untuk menyepakati tujuan bersama, menyusun matriks peran yang jelas, dan membangun kesepahaman",
+      "Meminta masukan perwakilan kementerian yang paling berpengalaman guna menyusun draf pembagian kewenangan untuk disepakati bersama",
       "Menunda proyek hingga masing-masing instansi menyelesaikan konflik internalnya",
       "Mengurangi keterlibatan instansi yang dianggap paling sulit diajak bekerja sama"
     ],
@@ -6804,11 +6804,11 @@
     "aspect": "Jejaring Kerja · Arsip 2026",
     "text": "Bagus Setiadi baru saja dipindahkan ke unit kerja baru yang seluruh pegawainya sudah saling mengenal akrab selama bertahun-tahun. Agar dapat segera berintegrasi dan berkontribusi optimal, Bagus sebaiknya...",
     "options": [
-      "Mengamati kebiasaan komunikasi rekan di unit baru terlebih dahulu selama beberapa hari dan menunggu kesempatan diperkenalkan secara resmi oleh kepala bidang",
-      "Proaktif memperkenalkan diri, mempelajari pola kerja tim, dan menawarkan bantuan pada tugas relevan",
+      "Mengamati kebiasaan komunikasi rekan di unit baru selama beberapa hari dulu sambil menunggu diperkenalkan resmi oleh atasan",
+      "Proaktif memperkenalkan diri, mempelajari pola kerja tim, serta menawarkan bantuan pada tugas relevan yang dibutuhkan",
       "Fokus bekerja secara mandiri agar tidak mengganggu ritme kerja tim yang sudah ada",
       "Langsung mengusulkan perubahan besar terhadap sistem kerja lama yang dianggap kurang efisien",
-      "Menyapa ramah saat jam kerja sambil fokus menyelesaikan tugas pribadi dan berkomunikasi urusan dinas"
+      "Menyapa rekan-rekan baru dengan ramah saat jam kerja sambil berfokus menyelesaikan tugas pribadi dan koordinasi kedinasan"
     ],
     "explanation": "Adaptasi sosial yang proaktif dan menghargai budaya kerja yang ada merupakan kunci membangun jejaring kerja internal.",
     "weights": [
@@ -6829,9 +6829,9 @@
     "options": [
       "Melaporkan keterlambatan mitra perguruan tinggi kepada pimpinan untuk memutus kerja sama",
       "Segera menghubungi narahubung mitra perguruan tinggi untuk berkoordinasi mencari solusi penyesuaian jadwal atau pengiriman data bertahap",
-      "Mengirim surat pengingat tenggat laporan resmi sambil menunggu mitra mengirim seluruh data secara lengkap",
+      "Mengirimkan surat pengingat resmi mengenai tenggat laporan instansi sambil tetap menunggu mitra menyerahkan seluruh data lengkap",
       "Menggunakan data perkiraan sendiri tanpa konfirmasi kepada tim perguruan tinggi",
-      "Mencatat potensi keterlambatan data mitra pada laporan progres mingguan agar terdokumentasi sejak awal"
+      "Mencatat potensi keterlambatan data dari perguruan tinggi pada laporan progres mingguan kepada atasan agar terdokumentasi awal"
     ],
     "explanation": "Komunikasi aktif dan pencarian solusi win-win menjaga keberlangsungan kolaborasi dan jejaring kerja eksternal.",
     "weights": [
@@ -6850,10 +6850,10 @@
     "aspect": "Jejaring Kerja · Arsip 2026",
     "text": "Choirul Anam diminta mewakili instansinya dalam forum asosiasi profesi nasional. Kesempatan ini sebaiknya dimanfaatkan Choirul untuk...",
     "options": [
-      "Menghadiri seluruh sesi utama forum nasional, mengumpulkan bahan materi dari para narasumber, dan mendokumentasikan daftar hadir sebagai bentuk pertanggungjawaban dinas",
-      "Bertukar praktik baik, memperluas relasi profesional, dan menjajaki peluang kolaborasi strategis",
+      "Menghadiri seluruh sesi utama forum nasional, mengumpulkan bahan materi narasumber, dan mendokumentasikan daftar hadir dinas",
+      "Bertukar praktik baik, memperluas relasi profesional lintas daerah, dan menjajaki peluang kolaborasi strategis bagi instansi",
       "Mempromosikan pencapaian pribadi agar dilirik oleh instansi lain",
-      "Mengikuti seluruh rangkaian sesi paparan dengan cermat untuk menyusun laporan hasil seminar serta aktif berdiskusi terutama dengan peserta dari instansi daerah serumpun",
+      "Mengikuti seluruh sesi paparan dengan cermat untuk bahan laporan seminar serta aktif berdiskusi terutama bersama instansi serumpun",
       "Mengkritik kebijakan instansi lain di hadapan forum agar instansinya terlihat lebih unggul"
     ],
     "explanation": "Memanfaatkan forum eksternal untuk memperluas jejaring dan menyerap praktik baik bagi kemajuan organisasi adalah indikator tinggi jejaring kerja.",
@@ -6874,10 +6874,10 @@
     "text": "Darma Putra melihat dua rekan satu timnya sedang berselisih paham akibat miskomunikasi pembagian tugas sehingga menghambat penyelesaian laporan kelompok. Sebagai sesama anggota tim, tindakan Darma adalah...",
     "options": [
       "Memihak rekan yang memiliki argumen paling masuk akal",
-      "Menjadi penengah objektif dan mengajak keduanya berdiskusi meluruskan pembagian tugas",
+      "Menjadi penengah yang objektif dan mengajak keduanya berdiskusi terbuka untuk meluruskan pembagian tugas kelompok",
       "Melaporkan perselisihan tersebut kepada atasan agar keduanya mendapat teguran",
-      "Menawarkan mengambil alih sebagian pekerjaan tumpang tindih agar laporan selesai tanpa perpanjang konflik",
-      "Memberi waktu kepada keduanya untuk menenangkan diri terlebih dahulu sambil tetap menyelesaikan bagian tugas sendiri dan berharap kesalahpahaman mereda sebelum rapat evaluasi"
+      "Menawarkan diri mengambil alih sebagian pekerjaan yang tumpang tindih agar laporan selesai tepat waktu tanpa perpanjang konflik",
+      "Memberi waktu keduanya menenangkan diri terlebih dahulu sambil tetap menyelesaikan bagian sendiri hingga suasana rapat kondusif"
     ],
     "explanation": "Mampu menjadi mediator untuk menjaga keharmonisan dan efektivitas kerja tim adalah kompetensi penting dalam jejaring kerja.",
     "weights": [
@@ -6896,10 +6896,10 @@
     "aspect": "Jejaring Kerja · Arsip 2026",
     "text": "Instansi tempat Anwar Sanusi bekerja akan menyelenggarakan seminar nasional dengan menggandeng berbagai pemangku kepentingan (akademisi, pelaku usaha, dan komunitas). Peran terbaik Anwar sebagai ketua panitia adalah...",
     "options": [
-      "Merampungkan konsep seminar secara internal dulu lalu mengundang mitra memberi tanggapan dan hadir",
-      "Melibatkan perwakilan seluruh pemangku kepentingan sejak tahap perencanaan agar agenda seminar relevan dan mendapat dukungan luas",
+      "Merampungkan konsep seminar secara menyeluruh di internal panitia terlebih dahulu lalu mengundang mitra memberi masukan singkat",
+      "Melibatkan perwakilan seluruh pemangku kepentingan sejak tahap perencanaan agar agenda seminar relevan dan didukung luas",
       "Memilih mitra hanya berdasarkan kedekatan pribadi dengan panitia",
-      "Mengutamakan masukan akademisi dan pelaku usaha sambil membatasi peran komunitas di sesi tanya jawab",
+      "Mengutamakan masukan akademisi dan pelaku usaha pada agenda utama sambil membatasi peran komunitas hanya di sesi tanya jawab",
       "Menyerahkan seluruh pendanaan dan konsep acara kepada pihak sponsor swasta"
     ],
     "explanation": "Kolaborasi partisipatif sejak tahap perencanaan menciptakan rasa memiliki dan sinergi antar-pemangku kepentingan.",
@@ -6919,9 +6919,9 @@
     "aspect": "Jejaring Kerja · Arsip 2026",
     "text": "Alif Nugraha mendapat tugas mendadak di luar kota pada saat bersamaan dengan jadwal presentasi proyek timnya. Agar koordinasi tim tetap solid, Alif sebaiknya...",
     "options": [
-      "Mengirimkan file salindia presentasi beserta catatan singkat melalui pesan grup tim beberapa saat sebelum berangkat agar rekan lain dapat mempelajarinya sendiri",
-      "Melakukan pengarahan terstruktur ke rekan tim pengganti dan memastikan seluruh data pendukung siap",
-      "Mengajukan permohonan resmi kepada panitia acara agar jadwal presentasi timnya digeser ke sesi lain setelah ia kembali dari penugasan mendadak di luar kota",
+      "Mengirimkan file salindia presentasi beserta catatan singkat ke grup tim sesaat sebelum berangkat agar dipelajari sendiri",
+      "Melakukan pengarahan terstruktur kepada rekan tim pengganti dan memastikan seluruh data pendukung presentasi sudah siap",
+      "Mengajukan permohonan resmi kepada panitia acara agar jadwal presentasi tim digeser ke sesi lain seusai tugas luar kota selesai",
       "Membatalkan keikutsertaan tim dalam sesi presentasi tersebut",
       "Menghubungi atasan untuk meminta pembatalan tugas luar kota secara sepihak"
     ],
@@ -6942,10 +6942,10 @@
     "aspect": "Jejaring Kerja · Arsip 2026",
     "text": "Wisnu Mahendra dipercaya mengelola kemitraan dengan pemerintah daerah dalam program pemberdayaan UMKM. Agar kemitraan berjalan berkelanjutan, prinsip utama yang harus dipegang adalah...",
     "options": [
-      "Kepatuhan penuh pemerintah daerah terhadap seluruh petunjuk teknis yang telah ditetapkan pemerintah pusat agar pelaksanaan pemberdayaan UMKM seragam di semua wilayah",
-      "Kesetaraan, saling percaya, komunikasi terbuka, dan pembagian manfaat jelas bagi masyarakat",
+      "Kepatuhan penuh pemerintah daerah terhadap petunjuk teknis pemerintah pusat agar pelaksanaan pemberdayaan UMKM seragam semua",
+      "Kesetaraan, saling percaya, komunikasi terbuka, serta pembagian manfaat dan tanggung jawab yang jelas bagi masyarakat",
       "Penyusunan laporan seremonial yang tampak baik meskipun dampak lapangan minim",
-      "Penyaluran dukungan pendanaan program secara rutin disertai laporan pertanggungjawaban administratif yang tertib meskipun porsi pendampingan lapangan masih terbatas",
+      "Penyaluran dukungan pendanaan program secara rutin disertai pelaporan administratif tertib meski pendampingan lapangan terbatas",
       "Ketergantungan penuh pada anggaran pemerintah pusat setiap tahunnya"
     ],
     "explanation": "Kemitraan berkelanjutan dibangun di atas prinsip kesetaraan, kepercayaan, dan komunikasi yang transparan.",
@@ -6965,9 +6965,9 @@
     "aspect": "Sosial Budaya · Arsip 2026",
     "text": "Johan Prakoso ditempatkan bertugas di sebuah wilayah pedalaman yang memiliki tradisi adat sangat kuat dan berbeda jauh dengan budaya asalnya. Pada minggu pertama, warga mengundangnya menghadiri upacara syukuran adat yang menyajikan makanan khas daerah yang belum pernah ia coba. Sikap Johan yang paling tepat adalah...",
     "options": [
-      "Mengirim ucapan selamat dan bingkisan lewat kepala dusun karena masih membereskan perlengkapan dinas",
+      "Mengirimkan ucapan selamat serta bingkisan sederhana lewat kepala dusun sambil meminta izin belum hadir karena merapikan rumah",
       "Menghadiri undangan upacara adat dengan penuh penghormatan, berbaur akrab bersama warga, serta mencicipi hidangan sesuai batas keyakinan",
-      "Menghadiri awal acara untuk menyampaikan terima kasih ke warga lalu berpamitan lebih cepat karena tugas",
+      "Menghadiri awal acara untuk menyampaikan terima kasih kepada tokoh adat dan warga lalu berpamitan lebih awal karena tugas dinas",
       "Membawa makanan sendiri dari kota dan menyantapnya di tengah acara adat",
       "Mengkritik tata cara upacara adat yang dianggap kurang higienis dan modern"
     ],
@@ -6988,9 +6988,9 @@
     "aspect": "Sosial Budaya · Arsip 2026",
     "text": "Di lingkungan kerja Yusuf Iskandar, terdapat rekan kerja yang berasal dari berbagai latar belakang suku dan agama. Saat jam makan siang di bulan Ramadan, beberapa rekan yang tidak berpuasa hendak makan bersama. Sebagai bentuk tenggang rasa dan penghormatan lintas budaya, sikap yang paling bijak adalah...",
     "options": [
-      "Menyarankan rekan yang tidak berpuasa untuk makan siang di luar kompleks kantor selama bulan Ramadan agar suasana ruang kerja tetap terjaga tanpa potensi salah paham",
-      "Mengatur area makan di pantri atau ruang tertutup nyaman agar kedua pihak tetap saling menghormati",
-      "Mengingatkan seluruh pegawai yang berpuasa dan tidak berpuasa untuk saling memaklumi aktivitas makan siang secara wajar di area kantor selama tetap menjaga kebersihan bersama",
+      "Menyarankan rekan yang tidak berpuasa untuk makan siang di luar gedung kantor selama Ramadan agar tidak memicu salah paham",
+      "Mengatur area makan di pantri atau ruang tertutup yang nyaman sehingga kedua pihak tetap dapat saling menghormati dengan baik",
+      "Mengingatkan seluruh pegawai yang berpuasa dan tidak berpuasa untuk saling memaklumi aktivitas makan wajar asal menjaga kebersihan",
       "Memisahkan jam kerja antara pegawai yang berpuasa dan yang tidak berpuasa",
       "Mengadakan jamuan makan siang bersama di ruang rapat utama setiap hari"
     ],
@@ -7012,9 +7012,9 @@
     "text": "Wawan Setiawan ditugaskan menyosialisasikan program sanitasi lingkungan di desa yang masyarakatnya masih terbiasa membuang limbah rumah tangga ke sungai karena anggapan turun-temurun. Pendekatan sosial budaya yang paling efektif dilakukan adalah...",
     "options": [
       "Memberikan sanksi denda secara langsung kepada warga yang melanggar aturan",
-      "Menggandeng tokoh adat dan agama setempat untuk memberi teladan serta edukasi bertahap yang membumi",
-      "Membagikan buklet bergambar berisi aturan lingkungan dan manfaat sanitasi sehat di pertemuan rutin desa",
-      "Memasang papan informasi larangan membuang limbah ke sungai di beberapa titik strategis bantaran sungai disertai informasi lokasi tempat pembuangan yang dianjurkan",
+      "Menggandeng tokoh adat dan tokoh agama setempat untuk memberi teladan serta edukasi bertahap dengan bahasa yang membumi",
+      "Menyusun dan membagikan buklet bergambar berisi aturan lingkungan hidup serta manfaat sanitasi sehat di pertemuan rutin desa",
+      "Memasang papan informasi larangan membuang limbah ke sungai di beberapa titik strategis disertai petunjuk lokasi pembuangan",
       "Memaksa warga membongkar jamban di tepi sungai dalam waktu satu minggu"
     ],
     "explanation": "Perubahan perilaku masyarakat yang berakar pada tradisi memerlukan pendekatan kultural melalui tokoh panutan lokal.",
@@ -7374,10 +7374,10 @@
     "aspect": "Sosial Budaya · Arsip 2026",
     "text": "Bintang Permana mendapati adanya ketegangan antarwarga pendatang dan warga lokal di sekitar tempat tinggalnya akibat kesalahpahaman penggunaan fasilitas balai warga. Sebagai aparatur negara yang tinggal di lingkungan tersebut, langkah Bintang adalah...",
     "options": [
-      "Menjaga sikap netral tanpa mencampuri pengelola balai warga sambil tetap menyapa ramah seluruh tetangga",
+      "Memilih menjaga sikap netral tanpa mencampuri pengelolaan balai warga sambil tetap menjalin sapaan ramah dengan seluruh tetangga",
       "Menginisiasi pertemuan silaturahmi antarperwakilan warga untuk berdialog secara kekeluargaan dan menyepakati jadwal penggunaan fasilitas",
       "Membela kelompok warga yang memiliki jumlah anggota lebih banyak",
-      "Melaporkan situasi tertulis kepada ketua RT dan perangkat kelurahan agar segera memediasi warga setempat",
+      "Menyampaikan laporan situasi secara tertulis kepada ketua RT dan kelurahan agar pihak berwenang setempat memediasi kedua warga",
       "Pindah tempat tinggal ke lingkungan yang lebih homogen dan tenang"
     ],
     "explanation": "Berperan sebagai perekat sosial dan fasilitator dialog lintas kelompok di masyarakat merupakan kompetensi inti Sosial Budaya.",
@@ -7397,9 +7397,9 @@
     "aspect": "Sosial Budaya · Arsip 2026",
     "text": "Dalam sebuah rapat perencanaan pembangunan desa wisata, Miko Santoso melihat kelompok pemuda dan kelompok sesepuh desa memiliki pandangan yang bertolak belakang mengenai konsep pelestarian budaya. Sikap Miko sebagai fasilitator adalah...",
     "options": [
-      "Mendukung gagasan pengembangan kreatif dari kelompok pemuda yang dinilai lebih menarik minat wisatawan masa kini sambil meminta mereka tetap menghormati batas situs adat",
-      "Mengutamakan pelestarian pakem tradisi sesuai arahan para sesepuh desa terlebih dahulu lalu membuka ruang bagi kelompok pemuda mengelola bagian promosi digitalnya saja",
-      "Menjembatani kedua pihak dengan konsep wisata edukatif yang memadukan tradisi dan inovasi pemuda",
+      "Mendukung gagasan pengembangan kreatif kelompok pemuda yang menarik wisatawan sambil meminta mereka tetap menghormati situs adat",
+      "Mengutamakan pelestarian pakem tradisi sesuai arahan sesepuh desa terlebih dahulu lalu memberi pemuda peran promosi digital saja",
+      "Menjembatani kedua pandangan dengan merumuskan konsep wisata edukatif yang memadukan kearifan tradisi dan inovasi pemuda",
       "Menunda pembangunan desa wisata sampai salah satu pihak mengalah",
       "Mengambil alih konsep desa wisata sesuai standar dari pemerintah pusat"
     ],
@@ -7420,9 +7420,9 @@
     "aspect": "Sosial Budaya · Arsip 2026",
     "text": "Cakra Wibawa memiliki rekan kerja penyandang disabilitas netra yang baru bergabung di timnya. Agar rekan tersebut dapat bekerja secara setara dan nyaman, tindakan Cakra yang paling tepat adalah...",
     "options": [
-      "Menawarkan bantuan untuk membacakan dan mengerjakan sebagian dokumen berformat visual yang rumit setiap kali dibutuhkan agar ia tidak kesulitan mengejar tenggat tim",
-      "Menanyakan kebutuhan aksesibilitasnya dan menyajikan dokumen dalam format ramah pembaca layar",
-      "Memperlakukannya setara dalam pembagian tugas harian sambil menunggu apabila ia meminta penyesuaian sarana",
+      "Menawarkan bantuan untuk membacakan dan mengerjakan sebagian dokumen visual yang rumit setiap dibutuhkan agar tenggat tim aman",
+      "Menanyakan kebutuhan aksesibilitasnya dan memastikan dokumen kerja disajikan dalam format yang kompatibel pembaca layar",
+      "Memperlakukannya setara dengan anggota tim lainnya dalam pembagian tugas harian sambil menunggu apabila ia meminta penyesuaian",
       "Meminta pimpinan memindahkan rekan tersebut ke bagian administrasi ringan",
       "Membatasi komunikasi dengannya karena khawatir salah berucap"
     ],
@@ -7443,11 +7443,11 @@
     "aspect": "Sosial Budaya · Arsip 2026",
     "text": "Saat bertugas di daerah yang sedang merayakan hari besar keagamaan lokal, Lukas Pratama diminta ikut menjaga kelancaran arus lalu lintas dan ketertiban acara bersama panitia setempat. Sikap Lukas adalah...",
     "options": [
-      "Melaksanakan tugas pengamanan lalu lintas dan ketertiban dengan penuh semangat serta menghormati jalannya prosesi ibadah masyarakat",
-      "Menjalankan pengamanan lalu lintas sesuai surat tugas sampai piket usai meski tak memahami prosesi acara",
+      "Melaksanakan tugas pengamanan lalu lintas dan ketertiban dengan penuh semangat serta menghormati prosesi ibadah masyarakat",
+      "Menjalankan pengamanan lalu lintas di persimpangan sesuai perintah surat tugas hingga piket usai meski tak paham rangkaian acara",
       "Meminta rekan lain menggantikannya dengan alasan perbedaan keyakinan",
       "Mengatur jalannya acara agar selesai lebih cepat dari jadwal yang ditentukan panitia",
-      "Memantau ketertiban dan arus lalu lintas dari pos jaga utama tanpa banyak berinteraksi dengan panitia"
+      "Melaksanakan tugas pemantauan ketertiban dan arus lalu lintas dari pos jaga utama sesuai jadwal tanpa banyak berinteraksi panitia"
     ],
     "explanation": "Menghormati dan mendukung kelancaran kegiatan keagamaan masyarakat yang beragam merupakan wujud nyata toleransi berbangsa.",
     "weights": [
@@ -7467,9 +7467,9 @@
     "text": "Di media sosial grup alumni, beredar pesan berantai yang mendiskreditkan budaya dari salah satu daerah di Indonesia. Sebagai ASN, sikap yang paling tepat diambil oleh Tio Mahendra adalah...",
     "options": [
       "Ikut membagikan pesan tersebut sebagai bahan candaan di grup",
-      "Memilih tidak ikut berkomentar di grup demi menjaga hubungan pertemanan lama sambil tetap memastikan diri tidak meneruskan pesan tersebut ke pihak mana pun",
-      "Memberi klarifikasi santun dan mengajak anggota grup menghargai kekayaan budaya Nusantara",
-      "Menghubungi pengurus grup alumni secara pribadi agar mengingatkan anggota supaya tidak menyebarkan konten bermuatan stereotip daerah tanpa menanggapi langsung di kolom grup",
+      "Memilih tidak ikut berkomentar di grup demi menjaga hubungan lama sambil memastikan diri tidak meneruskan pesan tersebut ke mana pun",
+      "Memberikan klarifikasi secara santun di grup serta mengajak seluruh anggota menghargai kekayaan budaya Nusantara bersama",
+      "Menghubungi pengurus grup alumni secara pribadi agar mengingatkan anggota tidak menyebarkan stereotip daerah tanpa debat terbuka",
       "Membalas dengan komentar pedas kepada pengirim pesan pertama"
     ],
     "explanation": "Menjadi agen pemersatu bangsa yang meluruskan sentimen negatif terhadap keberagaman budaya dengan cara santun.",
@@ -7490,9 +7490,9 @@
     "text": "Ketika memimpin tim yang anggotanya berasal dari berbagai generasi (Baby Boomers, Gen X, Milenial, dan Gen Z), Didik Suryanto menghadapi perbedaan gaya komunikasi yang cukup mencolok. Strategi kepemimpinan sosial budaya yang paling efektif adalah...",
     "options": [
       "Mewajibkan seluruh anggota tim menggunakan gaya komunikasi formal ala generasi senior",
-      "Membangun budaya kerja yang menghargai pengalaman senior sekaligus memberi ruang kreativitas muda",
-      "Membentuk subtim kerja berdasarkan kesamaan gaya komunikasi dan kedekatan usia agar koordinasi internal tiap kelompok berjalan lebih cepat sebelum digabungkan di rapat bulanan",
-      "Memberikan kebebasan kepada tiap generasi untuk memilih cara komunikasi yang paling nyaman bagi mereka sendiri selama target hasil pekerjaan utama tetap dikumpulkan tepat waktu",
+      "Menerapkan budaya kerja yang menghargai pengalaman senior sekaligus memberi ruang kreativitas dan keterbukaan generasi muda",
+      "Membentuk subtim kerja berdasarkan kedekatan usia dan gaya komunikasi agar koordinasi internal cepat sebelum digabung rapat bulanan",
+      "Memberikan kebebasan kepada tiap generasi memilih gaya komunikasi ternyaman sendiri selama target pekerjaan utama dikumpulkan tepat",
       "Mengutamakan pendapat generasi muda karena dianggap lebih menguasai teknologi"
     ],
     "explanation": "Membangun jembatan komunikasi lintas generasi menciptakan sinergi organisasi yang inklusif dan produktif.",
@@ -7512,11 +7512,11 @@
     "aspect": "Teknologi Informasi (TIK) · Arsip 2026",
     "text": "Instansi tempat Kiki Pratama bekerja baru saja menerapkan sistem tanda tangan elektronik (TTE) tersertifikasi untuk seluruh surat menyurat dinas. Beberapa pegawai senior merasa kesulitan beradaptasi dan masih mencetak dokumen untuk ditandatangani secara basah. Langkah terbaik yang dapat dilakukan Kiki adalah...",
     "options": [
-      "Memberi masa transisi bagi pegawai senior memakai tanda tangan basah di surat internal sambil beradaptasi",
+      "Memberikan masa transisi bagi pegawai senior untuk tetap memakai tanda tangan basah pada surat internal sambil belajar bertahap",
       "Membuat panduan praktis langkah demi langkah serta mendampingi rekan senior mempraktikkan penggunaan TTE hingga mahir dan percaya diri",
       "Melaporkan pegawai senior tersebut kepada pimpinan sebagai penghambat digitalisasi",
       "Mengambil alih akun TTE mereka untuk menandatangani surat-surat dinas mereka",
-      "Mengusulkan ke bagian kepegawaian agar menyelenggarakan kelas pelatihan ulang TTE khusus pegawai senior"
+      "Mengusulkan kepada bagian kepegawaian agar menyelenggarakan kelas pelatihan ulang penggunaan TTE khusus pegawai senior pekan depan"
     ],
     "explanation": "Aspek TIK: mampu memanfaatkan teknologi secara aman (tidak berbagi kredensial akun) serta membantu rekan kerja beradaptasi.",
     "weights": [
@@ -7535,11 +7535,11 @@
     "aspect": "Teknologi Informasi (TIK) · Arsip 2026",
     "text": "Saat sedang bekerja dari luar kantor menggunakan jaringan Wi-Fi publik di kafe, Andri Gunawan harus mengakses sistem informasi kepegawaian yang memuat data sensitif instansi. Praktik keamanan informasi yang paling tepat adalah...",
     "options": [
-      "Tetap mengakses sistem informasi kepegawaian lewat Wi-Fi kafe seperlunya dengan memastikan keluar dari akun dan menghapus seluruh riwayat peramban segera setelah selesai",
-      "Memakai tethering ponsel pribadi atau VPN instansi terenkripsi disertai autentikasi dua faktor",
+      "Tetap mengakses sistem kepegawaian lewat Wi-Fi kafe seperlunya sambil memastikan keluar akun dan menghapus riwayat peramban selesai",
+      "Menggunakan jaringan pribadi (tethering ponsel) atau VPN instansi terenkripsi serta mengaktifkan autentikasi dua faktor",
       "Menyimpan kata sandi pada peramban kafe agar mudah diakses kembali",
       "Mengunduh seluruh basis data pegawai ke perangkat pribadi untuk dikerjakan secara luring",
-      "Menghindari akses langsung lewat Wi-Fi kafe lalu meminta rekan di kantor membacakan atau mengirimkan ringkasan informasi yang diperlukan melalui aplikasi pesan instan"
+      "Menghindari akses langsung lewat Wi-Fi kafe lalu meminta rekan di kantor membacakan atau mengirim ringkasan data lewat pesan instan"
     ],
     "explanation": "Kesadaran keamanan siber (cybersecurity awareness) dalam melindungi data instansi saat bekerja jarak jauh adalah indikator utama TIK.",
     "weights": [
@@ -7559,9 +7559,9 @@
     "text": "Nugroho Pratama menerima surel mencurigakan yang mengatasnamakan admin pusat teknologi informasi dan memintanya segera mengklik tautan untuk memperbarui kata sandi akun dinas. Tindakan yang paling tepat adalah...",
     "options": [
       "Segera mengklik tautan tersebut agar akun dinas tidak terblokir",
-      "Mengabaikan surel tersebut dan melaporkannya ke tim keamanan siber instansi sebagai phishing",
-      "Mengambil tangkapan layar surel itu lalu menanyakan keasliannya di grup unit kerja untuk memastikan",
-      "Membalas surel pengirim untuk meminta verifikasi nomor ekstensi kantor dan surat edaran resmi pembaruan kata sandi sebelum memutuskan tindakan lebih lanjut",
+      "Mengabaikan surel tersebut tanpa mengeklik tautan lalu melaporkannya ke tim keamanan siber instansi sebagai indikasi phishing",
+      "Mengambil tangkapan layar surel mencurigakan tersebut lalu menanyakan keasliannya di grup unit kerja untuk memastikan sumber resmi",
+      "Membalas surel pengirim untuk meminta verifikasi nomor ekstensi kantor dan surat edaran resmi sebelum memutuskan langkah lanjutan",
       "Mengganti kata sandi menggunakan tautan tersebut lalu melaporkannya ke atasan"
     ],
     "explanation": "Mengenali upaya phishing, tidak mengeklik tautan berbahaya, dan melaporkannya ke tim keamanan TI mencegah kebocoran data.",
@@ -7582,10 +7582,10 @@
     "text": "Untuk meningkatkan efisiensi pengelolaan arsip fisik yang menumpuk dan rentan rusak, Oki Kurniawan mengusulkan transformasi digitalisasi arsip. Tahapan paling sistematis yang harus dilakukan adalah...",
     "options": [
       "Memindai seluruh dokumen secara acak lalu membuang dokumen fisiknya",
-      "Melakukan klasifikasi dan pemilahan arsip, memindai dengan standar metadata yang terstruktur, serta menyimpannya di server pencadangan (backup) aman",
-      "Membeli mesin pemindai cepat agar staf mulai mengalihmediakan berkas fisik menumpuk ke folder komputer",
+      "Melakukan klasifikasi dan pemilahan arsip, memindai dengan standar metadata yang terstruktur, serta menyimpannya di server pencadangan aman",
+      "Segera membeli mesin pemindai berkecepatan tinggi agar staf mulai mengalihmediakan berkas fisik yang menumpuk ke folder komputer",
       "Mengunggah seluruh dokumen internal instansi ke layanan penyimpanan awan publik gratis tanpa pembatasan akses",
-      "Menyusun proposal anggaran pemindai dan server khusus dulu sambil menunda klasifikasi sampai dana cair"
+      "Menyusun proposal pengajuan anggaran pengadaan pemindai dan server khusus dulu sambil menunda klasifikasi berkas sampai dana turun"
     ],
     "explanation": "Pemanfaatan TIK dalam manajemen arsip memerlukan tata kelola metadata, keamanan penyimpanan, dan pencadangan data yang terstruktur.",
     "weights": [
@@ -7945,9 +7945,9 @@
     "text": "Edi Sutrisno menemukan adanya fitur kecerdasan buatan generatif yang dapat mempercepat penyusunan draf ringkasan rapat dari rekaman audio. Sebelum menggunakannya untuk rapat internal strategis, hal utama yang harus diperhatikan Edi adalah...",
     "options": [
       "Langsung mengunggah seluruh rekaman rapat rahasia ke platform AI publik gratis",
-      "Memastikan kebijakan privasi dan keamanan data platform agar rahasia instansi tidak bocor",
-      "Menguji coba fitur ringkasan otomatis tersebut terlebih dahulu pada rekaman rapat strategis dengan memeriksa kembali hasil ringkasannya sebelum dibagikan ke peserta rapat",
-      "Menunda pemakaian fitur kecerdasan buatan tersebut dan menyarankan tim tetap membuat notula rapat strategis secara manual sampai ada pedoman resmi penggunaan AI dari pimpinan",
+      "Memastikan kebijakan privasi dan keamanan data platform tersebut agar informasi rahasia instansi tidak bocor atau dilatih publik",
+      "Menguji coba fitur ringkasan otomatis terlebih dahulu pada rekaman rapat strategis sambil memeriksa ulang hasilnya sebelum dibagikan",
+      "Menunda pemakaian fitur kecerdasan buatan tersebut dan menyarankan tim tetap menyusun notula manual sampai pedoman resmi AI terbit",
       "Menggunakan akun pribadi untuk mengunggah dokumen rahasia kantor"
     ],
     "explanation": "Pemanfaatan teknologi baru seperti AI harus diimbangi dengan perlindungan kerahasiaan data dan verifikasi akurasi.",
@@ -7967,9 +7967,9 @@
     "aspect": "Teknologi Informasi (TIK) · Arsip 2026",
     "text": "Wildan Hakim diminta mengelola kanal informasi publik instansi agar lebih menjangkau generasi muda. Strategi pemanfaatan media digital yang paling tepat adalah...",
     "options": [
-      "Mengunggah dokumen ringkasan resmi peraturan pemerintah dalam format teks lengkap disertai tautan unduhan surat edaran agar akurasi redaksi hukumnya tetap terjaga sepenuhnya",
-      "Mengemas informasi kebijakan menjadi infografis menarik, video pendek edukatif, dan bahasa akurat",
-      "Memakai bahasa populer sangat santai agar cepat ramai dibaca anak muda meski istilah resmi disederhanakan",
+      "Mengunggah dokumen ringkasan resmi peraturan pemerintah dalam format teks lengkap disertai tautan surat edaran agar akurat penuh",
+      "Mengemas informasi kebijakan menjadi infografis menarik, video pendek edukatif, dan bahasa komunikatif yang tetap akurat",
+      "Menggunakan gaya bahasa populer yang sangat santai agar cepat menarik anak muda meski beberapa istilah aturan resmi disederhanakan",
       "Mengunggah konten hiburan viral yang tidak berkaitan dengan tugas pokok instansi",
       "Membatasi informasi hanya untuk kalangan internal agar tidak menimbulkan pertanyaan publik"
     ],
@@ -7990,10 +7990,10 @@
     "aspect": "Teknologi Informasi (TIK) · Arsip 2026",
     "text": "Saat melakukan pembaruan perangkat lunak sistem layanan publik, Ibrahim Malik menyadari adanya celah kerentanan (bug) yang memungkinkan pengguna melihat riwayat transaksi pengguna lain. Tindakan paling tepat adalah...",
     "options": [
-      "Mencatat detail celah keamanan pada daftar perbaikan versi berikutnya sambil memantau laporan pengguna",
-      "Segera berkoordinasi dengan tim pengembang untuk melakukan penambalan celah keamanan (patch) dan menghentikan sementara fitur terkait jika berisiko",
+      "Mencatat detail teknis celah keamanan pada daftar perbaikan pembaruan versi berikutnya sambil memantau laporan keluhan pengguna",
+      "Segera berkoordinasi dengan tim pengembang untuk melakukan penambalan celah keamanan (patch) dan menghentikan sementara fitur berisiko",
       "Mengumumkan celah keamanan tersebut secara terbuka di media sosial pribadi",
-      "Menutup sementara halaman riwayat transaksi di server produksi sebelum melapor kronologi teknis ke atasan",
+      "Langsung menutup akses halaman riwayat transaksi di server produksi sementara waktu sebelum melapor kronologi teknis ke atasan",
       "Mengabaikannya karena menganggap tidak ada pengguna yang akan menyadarinya"
     ],
     "explanation": "Respons cepat menutup celah keamanan data pribadi pengguna merupakan tanggung jawab etis dan teknis dalam pengelolaan TIK.",
@@ -8014,9 +8014,9 @@
     "text": "Usman Effendi sedang menyelesaikan laporan keuangan akhir tahun yang tenggat waktunya jatuh pada esok pagi. Tiba-tiba, seorang sahabat dekatnya mengajak berkumpul untuk merayakan ulang tahun pada malam hari. Sikap profesional Usman adalah...",
     "options": [
       "Mengikuti acara ulang tahun hingga larut malam lalu mengerjakan laporan seadanya",
-      "Meminta maaf ke sahabat, menjelaskan tenggat mendesak, dan menuntaskan laporan tepat waktu",
-      "Mengirimkan ucapan selamat terlebih dahulu sambil meminta bantuan rekan junior mengecek sebagian lampiran laporan agar pekerjaan dapat selesai lebih cepat sebelum malam larut",
-      "Menyempatkan hadir sebentar untuk mengucapkan selamat secara langsung di awal acara ulang tahun lalu segera pulang melanjutkan penyusunan laporan keuangan meski berisiko lembur hingga pagi",
+      "Meminta maaf kepada sahabat, menjelaskan tenggat pekerjaan yang mendesak, dan menyelesaikan laporan keuangan tepat waktu",
+      "Mengirimkan ucapan selamat dulu sambil meminta rekan junior mengecek sebagian lampiran agar laporan selesai sebelum malam larut",
+      "Menyempatkan hadir sebentar di awal acara untuk mengucapkan selamat lalu segera pulang melanjutkan laporan meski berisiko lembur",
       "Mengajukan izin sakit pada keesokan harinya agar mendapat perpanjangan waktu"
     ],
     "explanation": "Aspek Profesionalisme: komitmen tinggi terhadap penyelesaian tugas dan tanggung jawab di atas kepentingan pribadi.",
@@ -8037,10 +8037,10 @@
     "text": "Mardi Santoso mendapatkan penilaian kinerja yang kurang memuaskan dari atasannya karena dianggap kurang teliti dalam menyusun analisis data. Reaksi paling profesional yang ditunjukkan Mardi adalah...",
     "options": [
       "Membela diri dan menyalahkan rekan tim yang memberikan data mentah",
-      "Menerima masukan terbuka, mengevaluasi kelemahan diri, dan menyusun langkah perbaikan mutu kerja",
+      "Menerima masukan dengan terbuka, mengevaluasi kelemahan ketelitian diri, dan menyusun langkah perbaikan kualitas analisis",
       "Merasa demotivasi dan mengurangi intensitas komunikasi dengan atasan",
-      "Menerima hasil penilaian lapang dada sambil membahas dengan kepegawaian kemungkinan penyesuaian tugas",
-      "Mencatat poin kritik dari atasan dan berusaha lebih berhati-hati ke depannya meskipun dalam hati merasa standar ketelitian yang diminta untuk tenggat singkat cukup berat"
+      "Menerima hasil penilaian tersebut dengan lapang dada sambil membahas bersama kepegawaian opsi penyesuaian beban tugas yang cocok",
+      "Mencatat poin kritik atasan dan berusaha lebih cermat ke depan meski merasa standar ketelitian untuk tenggat singkat cukup berat"
     ],
     "explanation": "Sikap terbuka terhadap evaluasi dan berorientasi pada pengembangan diri adalah ciri ASN profesional.",
     "weights": [
@@ -8060,10 +8060,10 @@
     "text": "Dalam sebuah diskusi santai di ruang istirahat kantor, seorang rekan kerja baru mulai melontarkan pandangan yang merendahkan dasar negara Pancasila dan mengajak rekan-rekan lain untuk tidak menghormati simbol-simbol negara. Sebagai ASN yang memegang teguh ideologi negara, sikap Aditya Nugroho adalah...",
     "options": [
       "Ikut mendengarkan dan mengangguk agar tidak terjadi ketegangan di kantor",
-      "Menegaskan secara tenang dan argumentatif bahwa setiap ASN terikat sumpah setia kepada Pancasila dan UUD 1945, serta mengingatkan bahaya paham anti-Pancasila",
-      "Menegur rekan itu keras di depan pegawai lain agar ia sadar ucapannya tak pantas di lingkungan kantor",
+      "Menegaskan tenang dan argumentatif sumpah setia ASN pada Pancasila dan UUD 1945 serta mengingatkan bahaya paham anti-Pancasila",
+      "Menegur rekan kerja baru tersebut dengan nada tegas di hadapan pegawai lain agar menyadari ucapannya tidak pantas di lingkungan kerja",
       "Langsung menyebarkan rekaman pembicaraan tersebut ke media sosial",
-      "Menjaga jarak dan membatasi obrolan dengannya sambil mengamati apakah pandangan itu muncul di forum resmi"
+      "Memilih menjaga jarak dan membatasi obrolan dengannya di ruang istirahat sambil mengamati apakah pandangan itu muncul di forum resmi"
     ],
     "explanation": "Aspek Anti-Radikalisme: sikap tegas, objektif, dan edukatif dalam menjaga komitmen terhadap ideologi Pancasila di lingkungan kerja.",
     "weights": [
@@ -8083,9 +8083,9 @@
     "text": "Galih baru saja menyerahkan laporan evaluasi kinerja semester kepada atasan, namun sore harinya ia menyadari terdapat kesalahan input satu angka anggaran pada lampiran. Sikap profesional Galih adalah...",
     "options": [
       "Membiarkan saja karena angka tersebut hanya berada di lampiran dan kemungkinan tidak dibaca",
-      "Segera menghubungi atasan untuk mengakui kekeliruan secara jujur dan menyerahkan revisi lampiran terverifikasi",
-      "Memperbaiki kesalahan angka pada berkas digital di komputernya terlebih dahulu agar rapi, lalu menyerahkan versi revisi kepada atasan keesokan paginya jika atasan belum sempat menandatangani laporan",
-      "Meminta bantuan rekan satu tim untuk mengecek apakah angka lampiran tersebut memengaruhi kesimpulan utama laporan sebelum memutuskan perlu tidaknya melapor ke atasan",
+      "Segera menghubungi atasan untuk mengakui kekeliruan secara jujur dan menyerahkan revisi lampiran yang sudah diverifikasi ulang",
+      "Memperbaiki kesalahan angka pada berkas digitalnya dulu agar rapi lalu menyerahkan revisi esok pagi bila laporan belum ditandatangani",
+      "Meminta rekan satu tim memeriksa apakah angka lampiran memengaruhi kesimpulan utama sebelum memutuskan perlu tidaknya melapor",
       "Menunggu atasan atau auditor menanyakan selisih angka tersebut baru kemudian menjelaskan bahwa terjadi kekeliruan pengetikan saat penyusunan"
     ],
     "explanation": "Integritas dan akuntabilitas atas mutu hasil kerja menuntut pengakuan jujur serta koreksi cepat sebelum dokumen dipakai mengambil keputusan.",
@@ -8107,8 +8107,8 @@
     "options": [
       "Membiarkannya karena menganggap penyampaian pandangan tersebut merupakan hak kebebasan berpendapat pribadi",
       "Menarik selebaran secara tenang, mengajak peserta berdialog klarifikasi, dan melaporkannya ke panitia pembinaan kepegawaian",
-      "Meminta peserta menghentikan pembagian selebaran dan mengingatkan materi orientasi hanya dari panitia resmi",
-      "Mengamati dulu seberapa luas selebaran itu tersebar di antara peserta orientasi lain sambil berdiskusi dengan rekan pengawas mengenai perlu tidaknya tindakan administratif",
+      "Meminta peserta segera menghentikan pembagian selebaran dan mengingatkan di depan forum bahwa materi hanya dari panitia resmi",
+      "Mengamati dulu seberapa luas selebaran tersebar di antara peserta orientasi sambil berdiskusi dengan pengawas soal langkahnya",
       "Membuang selebaran yang ditemukannya ke tempat sampah agar tidak dibaca peserta lain tanpa menegur pelaku"
     ],
     "explanation": "Penanganan cepat yang tenang, edukatif, dan terkoordinasi dengan pembinaan kepegawaian mencegah penyebaran paham anti-ideologi negara secara proporsional.",
@@ -8130,9 +8130,9 @@
     "options": [
       "Ikut mengeluhkan kebijakan baru tersebut karena menambah beban adaptasi",
       "Mempelajari kebijakan baru secara mendalam, menerapkannya dalam pekerjaan sehari-hari, serta mengajak rekan kerja melihat manfaat positifnya",
-      "Tetap memakai prosedur lama untuk tugas mendesak sambil perlahan menyesuaikan bila diminta langsung atasan",
+      "Tetap memakai prosedur lama yang sudah lancar untuk tugas mendesak sambil menyesuaikan sebagian tahapan apabila diminta langsung atasan",
       "Mengkritik kebijakan pimpinan di forum-forum tidak resmi",
-      "Mempelajari kebijakan baru mandiri dulu sambil menunggu contoh resmi tim percontohan sebelum ubah alur"
+      "Mempelajari poin utama kebijakan baru secara mandiri dulu sambil menunggu contoh resmi tim percontohan sebelum mengubah alur kerja"
     ],
     "explanation": "Adaptabilitas dan menjadi teladan positif dalam menghadapi perubahan organisasi merupakan indikator profesionalisme.",
     "weights": [
@@ -8152,9 +8152,9 @@
     "text": "Faris Wibowo diundang menghadiri rapat koordinasi dengan organisasi masyarakat sipil yang selama ini sering mengkritik kebijakan instansinya. Sikap terbaik Faris dalam forum tersebut adalah...",
     "options": [
       "Bersikap defensif dan membantah seluruh kritik yang disampaikan peserta forum",
-      "Mendengarkan masukan terbuka, mencatat poin konstruktif evaluasi, dan menjaga dialog setara",
-      "Menghadiri seluruh rangkaian rapat koordinasi dengan tenang dan mencatat setiap kritik yang muncul sebagai bahan laporan tertulis kepada pimpinan tanpa banyak menanggapi di forum",
-      "Mengatur pembatasan waktu bicara yang ketat bagi setiap perwakilan organisasi masyarakat sipil agar pembahasan tetap fokus pada agenda utama dan tidak melebar ke kritik umum",
+      "Mendengarkan masukan secara terbuka, mencatat poin konstruktif untuk evaluasi kebijakan, dan menjaga dialog yang setara",
+      "Menghadiri seluruh rangkaian rapat koordinasi dengan tenang dan mencatat setiap kritik sebagai laporan tertulis tanpa banyak menanggapi",
+      "Mengatur pembatasan waktu bicara ketat bagi tiap perwakilan organisasi masyarakat sipil agar pembahasan fokus pada agenda utama",
       "Mengusulkan agar organisasi tersebut tidak lagi diundang pada rapat berikutnya"
     ],
     "explanation": "Keterbukaan membangun dialog konstruktif dengan pemangku kepentingan yang kritis memperluas jejaring dan meningkatkan kualitas kebijakan.",

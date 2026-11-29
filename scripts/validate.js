@@ -41,6 +41,15 @@ const EXPECTED_TOTAL = 420;
 const SUBTESTS = ['TWK', 'TIU', 'TKP'];
 const LEVELS = ['Standar', 'Sedang', 'HOTS'];
 
+const TKP_OFFICIAL_ASPECTS = new Set([
+  'Pelayanan Publik',
+  'Jejaring Kerja',
+  'Sosial Budaya',
+  'Teknologi Informasi (TIK)',
+  'Profesionalisme',
+  'Anti-Radikalisme'
+]);
+
 if (!Array.isArray(questions) || questions.length !== EXPECTED_TOTAL) {
   fail('questions.json', `jumlah soal ${Array.isArray(questions) ? questions.length : 'bukan array'}, seharusnya ${EXPECTED_TOTAL}`);
 }
@@ -83,6 +92,10 @@ questions.forEach((q) => {
       fail(id, 'TKP wajib punya weights berupa permutasi 1-5');
     }
     if ('correctIndex' in q) fail(id, 'TKP tidak boleh punya correctIndex');
+    const mainAspect = (q.aspect || '').split('·')[0].trim();
+    if (!TKP_OFFICIAL_ASPECTS.has(mainAspect)) {
+      fail(id, `aspek TKP tidak termasuk 6 aspek resmi: "${q.aspect}"`);
+    }
   } else if (q.subtest === 'TWK' || q.subtest === 'TIU') {
     if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 4) {
       fail(id, `${q.subtest} wajib punya correctIndex 0-4`);
@@ -214,12 +227,58 @@ pkgs.forEach((pkg) => {
 });
 
 // ---------------------------------------------------------------------------
+// 4. Metrik Bias Panjang Opsi TKP (skor 5 sebagai opsi terpanjang)
+// ---------------------------------------------------------------------------
+const tkpQuestions = questions.filter((q) => q.subtest === 'TKP');
+let tkp5LongestTotal = 0;
+let tkp5StrictlyLongest = 0;
+const tkpLenSum = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+const tkpBiasByPkg = {};
+
+tkpQuestions.forEach((q) => {
+  if (!tkpBiasByPkg[q.pkg]) tkpBiasByPkg[q.pkg] = { total: 0, s5Longest: 0 };
+  tkpBiasByPkg[q.pkg].total += 1;
+
+  const lengths = q.options.map((o, i) => ({ w: q.weights[i], len: o.length }));
+  lengths.forEach((item) => {
+    tkpLenSum[item.w] += item.len;
+  });
+  const maxLen = Math.max(...lengths.map((item) => item.len));
+  const len5 = lengths.find((item) => item.w === 5).len;
+  const maxOther = Math.max(...lengths.filter((item) => item.w !== 5).map((item) => item.len));
+
+  if (len5 === maxLen) {
+    tkp5LongestTotal += 1;
+    tkpBiasByPkg[q.pkg].s5Longest += 1;
+  }
+  if (len5 > maxOther) {
+    tkp5StrictlyLongest += 1;
+  }
+});
+
+const tkpBiasPct = tkpQuestions.length > 0
+  ? ((tkp5LongestTotal / tkpQuestions.length) * 100).toFixed(1)
+  : '0.0';
+const tkpAvgSummary = [1, 2, 3, 4, 5]
+  .map((w) => `S${w}=${Math.round(tkpLenSum[w] / (tkpQuestions.length || 1))}`)
+  .join(', ');
+
+// ---------------------------------------------------------------------------
 // Laporan
 // ---------------------------------------------------------------------------
 console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU}, TKP ${counts.TKP})`);
 console.log(`Paket dicek     : ${pkgs.length}`);
 console.log(`Skor 420 soal   : asli ${allOriginal.pct}% | teracak ${allShuffled.pct}%`);
 console.log(`Simulasi CAT    : ${marathonOk}/${MARATHON_RUNS} sesi Marathon = 550/550 (100%)`);
+console.log(`Bias Panjang TKP: ${tkp5LongestTotal}/${tkpQuestions.length} (${tkpBiasPct}%) opsi skor 5 terpanjang [ketat: ${tkp5StrictlyLongest}/${tkpQuestions.length}]`);
+console.log(`Rata2 Karakter  : ${tkpAvgSummary}`);
+console.log('Per Paket (S5 terpanjang):');
+pkgs.forEach((pkg) => {
+  const b = tkpBiasByPkg[pkg];
+  if (!b) return;
+  const pct = Math.round((b.s5Longest / b.total) * 100);
+  console.log(`  - ${pkg.padEnd(7)}: ${b.s5Longest}/${b.total} (${pct}%)`);
+});
 
 if (errors.length) {
   console.error(`\nVALIDASI GAGAL (${errors.length} masalah):`);
