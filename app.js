@@ -493,16 +493,72 @@ function escapeHtml(str) {
   return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+function prefersReducedMotion() {
+  return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function animateOverlayOpen(el) {
+  if (!el) return;
+  if (el._closeTimer) {
+    clearTimeout(el._closeTimer);
+    el._closeTimer = null;
+  }
+  el.classList.remove('hidden');
+  void el.offsetWidth;
+  el.classList.add('overlay-open');
+}
+
+function animateOverlayClose(el, durationMs = 170) {
+  if (!el) return;
+  if (el._closeTimer) {
+    clearTimeout(el._closeTimer);
+    el._closeTimer = null;
+  }
+  el.classList.remove('overlay-open');
+  if (prefersReducedMotion()) {
+    el.classList.add('hidden');
+    return;
+  }
+  el._closeTimer = setTimeout(() => {
+    el._closeTimer = null;
+    if (!el.classList.contains('overlay-open')) {
+      el.classList.add('hidden');
+    }
+  }, durationMs);
+}
+
+function isOverlayVisible(el) {
+  return Boolean(el && !el.classList.contains('hidden') && el.classList.contains('overlay-open'));
+}
+
+function triggerEnterAnim(el, animClass = 'anim-view-enter') {
+  if (!el || prefersReducedMotion()) return;
+  el.classList.remove(animClass);
+  void el.offsetWidth;
+  el.classList.add(animClass);
+  const cleanup = () => el.classList.remove(animClass);
+  el.addEventListener('animationend', cleanup, { once: true });
+}
+
+function pulseButtonIcon(btn) {
+  if (!btn || prefersReducedMotion()) return;
+  const target = btn.querySelector('svg, i') || btn;
+  target.classList.remove('anim-icon-pop');
+  void target.offsetWidth;
+  target.classList.add('anim-icon-pop');
+  target.addEventListener('animationend', () => target.classList.remove('anim-icon-pop'), { once: true });
+}
+
 let toastTimeout = null;
 function showToast(message) {
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
   if (!toast || !toastText) return;
   toastText.textContent = message;
-  toast.classList.remove('hidden');
+  animateOverlayOpen(toast);
   if (toastTimeout) clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => {
-    toast.classList.add('hidden');
+    animateOverlayClose(toast, 180);
   }, 2800);
 }
 
@@ -514,7 +570,7 @@ function getModalFocusableElements(modal) {
 
 function handleModalKeydown(e) {
   const modal = document.getElementById('appModal');
-  if (!modal || modal.classList.contains('hidden')) return;
+  if (!isOverlayVisible(modal)) return;
   if (e.key === 'Escape') {
     e.preventDefault();
     const fn = appState.modalCancelAction;
@@ -541,7 +597,7 @@ function handleModalKeydown(e) {
 
 function openModal({ title, body, confirmText = 'Ya, Lanjutkan', cancelText = 'Batal', danger = false, onConfirm, onCancel = null }) {
   const modal = document.getElementById('appModal');
-  if (modal.classList.contains('hidden')) {
+  if (!isOverlayVisible(modal)) {
     appState.lastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   }
   document.getElementById('modalTitle').textContent = title;
@@ -555,7 +611,7 @@ function openModal({ title, body, confirmText = 'Ya, Lanjutkan', cancelText = 'B
     : 'px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold';
   appState.modalConfirmAction = onConfirm;
   appState.modalCancelAction = onCancel;
-  modal.classList.remove('hidden');
+  animateOverlayOpen(modal);
   document.addEventListener('keydown', handleModalKeydown);
   const focusTarget = confirmBtn || document.getElementById('modalDialogPanel');
   if (focusTarget) {
@@ -565,7 +621,7 @@ function openModal({ title, body, confirmText = 'Ya, Lanjutkan', cancelText = 'B
 
 function closeModal() {
   const modal = document.getElementById('appModal');
-  modal.classList.add('hidden');
+  animateOverlayClose(modal, 180);
   document.removeEventListener('keydown', handleModalKeydown);
   appState.modalConfirmAction = null;
   appState.modalCancelAction = null;
@@ -597,10 +653,16 @@ function switchView(viewName) {
 
 function doSwitchView(viewName) {
   appState.currentView = viewName;
+  let activeEl = null;
   ['dashboard', 'practice', 'explorer', 'materials', 'calculator'].forEach((v) => {
     const el = document.getElementById(`view-${v}`);
-    if (el) el.classList.toggle('hidden', v !== viewName);
+    if (el) {
+      const isTarget = v === viewName;
+      el.classList.toggle('hidden', !isTarget);
+      if (isTarget) activeEl = el;
+    }
   });
+  if (activeEl) triggerEnterAnim(activeEl, 'anim-view-enter');
 
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     const isActive = btn.getAttribute('data-nav') === viewName;
@@ -608,7 +670,7 @@ function doSwitchView(viewName) {
   });
 
   const mobileNav = document.getElementById('mobileNav');
-  if (mobileNav) mobileNav.classList.add('hidden');
+  if (mobileNav && isOverlayVisible(mobileNav)) animateOverlayClose(mobileNav, 160);
 
   if (viewName === 'dashboard') {
     renderDashboard();
@@ -1411,6 +1473,7 @@ function renderCurrentQuestion() {
 
   const expBox = document.getElementById('instantExplanation');
   if (showImmediate) {
+    const wasHidden = expBox.classList.contains('hidden');
     let headerText = '';
     let boxStyle = 'border-blue-200 bg-blue-50/70 text-slate-800';
     if (q.subtest === 'TKP') {
@@ -1439,6 +1502,7 @@ function renderCurrentQuestion() {
       ${renderTkpRankStrip(q)}
     `;
     expBox.classList.remove('hidden');
+    if (wasHidden) triggerEnterAnim(expBox, 'anim-feedback-reveal');
   } else {
     expBox.classList.add('hidden');
   }
@@ -2183,6 +2247,7 @@ function openModuleReader(modId) {
     appState.moduleQuizAnswers[modId] = {};
   }
   renderLearningPath();
+  triggerEnterAnim(document.getElementById('moduleReaderPane'), 'anim-view-enter');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -2364,7 +2429,7 @@ function renderModuleReader(modId) {
                 }).join('')}
               </div>
               ${isAnswered ? `
-                <div class="rounded-xl bg-blue-50 border border-blue-200 p-3.5 text-xs sm:text-sm text-blue-950 space-y-2">
+                <div class="mq-explanation-box anim-feedback-reveal rounded-xl bg-blue-50 border border-blue-200 p-3.5 text-xs sm:text-sm text-blue-950 space-y-2">
                   <div class="flex items-center justify-between gap-2">
                     <strong class="text-blue-900">Pembahasan Lengkap:</strong>
                     <button type="button" data-mq-speak="${q.id}" class="mq-speak-btn inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:underline">
@@ -2991,7 +3056,10 @@ function bindEvents() {
   });
   document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('dashboard'));
   document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-    document.getElementById('mobileNav').classList.toggle('hidden');
+    const mobileNav = document.getElementById('mobileNav');
+    if (!mobileNav) return;
+    if (isOverlayVisible(mobileNav)) animateOverlayClose(mobileNav, 160);
+    else animateOverlayOpen(mobileNav);
   });
 
   document.getElementById('quickStartCatBtn').addEventListener('click', () => {
@@ -3153,7 +3221,10 @@ function bindEvents() {
     const cp = e.target.closest('.inline-copy-q-btn');
     if (cp) {
       const q = findDisplayedQuestion(cp.getAttribute('data-copy-q'));
-      if (q) copyTextToClipboard(formatQuestionForCopy(q));
+      if (q) {
+        pulseButtonIcon(cp);
+        copyTextToClipboard(formatQuestionForCopy(q));
+      }
     }
   });
 
@@ -3188,6 +3259,7 @@ function bindEvents() {
     savePersistedState();
     updateSmartBankBadges();
     renderCurrentQuestion();
+    pulseButtonIcon(document.getElementById('bookmarkQuestionBtn'));
   });
 
   document.getElementById('flagQuestionBtn').addEventListener('click', () => {
@@ -3197,6 +3269,7 @@ function bindEvents() {
     renderCurrentQuestion();
     renderQuestionGrid();
     saveActiveSession({ silent: true });
+    pulseButtonIcon(document.getElementById('flagQuestionBtn'));
   });
 
   document.getElementById('prevQuestionBtn').addEventListener('click', () => {
@@ -3424,8 +3497,9 @@ function bindEvents() {
 
   function toggleSettingsPopover(forceState) {
     if (!settingsPopover || !openSettingsBtn) return;
-    const willOpen = forceState !== undefined ? forceState : settingsPopover.classList.contains('hidden');
-    settingsPopover.classList.toggle('hidden', !willOpen);
+    const willOpen = forceState !== undefined ? forceState : !isOverlayVisible(settingsPopover);
+    if (willOpen) animateOverlayOpen(settingsPopover);
+    else animateOverlayClose(settingsPopover, 160);
     openSettingsBtn.setAttribute('aria-expanded', String(willOpen));
   }
   if (openSettingsBtn) {
@@ -3444,13 +3518,13 @@ function bindEvents() {
     });
   }
   document.addEventListener('click', (e) => {
-    if (!settingsPopover || settingsPopover.classList.contains('hidden')) return;
+    if (!isOverlayVisible(settingsPopover)) return;
     if (!settingsPopover.contains(e.target) && (!openSettingsBtn || !openSettingsBtn.contains(e.target))) {
       toggleSettingsPopover(false);
     }
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && settingsPopover && !settingsPopover.classList.contains('hidden')) {
+    if (e.key === 'Escape' && isOverlayVisible(settingsPopover)) {
       toggleSettingsPopover(false);
     }
   });

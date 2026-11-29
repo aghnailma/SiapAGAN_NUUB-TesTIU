@@ -1,8 +1,11 @@
+:root {
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+}
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #f8fafc;
   color: #0f172a;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 180ms var(--ease-snappy), color 180ms var(--ease-snappy);
 }
 /* Accessible keyboard focus ring */
 button:focus-visible,
@@ -381,9 +384,210 @@ body.dark-mode .setup-tab-active {
   background-color: #2563eb !important;
   color: #ffffff !important;
 }
+/* ==================== MICRO-INTERACTIONS & OVERLAY ANIMATIONS ==================== */
+.nav-btn,
+.setup-tab-btn,
+.exp-sub-btn,
+.exp-status-btn,
+.review-filter-btn,
+.level-choice,
+.chart-mode-btn,
+.vid-cat-btn,
+.calc-preset-btn,
+.option-btn,
+.mq-opt-btn,
+.cat-pkg-btn,
+.open-module-btn,
+.quick-sub-btn,
+.subtest-choice,
+#heroBeginnerBtn,
+#heroTryoutBtn,
+#homeDailyChallengeBtn,
+#homeOpenAllPathBtn,
+#startReadinessBtn,
+#startSprintBtn,
+#startCatBtn,
+#startPracticeBtn,
+#startErrorBankBtn,
+#startBookmarkBankBtn,
+#startFiguralDrillBtn,
+#prevQuestionBtn,
+#nextQuestionBtn,
+#finishExamBtn,
+#bookmarkQuestionBtn,
+#flagQuestionBtn,
+#openSettingsBtn,
+#mobileMenuBtn,
+#modalConfirmBtn,
+#modalCancelBtn {
+  transition:
+    background-color 150ms var(--ease-snappy),
+    border-color 150ms var(--ease-snappy),
+    color 150ms var(--ease-snappy),
+    transform 150ms var(--ease-snappy),
+    box-shadow 150ms var(--ease-snappy);
+}
+
+/* Tactile press feedback (touch & mouse) */
+.nav-btn:active:not(:disabled),
+.setup-tab-btn:active:not(:disabled),
+.exp-sub-btn:active:not(:disabled),
+.exp-status-btn:active:not(:disabled),
+.review-filter-btn:active:not(:disabled),
+.level-choice:active:not(:disabled),
+.chart-mode-btn:active:not(:disabled),
+.vid-cat-btn:active:not(:disabled),
+.calc-preset-btn:active:not(:disabled),
+.option-btn:active:not(:disabled),
+.mq-opt-btn:active:not(:disabled),
+.cat-pkg-btn:active:not(:disabled),
+.open-module-btn:active:not(:disabled),
+.quick-sub-btn:active:not(:disabled),
+.subtest-choice:active:not(:disabled),
+#heroBeginnerBtn:active:not(:disabled),
+#heroTryoutBtn:active:not(:disabled),
+#homeDailyChallengeBtn:active:not(:disabled),
+#homeOpenAllPathBtn:active:not(:disabled),
+#startReadinessBtn:active:not(:disabled),
+#startSprintBtn:active:not(:disabled),
+#startCatBtn:active:not(:disabled),
+#startPracticeBtn:active:not(:disabled),
+#startErrorBankBtn:active:not(:disabled),
+#startBookmarkBankBtn:active:not(:disabled),
+#startFiguralDrillBtn:active:not(:disabled),
+#prevQuestionBtn:active:not(:disabled),
+#nextQuestionBtn:active:not(:disabled),
+#finishExamBtn:active:not(:disabled),
+#bookmarkQuestionBtn:active:not(:disabled),
+#flagQuestionBtn:active:not(:disabled),
+#modalConfirmBtn:active:not(:disabled),
+#modalCancelBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Desktop pointer-only hover elevation (prevents sticky hover on touch screens) */
+@media (hover: hover) and (pointer: fine) {
+  .cat-pkg-btn:hover,
+  .open-module-btn:hover,
+  .quick-sub-btn:hover,
+  #startErrorBankBtn:hover,
+  #startBookmarkBankBtn:hover,
+  #startFiguralDrillBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.12);
+    border-color: #93c5fd;
+  }
+  .cat-pkg-btn:active,
+  .open-module-btn:active,
+  .quick-sub-btn:active,
+  #startErrorBankBtn:active,
+  #startBookmarkBankBtn:active,
+  #startFiguralDrillBtn:active {
+    transform: translateY(0) scale(0.985);
+  }
+  body.dark-mode .cat-pkg-btn:hover,
+  body.dark-mode .open-module-btn:hover,
+  body.dark-mode .quick-sub-btn:hover,
+  body.dark-mode #startErrorBankBtn:hover,
+  body.dark-mode #startBookmarkBankBtn:hover,
+  body.dark-mode #startFiguralDrillBtn:hover {
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+    border-color: rgba(96, 165, 250, 0.55) !important;
+  }
+}
+
+/* Smooth Overlay Transitions: Popover, Modal, Mobile Nav, Toast */
+#settingsPopover {
+  transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.96);
+  transition: opacity 160ms var(--ease-snappy), transform 160ms var(--ease-snappy);
+}
+#settingsPopover.overlay-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#appModal {
+  opacity: 0;
+  transition: opacity 180ms var(--ease-snappy);
+}
+#appModal.overlay-open {
+  opacity: 1;
+}
+#modalDialogPanel {
+  opacity: 0;
+  transform: scale(0.96) translateY(4px);
+  transition: opacity 180ms var(--ease-snappy), transform 180ms var(--ease-snappy);
+}
+#appModal.overlay-open #modalDialogPanel {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+#mobileNav {
+  transform-origin: top center;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 160ms var(--ease-snappy), transform 160ms var(--ease-snappy);
+}
+#mobileNav.overlay-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#toast {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 180ms var(--ease-snappy), transform 180ms var(--ease-snappy);
+}
+#toast.overlay-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* View & Feedback Keyframes (GPU-only, 150ms-200ms) */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-view-enter {
+  animation: viewEnter 150ms var(--ease-snappy) both;
+}
+
+@keyframes feedbackReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-feedback-reveal {
+  animation: feedbackReveal 180ms var(--ease-snappy) both;
+}
+
+@keyframes iconMicroPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.26); }
+  100% { transform: scale(1); }
+}
+.anim-icon-pop {
+  animation: iconMicroPop 200ms var(--ease-snappy);
+}
+
 /* Dashboard Collapsible Accordions (Desktop open, Mobile collapsed) */
 .dashboard-accordion > summary {
   list-style: none;
+  transition: background-color 150ms var(--ease-snappy);
 }
 .dashboard-accordion > summary::-webkit-details-marker {
   display: none;
@@ -396,14 +600,27 @@ body.dark-mode .setup-tab-active {
 body.dark-mode .dashboard-accordion > summary:focus-visible {
   outline-color: #60a5fa;
 }
+.dashboard-accordion .accordion-chevron {
+  transition: transform 180ms var(--ease-snappy);
+}
 .dashboard-accordion[open] .accordion-chevron {
   transform: rotate(180deg);
+}
+.dashboard-accordion[open] > div {
+  animation: viewEnter 160ms var(--ease-snappy) both;
 }
 .figural-visual {
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
+}
+
+/* Smooth Progress Bars */
+#homePathProgressBar,
+#kpiMaterialsBar,
+#examProgressBar {
+  transition: width 220ms var(--ease-snappy);
 }
 
 /* Reduced motion accessibility */
@@ -421,8 +638,18 @@ body.dark-mode .dashboard-accordion > summary:focus-visible {
   .flashcard-inner {
     transition: none !important;
   }
-  .open-module-btn:hover {
+  .open-module-btn:hover,
+  .cat-pkg-btn:hover,
+  .quick-sub-btn:hover,
+  #startErrorBankBtn:hover,
+  #startBookmarkBankBtn:hover,
+  #startFiguralDrillBtn:hover {
     transform: none !important;
+  }
+  .anim-view-enter,
+  .anim-feedback-reveal,
+  .anim-icon-pop {
+    animation: none !important;
   }
 }
 
