@@ -950,6 +950,28 @@ body.zen-mode main {
   color: #ffffff;
 }
 
+/* Package Group Filter Bar (30 Packages — clean wrap on desktop & mobile) */
+.cat-pkg-group-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Figural Split Pill (75 SVG · 25 Teks) */
+.figural-split-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background-color: #e0e7ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+  margin-right: 0.25rem;
+}
+
 .exp-progress-track {
   height: 10px;
   min-height: 10px;
@@ -2029,6 +2051,11 @@ body.dark-mode .exp-quick-chip-count {
 body.dark-mode .exp-quick-chip.is-active .exp-quick-chip-count {
   background-color: rgba(14, 12, 24, 0.16) !important;
   color: #0e0c18 !important;
+}
+body.dark-mode .figural-split-pill {
+  background-color: #272240 !important;
+  color: #ddd6fe !important;
+  border-color: #433a66 !important;
 }
 body.dark-mode .exp-progress-track {
   background-color: #1d192e !important;

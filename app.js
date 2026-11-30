@@ -380,6 +380,7 @@ const appState = {
   prefs: persisted.prefs,
   chartMode: 'compare',
   selectedCatPackage: 'marathon',
+  selectedCatPkgGroup: 'ALL',
   selectedMarathonMinutes: 100,
   selectedPracticeSubtest: 'TWK',
   selectedLevel: 'ALL',
@@ -424,12 +425,17 @@ function updateDynamicCounts() {
   QUESTION_BANK.forEach((q) => {
     if (/^paket\d+$/.test(q.pkg || '')) pkgCounts[q.pkg] = (pkgCounts[q.pkg] || 0) + 1;
   });
+  const figuralTotal = QUESTION_BANK.filter((q) => isFiguralQuestion(q)).length;
+  const figuralSvg = QUESTION_BANK.filter((q) => typeof q.visualSvg === 'string' && q.visualSvg.trim().length > 0).length;
+  const figuralText = Math.max(0, figuralTotal - figuralSvg);
   const counts = {
     questions: QUESTION_BANK.length,
     twk: QUESTION_BANK.filter((q) => q.subtest === 'TWK').length,
     tiu: QUESTION_BANK.filter((q) => q.subtest === 'TIU').length,
     tkp: QUESTION_BANK.filter((q) => q.subtest === 'TKP').length,
-    figural: QUESTION_BANK.filter((q) => isFiguralQuestion(q)).length,
+    figural: figuralTotal,
+    figuralSvg,
+    figuralText,
     flashcards: FLASHCARDS_DATA.length,
     modules: MATERIALS_DATA.length,
     matAll: MATERIALS_DATA.length,
@@ -1383,6 +1389,16 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
         ...QUESTION_BANK.filter((q) => q.pkg === pkg && q.subtest === 'TKP')
       ];
       const pkgNames = {
+        paket30: 'Tryout CAT Paket 30 (Evaluasi Komprehensif SKD)',
+        paket29: 'Tryout CAT Paket 29 (Ideologi Terbuka & Proyeksi)',
+        paket28: 'Tryout CAT Paket 28 (Ketahanan Pangan & Netralitas)',
+        paket27: 'Tryout CAT Paket 27 (Paradigma Pancasila & Etika)',
+        paket26: 'Tryout CAT Paket 26 (Otonomi, Anti-Korupsi & TIK)',
+        paket25: 'Tryout CAT Paket 25 (BerAKHLAK, HAM & Grid 3×3)',
+        paket24: 'Tryout CAT Paket 24 (Bhinneka, Hukum & Ruang 3D)',
+        paket23: 'Tryout CAT Paket 23 (Nasionalisme & Tenggat Kerja)',
+        paket22: 'Tryout CAT Paket 22 (Integritas, UUD & Sinergi)',
+        paket21: 'Tryout CAT Paket 21 (Pancasila & Layanan Digital)',
         paket20: 'Tryout CAT Paket 20 (Penalaran HOTS & Figural V)',
         paket19: 'Tryout CAT Paket 19 (Penalaran HOTS & Figural IV)',
         paket18: 'Tryout CAT Paket 18 (Penalaran HOTS & Figural III)',
@@ -2094,7 +2110,9 @@ function matchesFiguralCategory(q, cat) {
   if (cat === 'SERIAL') return asp.includes('serial') || asp.includes('matriks');
   if (cat === 'ANALOGI') return asp.includes('analogi');
   if (cat === 'KETIDAKSAMAAN') return asp.includes('ketidaksamaan');
-  if (cat === 'RUANG') return asp.includes('ruang') || asp.includes('pencerminan') || asp.includes('rotasi');
+  if (cat === 'RUANG') {
+    return /ruang|pencerminan|rotasi|jaring|kubus|lipatan|proyeksi|simetri|sudut|orientasi|prisma/.test(asp);
+  }
   return true;
 }
 
@@ -2210,10 +2228,14 @@ function renderExplorerContextBanner() {
         : 'exp-fig-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100';
       return `<button type="button" data-fig-cat="${c.id}" class="${cls}">${c.label}</button>`;
     }).join('');
+    const figTotal = QUESTION_BANK.filter((q) => isFiguralQuestion(q)).length;
+    const figSvg = QUESTION_BANK.filter((q) => typeof q.visualSvg === 'string' && q.visualSvg.trim().length > 0).length;
+    const figTxt = Math.max(0, figTotal - figSvg);
     banner.className = 'rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs';
     banner.innerHTML = `
       <div class="flex flex-wrap items-center gap-1.5">
-        <span class="font-bold text-indigo-900 mr-1">Kategori Figural:</span>
+        <span class="font-bold text-indigo-900">Figural (${figTotal}):</span>
+        <span class="figural-split-pill">${figSvg} SVG · ${figTxt} Teks</span>
         ${chipsHtml}
       </div>
       <button id="expBannerDrillFiguralBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition">
@@ -3113,6 +3135,36 @@ function getCatPackageProgressMap() {
   return map;
 }
 
+function applyCatPackageGroupFilter() {
+  const group = appState.selectedCatPkgGroup || 'ALL';
+  const cards = Array.from(document.querySelectorAll('#catRegularPackagesGrid .cat-pkg-card'));
+  let visibleCount = 0;
+
+  cards.forEach((card) => {
+    const pkg = card.getAttribute('data-cat-pkg') || '';
+    const num = Number(pkg.replace('paket', '')) || 0;
+    const isDone = card.classList.contains('is-completed');
+    let show = true;
+    if (group === '1-10') show = num >= 1 && num <= 10;
+    else if (group === '11-20') show = num >= 11 && num <= 20;
+    else if (group === '21-30') show = num >= 21 && num <= 30;
+    else if (group === 'TODO') show = !isDone;
+    card.classList.toggle('hidden', !show);
+    if (show) visibleCount += 1;
+  });
+
+  document.querySelectorAll('#catPkgGroupFilter .cat-pkg-group-btn').forEach((btn) => {
+    const active = (btn.getAttribute('data-pkg-group') || 'ALL') === group;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+
+  const emptyEl = document.getElementById('catPkgEmptyState');
+  if (emptyEl) {
+    emptyEl.classList.toggle('hidden', visibleCount > 0);
+  }
+}
+
 function renderCatPackageProgress() {
   const map = getCatPackageProgressMap();
 
@@ -3127,9 +3179,11 @@ function renderCatPackageProgress() {
     }
   }
 
-  // 2. 20 Regular Package Cards
+  // 2. Regular Package Cards (30 Packages)
+  const cards = Array.from(document.querySelectorAll('#catRegularPackagesGrid .cat-pkg-card'));
+  const totalPkgs = cards.length || 30;
   let doneCount = 0;
-  document.querySelectorAll('#catRegularPackagesGrid .cat-pkg-card').forEach((card) => {
+  cards.forEach((card) => {
     const pkg = card.getAttribute('data-cat-pkg');
     const info = map[pkg];
     const isDone = Boolean(info && info.attempts > 0);
@@ -3161,18 +3215,23 @@ function renderCatPackageProgress() {
     }
   });
 
-  // 3. Summary Strip above 20-package grid
-  const pct = Math.round((doneCount / 20) * 100);
+  // 3. Summary Strip & Todo Counter above package grid
+  const pct = totalPkgs > 0 ? Math.round((doneCount / totalPkgs) * 100) : 0;
+  const todoCount = Math.max(0, totalPkgs - doneCount);
   const lbl = document.getElementById('catPkgProgressLabel');
   const pctEl = document.getElementById('catPkgProgressPct');
   const pctMob = document.getElementById('catPkgProgressPctMobile');
   const bar = document.getElementById('catPkgProgressBar');
   const track = document.getElementById('catPkgProgressTrack');
-  if (lbl) lbl.textContent = `Progres Paket: ${doneCount} / 20 Selesai`;
+  const todoBadge = document.getElementById('catPkgTodoCount');
+  if (lbl) lbl.textContent = `Progres Paket: ${doneCount} / ${totalPkgs} Selesai`;
   if (pctEl) pctEl.textContent = `${pct}%`;
   if (pctMob) pctMob.textContent = `${pct}%`;
   if (bar) bar.style.width = `${pct}%`;
   if (track) track.setAttribute('aria-valuenow', String(pct));
+  if (todoBadge) todoBadge.textContent = String(todoCount);
+
+  applyCatPackageGroupFilter();
   if (window.lucide) lucide.createIcons();
 }
 
@@ -3849,6 +3908,13 @@ function bindEvents() {
         });
         const lbl = document.getElementById('marathonDurTitleLabel');
         if (lbl) lbl.textContent = mins === 130 ? '130 Menit (Disabilitas Netra)' : '100 Menit';
+        return;
+      }
+
+      const grpBtn = e.target.closest('.cat-pkg-group-btn');
+      if (grpBtn) {
+        appState.selectedCatPkgGroup = grpBtn.getAttribute('data-pkg-group') || 'ALL';
+        applyCatPackageGroupFilter();
         return;
       }
 

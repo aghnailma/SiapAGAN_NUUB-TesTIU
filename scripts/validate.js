@@ -37,9 +37,12 @@ function mulberry32(seed) {
 // ---------------------------------------------------------------------------
 // 1. Skema seluruh bank soal
 // ---------------------------------------------------------------------------
-const EXPECTED_TOTAL = 600;
-const EXPECTED_SUBTESTS = { TWK: 200, TIU: 200, TKP: 200 };
-const EXPECTED_PACKAGES = 20;
+const EXPECTED_TOTAL = 900;
+const EXPECTED_SUBTESTS = { TWK: 300, TIU: 300, TKP: 300 };
+const EXPECTED_PACKAGES = 30;
+const EXPECTED_FIGURAL_SVG = 75;
+const EXPECTED_FIGURAL_TEXT = 25;
+const EXPECTED_FIGURAL_TOTAL = 100;
 const SUBTESTS = ['TWK', 'TIU', 'TKP'];
 const LEVELS = ['Standar', 'HOTS'];
 
@@ -252,7 +255,7 @@ for (let i = 1; i <= MARATHON_RUNS; i++) {
   else fail(`marathon #${i}`, `skor ${r.total}/550 (${r.pct}%)`);
 }
 
-// 3c. Setiap paket (20 paket seragam @ 30 soal: 10 TWK, 10 TIU, 10 TKP) harus 100% dengan kunci benar
+// 3c. Setiap paket (seragam @ 30 soal: 10 TWK, 10 TIU, 10 TKP) harus 100% dengan kunci benar
 const pkgs = [...new Set(questions.map((q) => q.pkg))].sort((a, b) => Number(a.replace('paket', '')) - Number(b.replace('paket', '')));
 if (pkgs.length !== EXPECTED_PACKAGES) {
   fail('packages', `jumlah paket ${pkgs.length}, seharusnya ${EXPECTED_PACKAGES}`);
@@ -367,11 +370,47 @@ const tkpAvgSummary = [1, 2, 3, 4, 5]
   .join(', ');
 
 // ---------------------------------------------------------------------------
-// Laporan
+// Laporan & Cek Figural + Statistik Terpisah Paket 1-20 vs Paket 21-30
 // ---------------------------------------------------------------------------
 const figuralTotal = questions.filter((q) => core.isFiguralQuestion(q)).length;
-const figuralSvg = questions.filter((q) => Boolean(q.visualSvg)).length;
-console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU} [Figural ${figuralTotal}: ${figuralSvg} SVG + ${figuralTotal - figuralSvg} teks], TKP ${counts.TKP})`);
+const figuralSvg = questions.filter((q) => typeof q.visualSvg === 'string' && q.visualSvg.trim().length > 0).length;
+const figuralText = figuralTotal - figuralSvg;
+
+if (figuralSvg !== EXPECTED_FIGURAL_SVG) {
+  fail('figural-svg', `jumlah Figural SVG = ${figuralSvg}, seharusnya ${EXPECTED_FIGURAL_SVG}`);
+}
+if (figuralText !== EXPECTED_FIGURAL_TEXT) {
+  fail('figural-text', `jumlah Figural Teks = ${figuralText}, seharusnya ${EXPECTED_FIGURAL_TEXT}`);
+}
+if (figuralTotal !== EXPECTED_FIGURAL_TOTAL) {
+  fail('figural-total', `total Figural = ${figuralTotal}, seharusnya ${EXPECTED_FIGURAL_TOTAL}`);
+}
+
+function summarizeTkpRange(fromPkg, toPkg) {
+  const subset = tkpQuestions.filter((q) => {
+    const n = Number((q.pkg || '').replace('paket', ''));
+    return n >= fromPkg && n <= toPkg;
+  });
+  let longest = 0;
+  let strict = 0;
+  const p5 = [0, 0, 0, 0, 0];
+  subset.forEach((q) => {
+    const idx5 = q.weights.indexOf(5);
+    if (idx5 >= 0) p5[idx5] += 1;
+    const lens = q.options.map((o) => o.length);
+    const maxLen = Math.max(...lens);
+    const maxOther = Math.max(...lens.filter((_, i) => i !== idx5));
+    if (lens[idx5] === maxLen) longest += 1;
+    if (lens[idx5] > maxOther) strict += 1;
+  });
+  const pct = subset.length ? ((longest / subset.length) * 100).toFixed(1) : '0.0';
+  return { count: subset.length, longest, strict, pct, p5 };
+}
+
+const tkpRange1 = summarizeTkpRange(1, 20);
+const tkpRange2 = summarizeTkpRange(21, 30);
+
+console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU} [Figural ${figuralTotal}: ${figuralSvg} SVG + ${figuralText} teks], TKP ${counts.TKP})`);
 console.log(`Level soal      : Standar ${levelCounts.Standar} + HOTS ${levelCounts.HOTS} = ${levelCounts.Standar + levelCounts.HOTS}`);
 console.log(`Paket dicek     : ${pkgs.length} paket seragam @ 30 soal (10 TWK, 10 TIU, 10 TKP)`);
 console.log(`Konten ekstra   : ${mods.length} modul (${moduleQuizzesOk}/${mods.length} kuis modul 100%) | ${flashcardsJson.length} flashcard | ${glossaryList.length} istilah kunci`);
@@ -379,6 +418,8 @@ console.log(`Skor ${questions.length} soal   : asli ${allOriginal.pct}% | teraca
 console.log(`Simulasi CAT    : ${marathonOk}/${MARATHON_RUNS} sesi Marathon = 550/550 (100%) | Figural TIU: ${minFiguralInMarathon}–${maxFiguralInMarathon}/35`);
 console.log(`Posisi Skor5 TKP: ${tkpPosSummary}`);
 console.log(`Bias Panjang TKP: ${tkp5LongestTotal}/${tkpQuestions.length} (${tkpBiasPct}%) opsi skor 5 terpanjang [ketat: ${tkp5StrictlyLongest}/${tkpQuestions.length}]`);
+console.log(`  - Paket 1–20  : ${tkpRange1.longest}/${tkpRange1.count} (${tkpRange1.pct}%) [ketat: ${tkpRange1.strict}/${tkpRange1.count}] | pos5 A–E: [${tkpRange1.p5.join(', ')}]`);
+console.log(`  - Paket 21–30 : ${tkpRange2.longest}/${tkpRange2.count} (${tkpRange2.pct}%) [ketat: ${tkpRange2.strict}/${tkpRange2.count}] | pos5 A–E: [${tkpRange2.p5.join(', ')}]`);
 console.log(`Rata2 Karakter  : ${tkpAvgSummary}`);
 console.log('Per Paket (S5 terpanjang):');
 pkgs.forEach((pkg) => {
