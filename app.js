@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261130-1';
+const ASSET_VERSION = '20261130-2';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -180,12 +180,151 @@ function savePersistedState() {
   }));
 }
 
+function getValidSavedActiveSession() {
+  let saved = null;
+  try {
+    const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+    if (!raw) return null;
+    saved = JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+  if (!saved || typeof saved !== 'object' || !Array.isArray(saved.questionSpecs) || !saved.questionSpecs.length) {
+    return null;
+  }
+  const mode = saved.mode === 'cat' ? 'cat' : 'practice';
+  const hasEndTime = mode === 'cat' && Number.isFinite(Number(saved.endTime)) && Number(saved.endTime) > 0;
+  if (hasEndTime && Number(saved.endTime) <= Date.now()) {
+    return null;
+  }
+  return saved;
+}
+
+function updateResumeCatHeaderBtn() {
+  const btn = document.getElementById('resumeCatHeaderBtn');
+  if (!btn) return;
+  const saved = getValidSavedActiveSession();
+  const runnerEl = document.getElementById('practice-runner');
+  const isOnActiveRunner = appState.currentView === 'practice' &&
+    Boolean(runnerEl && !runnerEl.classList.contains('hidden')) &&
+    Boolean(appState.session && !appState.session.finished);
+  const shouldShow = Boolean(saved) && !isOnActiveRunner;
+  btn.classList.toggle('hidden', !shouldShow);
+  btn.classList.toggle('inline-flex', shouldShow);
+}
+
+function resumeActiveSessionDirectly() {
+  // 1. Jika sesi aktif masih ada di memori
+  if (appState.session && !appState.session.finished) {
+    const s = appState.session;
+    if (s.mode === 'cat' && s.endTime && Date.now() >= s.endTime) {
+      doSwitchView('practice');
+      finishSession();
+      showToast('Waktu simulasi CAT telah habis. Sesi diselesaikan otomatis.');
+      return;
+    }
+    doSwitchView('practice');
+    s.questionEnteredAt = Date.now();
+    const badge = document.getElementById('runnerModeBadge');
+    if (badge) badge.textContent = s.label;
+    startCatTimer();
+    showPracticeSubView('runner');
+    renderCurrentQuestion();
+    renderQuestionGrid();
+    saveActiveSession({ silent: true });
+    updateResumeCatHeaderBtn();
+    return;
+  }
+
+  // 2. Jika sesi aktif hanya tersimpan di localStorage
+  const saved = getValidSavedActiveSession();
+  if (!saved) {
+    clearActiveSession();
+    updateResumeCatHeaderBtn();
+    showToast('Tidak ada sesi CAT aktif yang dapat dilanjutkan.');
+    return;
+  }
+  const questions = saved.questionSpecs.map(reconstructQuestionFromSpec).filter(Boolean);
+  if (!questions.length) {
+    clearActiveSession();
+    updateResumeCatHeaderBtn();
+    return;
+  }
+  const validIds = new Set(questions.map((q) => q.id));
+  const cleanAnswers = {};
+  if (saved.answers && typeof saved.answers === 'object') {
+    Object.entries(saved.answers).forEach(([k, v]) => {
+      if (validIds.has(k) && Number.isInteger(v) && v >= 0 && v < 5) cleanAnswers[k] = v;
+    });
+  }
+  const cleanFlagged = {};
+  if (saved.flagged && typeof saved.flagged === 'object') {
+    Object.entries(saved.flagged).forEach(([k, v]) => {
+      if (validIds.has(k) && Boolean(v)) cleanFlagged[k] = true;
+    });
+  }
+  const cleanTimes = {};
+  if (saved.questionTimes && typeof saved.questionTimes === 'object') {
+    Object.entries(saved.questionTimes).forEach(([k, v]) => {
+      if (validIds.has(k) && Number.isFinite(v) && v >= 0) cleanTimes[k] = v;
+    });
+  }
+  const mode = saved.mode === 'cat' ? 'cat' : 'practice';
+  const durationSec = mode === 'cat' ? Math.max(0, Number(saved.durationSec) || 0) : 0;
+  const resumeNow = Date.now();
+  const hasEndTime = mode === 'cat' && Number.isFinite(Number(saved.endTime)) && Number(saved.endTime) > 0;
+  const remainingSaved = Math.max(0, Number(saved.remainingSeconds) || 0);
+  const restoredEndTime = mode === 'cat'
+    ? (hasEndTime ? Number(saved.endTime) : resumeNow + remainingSaved * 1000)
+    : null;
+  const liveRemaining = mode === 'cat'
+    ? Math.max(0, Math.ceil((restoredEndTime - resumeNow) / 1000))
+    : 0;
+  const restoredElapsed = Math.max(0, Number(saved.elapsedSeconds) || 0);
+  const safeLabel = String(saved.label || 'Sesi Latihan').slice(0, 120);
+  const currentIndex = Math.min(questions.length - 1, Math.max(0, Number(saved.currentIndex) || 0));
+
+  appState.session = {
+    mode,
+    subtest: typeof saved.subtest === 'string' ? saved.subtest : 'ALL',
+    customOptions: saved.customOptions && typeof saved.customOptions === 'object' ? saved.customOptions : {},
+    label: safeLabel,
+    questions,
+    currentIndex,
+    answers: cleanAnswers,
+    flagged: cleanFlagged,
+    questionTimes: cleanTimes,
+    questionEnteredAt: resumeNow,
+    durationSec,
+    startedAt: resumeNow - restoredElapsed * 1000,
+    endTime: restoredEndTime,
+    remainingSeconds: liveRemaining,
+    elapsedSeconds: restoredElapsed,
+    finished: false
+  };
+  doSwitchView('practice');
+  if (mode === 'cat' && liveRemaining <= 0) {
+    finishSession();
+    showToast('Waktu simulasi CAT habis. Sesi diselesaikan otomatis.');
+    return;
+  }
+  const badge = document.getElementById('runnerModeBadge');
+  if (badge) badge.textContent = safeLabel;
+  startCatTimer();
+  showPracticeSubView('runner');
+  renderCurrentQuestion();
+  renderQuestionGrid();
+  saveActiveSession({ silent: true });
+  updateResumeCatHeaderBtn();
+}
+
 function clearActiveSession() {
   try {
     localStorage.removeItem(ACTIVE_SESSION_KEY);
   } catch (e) {
     // Ignore
   }
+  updateResumeCatHeaderBtn();
 }
 
 function saveActiveSession({ silent = false } = {}) {
@@ -226,6 +365,7 @@ function saveActiveSession({ silent = false } = {}) {
     autosaveWarnedOnce = true;
     showToast('Peringatan: autosave sesi gagal disimpan (penyimpanan browser penuh/diblokir). Hindari muat ulang halaman agar jawaban tidak hilang.');
   }
+  updateResumeCatHeaderBtn();
   return savedOk;
 }
 
@@ -804,15 +944,24 @@ function closeModal() {
 function switchView(viewName) {
   if (appState.session && !appState.session.finished && appState.currentView === 'practice' && viewName !== 'practice') {
     openModal({
-      title: 'Keluar dari Sesi Berjalan?',
-      body: 'Sesi latihan atau simulasi CAT Anda masih berlangsung. Jika keluar sekarang, progres sesi ini akan dibatalkan.',
-      confirmText: 'Keluar Sesi',
+      title: 'Tinggalkan Layar Sesi?',
+      body: 'Sesi latihan atau simulasi CAT Anda masih berlangsung. Anda dapat meninggalkannya sementara (lanjutkan kapan saja lewat tombol "Lanjutkan CAT" di header) atau membatalkan sesi sepenuhnya.',
+      altText: 'Tinggalkan Sementara',
+      onAlt: () => {
+        recordCurrentQuestionTime();
+        stopTimer();
+        saveActiveSession({ silent: true });
+        doSwitchView(viewName);
+        updateResumeCatHeaderBtn();
+      },
+      confirmText: 'Batalkan Sesi',
       danger: true,
       onConfirm: () => {
         stopTimer();
         clearActiveSession();
         appState.session = null;
         doSwitchView(viewName);
+        updateResumeCatHeaderBtn();
       }
     });
     return;
@@ -858,6 +1007,7 @@ function doSwitchView(viewName) {
   } else if (viewName === 'calculator') {
     updateCalculator();
   }
+  updateResumeCatHeaderBtn();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1961,6 +2111,7 @@ function showPracticeSubView(sub) {
   document.getElementById('practice-setup')?.classList.toggle('hidden', sub !== 'setup');
   document.getElementById('practice-runner')?.classList.toggle('hidden', sub !== 'runner');
   document.getElementById('practice-results')?.classList.toggle('hidden', sub !== 'results');
+  updateResumeCatHeaderBtn();
 }
 
 function stopTimer() {
@@ -4507,9 +4658,8 @@ function bindEvents() {
     else animateOverlayOpen(mobileNav);
   });
 
-  document.getElementById('quickStartCatBtn')?.addEventListener('click', () => {
-    switchView('practice');
-    startSession('cat', 'ALL', { pkg: 'paket4' });
+  document.getElementById('resumeCatHeaderBtn')?.addEventListener('click', () => {
+    resumeActiveSessionDirectly();
   });
   // Beranda Overhauled CTAs & Interactive Tabs
   const heroStartCatBtn = document.getElementById('heroStartCatBtn');
@@ -5834,4 +5984,5 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (window.lucide) lucide.createIcons();
   });
   safeRunInitStep('tryResumeSavedSession', () => tryResumeSavedSession());
+  safeRunInitStep('updateResumeCatHeaderBtn', () => updateResumeCatHeaderBtn());
 });

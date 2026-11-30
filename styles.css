@@ -2544,6 +2544,15 @@ body.dark-mode .kisi-enrich-bar .kisi-drill-btn {
   color: #c4b5fd !important;
 }
 
+body.dark-mode #resumeCatHeaderBtn {
+  background-image: var(--accent-cta-bg) !important;
+  color: #ffffff !important;
+  box-shadow: var(--accent-cta-shadow);
+}
+body.dark-mode #resumeCatHeaderBtn:hover {
+  background-image: var(--accent-cta-bg-hover) !important;
+}
+
 /* Print-Only Elements (Hidden on screen) */
 .print-only-header,
 .q-note-print {
