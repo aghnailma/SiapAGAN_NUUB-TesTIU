@@ -237,8 +237,8 @@
       "stage": 1,
       "cat": "TWK",
       "duration": "8 mnt",
-      "drillTopic": "Pilar Negara",
-      "title": "Pilar Negara I: Pancasila (Sejarah, Causa & Pengamalan)",
+      "drillTopic": "Empat Konsensus Kebangsaan",
+      "title": "Empat Konsensus Kebangsaan I: Pancasila (Sejarah, Causa & Pengamalan)",
       "summary": "Memahami asal-usul historis, kedudukan Pancasila sebagai dasar negara dan ideologi terbuka, serta penerapan 45 butir pengamalan Sila 1–5 dalam kasus nyata.",
       "points": [
         "4 Asal Mula (Causa) Pancasila (Notonegoro): Materialis (budaya & adat bangsa sendiri), Formalis (perumusan BPUPKI), Efisien (pengesahan PPKI 18 Agt 1945), Finalis (tujuan dasar negara).",
@@ -262,8 +262,8 @@
       "stage": 1,
       "cat": "TWK",
       "duration": "8 mnt",
-      "drillTopic": "Pilar Negara",
-      "title": "Pilar Negara II: UUD NRI 1945 & Lembaga Negara",
+      "drillTopic": "Empat Konsensus Kebangsaan",
+      "title": "Empat Konsensus Kebangsaan II: UUD NRI 1945 & Lembaga Negara",
       "summary": "Menguasai struktur ketatanegaraan pasca 4 kali Amandemen UUD 1945, kewenangan lembaga tinggi negara (MK, MA, DPR, Presiden), dan pasal-pasal langganan SKD.",
       "points": [
         "4 Kali Amandemen UUD 1945: I (1999), II (2000), III (2001 — lahirnya MK Pasal 24C & KY Pasal 24B), IV (2002 — penghapusan DPA & aturan pendidikan min. 20% APBN).",
@@ -287,8 +287,8 @@
       "stage": 1,
       "cat": "TWK",
       "duration": "6 mnt",
-      "drillTopic": "Pilar Negara",
-      "title": "Pilar Negara III: NKRI, Otonomi Daerah & Bhinneka Tunggal Ika",
+      "drillTopic": "Empat Konsensus Kebangsaan",
+      "title": "Empat Konsensus Kebangsaan III: NKRI, Otonomi Daerah & Bhinneka Tunggal Ika",
       "summary": "Memahami bentuk negara kesatuan dengan desentralisasi otonomi daerah serta prinsip persatuan dalam keberagaman (Bhinneka Tunggal Ika).",
       "points": [
         "6 Urusan Pemerintahan Absolut (mutlak wewenang Pusat): Politik Luar Negeri, Pertahanan, Keamanan, Yustisi, Moneter & Fiskal Nasional, dan Agama.",
@@ -310,8 +310,8 @@
       "stage": 1,
       "cat": "TWK",
       "duration": "7 mnt",
-      "drillTopic": "Bahasa Negara",
-      "title": "Bahasa Negara: EYD V, Kata Baku & Kalimat Efektif",
+      "drillTopic": "Bahasa Indonesia",
+      "title": "Bahasa Indonesia: EYD V, Kata Baku & Kalimat Efektif",
       "summary": "Menggunakan bahasa Indonesia yang baik dan benar sesuai kaidah EYD V untuk naskah dinas, penalaran paragraf, dan identifikasi kalimat efektif.",
       "points": [
         "Kata Baku langganan SKD: antrean (bukan antrian), apotek, izin, aktivitas, saksama, November, analisis, risiko, praktik, nasihat.",
@@ -337,8 +337,8 @@
       "cat": "TIU",
       "duration": "6 mnt",
       "drillTopic": "Verbal",
-      "title": "TIU Verbal I: Analogi & Hubungan Kata",
-      "summary": "Mengukur kemampuan bernalar dengan membandingkan dua konsep kata yang memiliki pola hubungan setara dan searah.",
+      "title": "TIU Verbal I: Pengayaan Analogi & Hubungan Kata",
+      "summary": "Latihan pengayaan relasi logis antarkata untuk mengasah ketajaman verbal (sesuai KepmenPANRB 674/2026, sub-aspek resmi Verbal meliputi Silogisme, Penalaran Induktif, dan Analitis).",
       "points": [
         "Buat kalimat jembatan yang spesifik dan SEARAH antara kata kiri dan kata kanan (jangan sampai terbalik!).",
         "Pola paling sering keluar: Profesi : Acuan (Hakim : Jurisprudensi), Alat Ukur : Besaran (Anemometer : Angin), Bagian Penutup : Karya (Epilog : Drama), Sebab : Akibat.",
@@ -363,7 +363,7 @@
       "cat": "TIU",
       "duration": "8 mnt",
       "drillTopic": "Verbal",
-      "title": "TIU Verbal II: Silogisme & Penalaran Analitis",
+      "title": "TIU Verbal II: Silogisme, Penalaran Induktif & Analitis",
       "summary": "Menarik kesimpulan logis yang sah dari dua/lebih premis serta memecahkan soal urutan posisi, jadwal, atau peringkat secara cepat.",
       "points": [
         "Modus Ponens: P → Q, terjadi P, maka Q. Modus Tollens: P → Q, terjadi ~Q (ingkaran), maka ~P.",
@@ -440,8 +440,8 @@
       "cat": "TIU",
       "duration": "6 mnt",
       "drillTopic": "Figural",
-      "title": "TIU Figural: Serial, Analogi, Matriks & Kubus",
-      "summary": "Menjawab soal visual dan penalaran ruang dalam hitungan detik menggunakan metode eliminasi satu atribut.",
+      "title": "TIU Figural: Serial, Analogi & Penalaran Matriks",
+      "summary": "Menguasai 3 sub-aspek resmi Figural KepmenPANRB 674/2026 (Serial, Analogi, Penalaran Matriks) beserta pengayaan ketidaksamaan, pencerminan, dan bangun ruang.",
       "points": [
         "Serial & Rotasi: lacak SATU elemen dulu (misal arah panah berputar +45° atau +90° searah jarum jam) untuk langsung mencoret 2–3 opsi salah.",
         "Ketidaksamaan Gambar: temukan 1 aturan konsisten yang dipenuhi 4 gambar (misal jumlah sisi = jumlah titik, atau arah rotasi sama) dan dilanggar 1 gambar.",
@@ -538,8 +538,8 @@
       "stage": 3,
       "cat": "TKP",
       "duration": "5 mnt",
-      "drillTopic": "Teknologi Informasi (TIK)",
-      "title": "TKP IV: Teknologi Informasi & Komunikasi (TIK)",
+      "drillTopic": "Adaptasi terhadap Perkembangan TIK",
+      "title": "TKP IV: Adaptasi terhadap Perkembangan TIK",
       "summary": "Memanfaatkan teknologi digital secara cerdas, inklusif, dan aman untuk meningkatkan efisiensi kerja dan pelayanan publik.",
       "points": [
         "Selalu antusias mempelajari sistem/aplikasi baru dan bersedia mendampingi rekan senior yang belum terbiasa teknologi.",
@@ -586,8 +586,8 @@
       "stage": 3,
       "cat": "TKP",
       "duration": "6 mnt",
-      "drillTopic": "Anti-Radikalisme",
-      "title": "TKP VI: Anti-Radikalisme & Moderasi",
+      "drillTopic": "Anti Radikalisme",
+      "title": "TKP VI: Anti Radikalisme & Moderasi",
       "summary": "Menolak tegas paham intoleransi, kekerasan, dan anti-Pancasila dengan pendekatan dialog edukatif, deteksi dini, serta moderasi beragama.",
       "points": [
         "Moderasi Forum Publik: tegas namun tenang meluruskan narasi intoleran berdasar konstitusi & kebinekaan, lalu mengarahkan ke solusi konstruktif.",
@@ -595,7 +595,7 @@
         "Tidak pasif membiarkan penyebaran konten radikal, sekaligus tidak main hakim sendiri atau melabeli secara emosional."
       ],
       "example": "Kasus peserta seminar memprovokasi SARA: Skor 5 = ambil alih forum secara tenang & tegas, luruskan berdasar kebinekaan & hukum, arahkan ke solusi konstruktif.",
-      "tip": "Kata kunci Skor 5 Anti-Radikalisme: TEGAS NAMUN TENANG, EDUKATIF, MODERAT, DIALOG INKLUSIF, SETIA PANCASILA.",
+      "tip": "Kata kunci Skor 5 Anti Radikalisme: TEGAS NAMUN TENANG, EDUKATIF, MODERAT, DIALOG INKLUSIF, SETIA PANCASILA.",
       "quizIds": [
         "tkp-10",
         "p3-tkp-9",
@@ -737,7 +737,7 @@
       "stage": 1,
       "cat": "DASAR",
       "duration": "6 mnt",
-      "drillTopic": "Pilar Negara",
+      "drillTopic": "Empat Konsensus Kebangsaan",
       "title": "Mengenal ASN (PNS vs PPPK), Formasi & Alur Seleksi",
       "summary": "Disarikan dari E-Book CPNS Terbaru: pahami perbedaan PNS & PPPK, 6 prinsip seleksi bebas KKN, jenis formasi (Umum vs Khusus), dan bobot akhir SKD (40%) + SKB (60%).",
       "points": [
@@ -760,7 +760,7 @@
       "stage": 1,
       "cat": "TWK",
       "duration": "8 mnt",
-      "drillTopic": "Pilar Negara",
+      "drillTopic": "Empat Konsensus Kebangsaan",
       "title": "Pendalaman UUD 1945: 4 Alinea, Grundnorm & Pasal 7B",
       "summary": "Disarikan dari Tes Wawasan Kebangsaan.pdf & Arsip Bab 23: struktur UUD 1945 pasca-amandemen, makna 4 alinea Pembukaan, Inpres 12/1968, dan mekanisme pemakzulan Pasal 7B.",
       "points": [
@@ -812,8 +812,8 @@
       "stage": 1,
       "cat": "TWK",
       "duration": "8 mnt",
-      "drillTopic": "Bahasa Negara",
-      "title": "TWK Bahasa Negara: Bedah Cepat Kalimat Efektif, Subjek Hilang & Pasif Persona",
+      "drillTopic": "Bahasa Indonesia",
+      "title": "TWK Bahasa Indonesia: Bedah Cepat Kalimat Efektif, Subjek Hilang & Pasif Persona",
       "summary": "Trik cepat mengenali jebakan kalimat naskah dinas pada TWK Bahasa Indonesia: subjek hilang akibat preposisi, pasif persona baku, inti paragraf, dan EYD V.",
       "points": [
         "Jebakan Subjek Hilang: kata depan (di, dalam, pada, bagi, untuk, menurut) di awal kalimat mengubah frasa menjadi Keterangan, bukan Subjek! Contoh salah: \"Dalam rapat membahas...\" → Benar: \"Rapat membahas...\".",
@@ -866,7 +866,7 @@
         "Jangan menebak dari panjang kalimat: opsi skor 4 sering dibuat panjang, sopan, dan tampak masuk akal, tetapi menyimpan celah substansi (menunda, pasif, kurang transparan, atau melempar tanggung jawab).",
         "Rumus Pembeda Skor 5 vs Skor 4 di Pelayanan Publik: Skor 5 teguh pada SOP/keadilan + santun + memberi solusi tuntas; Skor 4 sering berkompromi tipis demi \"enak hati\" atau hanya memberi arahan jarak jauh tanpa mendampingi.",
         "Rumus Pembeda Skor 5 vs Skor 4 di Profesionalisme: Skor 5 proaktif komunikatif (lapor jujur sebelum rapat, beri linimasa prioritas); Skor 4 bekerja sendiri secara diam-diam tanpa koordinasi risiko.",
-        "Rumus Pembeda Skor 5 vs Skor 4 di TIK & Anti-Radikalisme: Skor 5 menggabungkan kepatuhan aturan/keamanan dengan solusi konstruktif & kanal resmi; Skor 4 menghindari masalah (manual/diam-diam keluar grup) tanpa penyelesaian sistemik."
+        "Rumus Pembeda Skor 5 vs Skor 4 di TIK & Anti Radikalisme: Skor 5 menggabungkan kepatuhan aturan/keamanan dengan solusi konstruktif & kanal resmi; Skor 4 menghindari masalah (manual/diam-diam keluar grup) tanpa penyelesaian sistemik."
       ],
       "example": "Dilema Antrean Kenalan Atasan: Skor 4 (\"terima berkas dulu lalu proses belakangan agar atasan tidak tersinggung\") masih membuka celah perlakuan khusus. Skor 5 menolak santun + menjelaskan SOP antrean + mengarahkan ambil nomor.",
       "tip": "Saat bingung antara 2 opsi terbaik, uji dengan 3 kata: (1) Adil/Taat SOP? (2) Proaktif & Komunikatif? (3) Tuntas sampai akar? Yang memenuhi ketiganya adalah Skor 5!",
@@ -942,7 +942,7 @@
         "Pelayanan Publik (Skor 5): Ramah, empatik, prioritaskan kelompok rentan (lansia, disabilitas, ibu hamil), solusi cepat tuntas, serta perbaiki sistem informasi/checklist secara preventif.",
         "Jejaring Kerja & Sosial Budaya (Skor 5): Kolaboratif lintas unit, musyawarah objektif, proaktif berbagi praktik baik, menghargai adat/jamuan lokal, dan toleransi aktif (atur jeda ibadah & pelabelan konsumsi).",
         "TIK (Skor 5): Adaptif sistem digital & dasbor data, rapat daring inklusif (off-cam/chat/notula), sadar cyber hygiene (tolak Wi-Fi publik terbuka, lapor phishing, pisahkan laptop dinas dari keluarga).",
-        "Profesionalisme & Anti-Radikalisme (Skor 5): Berani akui & koreksi data, jaga netralitas ASN di medsos pribadi, tegas namun tenang meluruskan narasi intoleran, dialog inklusif, tokoh agama moderat, & koordinasi SDM."
+        "Profesionalisme & Anti Radikalisme (Skor 5): Berani akui & koreksi data, jaga netralitas ASN di medsos pribadi, tegas namun tenang meluruskan narasi intoleran, dialog inklusif, tokoh agama moderat, & koordinasi SDM."
       ]
     },
     {

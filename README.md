@@ -3,11 +3,15 @@
 Aplikasi web statis untuk belajar mandiri dan simulasi CAT SKD CPNS 2026 (TWK, TIU, TKP) yang dirancang ringan, gratis, tanpa login, dan siap di-deploy ke **GitHub Pages**.
 
 ## Fitur Utama
+- **Selaras 100% Kisi-Kisi KepmenPANRB No. 674 Tahun 2026 (Lampiran I & II)**:
+  - **TWK (5 Aspek Resmi):** Nasionalisme, Integritas, Bela Negara, *Empat Konsensus Kebangsaan*, dan *Bahasa Indonesia*.
+  - **TIU (3 Kelompok / 10 Sub-Aspek Resmi + Pengayaan):** Verbal (Silogisme, *Penalaran Induktif*, Analitis + Pengayaan Analogi), Numerik (Berhitung, Deret Angka, Perbandingan Kuantitatif, Soal Cerita), dan Figural (Serial, Analogi, *Penalaran Matriks* + Pengayaan Ketidaksamaan & Ruang/Pencerminan).
+  - **TKP (6 Aspek Resmi):** Pelayanan Publik, Jejaring Kerja, Sosial Budaya, *Adaptasi terhadap Perkembangan TIK*, Profesionalisme, dan Anti Radikalisme.
+- **Beranda Terstruktur & Diagnostik**: hero ringkas + pita kredibilitas regulasi (`jdih.menpan.go.id`), progres subtes dengan penanda ambang batas vertikal (TWK 65, TIU 80, TKP 166), peta kelemahan bertab (`TWK | TIU | TKP`), panduan kisi-kisi interaktif 2026, kartu passing grade, alur belajar 2×2, grafik tren Chart.js, serta backup/pulihkan JSON.
 - **900 Soal Terkurasi** (`300 TWK`, `300 TIU` termasuk `100 Figural`: `75 Figural SVG` + `25 Figural Teks`, `300 TKP`; `30` paket seragam @ 30 soal dengan filter kelompok paket + mode **Full Marathon 110 Soal · 100/130 Menit**, Mini Tryout, Sprint 54 Detik, Tes Kesiapan Awal) dengan pengacakan urutan opsi per sesi.
-- **Jalur Belajar Pemula & Pendalaman (30 Modul)** berurutan dilengkapi ringkasan materi, trik cepat, dan kuis latihan langsung berpembahasan.
-- **Bank Pembahasan Lengkap** dengan infinite scroll ringan, status *Sudah Dipahami*, sorot kata kunci otomatis, mode *active recall*, pencarian, filter subtes & **Figural (100: 75 SVG · 25 Teks)**, catatan pribadi, bookmark, dan baca suara (TTS).
-- **100 Flashcard Hafalan**, **10 Bab E-Book Ringkas**, dan **30 Istilah Kunci SKD**.
-- **Kalkulator & Passing Grade SKD** mengacu pada **KepmenPANRB Nomor 674 Tahun 2026**.
+- **Jalur Belajar Pemula & Pendalaman (30 Modul)** berurutan dilengkapi ringkasan materi, trik cepat, dan kuis latihan langsung berpembahasan (tersimpan otomatis).
+- **Bank Pembahasan Lengkap** dengan infinite scroll ringan, status *Sudah Dipahami*, sorot kata kunci otomatis, mode *active recall*, pencarian, filter subtes & **Figural (100: 75 SVG · 25 Teks)** (`Semua`, `Serial`, `Analogi`, `Penalaran Matriks`, `Pengayaan`), catatan pribadi, bookmark, dan baca suara (TTS).
+- **100 Flashcard Hafalan**, **10 Bab E-Book Ringkas SKD 2026**, dan **30 Istilah Kunci SKD**.
 - **Stabilitas & Privasi**: timer berbasis timestamp (auto-submit bila waktu habis), autosave sesi ujian ke `localStorage`, serta ekspor/impor backup JSON tervalidasi.
 
 ## Struktur Proyek

@@ -46,14 +46,40 @@ const EXPECTED_FIGURAL_TOTAL = 100;
 const SUBTESTS = ['TWK', 'TIU', 'TKP'];
 const LEVELS = ['Standar', 'HOTS'];
 
+const TWK_OFFICIAL_ASPECTS = new Set([
+  'Nasionalisme',
+  'Integritas',
+  'Bela Negara',
+  'Empat Konsensus Kebangsaan',
+  'Bahasa Indonesia'
+]);
+
+const TIU_OFFICIAL_ASPECTS = new Set([
+  'Verbal - Silogisme',
+  'Verbal - Penalaran Induktif',
+  'Verbal - Analitis',
+  'Verbal - Analogi (Pengayaan)',
+  'Numerik - Berhitung',
+  'Numerik - Deret Angka',
+  'Numerik - Perbandingan Kuantitatif',
+  'Numerik - Soal Cerita',
+  'Figural - Serial',
+  'Figural - Analogi',
+  'Figural - Penalaran Matriks',
+  'Figural - Ketidaksamaan (Pengayaan)',
+  'Figural - Ruang & Pencerminan (Pengayaan)'
+]);
+
 const TKP_OFFICIAL_ASPECTS = new Set([
   'Pelayanan Publik',
   'Jejaring Kerja',
   'Sosial Budaya',
-  'Teknologi Informasi (TIK)',
+  'Adaptasi terhadap Perkembangan TIK',
   'Profesionalisme',
-  'Anti-Radikalisme'
+  'Anti Radikalisme'
 ]);
+
+const LEGACY_ASPECT_RE = /^(Pilar Negara|Bahasa Negara|Teknologi Informasi \(TIK\)|Anti-Radikalisme)\b/i;
 
 if (!Array.isArray(questions) || questions.length !== EXPECTED_TOTAL) {
   fail('questions.json', `jumlah soal ${Array.isArray(questions) ? questions.length : 'bukan array'}, seharusnya ${EXPECTED_TOTAL}`);
@@ -97,21 +123,31 @@ questions.forEach((q) => {
   if ('answer' in q) fail(id, 'properti "answer" harus dihapus (pakai correctIndex)');
   if ('svg' in q) fail(id, 'properti "svg" harus dihapus (pakai visualSvg)');
 
+  const mainAspect = (q.aspect || '').split('·')[0].trim();
+  if (LEGACY_ASPECT_RE.test(mainAspect)) {
+    fail(id, `masih memakai label aspek lama (harus selaras KepmenPANRB 674/2026): "${q.aspect}"`);
+  }
+
   if (q.subtest === 'TKP') {
     if (!Array.isArray(q.weights) || q.weights.length !== 5 ||
         [...q.weights].sort((a, b) => a - b).join() !== '1,2,3,4,5') {
       fail(id, 'TKP wajib punya weights berupa permutasi 1-5');
     }
     if ('correctIndex' in q) fail(id, 'TKP tidak boleh punya correctIndex');
-    const mainAspect = (q.aspect || '').split('·')[0].trim();
     if (!TKP_OFFICIAL_ASPECTS.has(mainAspect)) {
-      fail(id, `aspek TKP tidak termasuk 6 aspek resmi: "${q.aspect}"`);
+      fail(id, `aspek TKP tidak termasuk 6 aspek resmi KepmenPANRB 674/2026: "${q.aspect}"`);
     }
   } else if (q.subtest === 'TWK' || q.subtest === 'TIU') {
     if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 4) {
       fail(id, `${q.subtest} wajib punya correctIndex 0-4`);
     }
     if ('weights' in q) fail(id, `${q.subtest} tidak boleh punya weights`);
+    if (q.subtest === 'TWK' && !TWK_OFFICIAL_ASPECTS.has(mainAspect)) {
+      fail(id, `aspek TWK tidak termasuk 5 aspek resmi KepmenPANRB 674/2026: "${q.aspect}"`);
+    }
+    if (q.subtest === 'TIU' && !TIU_OFFICIAL_ASPECTS.has(mainAspect)) {
+      fail(id, `aspek TIU tidak termasuk daftar resmi/pengayaan KepmenPANRB 674/2026: "${q.aspect}"`);
+    }
   }
 
   if ('visualSvg' in q) {

@@ -394,6 +394,8 @@ const appState = {
   dailyLog: persisted.dailyLog || {},
   prefs: persisted.prefs,
   chartMode: 'compare',
+  activeWeaknessSubtest: 'TWK',
+  activeKisiTab: 'TWK',
   selectedCatPackage: 'marathon',
   selectedCatPkgGroup: 'ALL',
   selectedMarathonMinutes: 100,
@@ -890,7 +892,7 @@ function bestOptionIndex(q) {
 
 // Identifikasi soal TIU Figural (berdasarkan aspek Figural atau keberadaan visualSvg).
 function isFiguralQuestion(q) {
-  return q.subtest === 'TIU' && ((q.aspect || '').split('·')[0].trim() === 'Figural' || Boolean(q.visualSvg));
+  return q.subtest === 'TIU' && (/^Figural\b/i.test((q.aspect || '').trim()) || Boolean(q.visualSvg));
 }
 
 // Seleksi soal Full Marathon CAT BKN (110 soal):
@@ -1088,6 +1090,232 @@ function updateSmartBankBadges() {
   if (bmLabel) bmLabel.textContent = `Soal Bookmark (${appState.bookmarks.length})`;
 }
 
+// =========================================================================
+// 5B. KISI-KISI RESMI KEPMENPANRB NO. 674 TAHUN 2026 & PENCOCOKAN TOPIK
+// =========================================================================
+const LEGACY_ASPECT_ALIAS = {
+  'Pilar Negara': 'Empat Konsensus Kebangsaan',
+  'Bahasa Negara': 'Bahasa Indonesia',
+  'Teknologi Informasi (TIK)': 'Adaptasi terhadap Perkembangan TIK',
+  'Teknologi Informasi dan Komunikasi': 'Adaptasi terhadap Perkembangan TIK',
+  'TIK': 'Adaptasi terhadap Perkembangan TIK',
+  'Anti-Radikalisme': 'Anti Radikalisme'
+};
+
+function normalizeAspectKey(rawKey) {
+  const clean = String(rawKey || '').split('·')[0].trim();
+  return LEGACY_ASPECT_ALIAS[clean] || clean;
+}
+
+const OFFICIAL_ASPECTS_BY_SUBTEST = {
+  TWK: [
+    'Nasionalisme',
+    'Integritas',
+    'Bela Negara',
+    'Empat Konsensus Kebangsaan',
+    'Bahasa Indonesia'
+  ],
+  TIU: [
+    'Verbal - Silogisme',
+    'Verbal - Penalaran Induktif',
+    'Verbal - Analitis',
+    'Verbal - Analogi (Pengayaan)',
+    'Numerik - Berhitung',
+    'Numerik - Deret Angka',
+    'Numerik - Perbandingan Kuantitatif',
+    'Numerik - Soal Cerita',
+    'Figural - Serial',
+    'Figural - Analogi',
+    'Figural - Penalaran Matriks',
+    'Figural - Ketidaksamaan (Pengayaan)',
+    'Figural - Ruang & Pencerminan (Pengayaan)'
+  ],
+  TKP: [
+    'Pelayanan Publik',
+    'Jejaring Kerja',
+    'Sosial Budaya',
+    'Adaptasi terhadap Perkembangan TIK',
+    'Profesionalisme',
+    'Anti Radikalisme'
+  ]
+};
+
+const KISI_674_DATA = {
+  TWK: [
+    {
+      name: 'Nasionalisme',
+      drillTopic: 'Nasionalisme',
+      updated2026: false,
+      desc: 'Mewujudkan kepentingan nasional melalui cita-cita dan tujuan yang sama dengan tetap mempertahankan identitas nasional.'
+    },
+    {
+      name: 'Integritas',
+      drillTopic: 'Integritas',
+      updated2026: false,
+      desc: 'Menjunjung tinggi kejujuran, ketangguhan, komitmen, dan konsistensi sebagai satu kesatuan sikap untuk mencapai tujuan nasional.'
+    },
+    {
+      name: 'Bela Negara',
+      drillTopic: 'Bela Negara',
+      updated2026: false,
+      desc: 'Berperan aktif dalam mempertahankan eksistensi bangsa dan negara dari ancaman militer maupun nirmiliter.'
+    },
+    {
+      name: 'Empat Konsensus Kebangsaan',
+      drillTopic: 'Empat Konsensus Kebangsaan',
+      updated2026: true,
+      prevLabel: 'Sebelumnya: Pilar Negara',
+      desc: 'Membentuk karakter positif melalui pemahaman dan pengamalan nilai-nilai Pancasila, UUD NRI Tahun 1945, NKRI, dan Bhinneka Tunggal Ika.'
+    },
+    {
+      name: 'Bahasa Indonesia',
+      drillTopic: 'Bahasa Indonesia',
+      updated2026: true,
+      prevLabel: 'Sebelumnya: Bahasa Negara',
+      desc: 'Menggunakan bahasa Indonesia sebagai bahasa persatuan yang sangat penting kedudukannya dalam kehidupan bermasyarakat, berbangsa, dan bernegara.'
+    }
+  ],
+  TIU: [
+    {
+      group: 'Kemampuan Verbal',
+      items: [
+        {
+          name: 'Silogisme',
+          drillTopic: 'Verbal - Silogisme',
+          updated2026: false,
+          desc: 'Menarik kesimpulan logis yang sah dari dua atau lebih pernyataan premis yang diberikan.'
+        },
+        {
+          name: 'Penalaran Induktif',
+          drillTopic: 'Verbal - Penalaran Induktif',
+          updated2026: true,
+          prevLabel: 'Menggantikan Analogi pada kisi-kisi resmi 2026',
+          desc: 'Menyimpulkan pola, kecenderungan, atau generalisasi logis berdasarkan serangkaian fakta dan pengamatan khusus.'
+        },
+        {
+          name: 'Analitis',
+          drillTopic: 'Verbal - Analitis',
+          updated2026: false,
+          desc: 'Menganalisis informasi berupa urutan, syarat, jadwal, atau pengelompokan untuk menarik kesimpulan tepat.'
+        }
+      ],
+      enrichment: {
+        name: 'Analogi Kata (Pengayaan)',
+        drillTopic: 'Verbal - Analogi (Pengayaan)'
+      }
+    },
+    {
+      group: 'Kemampuan Numerik',
+      items: [
+        {
+          name: 'Berhitung',
+          drillTopic: 'Numerik - Berhitung',
+          updated2026: false,
+          desc: 'Mengukur kemampuan hitung sederhana, pecahan, desimal, persentase, dan aljabar cepat.'
+        },
+        {
+          name: 'Deret Angka',
+          drillTopic: 'Numerik - Deret Angka',
+          updated2026: false,
+          desc: 'Melihat pola hubungan angka atau huruf berurutan untuk menentukan suku berikutnya secara tepat.'
+        },
+        {
+          name: 'Perbandingan Kuantitatif',
+          drillTopic: 'Numerik - Perbandingan Kuantitatif',
+          updated2026: false,
+          desc: 'Menarik kesimpulan berdasarkan perbandingan dua data kuantitatif (X vs Y) secara cepat.'
+        },
+        {
+          name: 'Soal Cerita',
+          drillTopic: 'Numerik - Soal Cerita',
+          updated2026: false,
+          desc: 'Melakukan analisis informasi kuantitatif dalam konteks sehari-hari (kecepatan, rasio, aritmetika sosial, peluang).'
+        }
+      ]
+    },
+    {
+      group: 'Kemampuan Figural',
+      items: [
+        {
+          name: 'Serial',
+          drillTopic: 'Figural - Serial',
+          updated2026: false,
+          desc: 'Melihat pola hubungan perubahan bentuk, rotasi, atau penambahan elemen pada deret gambar berurutan.'
+        },
+        {
+          name: 'Analogi',
+          drillTopic: 'Figural - Analogi',
+          updated2026: false,
+          desc: 'Membandingkan dua gambar yang memiliki hubungan transformasi tertentu lalu menerapkan pola yang sama pada gambar berikutnya.'
+        },
+        {
+          name: 'Penalaran Matriks',
+          drillTopic: 'Figural - Penalaran Matriks',
+          updated2026: true,
+          prevLabel: 'Menggantikan Ketidaksamaan pada kisi-kisi resmi 2026',
+          desc: 'Menentukan gambar yang melengkapi pola konsisten berdasarkan baris, kolom, atau kisi matriks gambar.'
+        }
+      ],
+      enrichment: {
+        name: 'Ketidaksamaan & Ruang/Pencerminan (Pengayaan)',
+        drillTopic: 'Figural - Ketidaksamaan (Pengayaan)'
+      }
+    }
+  ],
+  TKP: [
+    {
+      name: 'Pelayanan Publik',
+      drillTopic: 'Pelayanan Publik',
+      updated2026: false,
+      desc: 'Menampilkan perilaku keramahtamahan dalam bekerja yang efektif agar memenuhi kebutuhan dan kepuasan masyarakat sesuai tugas dan wewenang.'
+    },
+    {
+      name: 'Jejaring Kerja',
+      drillTopic: 'Jejaring Kerja',
+      updated2026: false,
+      desc: 'Membangun dan membina hubungan, bekerja sama, berbagi informasi, dan berkolaborasi dengan orang lain secara efektif.'
+    },
+    {
+      name: 'Sosial Budaya',
+      drillTopic: 'Sosial Budaya',
+      updated2026: false,
+      desc: 'Beradaptasi dan bekerja efektif dalam masyarakat majemuk yang terdiri atas beragam agama, suku, budaya, dan latar belakang.'
+    },
+    {
+      name: 'Adaptasi terhadap Perkembangan TIK',
+      drillTopic: 'Adaptasi terhadap Perkembangan TIK',
+      updated2026: true,
+      prevLabel: 'Sebelumnya: Teknologi Informasi dan Komunikasi',
+      desc: 'Memanfaatkan dan beradaptasi secara efektif dengan perkembangan teknologi informasi untuk meningkatkan kualitas dan keamanan kinerja.'
+    },
+    {
+      name: 'Profesionalisme',
+      drillTopic: 'Profesionalisme',
+      updated2026: false,
+      desc: 'Melaksanakan tugas dan fungsi sesuai tuntutan jabatan secara akuntabel, objektif, disiplin, dan berorientasi mutu.'
+    },
+    {
+      name: 'Anti Radikalisme',
+      drillTopic: 'Anti Radikalisme',
+      updated2026: false,
+      desc: 'Menjaring pengetahuan dan sikap terhadap anti radikalisme, moderasi, serta tanggapan tegas namun santun terhadap paham ekstrem.'
+    }
+  ]
+};
+
+function matchesTopicFilter(q, topic) {
+  if (!topic || topic === 'ALL') return true;
+  const target = normalizeAspectKey(topic);
+  const qMain = normalizeAspectKey(q.aspect);
+  if (qMain === target) return true;
+  // Support TIU group shortcuts: Verbal, Numerik, Figural
+  if (target === 'Figural') return isFiguralQuestion(q);
+  if (target === 'Verbal' || target === 'Numerik') {
+    return q.subtest === 'TIU' && qMain.startsWith(`${target} -`);
+  }
+  return false;
+}
+
 function getCustomPracticeMatches() {
   const sub = appState.selectedPracticeSubtest || 'TWK';
   const topicEl = document.getElementById('practiceTopicSelect');
@@ -1095,7 +1323,7 @@ function getCustomPracticeMatches() {
   const lvl = appState.selectedLevel || 'ALL';
   return QUESTION_BANK.filter((q) => {
     if (sub !== 'ALL' && q.subtest !== sub) return false;
-    if (topic && topic !== 'ALL' && q.aspect.split('·')[0].trim() !== topic) return false;
+    if (!matchesTopicFilter(q, topic)) return false;
     if (lvl !== 'ALL' && q.level !== lvl) return false;
     return true;
   });
@@ -1153,14 +1381,29 @@ function populateTopicDropdown() {
   if (!select) return;
   const sub = appState.selectedPracticeSubtest || 'TWK';
   const filtered = sub === 'ALL' ? QUESTION_BANK : QUESTION_BANK.filter((q) => q.subtest === sub);
-  const topics = Array.from(new Set(filtered.map((q) => q.aspect.split('·')[0].trim())));
+  const ordered = sub === 'ALL'
+    ? [...OFFICIAL_ASPECTS_BY_SUBTEST.TWK, ...OFFICIAL_ASPECTS_BY_SUBTEST.TIU, ...OFFICIAL_ASPECTS_BY_SUBTEST.TKP]
+    : (OFFICIAL_ASPECTS_BY_SUBTEST[sub] || []);
+  const presentSet = new Set(filtered.map((q) => normalizeAspectKey(q.aspect)));
+  const topics = ordered.filter((t) => presentSet.has(t));
+  presentSet.forEach((t) => {
+    if (!topics.includes(t)) topics.push(t);
+  });
+
+  const extraGroups = sub === 'TIU' ? ['Verbal', 'Numerik', 'Figural'] : [];
   const currentVal = select.value;
-  select.innerHTML = `<option value="ALL">Semua Topik (${filtered.length} soal)</option>` +
-    topics.map((t) => {
-      const cnt = filtered.filter((q) => q.aspect.split('·')[0].trim() === t).length;
-      return `<option value="${t}">${t} (${cnt} soal)</option>`;
-    }).join('');
-  select.value = topics.includes(currentVal) ? currentVal : 'ALL';
+  const groupOpts = extraGroups.map((g) => {
+    const cnt = filtered.filter((q) => matchesTopicFilter(q, g)).length;
+    return `<option value="${g}">Semua ${g} (${cnt} soal)</option>`;
+  }).join('');
+  const topicOpts = topics.map((t) => {
+    const cnt = filtered.filter((q) => matchesTopicFilter(q, t)).length;
+    return `<option value="${t}">${t} (${cnt} soal)</option>`;
+  }).join('');
+
+  select.innerHTML = `<option value="ALL">Semua Topik (${filtered.length} soal)</option>` + groupOpts + topicOpts;
+  const allValidVals = [...extraGroups, ...topics];
+  select.value = allValidVals.includes(currentVal) ? currentVal : 'ALL';
   syncCustomPracticeChips();
   updateCustomPracticeMatchCount();
 }
@@ -1236,64 +1479,166 @@ function renderHistoryTable(rows, kind) {
     </div>`;
 }
 
+function getMergedAspectStats() {
+  const merged = {};
+  Object.entries(appState.aspectStats || {}).forEach(([rawKey, st]) => {
+    if (!st || typeof st !== 'object') return;
+    const key = normalizeAspectKey(rawKey);
+    if (!merged[key]) {
+      merged[key] = { earned: 0, max: 0, count: 0, totalSec: 0, subtest: st.subtest || '' };
+    }
+    merged[key].earned += Number(st.earned) || 0;
+    merged[key].max += Number(st.max) || 0;
+    merged[key].count += Number(st.count) || 0;
+    merged[key].totalSec += Number(st.totalSec) || 0;
+    if (!merged[key].subtest && st.subtest) merged[key].subtest = st.subtest;
+  });
+  return merged;
+}
+
+function renderHomeSubtestBars(catSessions) {
+  const targetScore = Number(appState.prefs.targetScore) || 400;
+  const targetPill = document.getElementById('homeTargetPill');
+  if (targetPill) {
+    targetPill.innerHTML = `<i data-lucide="target" class="w-3.5 h-3.5"></i><span>Target Pribadi: ${targetScore} / 550</span>`;
+  }
+
+  // Ambil skor dari Full Marathon terakhir; jika belum ada, hitung estimasi dari aspectStats bila ada
+  const latestFull = catSessions.length > 0 ? catSessions[catSessions.length - 1] : null;
+  const mergedStats = getMergedAspectStats();
+  const estFromSub = (sub, maxScale) => {
+    let earned = 0;
+    let max = 0;
+    Object.values(mergedStats).forEach((st) => {
+      if (st.subtest === sub) {
+        earned += st.earned;
+        max += st.max;
+      }
+    });
+    return max > 0 ? Math.round((earned / max) * maxScale) : null;
+  };
+
+  const basisNote = document.getElementById('homeSubtestBasisNote');
+  if (basisNote) {
+    basisNote.textContent = latestFull
+      ? 'Menampilkan proyeksi Full Marathon terakhir terhadap ambang batas Formasi Umum (garis penanda vertikal).'
+      : 'Estimasi otomatis dari latihan yang sudah dikerjakan (atau selesaikan Full Marathon 110 soal untuk proyeksi penuh).';
+  }
+
+  const subConfigs = [
+    { key: 'TWK', max: 150, pg: 65, score: latestFull ? latestFull.projTwk : estFromSub('TWK', 150), scoreEl: 'homeTwkScore', statusEl: 'homeTwkStatus', barEl: 'homeTwkBar', trackEl: 'homeTwkTrack' },
+    { key: 'TIU', max: 175, pg: 80, score: latestFull ? latestFull.projTiu : estFromSub('TIU', 175), scoreEl: 'homeTiuScore', statusEl: 'homeTiuStatus', barEl: 'homeTiuBar', trackEl: 'homeTiuTrack' },
+    { key: 'TKP', max: 225, pg: 166, score: latestFull ? latestFull.projTkp : estFromSub('TKP', 225), scoreEl: 'homeTkpScore', statusEl: 'homeTkpStatus', barEl: 'homeTkpBar', trackEl: 'homeTkpTrack' }
+  ];
+
+  subConfigs.forEach((cfg) => {
+    const scoreEl = document.getElementById(cfg.scoreEl);
+    const statusEl = document.getElementById(cfg.statusEl);
+    const barEl = document.getElementById(cfg.barEl);
+    const trackEl = document.getElementById(cfg.trackEl);
+    const hasVal = cfg.score !== null && Number.isFinite(Number(cfg.score));
+    const val = hasVal ? Math.min(cfg.max, Math.max(0, Math.round(Number(cfg.score)))) : 0;
+    const pct = Math.min(100, Math.max(0, (val / cfg.max) * 100));
+
+    if (scoreEl) {
+      scoreEl.innerHTML = hasVal
+        ? `${val} <span class="text-xs font-semibold text-slate-500">/ ${cfg.max}</span>`
+        : `— <span class="text-xs font-semibold text-slate-500">/ ${cfg.max}</span>`;
+    }
+    if (barEl) barEl.style.width = `${pct.toFixed(1)}%`;
+    if (trackEl) trackEl.setAttribute('aria-valuenow', String(val));
+    if (statusEl) {
+      if (!hasVal) {
+        statusEl.textContent = 'Belum ada skor';
+        statusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
+      } else if (val >= cfg.pg) {
+        statusEl.textContent = latestFull ? 'Lulus PG ✓' : 'Est. ≥ PG ✓';
+        statusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        statusEl.textContent = `Kurang ${cfg.pg - val} poin`;
+        statusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800';
+      }
+    }
+  });
+
+  // Target Harian & Progres 30 Paket
+  const todayDone = getTodayCompletedCount();
+  const dailyGoal = Number(appState.prefs.dailyGoal) || 15;
+  const dailyPct = Math.min(100, Math.round((todayDone / dailyGoal) * 100));
+  const dailyTxt = document.getElementById('homeDailyCountText');
+  const dailyBar = document.getElementById('homeDailyProgressBar');
+  if (dailyTxt) {
+    dailyTxt.textContent = todayDone >= dailyGoal
+      ? `${todayDone} / ${dailyGoal} Soal Dijawab Hari Ini · Tercapai ✓`
+      : `${todayDone} / ${dailyGoal} Soal Dijawab Hari Ini`;
+  }
+  if (dailyBar) dailyBar.style.width = `${dailyPct}%`;
+
+  const totalPkgs = 30;
+  const donePkgsSet = new Set();
+  appState.history.forEach((h) => {
+    if (h.pkg && /^paket\d+$/.test(h.pkg)) donePkgsSet.add(h.pkg);
+    else if (typeof h.label === 'string') {
+      const m = h.label.match(/Paket\s+(\d{1,2})\b/i);
+      if (m) donePkgsSet.add(`paket${Number(m[1])}`);
+    }
+  });
+  const donePkgs = Math.min(totalPkgs, donePkgsSet.size);
+  const pkgPct = Math.round((donePkgs / totalPkgs) * 100);
+  const pkgTxt = document.getElementById('homePkgCountText');
+  const pkgBar = document.getElementById('homePkgProgressBar');
+  if (pkgTxt) pkgTxt.textContent = `${donePkgs} / ${totalPkgs} Paket Selesai (${pkgPct}%)`;
+  if (pkgBar) pkgBar.style.width = `${pkgPct}%`;
+}
+
 function renderDashboard() {
   const totalSessions = appState.history.length;
   const catSessions = appState.history.filter((h) => getSessionKind(h) === 'full');
-  const miniSessions = appState.history.filter((h) => getSessionKind(h) === 'mini');
   const bestCat = catSessions.length > 0
     ? Math.max(...catSessions.map((h) => h.projectedTotal || 0))
     : null;
-  const targetScore = Number(appState.prefs.targetScore) || 400;
 
-  document.getElementById('kpiSessions').textContent = String(totalSessions);
-  document.getElementById('kpiSessionsSub').textContent = totalSessions > 0
-    ? `${catSessions.length} Full Marathon · ${miniSessions.length} Mini Tryout · ${totalSessions - catSessions.length - miniSessions.length} Latihan`
-    : 'Belum ada latihan diselesaikan';
+  const kpiSessionsEl = document.getElementById('kpiSessions');
+  if (kpiSessionsEl) kpiSessionsEl.textContent = String(totalSessions);
+  const kpiBestEl = document.getElementById('kpiBestScore');
+  if (kpiBestEl) kpiBestEl.textContent = bestCat !== null ? `${bestCat} / 550` : '—';
+  const kpiMatEl = document.getElementById('kpiMaterials');
+  if (kpiMatEl) kpiMatEl.textContent = `${appState.studiedMaterials.length}/${MATERIALS_DATA.length} · ${appState.masteredFlashcards.length}/${FLASHCARDS_DATA.length}`;
+  const kpiQEl = document.getElementById('kpiQuestions');
+  if (kpiQEl) kpiQEl.textContent = `${appState.errorBank.length} / ${appState.bookmarks.length}`;
 
-  document.getElementById('kpiBestScore').textContent = bestCat !== null ? `${bestCat} / 550` : '-';
-  const bestLabelEl = document.getElementById('kpiBestScoreLabel');
-  if (bestLabelEl) bestLabelEl.textContent = 'Skor Tertinggi Full Marathon';
-  document.getElementById('kpiBestScoreSub').textContent = bestCat !== null
-    ? (bestCat >= targetScore ? `Mencapai target pribadi (${targetScore})!` : `Kurang ${targetScore - bestCat} poin dari target (${targetScore})`)
-    : `Selesaikan Full Marathon 110 soal untuk proyeksi skor · Target pribadi: ${targetScore}`;
-
-  const studiedCount = appState.studiedMaterials.length;
-  const totalMat = MATERIALS_DATA.length;
-  const matPct = totalMat > 0 ? Math.round((studiedCount / totalMat) * 100) : 0;
-  document.getElementById('kpiMaterials').textContent = `${studiedCount}/${totalMat} · ${appState.masteredFlashcards.length}/${FLASHCARDS_DATA.length}`;
-  document.getElementById('kpiMaterialsBar').style.width = `${matPct}%`;
-
-  document.getElementById('kpiQuestions').textContent = `${appState.errorBank.length} / ${appState.bookmarks.length}`;
-  document.getElementById('kpiErrorSub').textContent = `${appState.errorBank.length} perlu diulang · ${appState.bookmarks.length} tersimpan (${QUESTION_BANK.length} soal aktif)`;
-  renderHomeBeginnerCard();
-
+  renderHomeSubtestBars(catSessions);
   renderWeaknessDiagnostics();
+  renderKisiKisiBlock();
 
   const historyList = document.getElementById('historyList');
-  document.getElementById('historyCountBadge').textContent = `${totalSessions} riwayat`;
+  const historyBadge = document.getElementById('historyCountBadge');
+  if (historyBadge) historyBadge.textContent = `${totalSessions} riwayat`;
 
-  if (totalSessions === 0) {
-    historyList.innerHTML = `
-      <div class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-slate-500">
-        <p class="font-medium text-slate-700">Belum ada riwayat latihan atau simulasi.</p>
-        <p class="text-xs mt-1">Mulai Tryout Paket 2 HOTS atau buka Bank Pembahasan untuk mulai belajar secara terarah.</p>
-      </div>
-    `;
-  } else {
-    const recentOf = (kinds) => [...appState.history].filter((h) => kinds.includes(getSessionKind(h))).reverse().slice(0, 8);
-    historyList.innerHTML = `
-      <div class="space-y-5">
-        <div>
-          <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-2">Full Marathon CAT (110 Soal) · Proyeksi skala 550</h3>
-          ${renderHistoryTable(recentOf(['full']), 'full')}
+  if (historyList) {
+    if (totalSessions === 0) {
+      historyList.innerHTML = `
+        <div class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-slate-500">
+          <p class="font-medium text-slate-700">Belum ada riwayat latihan atau simulasi.</p>
+          <p class="text-xs mt-1">Mulai Paket Tryout CAT atau Latihan per Topik untuk merekam perkembangan skor Anda.</p>
         </div>
-        <div>
-          <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1">Mini Tryout, Tes Kesiapan &amp; Latihan</h3>
-          <p class="text-[11px] text-slate-500 mb-2">Estimasi latihan, bukan prediksi kelulusan — dihitung sebagai persentase capaian.</p>
-          ${renderHistoryTable(recentOf(['mini', 'practice']), 'mini')}
+      `;
+    } else {
+      const recentOf = (kinds) => [...appState.history].filter((h) => kinds.includes(getSessionKind(h))).reverse().slice(0, 8);
+      historyList.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-2">Full Marathon CAT (110 Soal) · Proyeksi skala 550</h3>
+            ${renderHistoryTable(recentOf(['full']), 'full')}
+          </div>
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1">Mini Tryout, Tes Kesiapan &amp; Latihan</h3>
+            <p class="text-[11px] text-slate-500 mb-2">Estimasi latihan, bukan prediksi kelulusan — dihitung sebagai persentase capaian.</p>
+            ${renderHistoryTable(recentOf(['mini', 'practice']), 'mini')}
+          </div>
         </div>
-      </div>
-    `;
+      `;
+    }
   }
 
   renderDashboardChart(catSessions);
@@ -1305,57 +1650,170 @@ function renderWeaknessDiagnostics() {
   const drillBtn = document.getElementById('drillErrorsQuickBtn');
   const drillTxt = document.getElementById('drillErrorsQuickText');
 
-  if (appState.errorBank.length > 0) {
-    drillBtn.classList.remove('hidden');
-    drillTxt.textContent = `Ulangi Soal Salah (${appState.errorBank.length})`;
-  } else {
-    drillBtn.classList.add('hidden');
+  if (drillBtn && drillTxt) {
+    if (appState.errorBank.length > 0) {
+      drillBtn.classList.remove('hidden');
+      drillTxt.textContent = `Ulangi Soal Salah (${appState.errorBank.length})`;
+    } else {
+      drillBtn.classList.add('hidden');
+    }
   }
+  if (!box) return;
 
-  const entries = Object.entries(appState.aspectStats).map(([key, st]) => {
-    const pct = st.max > 0 ? Math.round((st.earned / st.max) * 100) : 0;
-    const avgSec = st.count > 0 && st.totalSec ? Math.round(st.totalSec / st.count) : null;
-    return { key, subtest: st.subtest, count: st.count, pct, avgSec };
-  }).sort((a, b) => a.pct - b.pct);
+  const activeSub = appState.activeWeaknessSubtest || 'TWK';
+  document.querySelectorAll('#weaknessSubtestTabs .weak-tab-btn').forEach((btn) => {
+    const active = btn.getAttribute('data-weak-sub') === activeSub;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
 
-  if (entries.length === 0) {
-    box.innerHTML = `
-      <div class="rounded-xl border border-dashed border-slate-200 p-5 text-center text-xs sm:text-sm text-slate-500">
-        Selesaikan minimal 1 sesi latihan atau tryout untuk melihat arahan <strong>Fokus Berikutnya</strong> (akurasi + kecepatan per sub-materi).
+  const mergedStats = getMergedAspectStats();
+  const officialList = OFFICIAL_ASPECTS_BY_SUBTEST[activeSub] || [];
+  const rows = officialList.map((aspectName) => {
+    const st = mergedStats[aspectName];
+    const bankCount = QUESTION_BANK.filter((q) => q.subtest === activeSub && normalizeAspectKey(q.aspect) === aspectName).length;
+    const practiced = st && st.count > 0;
+    const pct = practiced && st.max > 0 ? Math.round((st.earned / st.max) * 100) : null;
+    const avgSec = practiced && st.totalSec ? Math.round(st.totalSec / st.count) : null;
+    return {
+      key: aspectName,
+      subtest: activeSub,
+      bankCount,
+      practiced,
+      count: practiced ? st.count : 0,
+      pct,
+      avgSec,
+      isPengayaan: /\(Pengayaan\)/i.test(aspectName)
+    };
+  }).sort((a, b) => {
+    // Urutkan yang sudah dilatih dari akurasi TERENDAH dulu, lalu yang belum dilatih
+    if (a.practiced && b.practiced) return a.pct - b.pct;
+    if (a.practiced) return -1;
+    if (b.practiced) return 1;
+    return Number(a.isPengayaan) - Number(b.isPengayaan);
+  });
+
+  box.innerHTML = rows.map((item) => {
+    const safeSub = escapeHtml(item.subtest);
+    const safeKey = escapeHtml(item.key);
+    const displayName = item.key.replace(/\s*\(Pengayaan\)/i, '');
+    const safeDisplay = escapeHtml(displayName);
+    const pengayaanTag = item.isPengayaan
+      ? '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold shrink-0">Pengayaan</span>'
+      : '';
+
+    const barPct = item.practiced ? Math.min(100, Math.max(0, item.pct)) : 0;
+    const barCol = !item.practiced
+      ? 'bg-slate-300'
+      : barPct < 60
+        ? 'bg-rose-500'
+        : barPct < 80
+          ? 'bg-amber-500'
+          : 'bg-emerald-500';
+    const pctPill = !item.practiced
+      ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums shrink-0">Belum dilatih</span>'
+      : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums shrink-0 ${barPct < 60 ? 'bg-rose-100 text-rose-800' : barPct < 80 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${barPct}%</span>`;
+
+    const metaText = item.practiced
+      ? `${item.count} soal dijawab · ${item.bankCount} soal di bank${item.avgSec !== null ? ` · ~${item.avgSec} dtk` : ''}`
+      : `${item.bankCount} soal tersedia`;
+
+    return `
+      <div class="home-weak-row rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-3 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+        <div class="flex-1 min-w-0 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-xs sm:text-sm font-bold text-slate-900 truncate">${safeDisplay}</span>
+              ${pengayaanTag}
+            </div>
+            ${pctPill}
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+            <div class="${barCol} h-1.5 rounded-full transition-all duration-300" style="width: ${barPct}%"></div>
+          </div>
+          <div class="text-[11px] text-slate-500">${metaText}</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" data-drill-subtest="${safeSub}" data-drill-topic="${safeKey}" class="drill-subtest-btn px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition whitespace-nowrap">
+            Latih →
+          </button>
+          <button type="button" data-exp-subtest="${safeSub}" data-exp-topic="${safeKey}" class="weak-explore-btn px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition whitespace-nowrap" title="Buka di Bank Pembahasan">
+            Pembahasan
+          </button>
+        </div>
       </div>
     `;
-    return;
-  }
+  }).join('');
+}
 
-  const topShow = entries.slice(0, 6);
-  box.innerHTML = `
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-      ${topShow.map((item, idx) => {
-        const safePct = Math.min(100, Math.max(0, Number(item.pct) || 0));
-        const safeCount = Math.max(0, Number(item.count) || 0);
-        const safeSub = escapeHtml(item.subtest);
-        const safeKey = escapeHtml(item.key);
-        const barCol = safePct < 60 ? 'bg-rose-500' : safePct < 80 ? 'bg-amber-500' : 'bg-emerald-500';
-        const badgeCol = safePct < 60 ? 'text-rose-700 bg-rose-50' : safePct < 80 ? 'text-amber-700 bg-amber-50' : 'text-emerald-700 bg-emerald-50';
-        const timeLabel = item.avgSec !== null && Number.isFinite(item.avgSec) ? ` · ~${Math.max(0, Math.round(item.avgSec))} dtk/soal` : '';
-        return `
-          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-800 truncate">${idx < 3 && safePct < 80 ? 'Prioritas · ' : ''}${safeSub} · ${safeKey}</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCol}">${safePct}%</span>
-            </div>
-            <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
-              <div class="${barCol} h-1.5 rounded-full" style="width: ${safePct}%"></div>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500">
-              <span>${safeCount} soal${timeLabel}</span>
-              <button type="button" data-drill-subtest="${safeSub}" data-drill-topic="${safeKey}" class="drill-subtest-btn font-semibold text-blue-600 hover:underline">Latih Topik Ini →</button>
-            </div>
+function renderKisiKisiBlock() {
+  const container = document.getElementById('kisiKisiContent');
+  if (!container) return;
+  const activeTab = appState.activeKisiTab || 'TWK';
+
+  document.querySelectorAll('#kisiSubtestTabs .kisi-tab-btn').forEach((btn) => {
+    const active = btn.getAttribute('data-kisi-tab') === activeTab;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  const renderCard = (item, subtest) => {
+    const cnt = QUESTION_BANK.filter((q) => q.subtest === subtest && matchesTopicFilter(q, item.drillTopic)).length;
+    const updBadge = item.updated2026
+      ? '<span class="kisi-update-badge px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0">Pembaruan 2026</span>'
+      : '';
+    const prevNote = item.prevLabel
+      ? `<div class="text-[11px] font-semibold text-indigo-700">${escapeHtml(item.prevLabel)}</div>`
+      : '';
+    return `
+      <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 flex flex-col justify-between gap-3">
+        <div class="space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">${escapeHtml(item.name)}</h3>
+            ${updBadge}
           </div>
-        `;
-      }).join('')}
-    </div>
-  `;
+          ${prevNote}
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.desc)}</p>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+          <span class="text-[11px] font-semibold text-slate-500 tabular-nums">${cnt} soal di bank</span>
+          <button type="button" data-kisi-sub="${subtest}" data-kisi-topic="${escapeHtml(item.drillTopic)}" class="kisi-drill-btn text-xs font-bold text-blue-700 hover:underline inline-flex items-center gap-1">
+            <span>Latih Topik →</span>
+          </button>
+        </div>
+      </div>
+    `;
+  };
+
+  if (activeTab === 'TIU') {
+    container.innerHTML = KISI_674_DATA.TIU.map((grp) => {
+      const enrichCnt = grp.enrichment
+        ? QUESTION_BANK.filter((q) => q.subtest === 'TIU' && matchesTopicFilter(q, grp.enrichment.drillTopic)).length
+        : 0;
+      const enrichRow = grp.enrichment
+        ? `<div class="kisi-enrich-bar mt-2.5 px-3 py-2 rounded-lg bg-slate-100/80 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+            <span><strong>Pengayaan Tersedia:</strong> ${escapeHtml(grp.enrichment.name)} (${enrichCnt}+ soal pendukung di bank)</span>
+            <button type="button" data-kisi-sub="TIU" data-kisi-topic="${escapeHtml(grp.enrichment.drillTopic)}" class="kisi-drill-btn font-bold text-indigo-700 hover:underline">Buka Latihan →</button>
+          </div>`
+        : '';
+      return `
+        <div class="space-y-2.5">
+          <div class="text-xs font-extrabold uppercase tracking-wide text-indigo-700">${escapeHtml(grp.group)}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-${grp.items.length === 4 ? '4' : '3'} gap-3">
+            ${grp.items.map((it) => renderCard(it, 'TIU')).join('')}
+          </div>
+          ${enrichRow}
+        </div>
+      `;
+    }).join('');
+  } else {
+    const list = KISI_674_DATA[activeTab] || [];
+    container.innerHTML = `
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        ${list.map((it) => renderCard(it, activeTab)).join('')}
+      </div>
+    `;
+  }
 }
 
 function renderDashboardChart(catSessions) {
@@ -1627,7 +2085,7 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
       ? customOptions.topic
       : (document.getElementById('practiceTopicSelect') ? document.getElementById('practiceTopicSelect').value : 'ALL');
     if (topic && topic !== 'ALL') {
-      questions = questions.filter((q) => q.aspect.split('·')[0].trim() === topic);
+      questions = questions.filter((q) => matchesTopicFilter(q, topic));
     }
 
     const lvl = customOptions.level || appState.selectedLevel || 'ALL';
@@ -2002,7 +2460,7 @@ function evaluateSession() {
       appState.errorBank.splice(errIdx, 1);
     }
 
-    const aspKey = q.aspect.split('·')[0].trim();
+    const aspKey = normalizeAspectKey(q.aspect);
     if (!appState.aspectStats[aspKey]) {
       appState.aspectStats[aspKey] = { earned: 0, max: 0, count: 0, totalSec: 0, subtest: q.subtest };
     }
@@ -2296,12 +2754,10 @@ function renderReviewList() {
 function matchesFiguralCategory(q, cat) {
   if (cat === 'ALL') return true;
   const asp = (q.aspect || '').toLowerCase();
-  if (cat === 'SERIAL') return asp.includes('serial') || asp.includes('matriks');
-  if (cat === 'ANALOGI') return asp.includes('analogi');
-  if (cat === 'KETIDAKSAMAAN') return asp.includes('ketidaksamaan');
-  if (cat === 'RUANG') {
-    return /ruang|pencerminan|rotasi|jaring|kubus|lipatan|proyeksi|simetri|sudut|orientasi|prisma/.test(asp);
-  }
+  if (cat === 'SERIAL') return asp.includes('figural - serial');
+  if (cat === 'ANALOGI') return asp.includes('figural - analogi');
+  if (cat === 'MATRIKS') return asp.includes('figural - penalaran matriks');
+  if (cat === 'PENGAYAAN') return asp.includes('(pengayaan)');
   return true;
 }
 
@@ -2407,8 +2863,8 @@ function renderExplorerContextBanner() {
       { id: 'ALL', label: 'Semua' },
       { id: 'SERIAL', label: 'Serial' },
       { id: 'ANALOGI', label: 'Analogi' },
-      { id: 'KETIDAKSAMAAN', label: 'Ketidaksamaan' },
-      { id: 'RUANG', label: 'Ruang/Pencerminan' }
+      { id: 'MATRIKS', label: 'Penalaran Matriks' },
+      { id: 'PENGAYAAN', label: 'Pengayaan' }
     ];
     const chipsHtml = cats.map((c) => {
       const active = appState.expFiguralCat === c.id;
@@ -2805,7 +3261,7 @@ function getModuleQuizQuestions(mod) {
   const ids = Array.isArray(mod.quizIds) ? mod.quizIds : [];
   let qs = ids.map((id) => QUESTION_BANK.find((q) => q.id === id)).filter(Boolean);
   if (qs.length < 3 && mod.drillTopic) {
-    const extra = QUESTION_BANK.filter((q) => q.aspect.split('·')[0].trim() === mod.drillTopic && !qs.some((x) => x.id === q.id));
+    const extra = QUESTION_BANK.filter((q) => matchesTopicFilter(q, mod.drillTopic) && !qs.some((x) => x.id === q.id));
     qs = qs.concat(extra.slice(0, 4 - qs.length));
   }
   return qs.map((q) => getShuffledModuleQuestion(mod.id, q));
@@ -4098,51 +4554,136 @@ function bindEvents() {
     switchView('practice');
     startSession('cat', 'ALL', { pkg: 'paket4' });
   });
-  document.getElementById('heroBeginnerBtn').addEventListener('click', () => {
-    const nextMod = getNextUnstudiedModule();
-    appState.materialMode = 'path';
-    appState.activeModuleId = nextMod ? nextMod.id : MATERIALS_DATA[0].id;
-    switchView('materials');
-  });
-  document.getElementById('homeContinueModuleBtn').addEventListener('click', () => {
-    const nextMod = getNextUnstudiedModule();
-    appState.materialMode = 'path';
-    appState.activeModuleId = nextMod ? nextMod.id : MATERIALS_DATA[0].id;
-    switchView('materials');
-  });
-  document.getElementById('homeOpenAllPathBtn').addEventListener('click', () => {
-    appState.materialMode = 'path';
-    appState.activeModuleId = null;
-    switchView('materials');
-  });
-  document.getElementById('heroTryoutBtn').addEventListener('click', () => {
-    switchView('practice');
-    startSession('cat', 'ALL', { pkg: 'readiness' });
-  });
-  document.getElementById('heroPracticeBtn').addEventListener('click', () => {
-    switchView('practice');
-    showPracticeSubView('setup');
-  });
-  document.getElementById('heroExplorerBtn').addEventListener('click', () => {
-    switchView('explorer');
-  });
-  document.getElementById('heroMaterialsBtn').addEventListener('click', () => {
-    switchView('materials');
+  // Beranda Overhauled CTAs & Interactive Tabs
+  const heroStartCatBtn = document.getElementById('heroStartCatBtn');
+  if (heroStartCatBtn) {
+    heroStartCatBtn.addEventListener('click', () => {
+      switchView('practice');
+      showPracticeSubView('setup');
+      setPracticeSetupTab('tryout');
+    });
+  }
+  const heroOpenMaterialsBtn = document.getElementById('heroOpenMaterialsBtn');
+  if (heroOpenMaterialsBtn) {
+    heroOpenMaterialsBtn.addEventListener('click', () => {
+      appState.materialMode = 'path';
+      appState.activeModuleId = null;
+      switchView('materials');
+    });
+  }
+  const homeEditTargetBtn = document.getElementById('homeEditTargetBtn');
+  if (homeEditTargetBtn) {
+    homeEditTargetBtn.addEventListener('click', () => switchView('calculator'));
+  }
+  const homeOpenCalcBtn = document.getElementById('homeOpenCalcBtn');
+  if (homeOpenCalcBtn) {
+    homeOpenCalcBtn.addEventListener('click', () => switchView('calculator'));
+  }
+  const homeOpenPackagesBtn = document.getElementById('homeOpenPackagesBtn');
+  if (homeOpenPackagesBtn) {
+    homeOpenPackagesBtn.addEventListener('click', () => {
+      switchView('practice');
+      showPracticeSubView('setup');
+      setPracticeSetupTab('tryout');
+    });
+  }
+
+  // Alur Belajar 2×2 cards
+  document.querySelectorAll('[data-home-flow]').forEach((card) => {
+    card.addEventListener('click', () => {
+      const flow = card.getAttribute('data-home-flow');
+      if (flow === 'materials') {
+        appState.materialMode = 'path';
+        appState.activeModuleId = null;
+        switchView('materials');
+      } else if (flow === 'custom') {
+        switchView('practice');
+        showPracticeSubView('setup');
+        setPracticeSetupTab('custom');
+      } else if (flow === 'tryout') {
+        switchView('practice');
+        showPracticeSubView('setup');
+        setPracticeSetupTab('tryout');
+      } else if (flow === 'explorer') {
+        switchView('explorer');
+      }
+    });
   });
 
-  // Weakness box delegated topic drill
-  document.getElementById('weaknessAnalysisBox').addEventListener('click', (e) => {
-    const btn = e.target.closest('.drill-subtest-btn');
-    if (!btn) return;
-    const sub = btn.getAttribute('data-drill-subtest');
-    const topic = btn.getAttribute('data-drill-topic');
-    switchView('practice');
-    startSession('practice', sub, { topic, level: 'ALL', count: 'ALL' });
-  });
-  document.getElementById('drillErrorsQuickBtn').addEventListener('click', () => {
-    switchView('practice');
-    startSession('practice', 'ALL', { special: 'errors' });
-  });
+  // Peta Kelemahan Sub-Materi Tabs & Actions
+  const weakTabsEl = document.getElementById('weaknessSubtestTabs');
+  if (weakTabsEl) {
+    weakTabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.weak-tab-btn');
+      if (!btn) return;
+      appState.activeWeaknessSubtest = btn.getAttribute('data-weak-sub') || 'TWK';
+      renderWeaknessDiagnostics();
+    });
+  }
+  const weakBoxEl = document.getElementById('weaknessAnalysisBox');
+  if (weakBoxEl) {
+    weakBoxEl.addEventListener('click', (e) => {
+      const drillBtn = e.target.closest('.drill-subtest-btn');
+      if (drillBtn) {
+        const sub = drillBtn.getAttribute('data-drill-subtest');
+        const topic = drillBtn.getAttribute('data-drill-topic');
+        switchView('practice');
+        startSession('practice', sub, { topic, level: 'ALL', count: 'ALL' });
+        return;
+      }
+      const expBtn = e.target.closest('.weak-explore-btn');
+      if (expBtn) {
+        const sub = expBtn.getAttribute('data-exp-subtest') || 'ALL';
+        const topic = expBtn.getAttribute('data-exp-topic') || '';
+        appState.expSub = sub;
+        appState.expStatus = 'ALL';
+        appState.expFiguralCat = 'ALL';
+        appState.expQuery = topic;
+        const searchEl = document.getElementById('explorerSearchInput');
+        if (searchEl) searchEl.value = topic;
+        document.querySelectorAll('#explorerSubtestTabs .exp-sub-btn').forEach((b) => {
+          const active = b.getAttribute('data-exp-sub') === sub;
+          b.className = active
+            ? 'exp-sub-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white'
+            : 'exp-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        document.querySelectorAll('#explorerStatusTabs .exp-status-btn').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        switchView('explorer');
+      }
+    });
+  }
+  const drillErrorsQuickBtn = document.getElementById('drillErrorsQuickBtn');
+  if (drillErrorsQuickBtn) {
+    drillErrorsQuickBtn.addEventListener('click', () => {
+      switchView('practice');
+      startSession('practice', 'ALL', { special: 'errors' });
+    });
+  }
+
+  // Kisi-Kisi Resmi 2026 Tabs & Latih Topik Buttons
+  const kisiTabsEl = document.getElementById('kisiSubtestTabs');
+  if (kisiTabsEl) {
+    kisiTabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.kisi-tab-btn');
+      if (!btn) return;
+      appState.activeKisiTab = btn.getAttribute('data-kisi-tab') || 'TWK';
+      renderKisiKisiBlock();
+    });
+  }
+  const kisiContentEl = document.getElementById('kisiKisiContent');
+  if (kisiContentEl) {
+    kisiContentEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.kisi-drill-btn');
+      if (!btn) return;
+      const sub = btn.getAttribute('data-kisi-sub') || 'ALL';
+      const topic = btn.getAttribute('data-kisi-topic') || 'ALL';
+      switchView('practice');
+      startSession('practice', sub, { topic, level: 'ALL', count: 'ALL' });
+    });
+  }
 
   // Reset Progress
   document.getElementById('resetProgressBtn').addEventListener('click', () => {
@@ -5300,7 +5841,7 @@ function initDashboardAccordions() {
     chartAcc.addEventListener('toggle', () => {
       if (chartAcc.open) {
         requestAnimationFrame(() => {
-          const catSessions = appState.history.filter((h) => classifySessionKind(h) === 'full');
+          const catSessions = appState.history.filter((h) => getSessionKind(h) === 'full');
           renderDashboardChart(catSessions);
         });
       }
