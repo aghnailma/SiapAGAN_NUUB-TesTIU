@@ -186,12 +186,12 @@
                   </select>
                 </div>
                 <div class="space-y-1">
-                  <label for="dailyGoalSelect" class="block text-[11px] font-semibold text-slate-600">Target Harian</label>
+                  <label for="dailyGoalSelect" class="block text-[11px] font-semibold text-slate-600" title="Menghitung jumlah soal yang benar-benar dijawab hari ini">Target Harian (dijawab)</label>
                   <select id="dailyGoalSelect" class="settings-select">
-                    <option value="10">10 Soal</option>
-                    <option value="15" selected>15 Soal</option>
-                    <option value="25">25 Soal</option>
-                    <option value="40">40 Soal</option>
+                    <option value="10">10 Soal/hari</option>
+                    <option value="15" selected>15 Soal/hari</option>
+                    <option value="25">25 Soal/hari</option>
+                    <option value="40">40 Soal/hari</option>
                   </select>
                 </div>
               </div>
@@ -254,6 +254,7 @@
     <!-- Print-Only Document Header (Hidden on screen, crisp on PDF/Print) -->
     <div class="print-only-header" aria-hidden="true">
       <div class="print-header-title">SiapASN — Ringkasan &amp; Pembahasan SKD CPNS 2026 · Buatan Aghna Ilma</div>
+      <div id="printPartialNotice" class="print-partial-notice hidden"></div>
     </div>
     <!-- ==================== VIEW 1: DASHBOARD ==================== -->
     <section id="view-dashboard" class="space-y-4 sm:space-y-6">
@@ -521,7 +522,7 @@
 
             <div class="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-start gap-2">
               <i data-lucide="info" class="w-4 h-4 text-blue-500 shrink-0 mt-0.5"></i>
-              <span>Mengacu Lampiran II KepmenPANRB 674/2026. Kategori <strong>Olahragawan Berprestasi</strong> mengikuti ambang batas tersendiri sesuai pengumuman instansi/Kepmen. Waktu SKD 100 menit (130 menit khusus pelamar disabilitas sensorik netra). Nilai salah/kosong = 0.</span>
+              <span>Mengacu Lampiran I &amp; II KepmenPANRB 674/2026. Kategori <strong>Olahragawan Berprestasi</strong> mengikuti ambang batas tersendiri sesuai pengumuman instansi/Kepmen. Waktu SKD 100 menit (130 menit khusus pelamar disabilitas sensorik netra pada kebutuhan khusus penyandang disabilitas). Nilai salah/kosong = 0.</span>
             </div>
           </div>
         </details>
@@ -692,7 +693,7 @@
                     <span class="text-[11px] font-bold text-slate-600 uppercase tracking-wide">Durasi:</span>
                     <div class="seg-group" id="marathonDurationGroup" role="group" aria-label="Pilih Durasi Full Marathon">
                       <button type="button" data-marathon-min="100" aria-pressed="true" class="marathon-dur-btn seg-btn is-active">100 Menit (Umum)</button>
-                      <button type="button" data-marathon-min="130" aria-pressed="false" class="marathon-dur-btn seg-btn">130 Menit (Disabilitas Netra)</button>
+                      <button type="button" data-marathon-min="130" aria-pressed="false" class="marathon-dur-btn seg-btn" title="130 menit khusus pelamar disabilitas sensorik netra pada kebutuhan khusus penyandang disabilitas (Lampiran I KepmenPANRB 674/2026)">130 Menit (Disabilitas Netra · Formasi Khusus)</button>
                     </div>
                   </div>
                   <button id="startMarathonBtn" type="button" data-start-cat="marathon" class="shrink-0 py-2.5 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition inline-flex items-center justify-center gap-1.5">
@@ -2029,8 +2030,9 @@
           <p id="modalBody" class="text-sm text-slate-600 mt-1 leading-relaxed"></p>
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
+      <div class="flex flex-wrap justify-end gap-2 pt-2">
         <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold">Batal</button>
+        <button id="modalAltBtn" type="button" class="hidden px-4 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-800 text-sm font-bold"></button>
         <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Ya, Lanjutkan</button>
       </div>
     </div>

@@ -20,7 +20,7 @@ if (!coreMatch) {
   process.exit(1);
 }
 const core = new Function(
-  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex, isFiguralQuestion, selectFullMarathonQuestions };`
+  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex, isFiguralQuestion, selectFullMarathonQuestions, trimHistoryToLatest, sanitizeSvg, applyDailyProgressLog };`
 )();
 
 function mulberry32(seed) {
@@ -115,9 +115,10 @@ questions.forEach((q) => {
   }
 
   if ('visualSvg' in q) {
-    if (typeof q.visualSvg !== 'string' || !/^\s*<[a-z]/i.test(q.visualSvg) || !/>\s*$/.test(q.visualSvg)) {
-      fail(id, 'visualSvg harus string markup visual (<svg> atau HTML) yang tertutup');
+    if (typeof q.visualSvg !== 'string' || !/^\s*<svg\b/i.test(q.visualSvg) || !/<\/svg>\s*$/i.test(q.visualSvg)) {
+      fail(id, 'visualSvg wajib berupa elemen root <svg>...</svg> murni (bukan <div>)');
     } else {
+      if (!/\bviewBox="[^"]+"/.test(q.visualSvg)) fail(id, 'visualSvg wajib memiliki atribut viewBox');
       if (!/role="img"/.test(q.visualSvg)) fail(id, 'visualSvg wajib memiliki role="img"');
       if (!/aria-label="[^"]{10,}"/.test(q.visualSvg)) fail(id, 'visualSvg wajib memiliki aria-label deskriptif');
       if (/<(script|foreignObject|iframe|image)\b|javascript:|on[a-z]+\s*=/i.test(q.visualSvg)) {
@@ -428,6 +429,45 @@ pkgs.forEach((pkg) => {
   const pct = Math.round((b.s5Longest / b.total) * 100);
   console.log(`  - ${pkg.padEnd(7)}: ${b.s5Longest}/${b.total} (${pct}%)`);
 });
+
+// ---------------------------------------------------------------------------
+// 5. Uji Unit Keamanan & Integritas Logika (Audit Codex)
+// ---------------------------------------------------------------------------
+// 5a. Sanitasi backup >500 riwayat mempertahankan 500 sesi TERBARU
+const fake520 = Array.from({ length: 520 }, (_, i) => ({ id: i + 1 }));
+const trimmed500 = core.trimHistoryToLatest(fake520, 500);
+if (trimmed500.length !== 500 || trimmed500[0].id !== 21 || trimmed500[499].id !== 520) {
+  fail('unit:trimHistoryToLatest', `harus mempertahankan 500 sesi terbaru (21..520), hasil: len=${trimmed500.length}, first=${trimmed500[0]?.id}, last=${trimmed500[499]?.id}`);
+}
+
+// 5b. Sanitizer SVG menolak tag/atribut berbahaya dan mempertahankan elemen SVG aman
+const evilSvg = '<svg viewBox="0 0 100 100" onload="alert(1)" role="img" aria-label="test"><script>alert(2)</script><foreignObject><div>x</div></foreignObject><iframe src="javascript:alert(3)"></iframe><rect x="0" y="0" width="10" height="10" onclick="evil()" fill="javascript:alert(4)" stroke="#0f172a"/></svg>';
+const cleanedSvg = core.sanitizeSvg(evilSvg);
+if (/<(script|foreignObject|iframe|div)\b|onload|onclick|javascript:/i.test(cleanedSvg)) {
+  fail('unit:sanitizeSvg', `payload berbahaya masih lolos: ${cleanedSvg}`);
+}
+if (!/^<svg\b/i.test(cleanedSvg) || !/<rect\b/i.test(cleanedSvg) || !/stroke="#0f172a"/i.test(cleanedSvg)) {
+  fail('unit:sanitizeSvg', `elemen SVG aman ikut terhapus: ${cleanedSvg}`);
+}
+const nonSvgRejected = core.sanitizeSvg('<div onclick="alert(1)">bukan svg</div>');
+if (nonSvgRejected !== '') {
+  fail('unit:sanitizeSvg', `root non-SVG harus ditolak, hasil: ${nonSvgRejected}`);
+}
+
+// 5c. Target harian (applyDailyProgressLog) tidak menghitung sesi dengan 0 jawaban
+let testLog = {};
+testLog = core.applyDailyProgressLog(testLog, '2026-11-30', 0);
+testLog = core.applyDailyProgressLog(testLog, '2026-11-30', -3);
+if (testLog['2026-11-30'] !== undefined) {
+  fail('unit:applyDailyProgressLog', `0 jawaban tidak boleh menambah target harian, hasil: ${testLog['2026-11-30']}`);
+}
+testLog = core.applyDailyProgressLog(testLog, '2026-11-30', 2);
+testLog = core.applyDailyProgressLog(testLog, '2026-11-30', 3);
+if (testLog['2026-11-30'] !== 5) {
+  fail('unit:applyDailyProgressLog', `2 + 3 jawaban harus = 5, hasil: ${testLog['2026-11-30']}`);
+}
+
+console.log('Uji Unit Audit  : trimHistoryToLatest (500 terbaru) OK | sanitizeSvg (allowlist) OK | applyDailyProgressLog (0 jawab = +0) OK');
 
 if (errors.length) {
   console.error(`\nVALIDASI GAGAL (${errors.length} masalah):`);
