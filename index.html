@@ -234,6 +234,21 @@
     </div>
   </header>
 
+  <!-- Zen Mode Floating Control Pill (Only visible when Zen Mode is active) -->
+  <div id="zenFloatingBar" class="zen-floating-bar no-print" role="region" aria-label="Kontrol Mode Fokus Zen">
+    <span id="zenPomoBadge" class="hidden inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-bold tabular-nums zen-pomo-pill">
+      <i data-lucide="timer" class="w-3 h-3"></i>
+      <span id="zenPomoText">25:00</span>
+    </span>
+    <button id="zenOpenSettingsBtn" type="button" class="zen-pill-btn" title="Pengaturan Belajar" aria-label="Buka Pengaturan Belajar">
+      <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+    </button>
+    <button id="exitZenBtn" type="button" class="zen-pill-btn zen-exit-btn" title="Keluar Mode Fokus (Z)" aria-label="Keluar Mode Fokus Zen">
+      <i data-lucide="minimize-2" class="w-3.5 h-3.5"></i>
+      <span>Keluar Zen</span>
+    </button>
+  </div>
+
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <!-- Print-Only Document Header (Hidden on screen, crisp on PDF/Print) -->
@@ -662,6 +677,7 @@
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold tracking-wide">110 SOAL · STANDAR CAT BKN</span>
                     <span class="text-xs font-semibold text-blue-700">Skor Proyeksi Asli 0–550</span>
+                    <span id="marathonBestBadge" class="hidden pkg-score-pill pkg-score-pill--good"></span>
                   </div>
                   <h3 class="font-extrabold text-base sm:text-lg text-slate-900">
                     Full Marathon CAT — 110 Soal · <span id="marathonDurTitleLabel">100 Menit</span>
@@ -712,6 +728,21 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-sm font-extrabold text-slate-900">20 Paket Tryout Terkurasi</h3>
                 <span class="text-xs text-slate-500">Klik paket mana saja untuk langsung memulai (30 soal · 28 menit)</span>
+              </div>
+
+              <!-- Compact 1-Row Package Progress Strip -->
+              <div id="catProgressStrip" class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                    <i data-lucide="award" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    <span id="catPkgProgressLabel">Progres Paket: 0 / 20 Selesai</span>
+                  </span>
+                  <span id="catPkgProgressPctMobile" class="sm:hidden text-xs font-extrabold text-emerald-700 tabular-nums">0%</span>
+                </div>
+                <div class="exp-progress-track sm:flex-1 w-full" role="progressbar" aria-label="Progres penyelesaian 20 paket CAT" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="catPkgProgressTrack">
+                  <div id="catPkgProgressBar" class="exp-progress-fill" style="width: 0%"></div>
+                </div>
+                <span id="catPkgProgressPct" class="hidden sm:inline text-xs font-extrabold text-emerald-700 tabular-nums shrink-0">0%</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="catRegularPackagesGrid">
@@ -1160,7 +1191,7 @@
               <span id="answeredCounter" class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">0 / 30 Dijawab</span>
             </div>
 
-            <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto thin-scroll p-0.5"></div>
+            <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-56 overflow-y-auto thin-scroll p-0.5"></div>
 
             <div class="pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-[11px] text-slate-600">
               <div class="flex items-center gap-1.5">
@@ -1237,43 +1268,43 @@
           </button>
         </div>
 
-        <!-- Baris 1: Full-Width Underline Tab Bar Subtes (Seragam dengan Materi & Simulasi CAT) -->
+        <!-- Baris 1: Full-Width Underline Tab Bar Subtes (Seragam dengan Materi & Simulasi CAT, Fit 375px) -->
         <div class="underline-tab-bar no-print" role="tablist" aria-label="Filter Subtes Bank Pembahasan">
-          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar -mb-px" id="explorerSubtestTabs">
-            <button type="button" data-exp-sub="ALL" role="tab" aria-selected="true" class="exp-sub-btn mat-underline-tab mat-underline-tab-active inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap shrink-0">
-              <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+          <div class="flex items-center gap-0.5 sm:gap-1 overflow-x-auto no-scrollbar -mb-px" id="explorerSubtestTabs">
+            <button type="button" data-exp-sub="ALL" role="tab" aria-selected="true" class="exp-sub-btn mat-underline-tab mat-underline-tab-active inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-sm whitespace-nowrap shrink-0">
+              <i data-lucide="layers" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 hidden min-[390px]:inline-block"></i>
               <span>Semua</span>
-              <span class="mat-tab-badge" data-count="questions">600</span>
+              <span class="mat-tab-badge exp-sub-badge" data-count="questions">600</span>
             </button>
-            <button type="button" data-exp-sub="TWK" role="tab" aria-selected="false" class="exp-sub-btn mat-underline-tab inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap shrink-0">
-              <i data-lucide="landmark" class="w-4 h-4 shrink-0"></i>
+            <button type="button" data-exp-sub="TWK" role="tab" aria-selected="false" class="exp-sub-btn mat-underline-tab inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-sm whitespace-nowrap shrink-0">
+              <i data-lucide="landmark" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 hidden min-[390px]:inline-block"></i>
               <span>TWK</span>
-              <span class="mat-tab-badge" data-count="twk">200</span>
+              <span class="mat-tab-badge exp-sub-badge" data-count="twk">200</span>
             </button>
-            <button type="button" data-exp-sub="TIU" role="tab" aria-selected="false" class="exp-sub-btn mat-underline-tab inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap shrink-0">
-              <i data-lucide="brain" class="w-4 h-4 shrink-0"></i>
+            <button type="button" data-exp-sub="TIU" role="tab" aria-selected="false" class="exp-sub-btn mat-underline-tab inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-sm whitespace-nowrap shrink-0">
+              <i data-lucide="brain" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 hidden min-[390px]:inline-block"></i>
               <span>TIU</span>
-              <span class="mat-tab-badge" data-count="tiu">200</span>
+              <span class="mat-tab-badge exp-sub-badge" data-count="tiu">200</span>
             </button>
-            <button type="button" data-exp-sub="TKP" role="tab" aria-selected="false" class="exp-sub-btn mat-underline-tab inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap shrink-0">
-              <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+            <button type="button" data-exp-sub="TKP" role="tab" aria-selected="false" class="exp-sub-btn mat-underline-tab inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-sm whitespace-nowrap shrink-0">
+              <i data-lucide="users" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 hidden min-[390px]:inline-block"></i>
               <span>TKP</span>
-              <span class="mat-tab-badge" data-count="tkp">200</span>
+              <span class="mat-tab-badge exp-sub-badge" data-count="tkp">200</span>
             </button>
           </div>
         </div>
       </div>
 
       <!-- Baris 2: Toolbar Ringkas (Cari + Status Progres + Chip Cepat Khusus) & Progres Bar Dipahami -->
-      <div id="explorerFilterCard" class="no-print bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
-        <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
+      <div id="explorerFilterCard" class="no-print bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2.5 sm:space-y-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <div class="relative flex-1 min-w-0">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
             <input id="explorerSearchInput" type="text" placeholder="Cari soal, pasal, rumus, pembahasan..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
-          <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
             <label for="explorerProgressSelect" class="sr-only">Filter Status Dipahami</label>
-            <select id="explorerProgressSelect" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <select id="explorerProgressSelect" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="ALL">Semua Progres</option>
               <option value="UNREAD">Belum Dipahami (600)</option>
               <option value="READ">Sudah Dipahami (0)</option>
@@ -1334,7 +1365,7 @@
       <div id="explorerContextBanner" class="hidden no-print"></div>
 
       <!-- Questions Explorer List -->
-      <div id="explorerList" class="space-y-4"></div>
+      <div id="explorerList" class="space-y-5"></div>
 
       <!-- Infinite Scroll Sentinel + Refresh Loader + Fallback Button -->
       <div id="explorerSentinel" class="hidden no-print py-4 flex flex-col items-center justify-center gap-2.5">
@@ -1866,10 +1897,10 @@
     <i data-lucide="arrow-up" class="w-4 h-4"></i>
   </button>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 border border-slate-700" role="status" aria-live="polite">
-    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-    <span id="toastText"></span>
+  <!-- Toast Notification (Compact, Non-Blocking Pointer Events) -->
+  <div id="toast" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto z-50 max-w-sm ml-auto pointer-events-none bg-slate-900 text-white text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl shadow-lg flex items-center gap-2 border border-slate-700" role="status" aria-live="polite">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastText" class="leading-snug"></span>
   </div>
 
   <footer class="border-t border-slate-200 bg-white mt-12">

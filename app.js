@@ -109,6 +109,7 @@ function loadPersistedState() {
         bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
         understoodQuestions: Array.isArray(parsed.understoodQuestions) ? parsed.understoodQuestions : [],
         aspectStats: parsed.aspectStats && typeof parsed.aspectStats === 'object' ? parsed.aspectStats : {},
+        dailyLog: parsed.dailyLog && typeof parsed.dailyLog === 'object' && !Array.isArray(parsed.dailyLog) ? parsed.dailyLog : {},
         prefs: parsed.prefs && typeof parsed.prefs === 'object' ? parsed.prefs : { darkMode: false, fontScale: 0, targetScore: 400 }
       };
     }
@@ -118,9 +119,38 @@ function loadPersistedState() {
   return {
     history: [], studiedMaterials: [], masteredFlashcards: [],
     materialNotes: {}, questionNotes: {},
-    errorBank: [], bookmarks: [], understoodQuestions: [], aspectStats: {},
+    errorBank: [], bookmarks: [], understoodQuestions: [], aspectStats: {}, dailyLog: {},
     prefs: { darkMode: false, fontScale: 0, targetScore: 400, highlightKeywords: true, ttsRate: 1, dailyGoal: 15, soundFx: true }
   };
+}
+
+function getLocalDateKey(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function recordDailyProgress(delta = 1) {
+  if (!delta || delta <= 0) return;
+  if (!appState.dailyLog || typeof appState.dailyLog !== 'object') appState.dailyLog = {};
+  const key = getLocalDateKey();
+  appState.dailyLog[key] = (Number(appState.dailyLog[key]) || 0) + delta;
+  // Prune to most recent 90 days
+  const keys = Object.keys(appState.dailyLog).sort();
+  while (keys.length > 90) {
+    delete appState.dailyLog[keys.shift()];
+  }
+}
+
+function getTodayCompletedCount() {
+  const key = getLocalDateKey();
+  const logged = Number(appState.dailyLog && appState.dailyLog[key]) || 0;
+  // Fallback sum from today's history if dailyLog doesn't yet have older sessions from today
+  const fromHist = appState.history
+    .filter((h) => h.isoDate && getLocalDateKey(new Date(h.isoDate)) === key)
+    .reduce((sum, h) => sum + (Number(h.totalQuestions) || 0), 0);
+  return Math.max(logged, fromHist);
 }
 
 function savePersistedState() {
@@ -134,6 +164,7 @@ function savePersistedState() {
     bookmarks: appState.bookmarks,
     understoodQuestions: appState.understoodQuestions,
     aspectStats: appState.aspectStats,
+    dailyLog: appState.dailyLog,
     prefs: appState.prefs
   }));
 }
@@ -345,6 +376,7 @@ const appState = {
   bookmarks: persisted.bookmarks,
   understoodQuestions: persisted.understoodQuestions,
   aspectStats: persisted.aspectStats,
+  dailyLog: persisted.dailyLog || {},
   prefs: persisted.prefs,
   chartMode: 'compare',
   selectedCatPackage: 'marathon',
@@ -540,9 +572,10 @@ function speakText(text) {
     }
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'id-ID';
-    utter.rate = 1.0;
+    const savedRate = Number(appState.prefs && appState.prefs.ttsRate) || 1.0;
+    utter.rate = Math.max(0.5, Math.min(2.0, savedRate));
     window.speechSynthesis.speak(utter);
-    showToast('Membacakan teks... (klik lagi untuk berhenti)');
+    showToast(`Membacakan teks (${utter.rate}×)... (klik lagi untuk berhenti)`);
   } catch (e) {
     showToast('Gagal memutar suara pada perangkat ini.');
   }
@@ -771,6 +804,7 @@ function doSwitchView(viewName) {
   } else if (viewName === 'practice') {
     updateSmartBankBadges();
     populateTopicDropdown();
+    renderCatPackageProgress();
     if (!appState.session) {
       showPracticeSubView('setup');
     }
@@ -1428,6 +1462,7 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
 
   appState.session = {
     mode,
+    pkg: mode === 'cat' ? (customOptions.pkg || appState.selectedCatPackage || 'marathon') : '',
     subtest,
     customOptions,
     label: sessionLabel,
@@ -1593,17 +1628,20 @@ function renderCurrentQuestion() {
   const letters = ['A', 'B', 'C', 'D', 'E'];
   const optionsContainer = document.getElementById('optionsContainer');
   const showImmediate = s.mode === 'practice' && selectedIdx !== undefined;
+  const isLocked = showImmediate;
 
   optionsContainer.innerHTML = q.options.map((optText, idx) => {
     const isSelected = selectedIdx === idx;
-    let cardClass = 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 text-slate-800';
+    let cardClass = isLocked
+      ? 'border-slate-200 bg-white text-slate-800'
+      : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 text-slate-800';
     let badgeClass = 'bg-slate-100 text-slate-700';
     let extraBadge = '';
 
     if (showImmediate) {
       if (q.subtest === 'TKP') {
         const w = q.weights[idx];
-        extraBadge = `<span class="ml-auto px-2 py-0.5 rounded-md text-[11px] font-bold ${w === 5 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">Poin ${w}</span>`;
+        extraBadge = `<span class="ml-auto shrink-0 whitespace-nowrap px-2 py-0.5 rounded-md text-[11px] font-bold ${w === 5 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">Poin ${w}</span>`;
         if (isSelected) {
           cardClass = w === 5 ? 'border-emerald-500 bg-emerald-50 text-emerald-950' : 'border-blue-500 bg-blue-50 text-blue-950';
           badgeClass = w === 5 ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white';
@@ -1616,11 +1654,11 @@ function renderCurrentQuestion() {
         if (isCorrect) {
           cardClass = 'border-emerald-500 bg-emerald-50 text-emerald-950';
           badgeClass = 'bg-emerald-600 text-white';
-          extraBadge = '<span class="ml-auto px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800">Benar (+5)</span>';
+          extraBadge = '<span class="ml-auto shrink-0 whitespace-nowrap px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800">Benar (+5)</span>';
         } else if (isSelected && !isCorrect) {
           cardClass = 'border-rose-400 bg-rose-50 text-rose-950';
           badgeClass = 'bg-rose-600 text-white';
-          extraBadge = '<span class="ml-auto px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-800">Pilihan Anda (0)</span>';
+          extraBadge = '<span class="ml-auto shrink-0 whitespace-nowrap px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-800">Pilihan Anda (0)</span>';
         }
       }
     } else if (isSelected) {
@@ -1629,9 +1667,9 @@ function renderCurrentQuestion() {
     }
 
     return `
-      <button type="button" data-option-idx="${idx}" class="option-btn w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${cardClass}">
+      <button type="button" data-option-idx="${idx}" ${isLocked ? 'disabled aria-disabled="true"' : ''} class="option-btn ${isLocked ? 'option-locked ' : ''}w-full text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${cardClass}">
         <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeClass}">${letters[idx]}</span>
-        <span class="text-sm leading-relaxed flex-1">${optText}</span>
+        <span class="text-sm leading-relaxed flex-1 min-w-0">${optText}</span>
         ${extraBadge}
       </button>
     `;
@@ -1653,19 +1691,19 @@ function renderCurrentQuestion() {
     }
     expBox.className = `rounded-xl border p-4 text-sm space-y-2 ${boxStyle}`;
     expBox.innerHTML = `
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="font-bold text-xs uppercase tracking-wide">${headerText}</div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-speak-exp="${q.id}" class="inline-speak-exp-btn px-2 py-1 rounded-md bg-white/80 text-slate-700 text-[11px] font-semibold border border-slate-200 hover:bg-white inline-flex items-center gap-1">
-            <i data-lucide="volume-2" class="w-3 h-3"></i> Baca
+        <div class="flex items-center gap-1.5 no-print">
+          <button type="button" data-speak-exp="${q.id}" class="inline-speak-exp-btn inline-exp-btn">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Baca
           </button>
-          <button type="button" data-copy-q="${q.id}" class="inline-copy-q-btn px-2 py-1 rounded-md bg-white/80 text-slate-700 text-[11px] font-semibold border border-slate-200 hover:bg-white inline-flex items-center gap-1">
-            <i data-lucide="copy" class="w-3 h-3"></i> Salin
+          <button type="button" data-copy-q="${q.id}" class="inline-copy-q-btn inline-exp-btn">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
           </button>
         </div>
       </div>
       <p class="leading-relaxed text-xs sm:text-sm">${hl(q.explanation)}</p>
-      ${q.trick ? `<div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick, { maxMarks: 4 })}</div>` : ''}
+      ${q.trick ? `<div class="trick-box rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick, { maxMarks: 4 })}</div>` : ''}
       ${renderTkpRankStrip(q)}
     `;
     expBox.classList.remove('hidden');
@@ -1757,9 +1795,12 @@ function evaluateSession() {
     }
 
     const errIdx = appState.errorBank.indexOf(q.id);
-    if (isError && errIdx === -1) {
-      appState.errorBank.push(q.id);
-    } else if (!isError && errIdx !== -1) {
+    if (isError) {
+      if (errIdx === -1) appState.errorBank.push(q.id);
+      // Cabut status Dipahami jika pengguna kembali salah menjawab soal ini
+      const undIdx = appState.understoodQuestions.indexOf(q.id);
+      if (undIdx !== -1) appState.understoodQuestions.splice(undIdx, 1);
+    } else if (errIdx !== -1) {
       appState.errorBank.splice(errIdx, 1);
     }
 
@@ -1811,8 +1852,11 @@ function finishSession() {
     isoDate: new Date().toISOString(),
     dateLabel,
     mode: s.mode,
+    pkg: s.pkg || (s.customOptions && s.customOptions.pkg) || '',
     kind: res.kind,
     pct: res.pct,
+    rawTotal: res.rawTotal,
+    rawMax: res.rawMax,
     label: s.label,
     totalQuestions: s.questions.length,
     projTwk: res.projTwk || 0,
@@ -1825,8 +1869,10 @@ function finishSession() {
     tkpDisplay: res.stats.TKP.count > 0 ? `${res.stats.TKP.raw}/${res.stats.TKP.maxRaw}` : '-',
     totalDisplay: res.kind === 'full' ? `${res.projectedTotal} (Proyeksi)` : `${res.rawTotal}/${res.rawMax}`
   });
+  recordDailyProgress(s.questions.length);
   savePersistedState();
   updateSmartBankBadges();
+  renderCatPackageProgress();
 
   renderResultsView(res);
   showPracticeSubView('results');
@@ -1992,12 +2038,12 @@ function renderReviewList() {
 
       const rightTag = q.subtest === 'TKP'
         ? `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded ${q.weights[oIdx] === 5 ? 'bg-emerald-200 text-emerald-900' : 'bg-white text-slate-600'}">Poin ${q.weights[oIdx]}${isUser ? ' · Pilihan Anda' : ''}</span>`
-        : `<span class="ml-auto text-[11px] font-bold">${isBest ? 'Kunci' : ''}${isUser && !isBest ? 'Pilihan Anda' : ''}${isUser && isBest ? ' · Pilihan Anda' : ''}</span>`;
+        : `<span class="ml-auto shrink-0 whitespace-nowrap text-[11px] font-bold">${isBest ? 'Kunci ✓' : ''}${isUser && !isBest ? 'Pilihan Anda' : ''}${isUser && isBest ? ' · Pilihan Anda' : ''}</span>`;
 
       return `
-        <div class="px-3 py-2 rounded-lg border text-xs sm:text-sm flex items-start gap-2 ${rowCls}">
+        <div class="px-3 py-2 rounded-lg border text-xs sm:text-sm flex items-start justify-between gap-3 ${rowCls}">
           <span class="font-bold shrink-0">${letters[oIdx]}.</span>
-          <span class="flex-1">${o}</span>
+          <span class="review-opt-text flex-1 min-w-0">${o}</span>
           ${rightTag}
         </div>
       `;
@@ -2015,17 +2061,17 @@ function renderReviewList() {
           </div>
           <div class="flex items-center gap-1.5">
             ${badge}
-            <button type="button" data-q-bm="${q.id}" class="q-bm-btn no-print p-1.5 rounded-lg border border-slate-200 text-xs ${isBm ? 'bg-blue-50 text-blue-700 border-blue-300' : 'text-slate-500 hover:bg-slate-100'}" title="Simpan Bookmark"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i></button>
-            <button type="button" data-q-speak="${q.id}" class="q-speak-btn no-print p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100" title="Baca Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
-            <button type="button" data-q-copy="${q.id}" class="q-copy-btn no-print p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+            <button type="button" data-q-bm="${q.id}" class="q-bm-btn no-print inline-exp-btn ${isBm ? 'exp-bm-btn is-bookmarked' : ''}" title="Simpan Bookmark"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i></button>
+            <button type="button" data-q-speak="${q.id}" class="q-speak-btn no-print inline-exp-btn" title="Baca Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Baca</button>
+            <button type="button" data-q-copy="${q.id}" class="q-copy-btn no-print inline-exp-btn" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin</button>
           </div>
         </div>
         <p class="text-sm font-medium text-slate-800 leading-relaxed whitespace-pre-line">${q.text}</p>
         ${q.visualSvg ? q.visualSvg : ''}
         <div class="space-y-1.5">${optRows}</div>
-        <div class="rounded-lg bg-blue-50/70 border border-blue-100 p-3 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
+        <div class="exp-box rounded-lg bg-blue-50/70 border border-blue-100 p-3 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
           <div><strong class="text-blue-900">Pembahasan:</strong> ${hl(q.explanation)}</div>
-          ${q.trick ? `<div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick, { maxMarks: 4 })}</div>` : ''}
+          ${q.trick ? `<div class="trick-box rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick, { maxMarks: 4 })}</div>` : ''}
           ${renderTkpRankStrip(q)}
         </div>
         <div class="q-note-wrap ${hasNote ? 'has-note' : ''}">
@@ -2114,17 +2160,34 @@ function updateExplorerProgressAndCounts() {
   if (trackEl) trackEl.setAttribute('aria-valuenow', String(pct));
 }
 
+function syncExplorerFiguralVisibility() {
+  const showFigural = appState.expSub === 'ALL' || appState.expSub === 'TIU';
+  const figChip = document.querySelector('#explorerStatusTabs [data-exp-status="FIGURAL"]');
+  if (figChip) {
+    figChip.classList.toggle('hidden', !showFigural);
+  }
+  if (!showFigural && appState.expStatus === 'FIGURAL') {
+    appState.expStatus = 'ALL';
+    appState.expFiguralCat = 'ALL';
+    if (figChip) {
+      figChip.classList.remove('is-active');
+      figChip.setAttribute('aria-pressed', 'false');
+    }
+  }
+}
+
 function renderExplorerContextBanner() {
+  syncExplorerFiguralVisibility();
   const banner = document.getElementById('explorerContextBanner');
   if (!banner) return;
 
   if (appState.expStatus === 'ERROR') {
     const errCount = appState.errorBank.length;
-    banner.className = 'rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs';
+    banner.className = 'no-print rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs';
     banner.innerHTML = `
       <div class="flex items-center gap-2 text-rose-900">
         <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0"></i>
-        <span><strong>Pernah Salah (${errCount} soal):</strong> Daftar otomatis soal yang pernah keliru saat simulasi/latihan. Anda bisa menandai soal yang sudah dikuasai.</span>
+        <span><strong>Pernah Salah (${errCount} soal):</strong> Daftar otomatis soal yang pernah keliru. Klik <strong>Tandai Dipahami</strong> untuk menghapusnya dari daftar ini.</span>
       </div>
       <button id="expBannerDrillErrorsBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition ${errCount === 0 ? 'opacity-50 pointer-events-none' : ''}">
         <i data-lucide="zap" class="w-3.5 h-3.5"></i>
@@ -2132,7 +2195,7 @@ function renderExplorerContextBanner() {
       </button>
     `;
     banner.classList.remove('hidden');
-  } else if (appState.expStatus === 'FIGURAL') {
+  } else if (appState.expStatus === 'FIGURAL' && (appState.expSub === 'ALL' || appState.expSub === 'TIU')) {
     const cats = [
       { id: 'ALL', label: 'Semua' },
       { id: 'SERIAL', label: 'Serial' },
@@ -2180,54 +2243,33 @@ function buildExplorerCardHtml(q, idx, animate = false) {
       : 'bg-slate-50 border-slate-200 text-slate-700';
     const tag = isRevealed
       ? (q.subtest === 'TKP'
-        ? `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded ${q.weights[oIdx] === 5 ? 'bg-emerald-200 text-emerald-900' : 'bg-white text-slate-600'}">Poin ${q.weights[oIdx]}</span>`
-        : (isBest ? '<span class="ml-auto text-[11px] font-bold text-emerald-700">Kunci ✓</span>' : ''))
+        ? `<span class="ml-auto shrink-0 whitespace-nowrap text-[11px] font-bold px-2 py-0.5 rounded ${q.weights[oIdx] === 5 ? 'bg-emerald-200 text-emerald-900' : 'bg-white text-slate-600'}">Poin ${q.weights[oIdx]}</span>`
+        : (isBest ? '<span class="ml-auto shrink-0 whitespace-nowrap text-[11px] font-bold text-emerald-700">Kunci ✓</span>' : ''))
       : '';
     return `
-      <div class="px-3 py-2 rounded-lg border text-xs sm:text-sm flex items-start gap-2 ${rowCls}">
+      <div class="px-3 py-2 rounded-lg border text-xs sm:text-sm flex items-start justify-between gap-3 ${rowCls}">
         <span class="font-bold shrink-0">${letters[oIdx]}.</span>
-        <span class="flex-1">${o}</span>
+        <span class="exp-opt-text flex-1 min-w-0">${o}</span>
         ${tag}
       </div>
     `;
   }).join('');
 
   const understoodBtnCls = isUnderstood
-    ? 'q-understood-btn exp-action-btn exp-understood-btn is-understood px-2.5 py-1'
-    : 'q-understood-btn exp-action-btn exp-understood-btn px-2.5 py-1';
-
-  const masterErrBtn = isErr
-    ? `<button type="button" data-q-master-err="${q.id}" class="q-master-err-btn exp-action-btn exp-master-err-btn px-2 py-1 text-[11px]" title="Hapus dari daftar Pernah Salah & tandai dikuasai">
-        <i data-lucide="check" class="w-3 h-3"></i>
-        <span>Dikuasai</span>
-      </button>`
-    : '';
+    ? 'q-understood-btn exp-action-btn exp-understood-btn is-understood px-2.5 py-1.5'
+    : 'q-understood-btn exp-action-btn exp-understood-btn px-2.5 py-1.5';
 
   const hasNote = Boolean(noteVal.trim());
   return `
-    <article data-exp-qid="${q.id}" class="${animate ? 'anim-feedback-reveal ' : ''}bg-white rounded-2xl border ${isUnderstood ? 'border-emerald-200' : 'border-slate-200'} p-5 shadow-sm space-y-3 print-avoid-break">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="font-extrabold text-xs text-slate-500">#${idx + 1}</span>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${q.subtest === 'TWK' ? 'bg-blue-100 text-blue-800' : q.subtest === 'TIU' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">${q.subtest}</span>
-          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${q.aspect}</span>
-          ${q.level === 'HOTS' ? '<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">HOTS</span>' : ''}
-          ${isErr ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Pernah Salah</span>' : ''}
-          <span class="text-[11px] text-slate-400 hidden sm:inline">· ${q.source || 'Bank Soal SiapASN'}</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5 no-print">
-          <button type="button" data-q-understood="${q.id}" class="${understoodBtnCls}" aria-pressed="${isUnderstood}">
-            <i data-lucide="${isUnderstood ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
-            <span>${isUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>
-          </button>
-          ${masterErrBtn}
-          <button type="button" data-q-bm="${q.id}" class="q-bm-btn exp-action-btn exp-bm-btn px-2 py-1 ${isBm ? 'is-bookmarked' : ''}">
-            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
-            <span>${isBm ? 'Tersimpan' : 'Simpan'}</span>
-          </button>
-          <button type="button" data-q-speak="${q.id}" class="q-speak-btn exp-action-btn p-1.5" title="Baca Soal & Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
-          <button type="button" data-q-copy="${q.id}" class="q-copy-btn exp-action-btn p-1.5" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
-        </div>
+    <article data-exp-qid="${q.id}" class="${animate ? 'anim-feedback-reveal ' : ''}explorer-q-card ${isUnderstood ? 'is-understood-card ' : ''}bg-white rounded-2xl border ${isUnderstood ? 'border-emerald-200' : 'border-slate-200'} p-4 sm:p-5 shadow-sm space-y-3 print-avoid-break">
+      <!-- Header Kartu: Hanya Metadata Soal -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="font-extrabold text-xs text-slate-500">#${idx + 1}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${q.subtest === 'TWK' ? 'bg-blue-100 text-blue-800' : q.subtest === 'TIU' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">${q.subtest}</span>
+        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${q.aspect}</span>
+        ${q.level === 'HOTS' ? '<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">HOTS</span>' : ''}
+        ${isErr ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Pernah Salah</span>' : ''}
+        <span class="text-[11px] text-slate-400 hidden sm:inline">· ${q.source || 'Bank Soal SiapASN'}</span>
       </div>
 
       <p class="text-sm font-medium text-slate-800 leading-relaxed whitespace-pre-line">${q.text}</p>
@@ -2235,9 +2277,9 @@ function buildExplorerCardHtml(q, idx, animate = false) {
       <div class="space-y-1.5">${optHtml}</div>
 
       ${isRevealed ? `
-        <div class="rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+        <div class="exp-box rounded-xl bg-blue-50/70 border border-blue-100 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
           <div><strong class="text-blue-900">Pembahasan:</strong> ${hl(q.explanation)}</div>
-          ${q.trick ? `<div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick, { maxMarks: 4 })}</div>` : ''}
+          ${q.trick ? `<div class="trick-box rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick, { maxMarks: 4 })}</div>` : ''}
           ${renderTkpRankStrip(q)}
         </div>
       ` : `
@@ -2246,9 +2288,30 @@ function buildExplorerCardHtml(q, idx, animate = false) {
         </button>
       `}
 
-      <div class="q-note-wrap ${hasNote ? 'has-note' : ''}">
-        <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini (tersimpan otomatis)..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        <div class="q-note-print text-xs text-slate-700"><strong>Catatan Pribadi:</strong> <span class="q-note-print-text">${escapeHtml(noteVal)}</span></div>
+      <!-- Footer Kartu Responsif: Catatan Pribadi + 4 Tombol Aksi -->
+      <div class="pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center gap-2.5 md:gap-3">
+        <div class="q-note-wrap flex-1 min-w-0 ${hasNote ? 'has-note' : ''}">
+          <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini (tersimpan otomatis)..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <div class="q-note-print text-xs text-slate-700"><strong>Catatan Pribadi:</strong> <span class="q-note-print-text">${escapeHtml(noteVal)}</span></div>
+        </div>
+        <div class="flex items-center justify-between md:justify-end gap-1.5 shrink-0 no-print">
+          <button type="button" data-q-understood="${q.id}" class="${understoodBtnCls}" aria-pressed="${isUnderstood}">
+            <i data-lucide="${isUnderstood ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>${isUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>
+          </button>
+          <button type="button" data-q-bm="${q.id}" class="q-bm-btn exp-action-btn exp-bm-btn px-2.5 py-1.5 ${isBm ? 'is-bookmarked' : ''}">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>${isBm ? 'Tersimpan' : 'Simpan'}</span>
+          </button>
+          <button type="button" data-q-speak="${q.id}" class="q-speak-btn exp-action-btn px-2 py-1.5" title="Baca Soal & Pembahasan" aria-label="Baca Soal dan Pembahasan">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="hidden min-[400px]:inline">Suara</span>
+          </button>
+          <button type="button" data-q-copy="${q.id}" class="q-copy-btn exp-action-btn px-2 py-1.5" title="Salin Soal & Pembahasan" aria-label="Salin Soal dan Pembahasan">
+            <i data-lucide="copy" class="w-3.5 h-3.5 shrink-0"></i>
+            <span class="hidden min-[400px]:inline">Salin</span>
+          </button>
+        </div>
       </div>
     </article>
   `;
@@ -2492,15 +2555,10 @@ function renderHomeBeginnerCard() {
   }
   const dailyEl = document.getElementById('homeDailyGoalBadge');
   if (dailyEl) {
-    const todayStr = new Date().toISOString().slice(0, 10);
-    const todayQ = appState.history
-      .filter((h) => (h.isoDate || '').slice(0, 10) === todayStr)
-      .reduce((sum, h) => sum + (h.totalQuestions || 0), 0);
-    const modQ = Object.values(appState.moduleQuizAnswers || {}).reduce((s, obj) => s + Object.keys(obj || {}).length, 0);
-    const totalToday = todayQ + modQ;
+    const totalToday = getTodayCompletedCount();
     const goal = Number(appState.prefs.dailyGoal) || 15;
     dailyEl.textContent = totalToday >= goal
-      ? `Target Harian Tercapai! (${totalToday}/${goal} Soal)`
+      ? `✓ Target Harian Tercapai (${totalToday}/${goal} Soal)`
       : `Target Hari Ini: ${totalToday} / ${goal} Soal`;
   }
   if (bar) bar.style.width = `${pct}%`;
@@ -2816,25 +2874,25 @@ function renderModuleReader(modId) {
                     }
                   }
                   return `
-                    <button type="button" data-mq-qid="${q.id}" data-mq-opt="${optIdx}" class="mq-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${btnCls}">
+                    <button type="button" data-mq-qid="${q.id}" data-mq-opt="${optIdx}" ${isAnswered ? 'disabled aria-disabled="true"' : ''} class="mq-opt-btn ${isAnswered ? 'option-locked ' : ''}w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start justify-between gap-2.5 ${btnCls}">
                       <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[optIdx]}</span>
-                      <span class="flex-1 leading-relaxed">${opt}</span>
+                      <span class="flex-1 min-w-0 leading-relaxed">${opt}</span>
                       ${badgeExtra}
                     </button>
                   `;
                 }).join('')}
               </div>
               ${isAnswered ? `
-                <div class="mq-explanation-box anim-feedback-reveal rounded-xl bg-blue-50 border border-blue-200 p-3.5 text-xs sm:text-sm text-blue-950 space-y-2">
+                <div class="mq-explanation-box exp-box anim-feedback-reveal rounded-xl bg-blue-50 border border-blue-200 p-3.5 text-xs sm:text-sm text-blue-950 space-y-2">
                   <div class="flex items-center justify-between gap-2">
                     <strong class="text-blue-900">Pembahasan Lengkap:</strong>
-                    <button type="button" data-mq-speak="${q.id}" class="mq-speak-btn inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 hover:underline">
+                    <button type="button" data-mq-speak="${q.id}" class="mq-speak-btn inline-exp-btn no-print">
                       <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                      <span>Bacakan</span>
+                      <span>Baca</span>
                     </button>
                   </div>
                   <p class="leading-relaxed">${hl(q.explanation)}</p>
-                  ${q.trick ? `<div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick)}</div>` : ''}
+                  ${q.trick ? `<div class="trick-box rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><strong>⚡ Trik Cepat:</strong> ${hl(q.trick)}</div>` : ''}
                   ${isTkp ? renderTkpRankStrip(q) : ''}
                 </div>
               ` : ''}
@@ -2975,6 +3033,12 @@ function updatePomoUI() {
     livePill.classList.toggle('hidden', !pomoState.running);
     liveTxt.textContent = lbl.textContent;
   }
+  const zenPomoBadge = document.getElementById('zenPomoBadge');
+  const zenPomoText = document.getElementById('zenPomoText');
+  if (zenPomoBadge && zenPomoText) {
+    zenPomoBadge.classList.toggle('hidden', !pomoState.running);
+    zenPomoText.textContent = lbl.textContent;
+  }
   if (window.lucide) lucide.createIcons();
 }
 function togglePomodoro() {
@@ -2990,12 +3054,126 @@ function togglePomodoro() {
       if (pomoState.seconds <= 0) {
         pomoState.isBreak = !pomoState.isBreak;
         pomoState.seconds = pomoState.isBreak ? 5 * 60 : 25 * 60;
+        playSoftChime(true);
         showToast(pomoState.isBreak ? 'Sesi fokus 25 menit selesai! Istirahat 5 menit.' : 'Istirahat selesai! Siap fokus belajar lagi.');
       }
       updatePomoUI();
     }, 1000);
   }
   updatePomoUI();
+}
+
+// =========================================================================
+// 9B. TRYOUT CAT 20-PAKET + MARATHON PROGRESS & BEST SCORE INDICATORS
+// =========================================================================
+function inferHistoryPkg(h) {
+  if (!h || typeof h !== 'object') return '';
+  if (typeof h.pkg === 'string' && h.pkg.trim()) return h.pkg.trim();
+  const lbl = String(h.label || '');
+  if (/full\s+marathon/i.test(lbl) || h.kind === 'full') return 'marathon';
+  const m = lbl.match(/\bPaket\s+(\d{1,2})\b/i);
+  if (m) return `paket${Number(m[1])}`;
+  if (/acak/i.test(lbl)) return 'random';
+  return '';
+}
+
+function getCatPackageProgressMap() {
+  const map = {};
+  (appState.history || []).forEach((h) => {
+    if (h.mode !== 'cat') return;
+    const pkg = inferHistoryPkg(h);
+    if (!pkg) return;
+    let rawTotal = Number.isFinite(Number(h.rawTotal)) ? Number(h.rawTotal) : null;
+    let rawMax = Number.isFinite(Number(h.rawMax)) ? Number(h.rawMax) : null;
+    if (rawTotal === null || rawMax === null) {
+      const m = String(h.totalDisplay || '').match(/^(\d+)\s*\/\s*(\d+)/);
+      if (m) {
+        rawTotal = Number(m[1]);
+        rawMax = Number(m[2]);
+      }
+    }
+    const pct = Number.isFinite(Number(h.pct))
+      ? Number(h.pct)
+      : (rawMax > 0 ? Math.round((rawTotal / rawMax) * 100) : 0);
+    const projTotal = Number(h.projectedTotal) || 0;
+
+    if (!map[pkg]) {
+      map[pkg] = { attempts: 0, bestRaw: 0, rawMax: rawMax || 150, bestPct: 0, bestProj: 0 };
+    }
+    const rec = map[pkg];
+    rec.attempts += 1;
+    if (pkg === 'marathon') {
+      if (projTotal >= rec.bestProj) rec.bestProj = projTotal;
+    } else if (pct > rec.bestPct || (pct === rec.bestPct && (rawTotal || 0) > rec.bestRaw)) {
+      rec.bestPct = pct;
+      rec.bestRaw = rawTotal !== null ? rawTotal : Math.round((pct / 100) * (rawMax || 150));
+      rec.rawMax = rawMax || 150;
+    }
+  });
+  return map;
+}
+
+function renderCatPackageProgress() {
+  const map = getCatPackageProgressMap();
+
+  // 1. Marathon Best Badge
+  const mBadge = document.getElementById('marathonBestBadge');
+  if (mBadge) {
+    if (map.marathon && map.marathon.attempts > 0) {
+      mBadge.textContent = `✓ Terbaik: ${map.marathon.bestProj}/550`;
+      mBadge.classList.remove('hidden');
+    } else {
+      mBadge.classList.add('hidden');
+    }
+  }
+
+  // 2. 20 Regular Package Cards
+  let doneCount = 0;
+  document.querySelectorAll('#catRegularPackagesGrid .cat-pkg-card').forEach((card) => {
+    const pkg = card.getAttribute('data-cat-pkg');
+    const info = map[pkg];
+    const isDone = Boolean(info && info.attempts > 0);
+    if (isDone) doneCount += 1;
+    card.classList.toggle('is-completed', isDone);
+
+    // Update or remove status row cleanly
+    let statusRow = card.querySelector('.cat-pkg-status-row');
+    if (isDone) {
+      const pillMod = info.bestPct >= 75 ? 'pkg-score-pill--good' : 'pkg-score-pill--warn';
+      if (!statusRow) {
+        statusRow = document.createElement('div');
+        statusRow.className = 'cat-pkg-status-row flex flex-wrap items-center gap-1.5 pt-1';
+        const topWrap = card.firstElementChild;
+        if (topWrap) topWrap.appendChild(statusRow);
+      }
+      statusRow.innerHTML = `
+        <span class="pkg-done-badge">✓ Selesai</span>
+        <span class="pkg-score-pill ${pillMod}">Terbaik: ${info.bestRaw}/${info.rawMax} (${info.bestPct}%)</span>
+      `;
+    } else if (statusRow) {
+      statusRow.remove();
+    }
+
+    // Update bottom CTA label (Mulai → vs Ulangi →)
+    const cta = card.querySelector('.cat-pkg-cta');
+    if (cta) {
+      cta.innerHTML = `${isDone ? 'Ulangi' : 'Mulai'} <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>`;
+    }
+  });
+
+  // 3. Summary Strip above 20-package grid
+  const pct = Math.round((doneCount / 20) * 100);
+  const lbl = document.getElementById('catPkgProgressLabel');
+  const pctEl = document.getElementById('catPkgProgressPct');
+  const pctMob = document.getElementById('catPkgProgressPctMobile');
+  const bar = document.getElementById('catPkgProgressBar');
+  const track = document.getElementById('catPkgProgressTrack');
+  if (lbl) lbl.textContent = `Progres Paket: ${doneCount} / 20 Selesai`;
+  if (pctEl) pctEl.textContent = `${pct}%`;
+  if (pctMob) pctMob.textContent = `${pct}%`;
+  if (bar) bar.style.width = `${pct}%`;
+  if (track) track.setAttribute('aria-valuenow', String(pct));
+  if (window.lucide) lucide.createIcons();
 }
 
 function setMaterialMode(mode) {
@@ -3375,8 +3553,11 @@ function bindEvents() {
           isoDate: boundStr(h.isoDate, 40) || new Date().toISOString(),
           dateLabel: boundStr(h.dateLabel, 40) || '-',
           mode,
+          pkg: boundStr(h.pkg, 30) || '',
           kind,
           pct: Number.isFinite(Number(h.pct)) ? Math.max(0, Math.min(100, Math.round(Number(h.pct)))) : undefined,
+          rawTotal: Number.isFinite(Number(h.rawTotal)) ? Math.max(0, Math.min(2500, Math.round(Number(h.rawTotal)))) : undefined,
+          rawMax: Number.isFinite(Number(h.rawMax)) ? Math.max(0, Math.min(2500, Math.round(Number(h.rawMax)))) : undefined,
           label: boundStr(h.label, 120) || 'Sesi Latihan',
           totalQuestions,
           projTwk: Math.max(0, Math.min(150, Math.round(Number(h.projTwk) || 0))),
@@ -3431,6 +3612,18 @@ function bindEvents() {
       if (typeof raw.prefs.soundFx === 'boolean') cleanPrefs.soundFx = raw.prefs.soundFx;
     }
 
+    const cleanDailyLog = {};
+    if (raw.dailyLog && typeof raw.dailyLog === 'object' && !Array.isArray(raw.dailyLog)) {
+      let dCount = 0;
+      for (const [k, v] of Object.entries(raw.dailyLog)) {
+        if (dCount >= 120) break;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && Number.isFinite(Number(v))) {
+          cleanDailyLog[k] = Math.max(0, Math.min(5000, Math.floor(Number(v))));
+          dCount += 1;
+        }
+      }
+    }
+
     return {
       exportedAt: boundStr(raw.exportedAt, 40),
       history: cleanHistory,
@@ -3442,6 +3635,7 @@ function bindEvents() {
       bookmarks: cleanStringArray(raw.bookmarks),
       understoodQuestions: cleanStringArray(raw.understoodQuestions),
       aspectStats: cleanAspectStats,
+      dailyLog: cleanDailyLog,
       prefs: cleanPrefs
     };
   }
@@ -3460,6 +3654,7 @@ function bindEvents() {
       bookmarks: appState.bookmarks,
       understoodQuestions: appState.understoodQuestions,
       aspectStats: appState.aspectStats,
+      dailyLog: appState.dailyLog,
       prefs: appState.prefs
     }, null, 2);
     const blob = new Blob([dataStr], { type: 'application/json' });
@@ -3514,11 +3709,13 @@ function bindEvents() {
             appState.bookmarks = validated.bookmarks;
             appState.understoodQuestions = validated.understoodQuestions;
             appState.aspectStats = validated.aspectStats;
+            appState.dailyLog = validated.dailyLog || {};
             appState.prefs = validated.prefs;
             const savedOk = savePersistedState();
             applyPreferences();
             renderDashboard();
             updateSmartBankBadges();
+            renderCatPackageProgress();
             if (savedOk) {
               showToast('Backup progres & catatan berhasil dipulihkan!');
             }
@@ -3615,10 +3812,12 @@ function bindEvents() {
         appState.bookmarks = [];
         appState.understoodQuestions = [];
         appState.aspectStats = {};
+        appState.dailyLog = {};
         clearActiveSession();
         savePersistedState();
         renderDashboard();
         updateSmartBankBadges();
+        renderCatPackageProgress();
         showToast('Progres belajar berhasil direset.');
       }
     });
@@ -3746,9 +3945,16 @@ function bindEvents() {
   document.getElementById('optionsContainer').addEventListener('click', (e) => {
     const btn = e.target.closest('.option-btn');
     if (!btn || !appState.session || appState.session.finished) return;
+    const s = appState.session;
+    const q = s.questions[s.currentIndex];
+    // Kunci jawaban setelah 1x pilih khusus Mode Belajar (pembahasan instan)
+    if (s.mode === 'practice' && s.answers[q.id] !== undefined) return;
     const optIdx = Number(btn.getAttribute('data-option-idx'));
-    const q = appState.session.questions[appState.session.currentIndex];
-    appState.session.answers[q.id] = optIdx;
+    s.answers[q.id] = optIdx;
+    if (s.mode === 'practice') {
+      const good = q.subtest === 'TKP' ? (q.weights[optIdx] >= 4) : (optIdx === q.correctIndex);
+      playSoftChime(good);
+    }
     renderCurrentQuestion();
     renderQuestionGrid();
     saveActiveSession({ silent: true });
@@ -3874,6 +4080,7 @@ function bindEvents() {
         b.classList.toggle('mat-underline-tab-active', active);
         b.setAttribute('aria-selected', String(active));
       });
+      syncExplorerFiguralVisibility();
       renderExplorer();
     });
   }
@@ -3940,36 +4147,46 @@ function bindEvents() {
       const qid = understoodBtn.getAttribute('data-q-understood');
       const idx = appState.understoodQuestions.indexOf(qid);
       const nowUnderstood = idx < 0;
-      if (nowUnderstood) appState.understoodQuestions.push(qid);
-      else appState.understoodQuestions.splice(idx, 1);
+      let removedFromErr = false;
+      if (nowUnderstood) {
+        appState.understoodQuestions.push(qid);
+        // Satukan logika: Tandai Dipahami otomatis menghapus dari Pernah Salah
+        const errIdx = appState.errorBank.indexOf(qid);
+        if (errIdx !== -1) {
+          appState.errorBank.splice(errIdx, 1);
+          removedFromErr = true;
+        }
+      } else {
+        appState.understoodQuestions.splice(idx, 1);
+      }
       savePersistedState();
       updateExplorerProgressAndCounts();
-      if (appState.expProgress === 'UNREAD' || appState.expProgress === 'READ') {
+      if (removedFromErr) updateSmartBankBadges();
+      if (appState.expProgress === 'UNREAD' || appState.expProgress === 'READ' || (removedFromErr && appState.expStatus === 'ERROR')) {
         renderExplorer();
       } else {
         understoodBtn.setAttribute('aria-pressed', String(nowUnderstood));
         understoodBtn.classList.toggle('is-understood', nowUnderstood);
-        understoodBtn.innerHTML = `<i data-lucide="${nowUnderstood ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i><span>${nowUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>`;
+        understoodBtn.innerHTML = `<i data-lucide="${nowUnderstood ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5 shrink-0"></i><span>${nowUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>`;
         const card = understoodBtn.closest('article');
         if (card) {
+          card.classList.toggle('is-understood-card', nowUnderstood);
           card.classList.toggle('border-emerald-200', nowUnderstood);
           card.classList.toggle('border-slate-200', !nowUnderstood);
+          if (removedFromErr) {
+            card.querySelectorAll('span').forEach((sp) => {
+              if (sp.textContent.trim() === 'Pernah Salah') sp.remove();
+            });
+          }
         }
         if (window.lucide) lucide.createIcons();
         pulseButtonIcon(understoodBtn);
       }
-      showToast(nowUnderstood ? 'Ditandai sebagai sudah dipahami.' : 'Tanda dipahami dibatalkan.');
-      return;
-    }
-    const masterErrBtn = e.target.closest('.q-master-err-btn');
-    if (masterErrBtn) {
-      const qid = masterErrBtn.getAttribute('data-q-master-err');
-      appState.errorBank = appState.errorBank.filter((id) => id !== qid);
-      if (!appState.understoodQuestions.includes(qid)) appState.understoodQuestions.push(qid);
-      savePersistedState();
-      updateSmartBankBadges();
-      renderExplorer();
-      showToast('Soal ditandai sudah dikuasai & dihapus dari Pernah Salah.');
+      showToast(
+        removedFromErr
+          ? 'Ditandai dipahami & dihapus dari daftar Pernah Salah.'
+          : (nowUnderstood ? 'Ditandai sebagai sudah dipahami.' : 'Tanda dipahami dibatalkan.')
+      );
       return;
     }
     handleSharedQuestionClick(e, renderExplorer);
@@ -4220,15 +4437,56 @@ function bindEvents() {
     }
   });
 
-  // v10: Zen Focus Mode Toggle (Modern Toggle Switch)
+  // v10+: Advanced Zen Focus Mode (Hides full header/footer + Floating Pill + Shortcut Z)
   const zenBtn = document.getElementById('zenToggleBtn');
+  const exitZenBtn = document.getElementById('exitZenBtn');
+  const zenOpenSettingsBtn = document.getElementById('zenOpenSettingsBtn');
+  const settingsAnchorParent = settingsPopover ? settingsPopover.parentElement : null;
+
+  function setZenMode(active, { silent = false } = {}) {
+    document.body.classList.toggle('zen-mode', active);
+    if (zenBtn) zenBtn.setAttribute('aria-checked', String(active));
+    if (settingsPopover) {
+      if (active) {
+        document.body.appendChild(settingsPopover);
+        settingsPopover.classList.add('zen-popover-fixed');
+      } else if (settingsAnchorParent) {
+        settingsPopover.classList.remove('zen-popover-fixed');
+        settingsAnchorParent.appendChild(settingsPopover);
+      }
+    }
+    updatePomoUI();
+    if (!silent) {
+      showToast(active ? 'Mode Fokus (Zen) AKTIF — tekan Z atau klik Keluar Zen untuk kembali.' : 'Mode Fokus (Zen) dimatikan.');
+    }
+  }
+
   if (zenBtn) {
     zenBtn.addEventListener('click', () => {
-      const active = document.body.classList.toggle('zen-mode');
-      zenBtn.setAttribute('aria-checked', String(active));
-      showToast(active ? 'Mode Fokus AKTIF — navigasi disembunyikan agar layar lebih lega.' : 'Mode Fokus dimatikan.');
+      const next = !document.body.classList.contains('zen-mode');
+      if (next) toggleSettingsPopover(false);
+      setZenMode(next);
     });
   }
+  if (exitZenBtn) {
+    exitZenBtn.addEventListener('click', () => setZenMode(false));
+  }
+  if (zenOpenSettingsBtn) {
+    zenOpenSettingsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSettingsPopover();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const modal = document.getElementById('appModal');
+    if (modal && !modal.classList.contains('hidden')) return;
+    if (e.key && e.key.toLowerCase() === 'z' && document.body.classList.contains('zen-mode')) {
+      e.preventDefault();
+      setZenMode(false);
+    }
+  });
 
   const dailyBtn = document.getElementById('homeDailyChallengeBtn');
   if (dailyBtn) {
@@ -4294,10 +4552,14 @@ function bindEvents() {
       if (!appState.moduleQuizAnswers[appState.activeModuleId]) {
         appState.moduleQuizAnswers[appState.activeModuleId] = {};
       }
+      // Kunci jawaban kuis modul setelah 1x pilih (pembahasan langsung terbuka)
+      if (appState.moduleQuizAnswers[appState.activeModuleId][qid] !== undefined) return;
       const modQs = getModuleQuizQuestions(MATERIALS_DATA.find((m) => m.id === appState.activeModuleId) || {});
       const qObj = modQs.find((x) => x.id === qid);
       // simpan indeks ASLI (sebelum diacak) agar tetap valid setelah reload
       appState.moduleQuizAnswers[appState.activeModuleId][qid] = qObj ? qObj._order[optIdx] : optIdx;
+      recordDailyProgress(1);
+      savePersistedState();
       if (qObj) {
         const good = qObj.subtest === 'TKP' ? (qObj.weights[optIdx] >= 4) : (optIdx === qObj.correctIndex);
         playSoftChime(good);
@@ -4542,8 +4804,15 @@ function bindEvents() {
     const key = e.key.toLowerCase();
     const optMap = { a: 0, b: 1, c: 2, d: 3, e: 4 };
     if (key in optMap) {
-      const q = appState.session.questions[appState.session.currentIndex];
-      appState.session.answers[q.id] = optMap[key];
+      const s = appState.session;
+      const q = s.questions[s.currentIndex];
+      // Blokir shortcut A-E jika soal sudah dijawab di Mode Belajar (pembahasan instan)
+      if (s.mode === 'practice' && s.answers[q.id] !== undefined) return;
+      s.answers[q.id] = optMap[key];
+      if (s.mode === 'practice') {
+        const good = q.subtest === 'TKP' ? (q.weights[optMap[key]] >= 4) : (optMap[key] === q.correctIndex);
+        playSoftChime(good);
+      }
       renderCurrentQuestion();
       renderQuestionGrid();
       saveActiveSession({ silent: true });
@@ -4630,6 +4899,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   applyPreferences();
   updateDynamicCounts();
   populateTopicDropdown();
+  renderCatPackageProgress();
   doSwitchView('dashboard');
   if (window.lucide) lucide.createIcons();
   tryResumeSavedSession();

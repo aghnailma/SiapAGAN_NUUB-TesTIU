@@ -282,31 +282,70 @@ body button.bg-rose-600:hover {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+/* Universal 3-Step Accessible Font Scaling (A / A+ / A++) across ALL reading modes */
+body.font-lg {
+  --read-fs: 1.06rem;
+  --read-lh: 1.75;
+  --read-fs-sm: 0.96rem;
+  --read-lh-sm: 1.65;
+}
+body.font-xl {
+  --read-fs: 1.18rem;
+  --read-lh: 1.84;
+  --read-fs-sm: 1.08rem;
+  --read-lh-sm: 1.74;
+}
 body.font-lg #questionText,
 body.font-lg .option-btn span:nth-child(2),
-body.font-lg #instantExplanation,
+body.font-lg #instantExplanation p,
 body.font-lg #reviewList p,
+body.font-lg #reviewList .review-opt-text,
 body.font-lg #explorerList p,
+body.font-lg #explorerList .exp-opt-text,
 body.font-lg #materialsGrid p,
 body.font-lg #materialsGrid li,
 body.font-lg #moduleReaderPane p,
 body.font-lg #moduleReaderPane li,
-body.font-lg #moduleReaderPane .mq-opt-btn {
-  font-size: 1.06rem !important;
-  line-height: 1.75 !important;
-}
+body.font-lg #moduleReaderPane .mq-opt-btn,
+body.font-lg #flashcardFrontText,
+body.font-lg #flashcardBackText,
+body.font-lg #youtubeVideosGrid li,
+body.font-lg #glossaryGrid p,
+body.font-lg #materials-cheat-pane li,
+body.font-lg #materials-cheat-pane td,
 body.font-xl #questionText,
 body.font-xl .option-btn span:nth-child(2),
-body.font-xl #instantExplanation,
+body.font-xl #instantExplanation p,
 body.font-xl #reviewList p,
+body.font-xl #reviewList .review-opt-text,
 body.font-xl #explorerList p,
+body.font-xl #explorerList .exp-opt-text,
 body.font-xl #materialsGrid p,
 body.font-xl #materialsGrid li,
 body.font-xl #moduleReaderPane p,
 body.font-xl #moduleReaderPane li,
-body.font-xl #moduleReaderPane .mq-opt-btn {
-  font-size: 1.2rem !important;
-  line-height: 1.85 !important;
+body.font-xl #moduleReaderPane .mq-opt-btn,
+body.font-xl #flashcardFrontText,
+body.font-xl #flashcardBackText,
+body.font-xl #youtubeVideosGrid li,
+body.font-xl #glossaryGrid p,
+body.font-xl #materials-cheat-pane li,
+body.font-xl #materials-cheat-pane td {
+  font-size: var(--read-fs) !important;
+  line-height: var(--read-lh) !important;
+}
+body.font-lg #instantExplanation .trick-box,
+body.font-lg #reviewList .exp-box,
+body.font-lg #explorerList .exp-box,
+body.font-lg #explorerList .trick-box,
+body.font-lg #moduleReaderPane .exp-box,
+body.font-xl #instantExplanation .trick-box,
+body.font-xl #reviewList .exp-box,
+body.font-xl #explorerList .exp-box,
+body.font-xl #explorerList .trick-box,
+body.font-xl #moduleReaderPane .exp-box {
+  font-size: var(--read-fs-sm) !important;
+  line-height: var(--read-lh-sm) !important;
 }
 
 /* Figural SVG containers stay clean & soft matte (#EEF1F6 Light / #EAE8F2 Dark) */
@@ -360,14 +399,177 @@ body.kw-off .kw-good {
   border-radius: 0 !important;
 }
 
-/* Zen Focus Mode */
-body.zen-mode header nav,
-body.zen-mode footer {
+/* Advanced Zen Focus Mode (Full distraction-free reading & exam layout) */
+.zen-floating-bar {
+  display: none;
+  position: fixed;
+  top: 0.75rem;
+  right: 0.875rem;
+  z-index: 45;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 9999px;
+  background-color: rgba(234, 237, 243, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.22);
+}
+.zen-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-heading);
+  background-color: transparent;
+  transition: background-color 140ms var(--ease-snappy), color 140ms var(--ease-snappy), transform 120ms var(--ease-snappy);
+}
+.zen-pill-btn:hover {
+  background-color: var(--bg-hover);
+}
+.zen-pill-btn:active {
+  transform: scale(0.96);
+}
+.zen-exit-btn {
+  background-color: var(--accent-soft-bg);
+  color: var(--accent-soft-text);
+}
+.zen-exit-btn:hover {
+  background-color: var(--accent-soft-hover);
+}
+.zen-pomo-pill {
+  background-color: var(--bg-subtle);
+  color: var(--accent-soft-text);
+  border: 1px solid var(--border-strong);
+}
+
+body.zen-mode header,
+body.zen-mode footer,
+body.zen-mode .hero-banner,
+body.zen-mode #explorerFilterCard,
+body.zen-mode #explorerContextBanner {
   display: none !important;
+}
+body.zen-mode .zen-floating-bar {
+  display: inline-flex;
 }
 body.zen-mode main {
   max-width: 56rem !important;
-  padding-top: 1.25rem !important;
+  padding-top: 3.5rem !important;
+}
+/* Re-anchor settings popover cleanly when header is hidden in Zen Mode */
+#settingsPopover.zen-popover-fixed {
+  position: fixed !important;
+  top: 3.5rem !important;
+  right: 0.875rem !important;
+  z-index: 60 !important;
+}
+
+/* Locked answer option in Practice / Instant Explanation & Module Quiz */
+.option-btn.option-locked,
+.mq-opt-btn.option-locked {
+  cursor: default !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.option-btn.option-locked:hover,
+.option-btn.option-locked:active,
+.mq-opt-btn.option-locked:hover,
+.mq-opt-btn.option-locked:active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Semantic Inline Action Buttons (Baca / Salin inside #instantExplanation, #reviewList, #moduleReaderPane) */
+.inline-exp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #b8c4d6;
+  background-color: #eaedf3;
+  color: #1a2332;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 140ms var(--ease-snappy), border-color 140ms var(--ease-snappy), color 140ms var(--ease-snappy), transform 120ms var(--ease-snappy);
+}
+.inline-exp-btn:hover {
+  background-color: #d4dce8;
+  border-color: #8ea0ba;
+  color: #0f172a;
+}
+.inline-exp-btn:active {
+  transform: scale(0.96);
+}
+
+/* Explorer Question Card Top Gradient Accent & Crisp Outer Separation */
+.explorer-q-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #b8c4d6 !important;
+  box-shadow: 0 2px 6px rgba(26, 35, 50, 0.07);
+}
+.explorer-q-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6 0%, #6366f1 100%);
+  pointer-events: none;
+}
+.explorer-q-card.is-understood-card::before {
+  background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+}
+
+/* Tryout CAT 20-Package Completion & Best Score Pills */
+.cat-pkg-card.is-completed {
+  border-color: rgba(16, 185, 129, 0.55);
+}
+.pkg-done-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: #c2e3d1;
+  color: #064d37;
+}
+.pkg-score-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pkg-score-pill--good {
+  background-color: #c2e3d1;
+  color: #064d37;
+}
+.pkg-score-pill--warn {
+  background-color: #e8d5a8;
+  color: #6b3406;
+}
+
+/* Compact Explorer Subtest Badges on Mobile (<640px) so all 4 tabs fit 375px */
+@media (max-width: 639px) {
+  .exp-sub-badge {
+    padding: 0 5px !important;
+    font-size: 10px !important;
+  }
 }
 
 /* ==================== 4. SEMANTIC RESULT SCORE CARDS (#resultScoreCards) ==================== */
@@ -1857,6 +2059,66 @@ body.dark-mode .cat-pkg-num {
 }
 body.dark-mode .cat-pkg-cta { color: #a78bfa !important; }
 body.dark-mode .cat-pkg-card:hover .cat-pkg-cta { color: #c4b5fd !important; }
+body.dark-mode .cat-pkg-card.is-completed {
+  border-color: rgba(52, 211, 153, 0.42) !important;
+}
+body.dark-mode .pkg-done-badge,
+body.dark-mode .pkg-score-pill--good {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+body.dark-mode .pkg-score-pill--warn {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+  color: #fde68a !important;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+/* Dark Mode: Zen Floating Pill, Inline Baca/Salin Buttons & Explorer Card Accent */
+body.dark-mode .zen-floating-bar {
+  background-color: rgba(19, 17, 28, 0.88) !important;
+  border-color: #2c2742 !important;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(167, 139, 250, 0.2);
+}
+body.dark-mode .zen-pill-btn {
+  color: #f5f4fa !important;
+}
+body.dark-mode .zen-pill-btn:hover {
+  background-color: #221e33 !important;
+}
+body.dark-mode .zen-exit-btn {
+  background-color: #c4b5fd !important;
+  color: #0e0c18 !important;
+}
+body.dark-mode .zen-exit-btn:hover {
+  background-color: #d3c6fe !important;
+  color: #0e0c18 !important;
+}
+body.dark-mode .zen-pomo-pill {
+  background-color: #1a1726 !important;
+  color: #c4b5fd !important;
+  border-color: #2c2742 !important;
+}
+body.dark-mode .inline-exp-btn {
+  background-color: #1a1726 !important;
+  border-color: #433a66 !important;
+  color: #f5f4fa !important;
+}
+body.dark-mode .inline-exp-btn:hover {
+  background-color: #2a2440 !important;
+  border-color: #a78bfa !important;
+  color: #ffffff !important;
+}
+body.dark-mode .explorer-q-card {
+  border-color: #312b4a !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.42);
+}
+body.dark-mode .explorer-q-card::before {
+  background: linear-gradient(90deg, #a78bfa 0%, #7c3aed 100%);
+}
+body.dark-mode .explorer-q-card.is-understood-card::before {
+  background: linear-gradient(90deg, #34d399 0%, #10b981 100%);
+}
 
 /* Dark Mode: Settings Popover Controls */
 body.dark-mode #settingsPopover {
