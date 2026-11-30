@@ -13,8 +13,11 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
+const ASSET_VERSION = '20261130-1';
+
 async function fetchJson(url) {
-  const res = await fetch(url, { cache: 'no-cache' });
+  const sep = url.includes('?') ? '&' : '?';
+  const res = await fetch(`${url}${sep}v=${ASSET_VERSION}`, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Gagal memuat ${url} (HTTP ${res.status})`);
   return res.json();
 }
@@ -1955,9 +1958,9 @@ function renderDashboardChart(catSessions) {
 // 7. SIMULASI CAT & MODE LATIHAN ENGINE
 // =========================================================================
 function showPracticeSubView(sub) {
-  document.getElementById('practice-setup').classList.toggle('hidden', sub !== 'setup');
-  document.getElementById('practice-runner').classList.toggle('hidden', sub !== 'runner');
-  document.getElementById('practice-results').classList.toggle('hidden', sub !== 'results');
+  document.getElementById('practice-setup')?.classList.toggle('hidden', sub !== 'setup');
+  document.getElementById('practice-runner')?.classList.toggle('hidden', sub !== 'runner');
+  document.getElementById('practice-results')?.classList.toggle('hidden', sub !== 'results');
 }
 
 function stopTimer() {
@@ -3211,52 +3214,6 @@ function getNextUnstudiedModule() {
   return sorted.find((m) => !appState.studiedMaterials.includes(m.id)) || sorted[0];
 }
 
-function renderHomeBeginnerCard() {
-  const total = MATERIALS_DATA.length;
-  const done = MATERIALS_DATA.filter((m) => appState.studiedMaterials.includes(m.id)).length;
-  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-  const nextMod = getNextUnstudiedModule();
-
-  const badge = document.getElementById('homePathProgressBadge');
-  const bar = document.getElementById('homePathProgressBar');
-  const titleEl = document.getElementById('homeNextModuleTitle');
-  const descEl = document.getElementById('homeNextModuleDesc');
-  const btnLabel = document.getElementById('homeContinueModuleLabel');
-  const heroLabel = document.getElementById('heroBeginnerBtnLabel');
-
-  if (badge) badge.textContent = `${done} / ${total} Modul Selesai (${pct}%)`;
-  const lvlEl = document.getElementById('homeLevelBadge');
-  if (lvlEl) {
-    const xp = done * 10 + appState.masteredFlashcards.length * 3 + appState.history.length * 15;
-    let lvl = 'Lv.1 Pemula';
-    if (xp >= 240) lvl = 'Lv.4 Master ASN';
-    else if (xp >= 120) lvl = 'Lv.3 Siap CAT';
-    else if (xp >= 40) lvl = 'Lv.2 Pejuang SKD';
-    lvlEl.textContent = `${lvl} · ${xp} XP`;
-  }
-  const dailyEl = document.getElementById('homeDailyGoalBadge');
-  if (dailyEl) {
-    const totalToday = getTodayCompletedCount();
-    const goal = Number(appState.prefs.dailyGoal) || 15;
-    dailyEl.textContent = totalToday >= goal
-      ? `✓ Target Harian Tercapai (${totalToday}/${goal} Soal Dijawab)`
-      : `Target Hari Ini: ${totalToday} / ${goal} Soal Dijawab`;
-  }
-  if (bar) bar.style.width = `${pct}%`;
-
-  if (done >= total) {
-    if (titleEl) titleEl.textContent = `Selamat! Seluruh ${total} Modul Jalur Pemula Sudah Selesai`;
-    if (descEl) descEl.textContent = 'Anda siap menguji kecepatan dan ketepatan di Mini Tryout CAT Paket 1, Paket 2 HOTS, dan Paket 3 (2026).';
-    if (btnLabel) btnLabel.textContent = 'Ulangi dari Modul 1';
-    if (heroLabel) heroLabel.textContent = 'Buka Jalur Belajar (Selesai)';
-  } else if (nextMod) {
-    if (titleEl) titleEl.textContent = `Langkah ${nextMod.order} dari ${total}: ${nextMod.title}`;
-    if (descEl) descEl.textContent = `${nextMod.summary} (Estimasi ${nextMod.duration} + ${(nextMod.quizIds || []).length} soal latihan langsung berpembahasan)`;
-    if (btnLabel) btnLabel.textContent = done === 0 ? `Mulai Modul ${nextMod.order} & Kuis` : `Lanjutkan Modul ${nextMod.order} →`;
-    if (heroLabel) heroLabel.textContent = done === 0 ? 'Mulai Jalur Pemula (Modul 1)' : `Lanjutkan Modul ${nextMod.order}`;
-  }
-}
-
 function getModuleQuizQuestions(mod) {
   const ids = Array.isArray(mod.quizIds) ? mod.quizIds : [];
   let qs = ids.map((id) => QUESTION_BANK.find((q) => q.id === id)).filter(Boolean);
@@ -3918,11 +3875,11 @@ function renderCatPackageProgress() {
 
 function setMaterialMode(mode) {
   appState.materialMode = mode;
-  document.getElementById('materials-path-pane').classList.toggle('hidden', mode !== 'path');
-  document.getElementById('materials-list-pane').classList.toggle('hidden', mode !== 'list');
-  document.getElementById('materials-flash-pane').classList.toggle('hidden', mode !== 'flash');
-  document.getElementById('materials-cheat-pane').classList.toggle('hidden', mode !== 'cheat');
-  document.getElementById('materials-video-pane').classList.toggle('hidden', mode !== 'video');
+  document.getElementById('materials-path-pane')?.classList.toggle('hidden', mode !== 'path');
+  document.getElementById('materials-list-pane')?.classList.toggle('hidden', mode !== 'list');
+  document.getElementById('materials-flash-pane')?.classList.toggle('hidden', mode !== 'flash');
+  document.getElementById('materials-cheat-pane')?.classList.toggle('hidden', mode !== 'cheat');
+  document.getElementById('materials-video-pane')?.classList.toggle('hidden', mode !== 'video');
 
   const tabMap = [
     ['matModePathBtn', 'path'],
@@ -3982,7 +3939,7 @@ function renderFlashcard() {
   document.getElementById('flashFrontTag').textContent = `${card.cat} · Kartu #${appState.flashIndex + 1}${isMastered ? ' · Hafal ✓' : ''}`;
   document.getElementById('flashFrontText').textContent = card.front;
   document.getElementById('flashBackText').textContent = card.back;
-  document.getElementById('flashcardInner').classList.toggle('is-flipped', appState.flashFlipped);
+  document.getElementById('flashcardInner')?.classList.toggle('is-flipped', appState.flashFlipped);
 
   const mLabel = document.getElementById('flashMasteredBtnLabel');
   if (mLabel) mLabel.textContent = isMastered ? 'Sudah Hafal ✓' : 'Tandai Sudah Hafal';
@@ -4430,7 +4387,7 @@ function bindEvents() {
     };
   }
 
-  document.getElementById('exportBackupBtn').addEventListener('click', () => {
+  document.getElementById('exportBackupBtn')?.addEventListener('click', () => {
     const dataStr = JSON.stringify({
       app: 'SiapASN',
       version: 3,
@@ -4461,7 +4418,7 @@ function bindEvents() {
     showToast('Backup progres & catatan pribadi berhasil diunduh.');
   });
 
-  document.getElementById('importBackupInput').addEventListener('change', (e) => {
+  document.getElementById('importBackupInput')?.addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     if (file.size > MAX_BACKUP_BYTES) {
@@ -4542,15 +4499,15 @@ function bindEvents() {
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav')));
   });
-  document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('dashboard'));
-  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  document.getElementById('brandHomeBtn')?.addEventListener('click', () => switchView('dashboard'));
+  document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
     const mobileNav = document.getElementById('mobileNav');
     if (!mobileNav) return;
     if (isOverlayVisible(mobileNav)) animateOverlayClose(mobileNav, 160);
     else animateOverlayOpen(mobileNav);
   });
 
-  document.getElementById('quickStartCatBtn').addEventListener('click', () => {
+  document.getElementById('quickStartCatBtn')?.addEventListener('click', () => {
     switchView('practice');
     startSession('cat', 'ALL', { pkg: 'paket4' });
   });
@@ -4686,7 +4643,7 @@ function bindEvents() {
   }
 
   // Reset Progress
-  document.getElementById('resetProgressBtn').addEventListener('click', () => {
+  document.getElementById('resetProgressBtn')?.addEventListener('click', () => {
     openModal({
       title: 'Reset Semua Progres Belajar?',
       body: 'Seluruh riwayat latihan, bank kesalahan, bookmark, catatan pribadi, hafalan flashcard, dan tanda materi akan dihapus dari perangkat ini.',
@@ -4716,7 +4673,7 @@ function bindEvents() {
     });
   });
 
-  document.getElementById('modalCancelBtn').addEventListener('click', () => {
+  document.getElementById('modalCancelBtn')?.addEventListener('click', () => {
     const fn = appState.modalCancelAction;
     closeModal();
     if (typeof fn === 'function') fn();
@@ -4729,7 +4686,7 @@ function bindEvents() {
       if (typeof fn === 'function') fn();
     });
   }
-  document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+  document.getElementById('modalConfirmBtn')?.addEventListener('click', () => {
     const fn = appState.modalConfirmAction;
     closeModal();
     if (typeof fn === 'function') fn();
@@ -4800,11 +4757,7 @@ function bindEvents() {
     countSelect.addEventListener('change', updateCustomPracticeMatchCount);
   }
 
-  const startCatBtn = document.getElementById('startCatBtn');
-  if (startCatBtn) {
-    startCatBtn.addEventListener('click', () => startSession('cat', 'ALL', { pkg: appState.selectedCatPackage }));
-  }
-  document.getElementById('startPracticeBtn').addEventListener('click', () => {
+  document.getElementById('startPracticeBtn')?.addEventListener('click', () => {
     const topicVal = topicSelect ? topicSelect.value : 'ALL';
     const countVal = countSelect ? countSelect.value : '10';
     startSession('practice', appState.selectedPracticeSubtest, {
@@ -4813,10 +4766,10 @@ function bindEvents() {
       count: countVal
     });
   });
-  document.getElementById('startErrorBankBtn').addEventListener('click', () => {
+  document.getElementById('startErrorBankBtn')?.addEventListener('click', () => {
     startSession('practice', 'ALL', { special: 'errors' });
   });
-  document.getElementById('startBookmarkBankBtn').addEventListener('click', () => {
+  document.getElementById('startBookmarkBankBtn')?.addEventListener('click', () => {
     startSession('practice', 'ALL', { special: 'bookmarks' });
   });
   const figuralDrillBtn = document.getElementById('startFiguralDrillBtn');
@@ -4827,13 +4780,13 @@ function bindEvents() {
   }
 
   // Exam runner interactions
-  document.getElementById('speakQuestionBtn').addEventListener('click', () => {
+  document.getElementById('speakQuestionBtn')?.addEventListener('click', () => {
     if (!appState.session) return;
     const q = appState.session.questions[appState.session.currentIndex];
     if (q) speakText(q.text);
   });
 
-  document.getElementById('instantExplanation').addEventListener('click', (e) => {
+  document.getElementById('instantExplanation')?.addEventListener('click', (e) => {
     const sp = e.target.closest('.inline-speak-exp-btn');
     if (sp) {
       const q = QUESTION_BANK.find((item) => item.id === sp.getAttribute('data-speak-exp'));
@@ -4850,7 +4803,7 @@ function bindEvents() {
     }
   });
 
-  document.getElementById('optionsContainer').addEventListener('click', (e) => {
+  document.getElementById('optionsContainer')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.option-btn');
     if (!btn || !appState.session || appState.session.finished) return;
     const s = appState.session;
@@ -4868,13 +4821,13 @@ function bindEvents() {
     saveActiveSession({ silent: true });
   });
 
-  document.getElementById('questionGrid').addEventListener('click', (e) => {
+  document.getElementById('questionGrid')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.q-jump-btn');
     if (!btn || !appState.session) return;
     navigateToQuestion(Number(btn.getAttribute('data-q-jump')));
   });
 
-  document.getElementById('bookmarkQuestionBtn').addEventListener('click', () => {
+  document.getElementById('bookmarkQuestionBtn')?.addEventListener('click', () => {
     if (!appState.session) return;
     const q = appState.session.questions[appState.session.currentIndex];
     const idx = appState.bookmarks.indexOf(q.id);
@@ -4891,7 +4844,7 @@ function bindEvents() {
     pulseButtonIcon(document.getElementById('bookmarkQuestionBtn'));
   });
 
-  document.getElementById('flagQuestionBtn').addEventListener('click', () => {
+  document.getElementById('flagQuestionBtn')?.addEventListener('click', () => {
     if (!appState.session) return;
     const q = appState.session.questions[appState.session.currentIndex];
     appState.session.flagged[q.id] = !appState.session.flagged[q.id];
@@ -4901,12 +4854,12 @@ function bindEvents() {
     pulseButtonIcon(document.getElementById('flagQuestionBtn'));
   });
 
-  document.getElementById('prevQuestionBtn').addEventListener('click', () => {
+  document.getElementById('prevQuestionBtn')?.addEventListener('click', () => {
     if (!appState.session || appState.session.currentIndex <= 0) return;
     navigateToQuestion(appState.session.currentIndex - 1);
   });
 
-  document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+  document.getElementById('nextQuestionBtn')?.addEventListener('click', () => {
     if (!appState.session) return;
     if (appState.session.currentIndex < appState.session.questions.length - 1) {
       navigateToQuestion(appState.session.currentIndex + 1);
@@ -4915,9 +4868,9 @@ function bindEvents() {
     }
   });
 
-  document.getElementById('finishExamBtn').addEventListener('click', confirmFinishExam);
+  document.getElementById('finishExamBtn')?.addEventListener('click', confirmFinishExam);
 
-  document.getElementById('exitExamBtn').addEventListener('click', () => {
+  document.getElementById('exitExamBtn')?.addEventListener('click', () => {
     openModal({
       title: 'Batalkan Sesi Ini?',
       body: 'Anda akan kembali ke menu pilihan simulasi dan progres sesi saat ini tidak disimpan.',
@@ -4933,12 +4886,12 @@ function bindEvents() {
   });
 
   // Results actions + review notes/bookmark/tts/copy
-  document.getElementById('retrySessionBtn').addEventListener('click', () => {
+  document.getElementById('retrySessionBtn')?.addEventListener('click', () => {
     if (!appState.session) return;
     const { mode, subtest, customOptions } = appState.session;
     startSession(mode, subtest, customOptions);
   });
-  document.getElementById('backToSetupBtn').addEventListener('click', () => {
+  document.getElementById('backToSetupBtn')?.addEventListener('click', () => {
     appState.session = null;
     updateSmartBankBadges();
     showPracticeSubView('setup');
@@ -4960,8 +4913,8 @@ function bindEvents() {
     if (txt) txt.textContent = trimmed;
   }
 
-  document.getElementById('reviewList').addEventListener('click', (e) => handleSharedQuestionClick(e, renderReviewList));
-  document.getElementById('reviewList').addEventListener('input', (e) => {
+  document.getElementById('reviewList')?.addEventListener('click', (e) => handleSharedQuestionClick(e, renderReviewList));
+  document.getElementById('reviewList')?.addEventListener('input', (e) => {
     const inp = e.target.closest('.q-note-input');
     if (!inp) return;
     appState.questionNotes[inp.getAttribute('data-q-note')] = inp.value;
@@ -4970,7 +4923,7 @@ function bindEvents() {
   });
 
   // Explorer events
-  document.getElementById('explorerToggleRevealAllBtn').addEventListener('click', () => {
+  document.getElementById('explorerToggleRevealAllBtn')?.addEventListener('click', () => {
     appState.expActiveRecall = !appState.expActiveRecall;
     appState.expRevealedIds = {};
     renderExplorer();
@@ -5019,7 +4972,7 @@ function bindEvents() {
       renderExplorer();
     });
   }
-  document.getElementById('explorerSearchInput').addEventListener('input', (e) => {
+  document.getElementById('explorerSearchInput')?.addEventListener('input', (e) => {
     appState.expQuery = e.target.value;
     appState.expLimit = appState.expPageSize;
     renderExplorer();
@@ -5049,7 +5002,7 @@ function bindEvents() {
   if (expLoadMoreBtn) {
     expLoadMoreBtn.addEventListener('click', () => loadMoreExplorerBatch());
   }
-  document.getElementById('explorerList').addEventListener('click', (e) => {
+  document.getElementById('explorerList')?.addEventListener('click', (e) => {
     const understoodBtn = e.target.closest('.q-understood-btn');
     if (understoodBtn) {
       const qid = understoodBtn.getAttribute('data-q-understood');
@@ -5127,7 +5080,7 @@ function bindEvents() {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });
   }
-  document.getElementById('explorerList').addEventListener('input', (e) => {
+  document.getElementById('explorerList')?.addEventListener('input', (e) => {
     const inp = e.target.closest('.q-note-input');
     if (!inp) return;
     appState.questionNotes[inp.getAttribute('data-q-note')] = inp.value;
@@ -5136,15 +5089,15 @@ function bindEvents() {
   });
 
   // Materials, Notes, TTS, Drill, Flashcards, Cheat Sheet
-  document.getElementById('matModePathBtn').addEventListener('click', () => {
+  document.getElementById('matModePathBtn')?.addEventListener('click', () => {
     appState.activeModuleId = null;
     setMaterialMode('path');
   });
-  document.getElementById('matModeListBtn').addEventListener('click', () => setMaterialMode('list'));
-  document.getElementById('matModeFlashBtn').addEventListener('click', () => setMaterialMode('flash'));
-  document.getElementById('matModeCheatBtn').addEventListener('click', () => setMaterialMode('cheat'));
-  document.getElementById('matModeVideoBtn').addEventListener('click', () => setMaterialMode('video'));
-  document.getElementById('pomoToggleBtn').addEventListener('click', togglePomodoro);
+  document.getElementById('matModeListBtn')?.addEventListener('click', () => setMaterialMode('list'));
+  document.getElementById('matModeFlashBtn')?.addEventListener('click', () => setMaterialMode('flash'));
+  document.getElementById('matModeCheatBtn')?.addEventListener('click', () => setMaterialMode('cheat'));
+  document.getElementById('matModeVideoBtn')?.addEventListener('click', () => setMaterialMode('video'));
+  document.getElementById('pomoToggleBtn')?.addEventListener('click', togglePomodoro);
   const pomoResetBtn = document.getElementById('pomoResetBtn');
   if (pomoResetBtn) {
     pomoResetBtn.addEventListener('click', () => {
@@ -5171,7 +5124,7 @@ function bindEvents() {
     dailyGoalSelect.addEventListener('change', () => {
       appState.prefs.dailyGoal = Number(dailyGoalSelect.value) || 15;
       savePersistedState();
-      renderHomeBeginnerCard();
+      renderHomeSubtestBars(appState.history.filter((h) => getSessionKind(h) === 'full'));
       showToast(`Target harian diubah menjadi ${appState.prefs.dailyGoal} soal/hari.`);
     });
   }
@@ -5477,7 +5430,7 @@ function bindEvents() {
   });
 
   // Delegated events for Sequential Path & Module Reader
-  document.getElementById('materials-path-pane').addEventListener('click', (e) => {
+  document.getElementById('materials-path-pane')?.addEventListener('click', (e) => {
     const openBtn = e.target.closest('.open-module-btn');
     if (openBtn) {
       openModuleReader(openBtn.getAttribute('data-open-module'));
@@ -5584,7 +5537,7 @@ function bindEvents() {
     }
   });
 
-  document.getElementById('materials-path-pane').addEventListener('input', (e) => {
+  document.getElementById('materials-path-pane')?.addEventListener('input', (e) => {
     if (e.target && e.target.id === 'readerNoteInput' && appState.activeModuleId) {
       appState.materialNotes[appState.activeModuleId] = e.target.value;
       savePersistedState();
@@ -5604,12 +5557,12 @@ function bindEvents() {
     });
   });
 
-  document.getElementById('materialSearchInput').addEventListener('input', (e) => {
+  document.getElementById('materialSearchInput')?.addEventListener('input', (e) => {
     appState.materialQuery = e.target.value;
     renderMaterials();
   });
 
-  document.getElementById('materialsGrid').addEventListener('click', (e) => {
+  document.getElementById('materialsGrid')?.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('.toggle-studied-btn');
     if (toggleBtn) {
       const id = toggleBtn.getAttribute('data-toggle-studied');
@@ -5639,7 +5592,7 @@ function bindEvents() {
     }
   });
 
-  document.getElementById('materialsGrid').addEventListener('input', (e) => {
+  document.getElementById('materialsGrid')?.addEventListener('input', (e) => {
     const ta = e.target.closest('.mat-note-input');
     if (!ta) return;
     appState.materialNotes[ta.getAttribute('data-mat-note')] = ta.value;
@@ -5650,32 +5603,32 @@ function bindEvents() {
   document.querySelectorAll('.flash-cat-btn').forEach((btn) => {
     btn.addEventListener('click', () => setFlashCategory(btn.getAttribute('data-flash-cat')));
   });
-  document.getElementById('flashcardContainer').addEventListener('click', () => {
+  document.getElementById('flashcardContainer')?.addEventListener('click', () => {
     appState.flashFlipped = !appState.flashFlipped;
     renderFlashcard();
   });
-  document.getElementById('flashFlipBtn').addEventListener('click', () => {
+  document.getElementById('flashFlipBtn')?.addEventListener('click', () => {
     appState.flashFlipped = !appState.flashFlipped;
     renderFlashcard();
   });
-  document.getElementById('flashPrevBtn').addEventListener('click', () => {
+  document.getElementById('flashPrevBtn')?.addEventListener('click', () => {
     appState.flashFlipped = false;
     appState.flashIndex = (appState.flashIndex - 1 + appState.flashDeck.length) % appState.flashDeck.length;
     renderFlashcard();
   });
-  document.getElementById('flashNextBtn').addEventListener('click', () => {
+  document.getElementById('flashNextBtn')?.addEventListener('click', () => {
     appState.flashFlipped = false;
     appState.flashIndex = (appState.flashIndex + 1) % appState.flashDeck.length;
     renderFlashcard();
   });
-  document.getElementById('flashShuffleBtn').addEventListener('click', () => {
+  document.getElementById('flashShuffleBtn')?.addEventListener('click', () => {
     appState.flashDeck = shuffleArray(appState.flashDeck);
     appState.flashIndex = 0;
     appState.flashFlipped = false;
     renderFlashcard();
     showToast('Urutan flashcard diacak.');
   });
-  document.getElementById('flashMarkMasteredBtn').addEventListener('click', () => {
+  document.getElementById('flashMarkMasteredBtn')?.addEventListener('click', () => {
     if (!appState.flashDeck.length) return;
     const card = appState.flashDeck[appState.flashIndex];
     if (!appState.masteredFlashcards.includes(card.id)) {
@@ -5691,7 +5644,7 @@ function bindEvents() {
       renderFlashcard();
     }
   });
-  document.getElementById('flashMarkReviewBtn').addEventListener('click', () => {
+  document.getElementById('flashMarkReviewBtn')?.addEventListener('click', () => {
     if (!appState.flashDeck.length) return;
     const card = appState.flashDeck[appState.flashIndex];
     const idx = appState.masteredFlashcards.indexOf(card.id);
@@ -5757,7 +5710,7 @@ function bindEvents() {
     if (!appState.session || appState.session.finished || appState.currentView !== 'practice') return;
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
     if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-    const modalHidden = document.getElementById('appModal').classList.contains('hidden');
+    const modalHidden = document.getElementById('appModal')?.classList.contains('hidden');
     if (!modalHidden) return;
 
     const key = e.key.toLowerCase();
@@ -5849,20 +5802,36 @@ function initDashboardAccordions() {
   }
 }
 
+function safeRunInitStep(name, fn) {
+  try {
+    fn();
+  } catch (err) {
+    console.error(`[SiapASN init] Gagal menjalankan ${name}:`, err);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
+  // Pasang kontrol utama (navigasi, tema, pengaturan) dan ikon sejak awal agar UI tidak pernah mati
+  safeRunInitStep('applyPreferences', () => applyPreferences());
+  safeRunInitStep('bindEvents', () => bindEvents());
+  safeRunInitStep('initDashboardAccordions', () => initDashboardAccordions());
+  safeRunInitStep('lucide.createIcons (early)', () => {
+    if (window.lucide) lucide.createIcons();
+  });
+
   try {
     await loadAppData();
   } catch (err) {
     showDataLoadError(err);
     return;
   }
-  bindEvents();
-  initDashboardAccordions();
-  applyPreferences();
-  updateDynamicCounts();
-  populateTopicDropdown();
-  renderCatPackageProgress();
-  doSwitchView('dashboard');
-  if (window.lucide) lucide.createIcons();
-  tryResumeSavedSession();
+
+  safeRunInitStep('updateDynamicCounts', () => updateDynamicCounts());
+  safeRunInitStep('populateTopicDropdown', () => populateTopicDropdown());
+  safeRunInitStep('renderCatPackageProgress', () => renderCatPackageProgress());
+  safeRunInitStep('doSwitchView(dashboard)', () => doSwitchView('dashboard'));
+  safeRunInitStep('lucide.createIcons', () => {
+    if (window.lucide) lucide.createIcons();
+  });
+  safeRunInitStep('tryResumeSavedSession', () => tryResumeSavedSession());
 });
