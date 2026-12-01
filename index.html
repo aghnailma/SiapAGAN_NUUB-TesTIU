@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-13" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-14" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -2438,9 +2438,9 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Sliders & Stepper Input -->
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
-          <div id="calcTopControlsGrid" class="calc-controls-grid grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div id="calcTopControlsGrid" class="calc-controls-grid grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
             <div class="sm:col-span-7 min-w-0">
-              <label for="calcFormasi" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5 leading-4">Kategori Formasi Pelamar</label>
+              <label for="calcFormasi" id="calcFormasiLabel" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5 leading-4">Kategori Formasi Pelamar</label>
               <select id="calcFormasi" class="calc-formasi-select w-full text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="umum">Formasi Umum (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166)</option>
                 <option value="cumlaude">Cumlaude &amp; Diaspora (TIU ≥ 85, Kumulatif ≥ 311)</option>
@@ -2620,6 +2620,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-13"></script>
+  <script src="./app.js?v=20261201-14"></script>
 </body>
 </html>

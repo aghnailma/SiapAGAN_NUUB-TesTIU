@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-13';
+const ASSET_VERSION = '20261201-14';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
