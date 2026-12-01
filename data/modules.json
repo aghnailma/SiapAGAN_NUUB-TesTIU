@@ -311,18 +311,18 @@
       "cat": "TWK",
       "duration": "7 mnt",
       "drillTopic": "Bahasa Indonesia",
-      "title": "Bahasa Indonesia: EYD V, Kata Baku & Kalimat Efektif",
-      "summary": "Menggunakan bahasa Indonesia yang baik dan benar sesuai kaidah EYD V untuk naskah dinas, penalaran paragraf, dan identifikasi kalimat efektif.",
+      "title": "Bahasa Indonesia: EYD V, Kalimat Efektif & Penalaran Bacaan",
+      "summary": "Menguasai kaidah EYD V dan kalimat efektif sekaligus strategi fungsional memahami, mengevaluasi argumen/bukti, dan merefleksi informasi bacaan kebijakan sesuai KepmenPANRB 674/2026.",
       "points": [
-        "Kata Baku langganan SKD: antrean (bukan antrian), apotek, izin, aktivitas, saksama, November, analisis, risiko, praktik, nasihat.",
-        "Gabungan kata berawalan & berakhiran sekaligus ditulis SERANGKAI: menindaklanjuti, mempertanggungjawabkan, menyebarluaskan.",
-        "Kalimat Efektif: wajib memiliki Subjek + Predikat jelas. Hati-hati kata depan \"Bagi / Untuk / Dalam / Kepada\" di awal kalimat yang sering menghilangkan Subjek!",
-        "Imbuhan \"diper-\" berarti dibuat menjadi LEBIH (jalan diperlebar, menara dipertinggi — hindari bentuk pleonasme \"diperlebarkan\")."
+        "Kata Baku & Peluluhan KPST (EYD V): antrean, apotek, izin, aktivitas, saksama, analisis, risiko, praktik, nasihat; fonem awal k/p/t/s luluh jika diikuti vokal (memengaruhi, memesona, menyukseskan), tetapi tidak luluh pada gugus konsonan (memproses, mengkritik).",
+        "Gabungan Kata & Tanda Baca: gabungan berawalan dan berakhiran ditulis SERANGKAI (menindaklanjuti, mempertanggungjawabkan, menyebarluaskan); tanda hubung dipakai pada bentuk terikat sebelum huruf kapital (non-ASN, se-Indonesia) dan angka (ke-3).",
+        "Kalimat Efektif: wajib memiliki Subjek + Predikat jelas. Hindari kata depan \"Bagi / Untuk / Dalam / Kepada\" di awal kalimat yang menghilangkan Subjek, serta hindari pleonasme (\"diperlebarkan\", \"para hadirin sekalian\").",
+        "Strategi Fungsional Bacaan Kebijakan (674/2026): (1) Memahami — temukan ide pokok & maksud tersurat paragraf; (2) Mengevaluasi argumen/bukti — pisahkan fakta/data terukur dari opini atau klaim tanpa bukti; (3) Merefleksi informasi — tarik implikasi logis dan sikap kebijakan yang relevan dengan isi teks tanpa menambah asumsi luar."
       ],
-      "example": "Salah: \"Bagi seluruh peserta diwajibkan hadir.\" (Tidak ada Subjek). Benar: \"Seluruh peserta diwajibkan hadir.\"",
-      "tip": "Cek cepat soal EYD V: perhatikan huruf kapital pada kata \"bulan\" (huruf kecil: bulan November) dan penulisan serangkai gabungan kata berimbuhan.",
+      "example": "Kalimat efektif: Salah \"Dalam laporan ini membahas evaluasi layanan.\" → Benar \"Laporan ini membahas evaluasi layanan.\" | Evaluasi bacaan: jika teks menyebut \"digitalisasi mempercepat antrean 40% pada 3 loket uji coba\", simpulan sahnya adalah uji coba menunjukkan peningkatan efisiensi — bukan klaim \"seluruh masalah birokrasi tuntas\".",
+      "tip": "Untuk soal bacaan Bahasa Indonesia 674/2026, baca pertanyaan lebih dulu lalu cocokkan klaim opsi terhadap bukti eksplisit di teks; coret opsi yang melompat dari data atau memakai kata ekstrem.",
       "quizIds": [
-        "twk-8",
+        "twk-9",
         "p3-twk-10",
         "p4-twk-7",
         "p4-twk-8",
@@ -335,25 +335,25 @@
       "order": 13,
       "stage": 2,
       "cat": "TIU",
-      "duration": "6 mnt",
-      "drillTopic": "Verbal",
-      "title": "TIU Verbal I: Pengayaan Analogi & Hubungan Kata",
-      "summary": "Latihan pengayaan relasi logis antarkata untuk mengasah ketajaman verbal (sesuai KepmenPANRB 674/2026, sub-aspek resmi Verbal meliputi Silogisme, Penalaran Induktif, dan Analitis).",
+      "duration": "7 mnt",
+      "drillTopic": "Verbal - Penalaran Induktif",
+      "title": "TIU Verbal I: Penalaran Induktif (Data, Tren & Anti-Pengecoh)",
+      "summary": "Menarik generalisasi atau kesimpulan umum yang paling sah secara probabilistik dari data, tren, dan observasi lapangan sesuai sub-aspek baru KepmenPANRB 674/2026.",
       "points": [
-        "Buat kalimat jembatan yang spesifik dan SEARAH antara kata kiri dan kata kanan (jangan sampai terbalik!).",
-        "Pola paling sering keluar: Profesi : Acuan (Hakim : Jurisprudensi), Alat Ukur : Besaran (Anemometer : Angin), Bagian Penutup : Karya (Epilog : Drama), Sebab : Akibat.",
-        "Jika lebih dari satu opsi terlihat cocok, buat kalimat jembatan yang lebih sempit/spesifik (misal tambahkan jenis atau fungsinya).",
-        "Periksa kelas kata: Kata Benda : Kata Benda biasanya berpasangan dengan Kata Benda : Kata Benda."
+        "Induktif vs Deduktif/Silogisme: Silogisme (deduktif) menurunkan kepastian mutlak dari premis umum ke khusus; Penalaran Induktif menarik pola/kecenderungan umum dari data observasi sehingga kesimpulannya bersifat probabilistik dan proporsional terhadap bukti.",
+        "Rumus 3 Langkah Baca Tren & Data: (1) Identifikasi variabel utama, periode, dan cakupan sampel; (2) Rangkum pola konsisten antar-data (naik/turun/korelasi); (3) Pilih simpulan paling moderat yang langsung didukung data tanpa loncatan logika.",
+        "4 Jebakan Pengecoh Wajib Ditolak: (a) Korelasi ≠ Kausalitas (dua hal naik bersama belum tentu saling menyebabkan); (b) Over-generalisasi di luar sampel (hasil di 2 kota diklaim berlaku nasional); (c) Bias seleksi/sampel kecil (survei 15 orang digeneralisasi untuk seluruh pegawai); (d) Diksi ekstrem (\"selalu\", \"pasti\", \"hanya\", \"satu-satunya\", \"semua\").",
+        "Penanda Opsi Benar: sering memakai redaksi proporsional dan berbasis cakupan data seperti \"cenderung\", \"berdasarkan data tersebut\", \"sebagian besar responden pada sampel\", atau \"berkorelasi positif dengan\"."
       ],
-      "example": "JURISPRUDENSI : HAKIM → \"Jurisprudensi adalah pedoman resmi bagi Hakim.\" Cek opsi: \"Protokol adalah pedoman resmi bagi Diplomat\" (Arah & makna sama persis!).",
-      "tip": "Jebakan terbesar Analogi adalah ARAH TERBALIK (misal Alat:Besaran dijawab Besaran:Alat). Selalu baca dari kiri ke kanan!",
+      "example": "Data: Pada 4 kantor layanan yang menerapkan antrean daring selama 3 bulan, rata-rata waktu tunggu turun 35% dan kepuasan naik. Simpulan induktif sah: \"Penerapan antrean daring pada keempat kantor tersebut berkaitan dengan penurunan waktu tunggu.\" (Coret opsi \"Antrean daring pasti menghilangkan semua keluhan di seluruh Indonesia\" — jebakan over-generalisasi & diksi ekstrem).",
+      "tip": "Dalam Penalaran Induktif, buang langsung opsi yang mengandung kata mutlak (\"pasti/selalu/hanya\") atau melompat dari korelasi menjadi sebab-akibat tunggal!",
       "quizIds": [
-        "tiu-1",
-        "tiu-11",
-        "tiu-13",
-        "p3-tiu-1",
-        "p3-tiu-2",
-        "p3-tiu-3"
+        "p4-tiu-1",
+        "p9-tiu-3",
+        "p9-tiu-4",
+        "p9-tiu-7",
+        "p10-tiu-3",
+        "p10-tiu-4"
       ]
     },
     {
@@ -363,8 +363,8 @@
       "cat": "TIU",
       "duration": "8 mnt",
       "drillTopic": "Verbal",
-      "title": "TIU Verbal II: Silogisme, Penalaran Induktif & Analitis",
-      "summary": "Menarik kesimpulan logis yang sah dari dua/lebih premis serta memecahkan soal urutan posisi, jadwal, atau peringkat secara cepat.",
+      "title": "TIU Verbal II: Silogisme Deduktif & Penalaran Analitis",
+      "summary": "Menarik kesimpulan logis yang sah dari dua/lebih premis formal (Silogisme) serta memecahkan soal urutan posisi, jadwal, atau peringkat secara cepat (Analitis).",
       "points": [
         "Modus Ponens: P → Q, terjadi P, maka Q. Modus Tollens: P → Q, terjadi ~Q (ingkaran), maka ~P.",
         "Aturan Kuantor: \"Semua\" + \"Sebagian\" → Kesimpulan PASTI \"Sebagian\". Tidak boleh menyimpulkan \"Semua\" jika ada premis \"Sebagian\".",
@@ -438,24 +438,25 @@
       "order": 17,
       "stage": 2,
       "cat": "TIU",
-      "duration": "6 mnt",
+      "duration": "7 mnt",
       "drillTopic": "Figural",
-      "title": "TIU Figural: Serial, Analogi & Penalaran Matriks",
-      "summary": "Menguasai 3 sub-aspek resmi Figural KepmenPANRB 674/2026 (Serial, Analogi, Penalaran Matriks) beserta pengayaan ketidaksamaan, pencerminan, dan bangun ruang.",
+      "title": "TIU Figural: Serial, Analogi & Penalaran Matriks (3×3)",
+      "summary": "Menguasai tuntas 3 sub-aspek resmi Figural KepmenPANRB 674/2026 (Serial, Analogi, dan Penalaran Matriks 3×3) dengan teknik eliminasi satu atribut.",
       "points": [
-        "Serial & Rotasi: lacak SATU elemen dulu (misal arah panah berputar +45° atau +90° searah jarum jam) untuk langsung mencoret 2–3 opsi salah.",
-        "Ketidaksamaan Gambar: temukan 1 aturan konsisten yang dipenuhi 4 gambar (misal jumlah sisi = jumlah titik, atau arah rotasi sama) dan dilanggar 1 gambar.",
-        "Matriks 3×3: periksa apakah kolom ke-3 merupakan gabungan (union), irisan, atau distribusi lengkap (masing-masing muncul 1 kali per baris).",
-        "Kubus / Ruang: catat pasangan sisi berlawanan (Atas-Bawah, Depan-Belakang, Kiri-Kanan). Putaran horizontal tidak pernah mengubah sisi Atas!"
+        "Serial & Analogi Figural: lacak SATU elemen dominan lebih dulu (arah panah berputar +45°/+90°, perubahan arsiran hitam↔putih, atau penambahan titik) untuk mencoret 2–3 opsi salah dalam 5 detik; pada Analogi (A : B :: C : ?), terapkan transformasi persis sama dari A→B ke C.",
+        "5 Pola Utama Penalaran Matriks 3×3 (674/2026): (1) Latin Square — setiap bentuk/warna/posisi muncul tepat 1× di tiap baris & kolom; (2) Operasi Himpunan (XOR/Union/Intersection) — kolom ke-3 adalah gabungan (Union), irisan (Intersection), atau penghapusan garis sama (XOR) dari kolom 1 & 2; (3) Rotasi & Translasi Bertahap — objek bergeser/berputar konstan per sel; (4) Aritmetika Jumlah Elemen — jumlah titik/garis kolom 1 ± kolom 2 = kolom 3; (5) Transformasi 2 Variabel — baris mengatur bentuk luar, kolom mengatur arsiran/inti.",
+        "Trik Cek Baris-Kolom Matriks: uji pola pada Baris 1 lalu verifikasi di Baris 2 (jika ragu, silang-cek lewat Kolom 1 & 2). Jangan analisis semua detail sekaligus — kunci dulu bentuk luar, baru cocokkan isi/rotasinya.",
+        "Pengayaan Spasial (Kubus/Jaring): catat pasangan sisi berlawanan (lompat 1 kotak segaris); putaran horizontal tidak pernah mengubah sisi Atas."
       ],
-      "example": "Kubus digulingkan ke depan 90° → sisi Belakang naik menjadi Atas. Lalu diputar horizontal 90° → sisi Atas tetap sama, tidak berubah!",
-      "tip": "Jangan menganalisis semua elemen gambar sekaligus — cukup lacak 1 elemen (warna/arah/titik) untuk mengeliminasi opsi dengan super cepat.",
+      "example": "Matriks 3×3 pola XOR + Latin Square: pada Baris 1 & 2, kolom ke-3 hanya mempertahankan garis yang muncul di salah satu (bukan keduanya) dari kolom 1 & 2, sementara simbol pusat tiap baris selalu memuat 1 lingkaran, 1 segitiga, dan 1 persegi. Cek simbol pusat dulu untuk mencoret 3 opsi, lalu cek garis XOR untuk mengunci jawaban!",
+      "tip": "Pada Penalaran Matriks 3×3, cek 3 pola tercepat berurutan: (1) Latin Square (apa yang belum muncul di baris/kolom 3?), (2) Jumlah elemen/rotasi bertahap, (3) Union/Intersection/XOR.",
       "quizIds": [
-        "tiu-8",
         "tiu-9",
-        "tiu-10",
-        "p3-tiu-10",
-        "p4-tiu-10"
+        "fig-7",
+        "fig-2",
+        "p15-tiu-9",
+        "p20-tiu-6",
+        "p25-tiu-1"
       ]
     },
     {
@@ -537,17 +538,18 @@
       "order": 23,
       "stage": 3,
       "cat": "TKP",
-      "duration": "5 mnt",
+      "duration": "6 mnt",
       "drillTopic": "Adaptasi terhadap Perkembangan TIK",
       "title": "TKP IV: Adaptasi terhadap Perkembangan TIK",
-      "summary": "Memanfaatkan teknologi digital secara cerdas, inklusif, dan aman untuk meningkatkan efisiensi kerja dan pelayanan publik.",
+      "summary": "Memanfaatkan teknologi digital secara adaptif, inklusif, aman, dan etis untuk meningkatkan kualitas kerja serta keamanan data pemerintahan sesuai KepmenPANRB 674/2026.",
       "points": [
-        "Selalu antusias mempelajari sistem/aplikasi baru dan bersedia mendampingi rekan senior yang belum terbiasa teknologi.",
-        "Rapat daring inklusif: adaptasi untuk peserta bersinyal lemah (off-cam, ringkasan chat, kirim rekaman & notula).",
-        "Kesadaran keamanan siber (cyber hygiene): hindari Wi-Fi publik tanpa enkripsi untuk data negara, waspadai tautan phishing, dan perbaiki broken link di portal instansi."
+        "Adaptasi & Inklusi Digital: antusias mempelajari aplikasi/SPBE baru, mendampingi rekan senior, serta menyelenggarakan rapat daring inklusif bagi peserta bersinyal lemah (off-cam, ringkasan chat, rekaman & notula).",
+        "Keamanan Siber Praktis (Cyber Hygiene): waspadai phishing/tautan mencurigakan (jangan klik, verifikasi & lapor tim IT), wajib gunakan VPN resmi & MFA (autentikasi dua faktor), kunci layar (lock screen) saat meninggalkan meja, hindari Wi-Fi publik terbuka, dan pisahkan perangkat dinas dari penggunaan pribadi.",
+        "Tanda Tangan Elektronik (TTE): gunakan TTE tersertifikasi (BSrE) sesuai kewenangan pribadi; dilarang membagikan passphrase/PIN TTE kepada rekan atau menandatangani naskah tanpa verifikasi isi.",
+        "Etika Pemanfaatan AI di Birokrasi: terapkan prinsip human-in-the-loop (AI hanya alat bantu draf/ringkasan, ASN wajib memverifikasi akurasi, dasar hukum, dan bias secara kritis) serta LARANGAN KERAS mengunggah data pribadi warga, dokumen klasifikasi, atau rahasia negara ke layanan AI publik."
       ],
-      "example": "Kasus peserta daerah terpencil putus-putus saat Zoom: Skor 5 = minta off-cam saat bicara, sediakan chat ringkasan, dan bagikan rekaman + notula.",
-      "tip": "Kata kunci Skor 5 TIK: ADAPTIF DIGITAL, EFISIEN, INKLUSIF, MAU BERBAGI ILMU, DAN SADAR KEAMANAN DATA.",
+      "example": "Kasus rekan menawarkan meringkas berkas NIK warga memakai AI publik gratis agar cepat selesai: Skor 5 = menolak dengan santun karena melanggar keamanan data pribadi/negara, lalu menawarkan pengolahan melalui aplikasi internal resmi atau anonimisasi sesuai SOP keamanan informasi.",
+      "tip": "Kata kunci Skor 5 Adaptasi terhadap Perkembangan TIK: ADAPTIF DIGITAL, INKLUSIF, PATUH CYBER HYGIENE (VPN/MFA/LOCK SCREEN), DISIPLIN TTE, DAN ETIS BER-AI (HUMAN-IN-THE-LOOP, NOL DATA RAHASIA KE AI PUBLIK).",
       "quizIds": [
         "tkp-7",
         "tkp-14",
@@ -866,7 +868,7 @@
         "Jangan menebak dari panjang kalimat: opsi skor 4 sering dibuat panjang, sopan, dan tampak masuk akal, tetapi menyimpan celah substansi (menunda, pasif, kurang transparan, atau melempar tanggung jawab).",
         "Rumus Pembeda Skor 5 vs Skor 4 di Pelayanan Publik: Skor 5 teguh pada SOP/keadilan + santun + memberi solusi tuntas; Skor 4 sering berkompromi tipis demi \"enak hati\" atau hanya memberi arahan jarak jauh tanpa mendampingi.",
         "Rumus Pembeda Skor 5 vs Skor 4 di Profesionalisme: Skor 5 proaktif komunikatif (lapor jujur sebelum rapat, beri linimasa prioritas); Skor 4 bekerja sendiri secara diam-diam tanpa koordinasi risiko.",
-        "Rumus Pembeda Skor 5 vs Skor 4 di TIK & Anti Radikalisme: Skor 5 menggabungkan kepatuhan aturan/keamanan dengan solusi konstruktif & kanal resmi; Skor 4 menghindari masalah (manual/diam-diam keluar grup) tanpa penyelesaian sistemik."
+        "Rumus Pembeda Skor 5 vs Skor 4 di Adaptasi terhadap Perkembangan TIK & Anti Radikalisme: Skor 5 menggabungkan kepatuhan aturan/keamanan dengan solusi konstruktif & kanal resmi; Skor 4 menghindari masalah (manual/diam-diam keluar grup) tanpa penyelesaian sistemik."
       ],
       "example": "Dilema Antrean Kenalan Atasan: Skor 4 (\"terima berkas dulu lalu proses belakangan agar atasan tidak tersinggung\") masih membuka celah perlakuan khusus. Skor 5 menolak santun + menjelaskan SOP antrean + mengarahkan ambil nomor.",
       "tip": "Saat bingung antara 2 opsi terbaik, uji dengan 3 kata: (1) Adil/Taat SOP? (2) Proaktif & Komunikatif? (3) Tuntas sampai akar? Yang memenuhi ketiganya adalah Skor 5!",
@@ -925,11 +927,11 @@
       "badge": "BAB 4 · TIU",
       "title": "Kitab Rumus Cepat TIU: Silogisme, Deret, Soal Cerita & Figural",
       "bullets": [
-        "Silogisme: Modus Ponens (P→Q, P ⊢ Q), Modus Tollens berantai (P→Q→R, ~R ⊢ ~P), Kuantor (Semua + Sebagian = WAJIB Sebagian), Syarat DAN (gagal satu = gagal semua).",
+        "Silogisme & Penalaran Induktif: Modus Ponens (P→Q, P ⊢ Q), Modus Tollens (P→Q, ~Q ⊢ ~P), Kuantor (Semua + Sebagian = WAJIB Sebagian); Induktif = rangkum pola data secara moderat, tolak korelasi=kausalitas, over-generalisasi & diksi ekstrem.",
         "Pecahan Istimewa: 1/8 = 12,5% | 1/6 = 16,67% | 1/3 = 33,33% | 3/8 = 37,5% | 5/8 = 62,5% | 7/8 = 87,5%.",
         "Rumus Instan: Berpapasan t = S_sisa ÷ (v1 + v2); Menyusul t = S_selisih ÷ (v2 − v1); Pipa 1/T = 1/A + 1/B − 1/C; Tambahan Pekerja = (Pekerja × Hari Henti) ÷ Sisa Hari.",
         "Aljabar & Diskon: a² − b² = (a + b)(a − b); (x + y)² = x² + y² + 2xy; Diskon bertingkat 20% + 10% → bayar 0,8 × 0,9 = 0,72; Arus sungai v_arus = (v_searah − v_melawan) ÷ 2; Jabat tangan = n(n − 1) ÷ 2.",
-        "Figural 3 Detik: Jam Cermin = 11.60 − Jam Asli; Jaring Kubus tutup = lompat 1 kotak segaris; Lipatan kertas n kali = 2^n lubang; Putaran horizontal kubus TIDAK mengubah sisi Atas."
+        "Figural & Penalaran Matriks 3×3: Cek 5 pola Matriks (Latin Square, XOR/Union/Intersection, rotasi/translasi bertahap, aritmetika elemen, 2 variabel baris-kolom); pada Serial/Analogi, kunci 1 atribut dominan dulu untuk eliminasi cepat."
       ]
     },
     {
@@ -941,7 +943,7 @@
         "Eliminasi Cepat Skor 1–2: Langsung coret opsi pasif (membiarkan, diam, mengabaikan), menyalahkan warga/rekan, emosional di depan umum, atau melanggar SOP/netralitas.",
         "Pelayanan Publik (Skor 5): Ramah, empatik, prioritaskan kelompok rentan (lansia, disabilitas, ibu hamil), solusi cepat tuntas, serta perbaiki sistem informasi/checklist secara preventif.",
         "Jejaring Kerja & Sosial Budaya (Skor 5): Kolaboratif lintas unit, musyawarah objektif, proaktif berbagi praktik baik, menghargai adat/jamuan lokal, dan toleransi aktif (atur jeda ibadah & pelabelan konsumsi).",
-        "TIK (Skor 5): Adaptif sistem digital & dasbor data, rapat daring inklusif (off-cam/chat/notula), sadar cyber hygiene (tolak Wi-Fi publik terbuka, lapor phishing, pisahkan laptop dinas dari keluarga).",
+        "Adaptasi terhadap Perkembangan TIK (Skor 5): Adaptif sistem digital & SPBE, rapat daring inklusif (off-cam/chat/notula), patuh cyber hygiene (VPN/MFA, lock screen, lapor phishing, jaga passphrase TTE), dan etika AI (human-in-the-loop, dilarang input data rahasia negara ke AI publik).",
         "Profesionalisme & Anti Radikalisme (Skor 5): Berani akui & koreksi data, jaga netralitas ASN di medsos pribadi, tegas namun tenang meluruskan narasi intoleran, dialog inklusif, tokoh agama moderat, & koordinasi SDM."
       ]
     },
@@ -1105,12 +1107,12 @@
     {
       "term": "Cyber Hygiene",
       "cat": "TKP",
-      "def": "Kebiasaan menjaga keamanan siber: hindari Wi-Fi publik untuk data negara, gunakan VPN/tethering, pisahkan perangkat dinas."
+      "def": "Kebiasaan keamanan siber ASN: tolak tautan phishing, gunakan VPN resmi, MFA & lock screen, jaga passphrase TTE, hindari Wi-Fi publik untuk data negara, dan larangan input data rahasia ke AI publik."
     },
     {
-      "term": "Phishing",
-      "cat": "TKP",
-      "def": "Rekayasa sosial melalui tautan/surel palsu untuk mencuri NIP/sandi; langkah Skor 5: jangan klik, lapor TI, ingatkan rekan."
+      "cat": "TIU",
+      "term": "Penalaran Matriks",
+      "def": "Sub-aspek resmi Figural 674/2026 berbentuk grid 3×3 dengan 5 pola utama: Latin Square, operasi himpunan (XOR/Union/Intersection), rotasi/translasi bertahap, aritmetika jumlah elemen, dan transformasi 2 variabel baris-kolom."
     },
     {
       "term": "Netralitas ASN",

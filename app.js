@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-3';
+const ASSET_VERSION = '20261201-4';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -4289,14 +4289,80 @@ function syncSliderFill(inputEl) {
   inputEl.style.setProperty('--slider-pct', `${pct.toFixed(1)}%`);
 }
 
-function updateCalculator({ clampInput = false } = {}) {
+function getFormasiMinTarget(formasi) {
+  return formasi === 'khusus' ? 286 : 311;
+}
+
+function getUserTryoutProjection() {
+  const catSessions = (appState.history || []).filter((h) => h && h.mode === 'cat');
+  if (!catSessions.length) return { hasData: false };
+  const recent = catSessions.slice(-3);
+  const sum = recent.reduce((acc, h) => {
+    acc.twk += Number(h.projTwk) || 0;
+    acc.tiu += Number(h.projTiu) || 0;
+    acc.tkp += Number(h.projTkp) || 0;
+    return acc;
+  }, { twk: 0, tiu: 0, tkp: 0 });
+  const n = recent.length;
+  const twkCorrect = Math.min(30, Math.max(0, Math.round((sum.twk / n) / 5)));
+  const tiuCorrect = Math.min(35, Math.max(0, Math.round((sum.tiu / n) / 5)));
+  const tkpScore = Math.min(225, Math.max(0, Math.round(sum.tkp / n)));
+  return {
+    hasData: true,
+    twkCorrect,
+    tiuCorrect,
+    tkpScore,
+    projectedTotal: twkCorrect * 5 + tiuCorrect * 5 + tkpScore,
+    sessionCount: catSessions.length
+  };
+}
+
+function distributeTargetAcrossSliders(targetScore, formasi) {
+  const minTarget = getFormasiMinTarget(formasi);
+  const goal = Math.min(550, Math.max(minTarget, Math.round(Number(targetScore) || 400)));
+  const floor = formasi === 'umum'
+    ? { twk: 13, tiu: 16, tkp: 166 }
+    : formasi === 'cumlaude'
+      ? { twk: 12, tiu: 17, tkp: 166 }
+      : { twk: 11, tiu: 12, tkp: 171 };
+  const floorTotal = floor.twk * 5 + floor.tiu * 5 + floor.tkp;
+  if (goal <= floorTotal) {
+    const tkpAdj = Math.max(0, Math.min(225, goal - floor.twk * 5 - floor.tiu * 5));
+    return { twk: floor.twk, tiu: floor.tiu, tkp: tkpAdj };
+  }
+  const extra = goal - floorTotal;
+  let twk = Math.min(30, floor.twk + Math.round((extra * 0.27) / 5));
+  let tiu = Math.min(35, floor.tiu + Math.round((extra * 0.35) / 5));
+  let tkp = goal - twk * 5 - tiu * 5;
+  while (tkp > 225 && (twk < 30 || tiu < 35)) {
+    if (tiu < 35) tiu += 1;
+    else if (twk < 30) twk += 1;
+    tkp = goal - twk * 5 - tiu * 5;
+  }
+  while (tkp < floor.tkp && (tiu > floor.tiu || twk > floor.twk)) {
+    if (twk > floor.twk) twk -= 1;
+    else if (tiu > floor.tiu) tiu -= 1;
+    tkp = goal - twk * 5 - tiu * 5;
+  }
+  tkp = Math.min(225, Math.max(0, tkp));
+  return { twk, tiu, tkp };
+}
+
+function updateCalculator({ clampInput = false, formasiChanged = false } = {}) {
   const formasi = document.getElementById('calcFormasi').value;
+  const minTarget = getFormasiMinTarget(formasi);
   const targetInput = document.getElementById('calcPersonalTarget');
+  const targetLabel = document.getElementById('calcPersonalTargetLabel');
+  if (targetInput) targetInput.min = String(minTarget);
+  if (targetLabel) targetLabel.textContent = `Target Pribadi (${minTarget}–550)`;
+
   const rawTarget = Number(targetInput.value);
-  const personalTarget = Number.isFinite(rawTarget) && rawTarget > 0
-    ? Math.min(550, Math.max(286, Math.round(rawTarget)))
+  const baseTarget = Number.isFinite(rawTarget) && rawTarget > 0
+    ? Math.round(rawTarget)
     : (Number(appState.prefs.targetScore) || 400);
-  if (clampInput && targetInput) targetInput.value = String(personalTarget);
+  const personalTarget = Math.min(550, Math.max(minTarget, baseTarget));
+  const shouldWriteBack = clampInput || (formasiChanged && baseTarget < minTarget);
+  if (shouldWriteBack && targetInput) targetInput.value = String(personalTarget);
   appState.prefs.targetScore = personalTarget;
   savePersistedState();
 
@@ -4318,8 +4384,12 @@ function updateCalculator({ clampInput = false } = {}) {
 
   document.getElementById('calcTwkCorrect').textContent = String(twkCorrect);
   document.getElementById('calcTwkScore').textContent = String(twkScore);
+  const twkWrongEl = document.getElementById('calcTwkWrong');
+  if (twkWrongEl) twkWrongEl.textContent = String(Math.max(0, 30 - twkCorrect));
   document.getElementById('calcTiuCorrect').textContent = String(tiuCorrect);
   document.getElementById('calcTiuScore').textContent = String(tiuScore);
+  const tiuWrongEl = document.getElementById('calcTiuWrong');
+  if (tiuWrongEl) tiuWrongEl.textContent = String(Math.max(0, 35 - tiuCorrect));
   document.getElementById('calcTkpScore').textContent = String(tkpScore);
   document.getElementById('calcTkpAvg').textContent = tkpAvg;
   document.getElementById('calcTotalScore').textContent = String(total);
@@ -4410,6 +4480,34 @@ function updateCalculator({ clampInput = false } = {}) {
     const extraQuestions = Math.ceil(gap / 5);
     const extraTkpAvg = (gap / 45).toFixed(2);
     gapBox.innerHTML = `<strong>Jarak ke Target Pribadi (${personalTarget}):</strong> Butuh <strong>+${gap} poin lagi</strong> ≈ tambah <strong>${extraQuestions} benar TWK/TIU</strong> atau naikkan rata-rata TKP sekitar <strong>+${extraTkpAvg}/soal</strong>.`;
+  }
+
+  // Compact 2-Way Sync Bar & "Terapkan ke Target" button
+  const syncTextEl = document.getElementById('calcSyncStatusText');
+  const applyTargetBtn = document.getElementById('calcApplyToTargetBtn');
+  if (syncTextEl) {
+    if (gap > 0) {
+      const approxQ = Math.ceil(gap / 5);
+      syncTextEl.innerHTML = `Total simulasi <strong>${total}</strong> · kurang <strong>${gap} poin</strong> dari Target (${personalTarget}) [≈ ${approxQ} soal TWK/TIU]`;
+    } else if (gap < 0) {
+      syncTextEl.innerHTML = `Total simulasi <strong>${total}</strong> · melampaui Target (<strong>+${Math.abs(gap)} poin</strong>)`;
+    } else {
+      syncTextEl.innerHTML = `Total simulasi <strong>${total}</strong> · <strong>Pas dengan Target Pribadi</strong>`;
+    }
+  }
+  if (applyTargetBtn) {
+    const canApply = total !== personalTarget && overallPass && total >= minTarget && total <= 550;
+    applyTargetBtn.classList.toggle('hidden', !canApply);
+  }
+
+  // Dynamic 3rd Preset Button (Proyeksi Tryout Saya vs Kompetitif 3x Formasi 420)
+  const adaptiveBtn = document.getElementById('calcAdaptivePresetBtn');
+  if (adaptiveBtn) {
+    const proj = getUserTryoutProjection();
+    adaptiveBtn.textContent = proj.hasData ? 'Proyeksi Tryout Saya' : 'Kompetitif 3× Formasi (420)';
+    adaptiveBtn.title = proj.hasData
+      ? `Isi slider dari proyeksi tryout terakhir Anda (${proj.projectedTotal} / 550)`
+      : 'Isi kombinasi kompetitif realistis: TWK 100 (20 benar), TIU 130 (26 benar), TKP 190';
   }
 
   document.getElementById('calcChecksList').innerHTML = checks.map((c) => {
@@ -5033,6 +5131,7 @@ function bindEvents() {
         if (appState.currentView === 'explorer') {
           renderExplorer();
         }
+        updateCalculator();
         showToast('Progres belajar berhasil direset.');
       }
     });
@@ -6041,8 +6140,13 @@ function bindEvents() {
     renderFlashcard();
   });
 
-  // Calculator + Stepper (±5) + Custom Sliders
-  ['calcFormasi', 'calcTwkRange', 'calcTiuRange', 'calcTkpRange'].forEach((id) => {
+  // Calculator + Stepper (±5) + Custom Sliders + 2-Way Sync & Adaptive Presets
+  const calcFormasiEl = document.getElementById('calcFormasi');
+  if (calcFormasiEl) {
+    calcFormasiEl.addEventListener('change', () => updateCalculator({ formasiChanged: true }));
+    calcFormasiEl.addEventListener('input', () => updateCalculator({ formasiChanged: true }));
+  }
+  ['calcTwkRange', 'calcTiuRange', 'calcTkpRange'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('input', () => updateCalculator());
   });
@@ -6054,8 +6158,10 @@ function bindEvents() {
   }
   const adjustPersonalTarget = (delta) => {
     if (!calcTargetInput) return;
+    const formasi = document.getElementById('calcFormasi')?.value || 'umum';
+    const minTarget = getFormasiMinTarget(formasi);
     const cur = Number(calcTargetInput.value) || Number(appState.prefs.targetScore) || 400;
-    const next = Math.min(550, Math.max(286, cur + delta));
+    const next = Math.min(550, Math.max(minTarget, cur + delta));
     calcTargetInput.value = String(next);
     updateCalculator({ clampInput: true });
   };
@@ -6064,25 +6170,53 @@ function bindEvents() {
   if (minusTargetBtn) minusTargetBtn.addEventListener('click', () => adjustPersonalTarget(-5));
   if (plusTargetBtn) plusTargetBtn.addEventListener('click', () => adjustPersonalTarget(5));
 
+  document.getElementById('calcApplyToTargetBtn')?.addEventListener('click', () => {
+    const twkScore = (Number(document.getElementById('calcTwkRange')?.value) || 0) * 5;
+    const tiuScore = (Number(document.getElementById('calcTiuRange')?.value) || 0) * 5;
+    const tkpScore = Number(document.getElementById('calcTkpRange')?.value) || 0;
+    const nextTarget = twkScore + tiuScore + tkpScore;
+    if (calcTargetInput) calcTargetInput.value = String(nextTarget);
+    updateCalculator({ clampInput: true });
+    renderDashboard();
+    showToast(`Target Pribadi diperbarui menjadi ${appState.prefs.targetScore} / 550.`);
+  });
+
   document.querySelectorAll('.calc-preset-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const preset = btn.getAttribute('data-preset');
+      const formasi = document.getElementById('calcFormasi')?.value || 'umum';
       if (preset === 'pg') {
-        document.getElementById('calcTwkRange').value = 13;
-        document.getElementById('calcTiuRange').value = 16;
-        document.getElementById('calcTkpRange').value = 166;
+        if (formasi === 'umum') {
+          document.getElementById('calcTwkRange').value = 13;
+          document.getElementById('calcTiuRange').value = 16;
+          document.getElementById('calcTkpRange').value = 166;
+        } else if (formasi === 'cumlaude') {
+          document.getElementById('calcTwkRange').value = 13;
+          document.getElementById('calcTiuRange').value = 17;
+          document.getElementById('calcTkpRange').value = 161;
+        } else {
+          document.getElementById('calcTwkRange').value = 12;
+          document.getElementById('calcTiuRange').value = 12;
+          document.getElementById('calcTkpRange').value = 166;
+        }
       } else if (preset === 'aman') {
         const target = Number(appState.prefs.targetScore) || 400;
-        const twkVal = Math.min(30, Math.max(13, Math.round((target * 0.26) / 5)));
-        const tiuVal = Math.min(35, Math.max(16, Math.round((target * 0.30) / 5)));
-        const tkpVal = Math.min(225, Math.max(166, target - twkVal * 5 - tiuVal * 5));
-        document.getElementById('calcTwkRange').value = twkVal;
-        document.getElementById('calcTiuRange').value = tiuVal;
-        document.getElementById('calcTkpRange').value = tkpVal;
-      } else if (preset === 'maks') {
-        document.getElementById('calcTwkRange').value = 30;
-        document.getElementById('calcTiuRange').value = 35;
-        document.getElementById('calcTkpRange').value = 225;
+        const dist = distributeTargetAcrossSliders(target, formasi);
+        document.getElementById('calcTwkRange').value = dist.twk;
+        document.getElementById('calcTiuRange').value = dist.tiu;
+        document.getElementById('calcTkpRange').value = dist.tkp;
+      } else if (preset === 'adaptive') {
+        const proj = getUserTryoutProjection();
+        if (proj.hasData) {
+          document.getElementById('calcTwkRange').value = proj.twkCorrect;
+          document.getElementById('calcTiuRange').value = proj.tiuCorrect;
+          document.getElementById('calcTkpRange').value = proj.tkpScore;
+          showToast(`Slider diisi dari proyeksi tryout Anda (${proj.projectedTotal} / 550).`);
+        } else {
+          document.getElementById('calcTwkRange').value = 20;
+          document.getElementById('calcTiuRange').value = 26;
+          document.getElementById('calcTkpRange').value = 190;
+        }
       }
       updateCalculator();
     });

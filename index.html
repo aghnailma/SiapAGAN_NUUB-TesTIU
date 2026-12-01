@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-3" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-4" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -2138,8 +2138,8 @@
                 <li><strong>Berpapasan vs Menyusul:</strong> Berlawanan arah = kecepatan <strong>DIJUMLAH</strong>; Searah menyusul = kecepatan <strong>DIKURANG</strong>.</li>
                 <li><strong>Diskon Bertingkat (20% + 10%):</strong> Bukan 30%! Kalikan sisanya: <code>0,8 × 0,9 = 0,72</code> → Harga Awal = Bayar ÷ 0,72.</li>
                 <li><strong>Pecahan Murni (0 &lt; p &lt; q):</strong> <code>p/q &lt; (p+1)/(q+1)</code>. Selalu uji cepat dengan <code>p=1, q=2</code>!</li>
-                <li><strong>Silogisme:</strong> "Semua + Sebagian" → Wajib <strong>Sebagian</strong>. Jangan pernah menambah asumsi di luar teks.</li>
-                <li><strong>Figural &amp; Kubus:</strong> Eliminasi lewat 1 atribut saja; putaran horizontal kubus tidak pernah mengubah sisi Atas.</li>
+                <li><strong>Silogisme &amp; Penalaran Induktif:</strong> "Semua + Sebagian" → Wajib <strong>Sebagian</strong>; pada Induktif, coret korelasi=kausalitas, over-generalisasi &amp; diksi ekstrem.</li>
+                <li><strong>Figural &amp; Penalaran Matriks 3×3:</strong> Eliminasi lewat 1 atribut dulu; cek 5 pola Matriks (Latin Square, XOR/Union/Intersection, rotasi, jumlah elemen, 2 variabel).</li>
               </ul>
             </div>
             <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-2 text-emerald-950">
@@ -2147,7 +2147,7 @@
               <ul class="space-y-1.5 list-disc pl-4 leading-relaxed">
                 <li><strong>Eliminasi Skor 1–2 Instan:</strong> Langsung coret opsi pasif (<em>membiarkan, diam</em>), menyalahkan orang lain, atau emosional di depan umum.</li>
                 <li><strong>Pelayanan Publik:</strong> Pilih yang <em>empatik, ramah, prioritaskan kelompok rentan, solusi cepat + perbaiki sistem</em>.</li>
-                <li><strong>Adaptasi TIK:</strong> Pilih yang adaptif digital, inklusif (off-cam/notula), dan sadar <em>cyber hygiene</em> (tolak Wi-Fi publik &amp; phishing).</li>
+                <li><strong>Adaptasi terhadap Perkembangan TIK:</strong> Adaptif digital, inklusif, patuh <em>cyber hygiene</em> (VPN/MFA, lock screen, tolak phishing), disiplin TTE, &amp; etis ber-AI (<em>human-in-the-loop</em>, nol data rahasia).</li>
                 <li><strong>Anti Radikalisme:</strong> Pilih sikap <em>tegas namun tenang</em>, dialog inklusif, tokoh moderat, &amp; koordinasi SDM.</li>
               </ul>
             </div>
@@ -2346,20 +2346,20 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Sliders & Stepper Input -->
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
-            <div class="sm:col-span-7">
-              <label for="calcFormasi" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Kategori Formasi Pelamar</label>
-              <select id="calcFormasi" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+          <div id="calcTopControlsGrid" class="calc-controls-grid grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-7 min-w-0">
+              <label for="calcFormasi" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5 leading-4">Kategori Formasi Pelamar</label>
+              <select id="calcFormasi" class="calc-formasi-select w-full text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="umum">Formasi Umum (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166)</option>
                 <option value="cumlaude">Cumlaude &amp; Diaspora (TIU ≥ 85, Kumulatif ≥ 311)</option>
-                <option value="khusus">Penyandang Disabilitas / Putra-Putri Papua (TIU ≥ 60, Kumulatif ≥ 286)</option>
+                <option value="khusus">Disabilitas / Papua / Daerah Tertinggal (TIU ≥ 60, Kumulatif ≥ 286)</option>
               </select>
             </div>
-            <div class="sm:col-span-5">
-              <label for="calcPersonalTarget" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Target Pribadi (286–550)</label>
-              <div class="target-stepper flex items-center gap-1">
+            <div class="sm:col-span-5 min-w-0">
+              <label for="calcPersonalTarget" id="calcPersonalTargetLabel" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5 leading-4">Target Pribadi (311–550)</label>
+              <div id="calcTargetStepper" class="target-stepper flex items-center gap-1">
                 <button id="calcTargetMinusBtn" type="button" class="stepper-btn font-extrabold text-base leading-none" aria-label="Kurangi target 5 poin">−</button>
-                <input id="calcPersonalTarget" type="number" inputmode="numeric" min="286" max="550" step="5" value="400" class="stepper-input w-full text-center py-1.5 text-sm font-extrabold focus:outline-none tabular-nums" />
+                <input id="calcPersonalTarget" type="number" inputmode="numeric" min="311" max="550" step="5" value="400" class="stepper-input w-full text-center text-sm font-extrabold focus:outline-none tabular-nums" />
                 <button id="calcTargetPlusBtn" type="button" class="stepper-btn font-extrabold text-base leading-none" aria-label="Tambah target 5 poin">+</button>
               </div>
             </div>
@@ -2371,7 +2371,7 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <label for="calcTwkRange" class="text-xs sm:text-sm font-bold text-slate-800">TWK — Jawaban Benar (30 soal)</label>
-              <span class="text-xs sm:text-sm font-extrabold text-blue-700 tabular-nums"><span id="calcTwkCorrect">18</span> benar = <span id="calcTwkScore">90</span> poin</span>
+              <span class="text-xs sm:text-sm font-extrabold text-blue-700 tabular-nums text-right"><span id="calcTwkCorrect">18</span> benar <span class="hidden sm:inline font-semibold text-slate-500 text-xs">(maks. <span id="calcTwkWrong">12</span> salah)</span> = <span id="calcTwkScore">90</span> poin</span>
             </div>
             <div class="slider-track-wrap relative py-2">
               <span id="calcTwkPgMark" class="slider-pg-marker" style="left: 43.3%" title="Passing Grade TWK: 65 (13 benar)"></span>
@@ -2387,7 +2387,7 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <label for="calcTiuRange" class="text-xs sm:text-sm font-bold text-slate-800">TIU — Jawaban Benar (35 soal)</label>
-              <span class="text-xs sm:text-sm font-extrabold text-indigo-700 tabular-nums"><span id="calcTiuCorrect">22</span> benar = <span id="calcTiuScore">110</span> poin</span>
+              <span class="text-xs sm:text-sm font-extrabold text-indigo-700 tabular-nums text-right"><span id="calcTiuCorrect">22</span> benar <span class="hidden sm:inline font-semibold text-slate-500 text-xs">(maks. <span id="calcTiuWrong">13</span> salah)</span> = <span id="calcTiuScore">110</span> poin</span>
             </div>
             <div class="slider-track-wrap relative py-2">
               <span id="calcTiuPgMark" class="slider-pg-marker" style="left: 45.7%" title="Passing Grade TIU: 80 (16 benar)"></span>
@@ -2403,7 +2403,7 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <label for="calcTkpRange" class="text-xs sm:text-sm font-bold text-slate-800">TKP — Estimasi Total Poin (45 soal)</label>
-              <span class="text-xs sm:text-sm font-extrabold text-emerald-700 tabular-nums"><span id="calcTkpScore">185</span> poin (<span id="calcTkpAvg">4.1</span>/soal)</span>
+              <span class="text-xs sm:text-sm font-extrabold text-emerald-700 tabular-nums text-right"><span id="calcTkpScore">185</span> poin (<span id="calcTkpAvg">4.1</span>/soal)</span>
             </div>
             <div class="slider-track-wrap relative py-2">
               <span id="calcTkpPgMark" class="slider-pg-marker" style="left: 73.8%" title="Passing Grade TKP: 166"></span>
@@ -2416,10 +2416,16 @@
             </div>
           </div>
 
-          <div class="pt-2 flex flex-wrap gap-2">
-            <button type="button" data-preset="pg" class="calc-preset-btn px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition">Preset Pas Ambang Batas</button>
-            <button type="button" data-preset="aman" class="calc-preset-btn px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-xs font-semibold text-blue-700 transition">Preset Target Pribadi</button>
-            <button type="button" data-preset="maks" class="calc-preset-btn px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-xs font-semibold text-emerald-700 transition">Preset Skor Maksimal</button>
+          <!-- Compact 2-Way Sync & Target Difference Indicator Row -->
+          <div id="calcSyncStatusBar" class="calc-sync-bar rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="calcSyncStatusText" class="text-slate-700 leading-snug tabular-nums">Total simulasi <strong>385</strong> · kurang <strong>15 poin</strong> dari Target (400) [≈ 3 soal TWK/TIU]</span>
+            <button id="calcApplyToTargetBtn" type="button" class="calc-apply-target-btn shrink-0 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition">Terapkan ke Target</button>
+          </div>
+
+          <div id="calcPresetGrid" class="calc-preset-grid pt-0.5">
+            <button type="button" data-preset="pg" class="calc-preset-btn calc-preset-btn--pg">Pas Ambang Batas</button>
+            <button type="button" data-preset="aman" class="calc-preset-btn calc-preset-btn--target">Bagi Target Pribadi</button>
+            <button id="calcAdaptivePresetBtn" type="button" data-preset="adaptive" class="calc-preset-btn calc-preset-btn--adaptive">Kompetitif 3× Formasi (420)</button>
           </div>
         </div>
 
@@ -2509,6 +2515,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-3"></script>
+  <script src="./app.js?v=20261201-4"></script>
 </body>
 </html>

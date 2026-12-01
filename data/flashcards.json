@@ -176,8 +176,8 @@
   {
     "id": "fc-30",
     "cat": "TKP",
-    "front": "Apa aturan emas Skor 5 TIK saat menerima surel phishing atau harus mengirim data rahasia di bandara?",
-    "back": "Phishing: jangan klik, lapor tim TI, dan ingatkan rekan kerja. Data rahasia di tempat umum: hindari Wi-Fi publik terbuka, gunakan tethering pribadi/VPN resmi."
+    "front": "Apa aturan emas Skor 5 Adaptasi terhadap Perkembangan TIK saat menerima surel phishing atau mengirim data rahasia di tempat umum?",
+    "back": "Phishing: jangan klik tautan, verifikasi & lapor tim IT, dan ingatkan rekan kerja. Data rahasia di tempat umum: hindari Wi-Fi publik terbuka, gunakan jaringan terenkripsi/VPN resmi + MFA, dan selalu lock screen saat meninggalkan perangkat."
   },
   {
     "id": "fc-31",
@@ -236,8 +236,8 @@
   {
     "id": "fc-40",
     "cat": "TKP",
-    "front": "Apa prinsip Skor 5 TIK terkait laptop inventaris dinas & layanan chatbot?",
-    "back": "Perangkat dinas dipisahkan ketat dari penggunaan pribadi/keluarga; chatbot dipakai untuk pertanyaan berulang sambil mengalihkan kasus kompleks ke analis manusia."
+    "front": "Apa prinsip Skor 5 Adaptasi terhadap Perkembangan TIK terkait Tanda Tangan Elektronik (TTE) dan pemanfaatan AI di kantor?",
+    "back": "TTE: jaga kerahasiaan passphrase/PIN TTE pribadi dan selalu verifikasi isi naskah. AI: terapkan human-in-the-loop (verifikasi kritis draf AI) serta LARANGAN mengunggah data pribadi warga atau rahasia negara ke AI publik."
   },
   {
     "id": "fc-41",
@@ -446,8 +446,8 @@
   {
     "id": "fc-75",
     "cat": "TKP",
-    "front": "Apa prinsip Skor 5 dalam dilema TIK (keamanan data vs kecepatan) dan Anti Radikalisme di grup kantor?",
-    "back": "TIK: tolak situs pihak ketiga tidak aman + beri solusi aplikasi luring/resmi. Anti Radikalisme: ingatkan santun + laporkan lewat kanal resmi instansi (bukan diam atau main hakim sendiri)."
+    "front": "Apa prinsip Skor 5 dalam dilema Adaptasi terhadap Perkembangan TIK (keamanan data vs kecepatan) dan Anti Radikalisme di grup kantor?",
+    "back": "Adaptasi terhadap Perkembangan TIK: tolak situs/AI pihak ketiga tidak aman + beri solusi aplikasi internal resmi. Anti Radikalisme: ingatkan santun + laporkan lewat kanal resmi instansi (bukan diam atau main hakim sendiri)."
   },
   {
     "id": "fc-76",
@@ -488,8 +488,8 @@
   {
     "id": "fc-82",
     "cat": "TWK",
-    "front": "Manakah penulisan baku KBBI/EYD V: \"izin/ijin\", \"apotek/apotik\", \"praktik/praktek\", \"nasihat/nasehat\", \"karier/karir\"?",
-    "back": "Bentuk baku seluruhnya: izin, apotek, praktik, nasihat, dan karier."
+    "front": "Sebutkan 3 strategi fungsional Bahasa Indonesia (KepmenPANRB 674/2026) saat membedah bacaan kebijakan!",
+    "back": "1) Memahami: tangkap gagasan utama & isi tersurat; 2) Mengevaluasi argumen/bukti: pisahkan data terukur dari opini/klaim tak berdasar; 3) Merefleksi informasi: tarik implikasi logis sesuai teks tanpa menambah asumsi luar."
   },
   {
     "id": "fc-83",
@@ -512,8 +512,8 @@
   {
     "id": "fc-86",
     "cat": "TIU",
-    "front": "Rumus cepat menghitung persentase diskon ganda berturut-turut sebesar d₁% lalu d₂%?",
-    "back": "Diskon efektif = d₁ + d₂ − (d₁ × d₂ / 100)%. Contoh: diskon 20% + 15% = 35 − 3 = 32% (bayar 68% dari harga awal)."
+    "front": "Apa perbedaan mendasar Penalaran Induktif dengan Silogisme Deduktif pada TIU Verbal 674/2026?",
+    "back": "Silogisme (deduktif) menurunkan kesimpulan pasti dari premis umum ke khusus; Penalaran Induktif menarik generalisasi probabilistik dari data/tren observasi sehingga wajib proporsional dan menghindari klaim mutlak."
   },
   {
     "id": "fc-87",
@@ -548,14 +548,14 @@
   {
     "id": "fc-92",
     "cat": "TIU",
-    "front": "Rumus cepat identifikasi aljabar selisih kuadrat yang sering muncul pada TIU Berhitung?",
-    "back": "a² − b² = (a + b)(a − b), dan (a ± b)² = a² ± 2ab + b². Selalu faktorkan dulu sebelum mengalikan angka besar!"
+    "front": "Sebutkan 4 jebakan pengecoh utama yang wajib langsung dicoret pada soal Verbal — Penalaran Induktif!",
+    "back": "1) Korelasi dianggap kausalitas tunggal; 2) Over-generalisasi melampaui cakupan sampel; 3) Bias seleksi/sampel terlalu kecil; 4) Diksi ekstrem (\"selalu\", \"pasti\", \"hanya\", \"semua\") yang melampaui bukti data."
   },
   {
     "id": "fc-93",
     "cat": "TIU",
-    "front": "Pada soal Figural jaring-jaring kubus, bagaimana cara cepat menemukan pasangan sisi yang saling berhadapan?",
-    "back": "Sisi yang sejajar dan berselang tepat 1 kotak saling berhadapan; pada jaring-jaring tangga/Z, sisi berhadapan membentuk pola langkah kuda catur (2 kotak lurus + 1 kotak belok)."
+    "front": "Sebutkan 5 pola utama Figural — Penalaran Matriks 3×3 (KepmenPANRB 674/2026) dan cara cek tercepatnya!",
+    "back": "5 pola: (1) Latin Square (1× tiap baris/kolom), (2) XOR/Union/Intersection, (3) Rotasi/translasi bertahap, (4) Aritmetika jumlah elemen, (5) Transformasi 2 variabel (baris vs kolom). Cek cepat: kunci 1 variabel dominan di Baris 1 & 2, lalu silang-cek kolom."
   },
   {
     "id": "fc-94",
@@ -578,7 +578,7 @@
   {
     "id": "fc-97",
     "cat": "TKP",
-    "front": "Bagaimana pola Skor 5 pada aspek TIK ketika menerima surel mencurigakan berkedok pembaruan data pegawai?",
+    "front": "Bagaimana pola Skor 5 pada aspek Adaptasi terhadap Perkembangan TIK ketika menerima surel mencurigakan berkedok pembaruan data pegawai?",
     "back": "Tidak mengklik tautan atau memasukkan kredensial, memverifikasi keasliannya ke unit IT resmi, dan melaporkan indikasi phishing agar rekan kerja lain ikut terlindungi."
   },
   {
