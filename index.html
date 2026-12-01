@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-9" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-10" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -1859,6 +1859,21 @@
           <span id="resultHistoryStamp" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 tabular-nums"></span>
         </div>
 
+        <!-- T-04: Banner Peringatan & Pemulihan Jika Penyimpanan Hasil Gagal -->
+        <div id="resultSaveErrorBanner" class="hidden no-print rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3.5 text-xs sm:text-sm text-rose-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+            <div>
+              <div class="font-bold text-rose-900">Penyimpanan Hasil ke Browser Gagal</div>
+              <p class="text-xs text-rose-800 mt-0.5">Ruang penyimpanan lokal penuh atau diblokir. Autosave sesi aktif tetap dipertahankan agar progres tidak hilang.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="retrySaveResultBtn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">Coba Simpan Ulang</button>
+            <button id="emergencyBackupBtn" type="button" class="px-3 py-1.5 rounded-lg border border-rose-300 bg-white hover:bg-rose-100 text-rose-900 text-xs font-bold transition">Unduh Backup Darurat (.json)</button>
+          </div>
+        </div>
+
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
             <div class="min-w-0">
@@ -2584,6 +2599,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-9"></script>
+  <script src="./app.js?v=20261201-10"></script>
 </body>
 </html>

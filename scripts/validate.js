@@ -20,7 +20,7 @@ if (!coreMatch) {
   process.exit(1);
 }
 const core = new Function(
-  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex, isFiguralQuestion, selectFullMarathonQuestions, trimHistoryToLatest, sanitizeSvg, applyDailyProgressLog, sanitizeQuestionMasteryMap, computeQuestionMasteryEntry, applySessionMasteryUpdate, applyManualMasteryOverride, getMasteryBadgeMeta, pruneHistorySnapshots, reconstructSessionFromSnapshot, buildSessionDiagnosis };`
+  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex, isFiguralQuestion, selectFullMarathonQuestions, trimHistoryToLatest, sanitizeSvg, applyDailyProgressLog, sanitizeQuestionMasteryMap, computeQuestionMasteryEntry, applySessionMasteryUpdate, applyManualMasteryOverride, getMasteryBadgeMeta, pruneHistorySnapshots, reconstructSessionFromSnapshot, buildSessionDiagnosis, isCatDeadlineExpired, enforceCatDeadlineIfExpired, finalizeSessionSave, sanitizeNotesMap, validateBackupPayloadCore };`
 )();
 
 function mulberry32(seed) {
@@ -739,7 +739,104 @@ if (diagStrong.tier !== 'strong' || !diagStrong.actions.some((a) => a.type === '
   fail('unit:buildSessionDiagnosis(strong)', `harus strong dengan rekomendasi next_pkg=paket2, hasil: ${JSON.stringify({ tier: diagStrong.tier, actions: diagStrong.actions })}`);
 }
 
-console.log('Uji Unit Audit  : trimHistoryToLatest (500 terbaru) OK | sanitizeSvg (allowlist) OK | applyDailyProgressLog (0 jawab = +0) OK | questionMastery OK | pruneHistorySnapshots (50 terbaru) OK | reconstructSnapshot (ON/OFF) OK | buildSessionDiagnosis (3 kondisi) OK');
+// 5h. T-01: enforceCatDeadlineIfExpired (tolak perubahan & picu timeout saat melewati endTime)
+let timeoutReason = null;
+const expiredCatSession = { mode: 'cat', finished: false, endTime: 10000, answers: {} };
+const activeCatSession = { mode: 'cat', finished: false, endTime: 20000, answers: {} };
+const didExpire1 = core.enforceCatDeadlineIfExpired(expiredCatSession, {
+  nowTs: 10000,
+  onTimeout: (opts) => { timeoutReason = opts && opts.reason; }
+});
+const didExpire2 = core.enforceCatDeadlineIfExpired(activeCatSession, {
+  nowTs: 15000,
+  onTimeout: () => { fail('unit:enforceCatDeadline', 'sesi belum melewati endTime tidak boleh timeout'); }
+});
+if (!didExpire1 || timeoutReason !== 'timeout' || didExpire2) {
+  fail('unit:enforceCatDeadline', `didExpire1=${didExpire1}, reason=${timeoutReason}, didExpire2=${didExpire2}`);
+}
+
+// 5i. T-02 & T-03: Round-trip impor–ekspor backup sesi panjang (201 soal & 1.500 soal) tanpa pemotongan diam-diam
+const makeSnapItems = (n) => Array.from({ length: n }, (_, i) => [questions[i % questions.length].id, i % 5, 12, 0]);
+const longBackupRaw = {
+  app: 'SiapASN',
+  version: 4,
+  exportedAt: new Date().toISOString(),
+  history: [
+    {
+      isoDate: '2026-12-01T08:00:00.000Z',
+      dateLabel: '01 Des 08:00',
+      mode: 'practice',
+      pkg: 'custom',
+      kind: 'practice',
+      totalQuestions: 201,
+      answeredCount: 201,
+      rawTotal: 905,
+      rawMax: 1005,
+      label: 'Latihan 201 Soal',
+      snapshot: { items: makeSnapItems(201), mode: 'practice', title: 'Latihan 201 Soal', elapsedSec: 1200, limitSec: 0, totalMax: 1005 }
+    },
+    {
+      isoDate: '2026-12-01T09:00:00.000Z',
+      dateLabel: '01 Des 09:00',
+      mode: 'practice',
+      pkg: 'custom',
+      kind: 'practice',
+      totalQuestions: 1500,
+      answeredCount: 1500,
+      rawTotal: 7500,
+      rawMax: 7500,
+      label: 'Latihan 1500 Soal',
+      snapshot: { items: makeSnapItems(1500), mode: 'practice', title: 'Latihan 1500 Soal', elapsedSec: 3600, limitSec: 0, totalMax: 7500 }
+    }
+  ]
+};
+const roundTripJson = JSON.parse(JSON.stringify(longBackupRaw));
+const validatedLong = core.validateBackupPayloadCore(roundTripJson);
+if (
+  validatedLong.history.length !== 2 ||
+  validatedLong.history[0].totalQuestions !== 201 ||
+  validatedLong.history[0].snapshot.items.length !== 201 ||
+  validatedLong.history[1].totalQuestions !== 1500 ||
+  validatedLong.history[1].rawTotal !== 7500 ||
+  validatedLong.history[1].snapshot.items.length !== 1500 ||
+  validatedLong.adjustments.length !== 0
+) {
+  fail('unit:backupLongSession', `round-trip 201 & 1500 soal terpotong: len0=${validatedLong.history[0]?.snapshot?.items?.length}, len1=${validatedLong.history[1]?.snapshot?.items?.length}, raw1=${validatedLong.history[1]?.rawTotal}`);
+}
+
+// 5j. T-04: Simulasi kegagalan penyimpanan pada finishSession (autosave aktif tidak terhapus saat gagal)
+let activeClearedOnFail = false;
+const failSaveRes = core.finalizeSessionSave({
+  saveState: () => false,
+  clearActive: () => { activeClearedOnFail = true; }
+});
+let activeClearedOnThrow = false;
+const throwSaveRes = core.finalizeSessionSave({
+  saveState: () => { throw new Error('QuotaExceededError'); },
+  clearActive: () => { activeClearedOnThrow = true; }
+});
+let activeClearedOnOk = false;
+const okSaveRes = core.finalizeSessionSave({
+  saveState: () => true,
+  clearActive: () => { activeClearedOnOk = true; }
+});
+if (failSaveRes.savedOk || activeClearedOnFail || throwSaveRes.savedOk || activeClearedOnThrow || !okSaveRes.savedOk || !activeClearedOnOk) {
+  fail('unit:finalizeSessionSave', 'urutan simpan aman gagal menjaga autosave aktif saat storage error');
+}
+
+// 5k. T-09: Sanitasi questionNotes korup (angka, null, objek, array tidak crash)
+const cleanNotesTest = core.sanitizeNotesMap({
+  'twk-1': 'Catatan valid',
+  'twk-2': 12345,
+  'twk-3': null,
+  'twk-4': { nested: true },
+  'twk-5': ['arr']
+});
+if (Object.keys(cleanNotesTest).length !== 1 || cleanNotesTest['twk-1'] !== 'Catatan valid') {
+  fail('unit:sanitizeNotesMap', `gagal menyaring catatan korup: ${JSON.stringify(cleanNotesTest)}`);
+}
+
+console.log('Uji Unit Audit  : trimHistoryToLatest (500 terbaru) OK | sanitizeSvg (allowlist) OK | applyDailyProgressLog (0 jawab = +0) OK | questionMastery OK | pruneHistorySnapshots (50 terbaru) OK | reconstructSnapshot (ON/OFF) OK | buildSessionDiagnosis (3 kondisi) OK | enforceCatDeadline OK | backupLongSession (201 & 1500) OK | finalizeSessionSave OK | sanitizeNotesMap OK');
 
 if (errors.length) {
   console.error(`\nVALIDASI GAGAL (${errors.length} masalah):`);
