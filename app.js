@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-6';
+const ASSET_VERSION = '20261201-7';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -3657,12 +3657,20 @@ function renderResultsView(res) {
   const subtitle = document.getElementById('resultSubtitle');
 
   const histBar = document.getElementById('resultHistoryBar');
+  const backLabelEl = document.getElementById('resultBackBtnLabel');
   const histStamp = document.getElementById('resultHistoryStamp');
-  if (histBar) {
-    const fromHist = Boolean(s.fromHistory);
-    histBar.classList.toggle('hidden', !fromHist);
-    if (fromHist && histStamp) {
-      histStamp.innerHTML = `<i data-lucide="history" class="w-3.5 h-3.5"></i><span>Dikerjakan: ${escapeHtml(s.historyDateLabel || 'Riwayat tersimpan')}</span>`;
+  const fromHist = Boolean(s.fromHistory);
+  if (histBar) histBar.classList.remove('hidden');
+  if (backLabelEl) {
+    backLabelEl.textContent = fromHist ? 'Kembali ke Beranda' : 'Kembali ke Simulasi CAT';
+  }
+  if (histStamp) {
+    if (fromHist) {
+      histStamp.innerHTML = `<i data-lucide="history" class="w-3.5 h-3.5 shrink-0"></i><span>Dikerjakan: ${escapeHtml(s.historyDateLabel || 'Riwayat tersimpan')}</span>`;
+    } else {
+      const modeName = s.mode === 'cat' ? 'Simulasi CAT' : 'Mode Latihan';
+      const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      histStamp.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span>Selesai ${escapeHtml(nowTime)} · ${modeName}</span>`;
     }
   }
 
@@ -3769,9 +3777,8 @@ function renderResultsView(res) {
 function updateReviewFilterButtons() {
   document.querySelectorAll('.review-filter-btn').forEach((btn) => {
     const active = btn.getAttribute('data-review-filter') === appState.reviewFilter;
-    btn.className = active
-      ? 'review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm'
-      : 'review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900';
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
   });
 }
 
@@ -3780,14 +3787,33 @@ function renderReviewList() {
   if (!s) return;
   const letters = ['A', 'B', 'C', 'D', 'E'];
 
-  const filtered = s.questions.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+  const getEarned = (q) => {
     const ans = s.answers[q.id];
+    if (ans === undefined || ans === null) return 0;
+    return scoreQuestion(q, ans);
+  };
+
+  let masteredCount = 0;
+  let wrongCount = 0;
+  let flaggedCount = 0;
+  s.questions.forEach((q) => {
+    if (getEarned(q) === 5) masteredCount += 1;
+    else wrongCount += 1;
+    if (s.flagged[q.id]) flaggedCount += 1;
+  });
+  const cAll = document.getElementById('revCountAll');
+  const cMas = document.getElementById('revCountMastered');
+  const cWrg = document.getElementById('revCountWrong');
+  const cFlg = document.getElementById('revCountFlagged');
+  if (cAll) cAll.textContent = String(s.questions.length);
+  if (cMas) cMas.textContent = String(masteredCount);
+  if (cWrg) cWrg.textContent = String(wrongCount);
+  if (cFlg) cFlg.textContent = String(flaggedCount);
+
+  const filtered = s.questions.map((q, idx) => ({ q, idx })).filter(({ q }) => {
     if (appState.reviewFilter === 'flagged') return Boolean(s.flagged[q.id]);
-    if (appState.reviewFilter === 'wrong') {
-      if (ans === undefined) return true;
-      if (q.subtest === 'TKP') return (q.weights[ans] || 0) < 5;
-      return ans !== q.correctIndex;
-    }
+    if (appState.reviewFilter === 'mastered') return getEarned(q) === 5;
+    if (appState.reviewFilter === 'wrong') return getEarned(q) < 5;
     return true;
   });
 
@@ -6249,10 +6275,16 @@ function bindEvents() {
     });
   });
 
-  // Results actions + Diagnosis Personal CTAs + History Back
+  // Results actions + Diagnosis Personal CTAs + Consistent Top Back Bar
   document.getElementById('backToDashboardFromResultBtn')?.addEventListener('click', () => {
+    const fromHist = Boolean(appState.session && appState.session.fromHistory);
     appState.session = null;
-    switchView('dashboard');
+    updateSmartBankBadges();
+    if (fromHist) {
+      switchView('dashboard');
+    } else {
+      showPracticeSubView('setup');
+    }
   });
   document.getElementById('resultDiagnosisCard')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-diag-action]');
