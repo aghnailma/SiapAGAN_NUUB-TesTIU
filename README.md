@@ -1,6 +1,6 @@
 # SiapASN 2026 — Platform Belajar & Simulasi CAT SKD CPNS
 
-> *Buatan Aghna Ilma*
+> *Buatan AI*
 
 **SiapASN 2026** adalah aplikasi web *client-side* murni (HTML5, CSS3, Vanilla JavaScript, dan data JSON statis) tanpa backend maupun database, dirancang untuk belajar mandiri dan simulasi CAT SKD CPNS mengacu pada **KepmenPANRB No. 674 Tahun 2026**. Aplikasi ini ringan, gratis, tanpa akun/login, siap di-host di **GitHub Pages**, maupun disematkan (*embed*) di **Google Sites**.
 
@@ -116,4 +116,4 @@ node scripts/validate.js
 
 ---
 
-*Buatan Aghna Ilma*
+*Buatan AI*
