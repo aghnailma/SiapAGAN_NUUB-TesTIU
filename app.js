@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-14';
+const ASSET_VERSION = '20261201-15';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -4935,11 +4935,11 @@ function renderLearningPath() {
       <div class="space-y-1">
         <span class="path-cta-badge inline-block px-2.5 py-0.5 rounded-full text-xs font-bold">Tahap 4 · Uji Kecepatan &amp; Ketepatan</span>
         <h2 class="path-cta-title text-base sm:text-lg font-extrabold">Siap Uji Kemampuan di Simulasi CAT SKD?</h2>
-        <p class="path-cta-desc text-xs leading-relaxed">Setelah menyelesaikan modul di atas, coba Mini Tryout CAT bertimer (Paket 1 Standar → Paket 2 HOTS → Paket 3 Arsip 2026) untuk mengecek Passing Grade Anda.</p>
+        <p class="path-cta-desc text-xs leading-relaxed">Setelah menyelesaikan modul di atas, uji pemahaman lewat Tryout Paket 1 (30 soal bertimer) sebelum melanjutkan ke Full Marathon 110 Soal (100 menit) di Simulasi CAT.</p>
       </div>
       <div class="flex flex-wrap gap-2 shrink-0">
-        <button type="button" id="pathStartPkg1Btn" class="path-cta-btn-secondary px-4 py-2 rounded-xl text-xs font-bold transition">Tryout Paket 1</button>
-        <button type="button" id="pathStartPkg3Btn" class="path-cta-btn-primary px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs">Tryout Paket 3 (2026) →</button>
+        <button type="button" id="pathStartMarathonBtn" class="path-cta-btn-secondary px-4 py-2 rounded-xl text-xs font-bold transition">Full Marathon 110</button>
+        <button type="button" id="pathStartPkg1Btn" class="path-cta-btn-primary px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs">Mulai Tryout Paket 1 →</button>
       </div>
     </div>
   `;
@@ -7185,14 +7185,34 @@ function bindEvents() {
       openModuleReader(openBtn.getAttribute('data-open-module'));
       return;
     }
+    const launchPathCat = (catOptions, targetLabel) => {
+      const go = () => {
+        doSwitchView('practice');
+        startSession('cat', 'ALL', catOptions);
+      };
+      if (appState.session && !appState.session.finished) {
+        openModal({
+          title: 'Ganti Sesi Simulasi Aktif?',
+          body: `Anda masih memiliki sesi simulasi yang sedang berlangsung. Mulai ${targetLabel} sekarang dan batalkan sesi sebelumnya?`,
+          confirmText: 'Ya, Mulai Sesi Baru',
+          danger: true,
+          onConfirm: () => {
+            stopTimer();
+            clearActiveSession();
+            appState.session = null;
+            go();
+          }
+        });
+        return;
+      }
+      go();
+    };
     if (e.target.closest('#pathStartPkg1Btn')) {
-      switchView('practice');
-      startSession('cat', 'ALL', { pkg: 'paket1' });
+      launchPathCat({ pkg: 'paket1' }, 'Tryout Paket 1 (30 Soal)');
       return;
     }
-    if (e.target.closest('#pathStartPkg3Btn')) {
-      switchView('practice');
-      startSession('cat', 'ALL', { pkg: 'paket4' });
+    if (e.target.closest('#pathStartMarathonBtn')) {
+      launchPathCat({ pkg: 'marathon', marathonMinutes: 100 }, 'Full Marathon 110 Soal (100 Menit)');
       return;
     }
     if (e.target.closest('#backToRoadmapBtn')) {
