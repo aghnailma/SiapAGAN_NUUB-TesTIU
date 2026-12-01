@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-12';
+const ASSET_VERSION = '20261201-13';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -693,9 +693,15 @@ function applyPreferences() {
   }
   updateKeywordToggleUI();
   const ttsSel = document.getElementById('ttsRateSelect');
-  if (ttsSel) ttsSel.value = String(appState.prefs.ttsRate || 1);
+  if (ttsSel) {
+    ttsSel.value = String(appState.prefs.ttsRate || 1);
+    if (typeof syncCustomSelect === 'function') syncCustomSelect(ttsSel);
+  }
   const dgSel = document.getElementById('dailyGoalSelect');
-  if (dgSel) dgSel.value = String(appState.prefs.dailyGoal || 15);
+  if (dgSel) {
+    dgSel.value = String(appState.prefs.dailyGoal || 15);
+    if (typeof syncCustomSelect === 'function') syncCustomSelect(dgSel);
+  }
   const hideTimerBtn = document.getElementById('hideTimerToggleBtn');
   if (hideTimerBtn) {
     hideTimerBtn.setAttribute('aria-checked', String(Boolean(appState.prefs.hideTimer)));
@@ -4925,15 +4931,15 @@ function renderLearningPath() {
 
   // Tahap 4: Evaluasi Simulasi CAT Penuh
   htmlParts += `
-    <div class="path-cta-banner rounded-2xl bg-gradient-to-r from-slate-900 to-blue-950 text-white p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="path-cta-banner rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1">
-        <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-blue-200 text-xs font-bold">Tahap 4 · Uji Kecepatan &amp; Ketepatan</span>
-        <h2 class="text-base sm:text-lg font-extrabold">Siap Uji Kemampuan di Simulasi CAT SKD?</h2>
-        <p class="text-xs text-blue-100/90">Setelah menyelesaikan modul di atas, coba Mini Tryout CAT bertimer (Paket 1 Standar → Paket 2 HOTS → Paket 3 Arsip 2026) untuk mengecek Passing Grade Anda.</p>
+        <span class="path-cta-badge inline-block px-2.5 py-0.5 rounded-full text-xs font-bold">Tahap 4 · Uji Kecepatan &amp; Ketepatan</span>
+        <h2 class="path-cta-title text-base sm:text-lg font-extrabold">Siap Uji Kemampuan di Simulasi CAT SKD?</h2>
+        <p class="path-cta-desc text-xs leading-relaxed">Setelah menyelesaikan modul di atas, coba Mini Tryout CAT bertimer (Paket 1 Standar → Paket 2 HOTS → Paket 3 Arsip 2026) untuk mengecek Passing Grade Anda.</p>
       </div>
       <div class="flex flex-wrap gap-2 shrink-0">
-        <button type="button" id="pathStartPkg1Btn" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">Tryout Paket 1</button>
-        <button type="button" id="pathStartPkg3Btn" class="px-4 py-2 rounded-xl bg-white text-blue-900 hover:bg-blue-50 text-xs font-bold transition">Tryout Paket 3 (2026) →</button>
+        <button type="button" id="pathStartPkg1Btn" class="path-cta-btn-secondary px-4 py-2 rounded-xl text-xs font-bold transition">Tryout Paket 1</button>
+        <button type="button" id="pathStartPkg3Btn" class="path-cta-btn-primary px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs">Tryout Paket 3 (2026) →</button>
       </div>
     </div>
   `;
@@ -7575,6 +7581,192 @@ function confirmFinishExam() {
   });
 }
 
+// =========================================================================
+// CUSTOM ACCESSIBLE DROPDOWN (PROGRESSIVE ENHANCEMENT FOR ALL <select>)
+// =========================================================================
+const customSelectRegistry = new Map();
+let customSelectGlobalBound = false;
+
+function closeAllCustomSelects(exceptSelect = null) {
+  customSelectRegistry.forEach((entry, sel) => {
+    if (sel === exceptSelect) return;
+    entry.wrap.classList.remove('is-open');
+    entry.menu.classList.add('hidden');
+    entry.trigger.setAttribute('aria-expanded', 'false');
+    entry.focusedIndex = -1;
+  });
+}
+
+function syncCustomSelect(selectEl) {
+  if (!selectEl) return;
+  const entry = customSelectRegistry.get(selectEl);
+  if (!entry) return;
+  const options = Array.from(selectEl.options);
+  const selectedOpt = selectEl.selectedOptions[0] || options[0] || null;
+  entry.labelEl.textContent = selectedOpt ? selectedOpt.textContent : '';
+  entry.trigger.disabled = Boolean(selectEl.disabled);
+
+  entry.menu.innerHTML = options.map((opt, idx) => {
+    const isSel = opt.value === selectEl.value;
+    const checkSvg = isSel
+      ? '<svg class="csel-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>'
+      : '';
+    return `<li role="option" data-csel-idx="${idx}" data-csel-val="${escapeHtml(opt.value)}" aria-selected="${String(isSel)}" class="csel-option ${isSel ? 'is-selected' : ''}"><span>${escapeHtml(opt.textContent)}</span>${checkSvg}</li>`;
+  }).join('');
+}
+
+function syncAllCustomSelects() {
+  customSelectRegistry.forEach((_, sel) => syncCustomSelect(sel));
+}
+
+function initCustomSelects() {
+  const selects = Array.from(document.querySelectorAll('select'));
+  selects.forEach((sel, idx) => {
+    if (customSelectRegistry.has(sel)) {
+      syncCustomSelect(sel);
+      return;
+    }
+    const selId = sel.id || `csel-${idx}`;
+    const menuId = `${selId}-listbox`;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'csel-wrap';
+    if (sel.classList.contains('settings-select')) wrap.classList.add('csel-compact');
+    if (sel.classList.contains('calc-formasi-select')) wrap.classList.add('csel-calc');
+
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.classList.add('sr-only');
+    sel.setAttribute('tabindex', '-1');
+    sel.setAttribute('aria-hidden', 'true');
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'csel-trigger';
+    trigger.setAttribute('role', 'combobox');
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-controls', menuId);
+    trigger.setAttribute('data-csel-for', selId);
+
+    const assocLabel = sel.id ? document.querySelector(`label[for="${CSS.escape(sel.id)}"]`) : null;
+    if (assocLabel) {
+      if (!assocLabel.id) assocLabel.id = `${selId}-label`;
+      trigger.setAttribute('aria-labelledby', assocLabel.id);
+    } else if (sel.getAttribute('aria-label')) {
+      trigger.setAttribute('aria-label', sel.getAttribute('aria-label'));
+    }
+
+    const labelEl = document.createElement('span');
+    labelEl.className = 'csel-label';
+    trigger.appendChild(labelEl);
+    trigger.insertAdjacentHTML(
+      'beforeend',
+      '<svg class="csel-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"/></svg>'
+    );
+
+    const menu = document.createElement('ul');
+    menu.id = menuId;
+    menu.className = 'csel-menu hidden thin-scroll';
+    menu.setAttribute('role', 'listbox');
+
+    wrap.appendChild(trigger);
+    wrap.appendChild(menu);
+
+    const entry = { wrap, trigger, labelEl, menu, focusedIndex: -1 };
+    customSelectRegistry.set(sel, entry);
+    syncCustomSelect(sel);
+
+    const openMenu = () => {
+      closeAllCustomSelects(sel);
+      syncCustomSelect(sel);
+      wrap.classList.add('is-open');
+      menu.classList.remove('hidden');
+      trigger.setAttribute('aria-expanded', 'true');
+      const curIdx = Math.max(0, sel.selectedIndex);
+      setFocusedOption(curIdx);
+    };
+
+    const closeMenu = (restoreFocus = false) => {
+      wrap.classList.remove('is-open');
+      menu.classList.add('hidden');
+      trigger.setAttribute('aria-expanded', 'false');
+      entry.focusedIndex = -1;
+      if (restoreFocus) trigger.focus();
+    };
+
+    const setFocusedOption = (targetIdx) => {
+      const items = Array.from(menu.querySelectorAll('.csel-option'));
+      if (!items.length) return;
+      const clamped = ((targetIdx % items.length) + items.length) % items.length;
+      entry.focusedIndex = clamped;
+      items.forEach((li, i) => li.classList.toggle('is-focused', i === clamped));
+      items[clamped].scrollIntoView({ block: 'nearest' });
+    };
+
+    const selectByIndex = (targetIdx) => {
+      const opt = sel.options[targetIdx];
+      if (!opt) return;
+      const changed = sel.value !== opt.value;
+      sel.value = opt.value;
+      syncCustomSelect(sel);
+      closeMenu(true);
+      if (changed) {
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (wrap.classList.contains('is-open')) closeMenu(false);
+      else openMenu();
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      const isOpen = wrap.classList.contains('is-open');
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!isOpen) openMenu();
+        else setFocusedOption(entry.focusedIndex + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!isOpen) openMenu();
+        else setFocusedOption(entry.focusedIndex - 1);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (!isOpen) openMenu();
+        else if (entry.focusedIndex >= 0) selectByIndex(entry.focusedIndex);
+      } else if (e.key === 'Escape' && isOpen) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeMenu(true);
+      }
+    });
+
+    menu.addEventListener('click', (e) => {
+      const li = e.target.closest('.csel-option');
+      if (!li) return;
+      e.stopPropagation();
+      selectByIndex(Number(li.getAttribute('data-csel-idx')));
+    });
+
+    sel.addEventListener('change', () => syncCustomSelect(sel));
+
+    const observer = new MutationObserver(() => syncCustomSelect(sel));
+    observer.observe(sel, { childList: true, subtree: true, attributes: true, characterData: true });
+  });
+
+  if (!customSelectGlobalBound) {
+    customSelectGlobalBound = true;
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.csel-wrap')) closeAllCustomSelects();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllCustomSelects();
+    });
+  }
+}
+
 function initDashboardAccordions() {
   const isDesktop = window.innerWidth >= 1024;
   document.querySelectorAll('.dashboard-accordion').forEach((el) => {
@@ -7605,6 +7797,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Pasang kontrol utama (navigasi, tema, pengaturan) dan ikon sejak awal agar UI tidak pernah mati
   safeRunInitStep('applyPreferences', () => applyPreferences());
   safeRunInitStep('bindEvents', () => bindEvents());
+  safeRunInitStep('initCustomSelects', () => initCustomSelects());
   safeRunInitStep('initDashboardAccordions', () => initDashboardAccordions());
   safeRunInitStep('lucide.createIcons (early)', () => {
     if (window.lucide) lucide.createIcons();
@@ -7619,6 +7812,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   safeRunInitStep('updateDynamicCounts', () => updateDynamicCounts());
   safeRunInitStep('populateTopicDropdown', () => populateTopicDropdown());
+  safeRunInitStep('syncAllCustomSelects', () => syncAllCustomSelects());
   safeRunInitStep('renderCatPackageProgress', () => renderCatPackageProgress());
   safeRunInitStep('doSwitchView(dashboard)', () => doSwitchView('dashboard'));
   safeRunInitStep('lucide.createIcons', () => {

@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-12" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-13" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -41,6 +41,10 @@
             <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
             <span>Beranda</span>
           </button>
+          <button type="button" data-nav="materials" class="nav-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Materi</span>
+          </button>
           <button type="button" data-nav="practice" class="nav-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
             <i data-lucide="clipboard-check" class="w-4 h-4"></i>
             <span>Simulasi CAT</span>
@@ -48,10 +52,6 @@
           <button type="button" data-nav="explorer" class="nav-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
             <i data-lucide="file-search" class="w-4 h-4"></i>
             <span>Bank Pembahasan</span>
-          </button>
-          <button type="button" data-nav="materials" class="nav-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
-            <i data-lucide="book-open" class="w-4 h-4"></i>
-            <span>Materi</span>
           </button>
           <button type="button" data-nav="calculator" class="nav-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
             <i data-lucide="calculator" class="w-4 h-4"></i>
@@ -273,23 +273,23 @@
       <div id="mobileNav" class="hidden lg:hidden pb-3 pt-1 border-t border-slate-100 space-y-1">
         <button type="button" data-nav="dashboard" class="nav-btn w-full px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          <span>Beranda & Diagnostik</span>
+          <span>Beranda &amp; Diagnostik</span>
+        </button>
+        <button type="button" data-nav="materials" class="nav-btn w-full px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Materi, Flashcard &amp; Contekan</span>
         </button>
         <button type="button" data-nav="practice" class="nav-btn w-full px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
           <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-          <span>Simulasi CAT & Latihan HOTS</span>
+          <span>Simulasi CAT &amp; Latihan HOTS</span>
         </button>
         <button type="button" data-nav="explorer" class="nav-btn w-full px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
           <i data-lucide="file-search" class="w-4 h-4"></i>
           <span>Bank Pembahasan <span data-count="questions">1500</span> Soal</span>
         </button>
-        <button type="button" data-nav="materials" class="nav-btn w-full px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-          <span>Materi, Flashcard & Contekan</span>
-        </button>
         <button type="button" data-nav="calculator" class="nav-btn w-full px-3 py-2.5 rounded-lg text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
           <i data-lucide="calculator" class="w-4 h-4"></i>
-          <span>Target & Kalkulator Skor</span>
+          <span>Target &amp; Kalkulator Skor</span>
         </button>
       </div>
     </div>
@@ -2620,6 +2620,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-12"></script>
+  <script src="./app.js?v=20261201-13"></script>
 </body>
 </html>
