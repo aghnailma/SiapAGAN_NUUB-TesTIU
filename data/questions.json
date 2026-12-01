@@ -382,21 +382,21 @@
   {
     "id": "tiu-1",
     "pkg": "paket1",
-    "level": "Standar",
-    "source": "Kisi-Kisi SKD 2026",
     "subtest": "TIU",
-    "aspect": "Verbal - Analogi (Pengayaan)",
-    "text": "ARSITEK : BANGUNAN = KOMPONIS : ...",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Catatan pelayanan pada tiga puskesmas kecamatan selama empat bulan menunjukkan bahwa rata-rata waktu tunggu pasien menurun dari 38 menit menjadi 24 menit sejak mesin nomor antrean elektronik diaktifkan. Kesimpulan induktif yang paling proporsional berdasarkan data tersebut adalah...",
     "options": [
-      "Konser",
-      "Lagu",
-      "Panggung",
-      "Alat Musik",
-      "Penonton"
+      "Mesin nomor antrean elektronik pasti menghapus seluruh antrean di semua fasilitas kesehatan Indonesia",
+      "Pada ketiga puskesmas selama periode pengamatan, pengaktifan mesin antrean elektronik berkaitan dengan penurunan rata-rata waktu tunggu pasien",
+      "Penurunan waktu tunggu tersebut sepenuhnya disebabkan oleh bertambahnya jumlah dokter jaga tanpa peran sistem antrean",
+      "Puskesmas yang belum memasang mesin antrean elektronik tidak mungkin melayani pasien di bawah 40 menit",
+      "Penggunaan mesin antrean elektronik hanya bermanfaat bagi pasien lanjut usia di wilayah perkotaan"
     ],
     "correctIndex": 1,
-    "explanation": "Hubungan analoginya adalah \"profesi : karya yang diciptakan\". Arsitek merancang/menciptakan bangunan, sebagaimana komponis menciptakan lagu. Hubungan tersebut dipenuhi secara tepat oleh \"Lagu\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
-    "trick": "Rumuskan kalimat penghubung yang persis sama arah dan jenis hubungannya antara pasangan kata pertama dan pasangan kata jawaban."
+    "trick": "Pilih simpulan induktif yang membatasi cakupan pada sampel pengamatan dan menyatakan keterkaitan pola tanpa klaim sebab-akibat mutlak.",
+    "explanation": "Data observasi hanya mencakup tiga puskesmas selama empat bulan dan memperlihatkan pola penurunan rata-rata waktu tunggu dari 38 menit menjadi 24 menit beriringan dengan pengaktifan mesin antrean elektronik. Simpulan yang sah secara induktif harus proporsional terhadap cakupan sampel serta menggunakan redaksi asosiasi (\"berkaitan dengan\"), bukan menggeneralisasi secara ekstrem ke seluruh fasilitas kesehatan, mengklaim penyebab tunggal di luar data, atau membatasi manfaat secara sepihak."
   },
   {
     "id": "tiu-2",
@@ -574,21 +574,21 @@
   {
     "id": "tiu-11",
     "pkg": "paket2",
-    "level": "HOTS",
-    "source": "Simulasi CPNS 2024 Paket 10",
     "subtest": "TIU",
-    "aspect": "Verbal - Analogi (Pengayaan)",
-    "text": "PENYAKIT : OBAT = MASALAH : ...",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Sebuah dinas perhubungan menyurvei 60 penumpang bus antarkota hanya pada pukul 06.30–08.00 WIB hari Senin dan mendapati 82% responden mengeluhkan kepadatan armada. Kepala bidang lalu menyimpulkan bahwa sepanjang minggu layanan bus antarkota selalu kelebihan kapasitas. Kelemahan penalaran induktif yang paling mendasar pada simpulan tersebut adalah...",
     "options": [
-      "Solusi",
-      "Tantangan",
-      "Kesulitan",
-      "Penyebab",
-      "Konflik"
+      "Sampel diambil terbatas pada jam sibuk pagi hari kerja sehingga rawan bias waktu jika digeneralisasikan untuk seluruh minggu",
+      "Jumlah persentase 82% terlalu kecil untuk menggambarkan keluhan penumpang pada pukul 06.30–08.00 WIB",
+      "Survei seharusnya menanyakan warna cat bus terlebih dahulu sebelum mengukur tingkat kepadatan armada",
+      "Penumpang hari Senin tidak berhak memberikan penilaian terhadap kualitas layanan transportasi umum",
+      "Kepadatan bus pada jam sibuk pagi membuktikan bahwa jumlah jalan raya antarkota perlu dikurangi"
     ],
     "correctIndex": 0,
-    "explanation": "Hubungan analogi \"hal yang diatasi : penawar/cara mengatasinya\". Penyakit diatasi dengan obat, sebagaimana masalah diatasi dengan solusi. Hubungan tersebut dipenuhi secara tepat oleh \"Solusi\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
-    "trick": "Rumuskan kalimat penghubung yang persis sama arah dan jenis hubungannya antara pasangan kata pertama dan pasangan kata jawaban."
+    "trick": "Deteksi bias seleksi waktu: data yang hanya dipungut pada jam puncak tidak dapat langsung digeneralisasikan menjadi kondisi sepanjang minggu.",
+    "explanation": "Pengambilan sampel yang hanya dilakukan pada pukul 06.30–08.00 WIB hari Senin—yakni puncak arus komuter—menimbulkan bias seleksi waktu. Menarik kesimpulan bahwa armada \"selalu kelebihan kapasitas sepanjang minggu\" melampaui keterwakilan sampel karena kondisi siang, malam, dan akhir pekan tidak diamati. Pengecoh lain keliru karena meremehkan angka 82%, menyinggung aspek tak relevan, atau menarik kesimpulan baru yang tidak berdasar."
   },
   {
     "id": "tiu-12",
@@ -612,21 +612,21 @@
   {
     "id": "tiu-13",
     "pkg": "paket2",
-    "level": "HOTS",
-    "source": "Bank Soal HOTS SKD (TIU Verbal)",
     "subtest": "TIU",
-    "aspect": "Verbal - Analogi (Pengayaan)",
-    "text": "Dalam tes kosakata verbal tingkat lanjut, padanan kata (sinonim) yang paling tepat untuk kata POSTULAT adalah...",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Silogisme",
+    "text": "Perhatikan tiga premis berikut: (1) Semua pegawai yang lolos seleksi penyuluh pajak wajib mengikuti pelatihan dasar perpajakan. (2) Semua peserta pelatihan dasar perpajakan memperoleh sertifikat kompetensi fiskal. (3) Sebagian staf baru di kantor pelayanan tidak memperoleh sertifikat kompetensi fiskal. Simpulan deduktif yang pasti sah adalah...",
     "options": [
-      "Teori",
-      "Wacana",
-      "Rumus",
-      "Konspirasi",
-      "Dalil"
+      "Semua staf baru di kantor pelayanan tidak lolos seleksi penyuluh pajak",
+      "Sebagian pegawai yang lolos seleksi penyuluh pajak tidak memperoleh sertifikat kompetensi fiskal",
+      "Semua peserta pelatihan dasar perpajakan adalah staf baru di kantor pelayanan",
+      "Sebagian staf baru di kantor pelayanan lolos seleksi penyuluh pajak",
+      "Sebagian staf baru di kantor pelayanan bukan pegawai yang lolos seleksi penyuluh pajak"
     ],
     "correctIndex": 4,
-    "explanation": "Menurut KBBI, postulat adalah asumsi yang menjadi pangkal dalil yang dianggap benar tanpa perlu membuktikannya (sinonim: dalil / aksioma). Hubungan tersebut dipenuhi secara tepat oleh \"Dalil\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
-    "trick": "Rumuskan kalimat penghubung yang persis sama arah dan jenis hubungannya antara pasangan kata pertama dan pasangan kata jawaban."
+    "trick": "Rangkai implikasi berantai (P → Q → R) lalu terapkan kontraposisi (¬R → ¬P) pada kelompok \"sebagian\" dari premis ketiga.",
+    "explanation": "Dari Premis (1) dan (2) diperoleh rantai deduksi: setiap pegawai yang lolos seleksi penyuluh pajak (P) pasti mengikuti pelatihan dasar (Q) dan pasti memperoleh sertifikat kompetensi fiskal (R), sehingga P → R. Berdasarkan kontraposisi (¬R → ¬P), siapa pun yang tidak memperoleh sertifikat fiskal pasti bukan pegawai yang lolos seleksi penyuluh pajak. Karena Premis (3) menyatakan sebagian staf baru tidak memperoleh sertifikat, pasti sebagian staf baru bukan pegawai yang lolos seleksi penyuluh pajak; menyimpulkan \"semua\" melampaui kuantor premis."
   },
   {
     "id": "tiu-14",
@@ -1456,57 +1456,57 @@
     "pkg": "paket3",
     "subtest": "TIU",
     "level": "Standar",
-    "aspect": "Verbal - Analogi (Pengayaan) · Profesi & Acuan",
-    "text": "JURISPRUDENSI : HAKIM = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Pemantauan meteran air pada lima asrama mahasiswa selama puncak kemarau Juli–Agustus menunjukkan rata-rata pemakaian harian naik 16% hingga 21% dibandingkan bulan Maret–April, terutama pada jam 17.00–20.00 WIB. Generalisasi induktif yang paling tepat berdasarkan catatan tersebut adalah...",
     "options": [
-      "Resep : Apoteker",
-      "Yurisdiksi : Pengadilan",
-      "Protokol : Diplomat",
-      "Diagnosa : Pasien",
-      "Kurikulum : Mahasiswa"
+      "Seluruh asrama mahasiswa di Indonesia mengalami krisis air bersih permanen setiap bulan Juli",
+      "Kenaikan pemakaian air pada lima asrama tersebut pasti diakibatkan oleh kebocoran pipa utama",
+      "Pada lima asrama yang dipantau, pemakaian air harian cenderung meningkat saat puncak kemarau dibandingkan periode Maret–April",
+      "Mahasiswa di kelima asrama tersebut sama sekali tidak menggunakan air pada pagi dan siang hari",
+      "Penghematan air hanya dapat berhasil apabila seluruh asrama ditutup selama musim kemarau"
     ],
     "correctIndex": 2,
-    "explanation": "Relasi searah: Jurisprudensi adalah pedoman/acuan resmi yang digunakan oleh Hakim dalam menjalankan tugasnya; setara dengan Protokol yang menjadi pedoman tata cara resmi bagi Diplomat.",
-    "source": "Bank Soal SiapASN · Paket 3 (Latihan Prediksi HOTS)",
-    "trick": "Rumuskan kalimat penghubung yang persis sama arah dan jenis hubungannya antara pasangan kata pertama dan pasangan kata jawaban."
+    "trick": "Rangkum tren konsisten seluruh sampel (naik 16%–21%) dengan bahasa moderat (\"cenderung meningkat\") tanpa menambah penyebab baru di luar teks.",
+    "explanation": "Kelima asrama yang dipantau memperlihatkan pola seragam berupa kenaikan pemakaian air harian 16%–21% pada Juli–Agustus dibanding Maret–April. Simpulan induktif yang tepat cukup merangkum kecenderungan peningkatan pada kelima asrama tersebut sesuai periode pengamatan. Opsi lain keliru karena melompat ke generalisasi nasional, mengarang sebab kebocoran pipa yang tidak disebut data, atau menyimpulkan larangan ekstrem."
   },
   {
     "id": "p3-tiu-2",
     "pkg": "paket3",
     "subtest": "TIU",
     "level": "HOTS",
-    "aspect": "Verbal - Analogi (Pengayaan) · Struktur Karya",
-    "text": "EPILOG : DRAMA = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Analitis",
+    "text": "Lima atlet panahan (Arya, Bima, Citra, Dira, dan Eka) meraih peringkat 1 hingga 5 tanpa ada nilai sama. Diketahui: (1) Bima berada tepat satu peringkat di atas Dira; (2) Eka menempati peringkat ketiga; (3) Citra berada di peringkat lebih tinggi daripada Arya; (4) Arya tidak menempati peringkat kelima. Siapakah yang menempati peringkat pertama dan kelima secara berurutan?",
     "options": [
-      "Koda : Simfoni",
-      "Prolog : Novel",
-      "Indeks : Ensiklopedia",
-      "Anekdot : Biografi",
-      "Sinopsis : Skenario"
+      "Citra dan Dira",
+      "Bima dan Dira",
+      "Citra dan Arya",
+      "Arya dan Dira",
+      "Bima dan Eka"
     ],
     "correctIndex": 0,
-    "explanation": "Relasi: Epilog adalah bagian penutup pada sebuah Drama. Relasi paling setara adalah Koda, yang merupakan bagian penutup pada sebuah karya musik/Simfoni. Hubungan tersebut dipenuhi secara tepat oleh \"Koda : Simfoni\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
-    "source": "Bank Soal SiapASN · Paket 3 (Latihan Prediksi HOTS)",
-    "trick": "Rumuskan kalimat penghubung yang persis sama arah dan jenis hubungannya antara pasangan kata pertama dan pasangan kata jawaban."
+    "trick": "Kunci slot tengah (Eka = 3) terlebih dahulu, lalu uji dua kemungkinan pasangan berurutan (Bima–Dira) di slot 1–2 atau 4–5 terhadap syarat Arya ≠ 5.",
+    "explanation": "Karena Eka pasti di peringkat 3, blok berurutan (Bima, Dira) hanya mungkin menempati peringkat (1, 2) atau (4, 5). Jika (Bima, Dira) berada di (1, 2), maka slot tersisa (4, 5) harus diisi Citra = 4 dan Arya = 5 (sebab Citra > Arya), yang melanggar syarat Arya tidak di peringkat 5. Oleh karena itu, (Bima, Dira) wajib berada di (4, 5), sehingga slot (1, 2) diisi Citra = 1 dan Arya = 2. Susunan tunggal yang sah adalah Citra, Arya, Eka, Bima, Dira—sehingga peringkat pertama dan kelima adalah Citra dan Dira."
   },
   {
     "id": "p3-tiu-3",
     "pkg": "paket3",
     "subtest": "TIU",
     "level": "Standar",
-    "aspect": "Verbal - Analogi (Pengayaan) · Alat Ukur",
-    "text": "ANEMOMETER : ANGIN = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Silogisme",
+    "text": "Diketahui dua premis berikut: (1) Semua arsiparis ahli pertama wajib memahami sistem klasifikasi arsip dinamis. (2) Sebagian peserta bimbingan teknis hari ini adalah arsiparis ahli pertama. Simpulan yang sah secara deduktif adalah...",
     "options": [
-      "Higrometer : Kelembapan",
-      "Barometer : Suhu",
-      "Seismograf : Curah Hujan",
-      "Altimeter : Kedalaman Laut",
-      "Kalorimeter : Tekanan Udara"
+      "Sebagian peserta bimbingan teknis hari ini wajib memahami sistem klasifikasi arsip dinamis",
+      "Semua peserta bimbingan teknis hari ini wajib memahami sistem klasifikasi arsip dinamis",
+      "Semua yang memahami sistem klasifikasi arsip dinamis adalah peserta bimbingan teknis hari ini",
+      "Sebagian arsiparis ahli pertama tidak wajib memahami sistem klasifikasi arsip dinamis",
+      "Tidak ada peserta bimbingan teknis hari ini yang memahami sistem klasifikasi arsip dinamis"
     ],
     "correctIndex": 0,
-    "explanation": "Anemometer adalah alat untuk mengukur kecepatan Angin. Setara dengan Higrometer yang digunakan untuk mengukur Kelembapan udara (Barometer = tekanan udara, Seismograf = gempa, Altimeter = ketinggian).",
-    "source": "Bank Soal SiapASN · Paket 3 (Latihan Prediksi HOTS)",
-    "trick": "Rumuskan kalimat penghubung yang persis sama arah dan jenis hubungannya antara pasangan kata pertama dan pasangan kata jawaban."
+    "trick": "Terapkan kaidah kuantor sahih: Semua A adalah B dan Sebagian C adalah A, sehingga arah predikat terhubung menghasilkan Sebagian C adalah B.",
+    "explanation": "Misalkan A = arsiparis ahli pertama, B = wajib memahami sistem klasifikasi arsip dinamis, dan C = peserta bimbingan teknis hari ini. Premis (1) menyatakan Semua A adalah B, sedangkan Premis (2) menyatakan Sebagian C adalah A. Karena sebagian anggota C termasuk dalam himpunan A dan seluruh A berada dalam B, pasti sebagian C adalah B (sebagian peserta bimbingan teknis wajib memahami sistem klasifikasi arsip dinamis). Pengecoh lain keliru karena menaikkan kuantor menjadi \"semua\", membalik arah predikat, atau mengingkari Premis (1)."
   },
   {
     "id": "p3-tiu-4",
@@ -2718,38 +2718,38 @@
     "pkg": "paket5",
     "subtest": "TIU",
     "level": "HOTS",
-    "aspect": "Verbal - Analogi (Pengayaan) · Profesi & Dokumen",
-    "text": "CETAK BIRU : ARSITEK = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Data bulanan di sebuah kota pesisir memperlihatkan bahwa penjualan jas hujan dan jumlah kunjungan pasien flu di klinik sama-sama melonjak tajam setiap November–Januari. Seorang analis menyimpulkan bahwa membeli jas hujan menyebabkan warga terserang flu. Evaluasi penalaran induktif yang paling tepat terhadap klaim tersebut adalah...",
     "options": [
-      "Partitur : Konduktor",
-      "Resep : Pasien",
-      "Kuas : Cat",
-      "Panggung : Penonton",
-      "Kamus : Perpustakaan"
+      "Klaim keliru karena keduanya berkorelasi akibat faktor perancu musim hujan dan perubahan cuaca, bukan hubungan sebab-akibat langsung",
+      "Klaim benar sebab dua variabel yang selalu naik pada bulan yang sama otomatis saling menyebabkan",
+      "Klaim benar selama jumlah jas hujan yang terjual lebih banyak daripada jumlah pasien flu di klinik",
+      "Klaim keliru karena pasien flu seharusnya dilarang membeli jas hujan pada bulan November hingga Januari",
+      "Klaim benar apabila data hanya dicatat pada klinik swasta tanpa melibatkan puskesmas pemerintah"
     ],
     "correctIndex": 0,
-    "trick": "Kalimat jembatan: \"Cetak biru adalah rancangan terstruktur yang dibaca/diwujudkan oleh Arsitek\" = \"Partitur adalah rancangan notasi yang dipimpin oleh Konduktor\".",
-    "explanation": "Cetak biru merupakan cetak rancangan kerja teknis bagi Arsitek, setara dengan Partitur yang menjadi panduan rancangan musikal bagi Konduktor. Hubungan tersebut dipenuhi secara tepat oleh \"Partitur : Konduktor\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
-    "source": "Bank Soal SiapASN · Paket 5 (Prediksi HOTS II)"
+    "trick": "Waspadai variabel perancu (confounding): dua gejala yang naik bersamaan pada periode sama belum tentu saling menyebabkan, melainkan dipicu faktor ketiga.",
+    "explanation": "Lonjakan penjualan jas hujan dan peningkatan kasus flu sama-sama terjadi pada November–Januari, yakni puncak musim hujan. Kedua variabel tersebut berkorelasi karena dipengaruhi variabel ketiga (faktor perancu berupa curah hujan tinggi, kelembapan, dan paparan cuaca dingin), bukan karena pembelian jas hujan menyebabkan penyakit flu. Opsi pengecoh keliru karena menyamakan korelasi dengan kausalitas atau mengajukan syarat tak logis."
   },
   {
     "id": "p5-tiu-2",
     "pkg": "paket5",
     "subtest": "TIU",
     "level": "HOTS",
-    "aspect": "Verbal - Analogi (Pengayaan) · Istilah Hukum",
-    "text": "PLEIDOI : TERDAKWA = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Analitis",
+    "text": "Lima sidang komisi (Anggaran, Hukum, Kesehatan, Pendidikan, dan Transportasi) dijadwalkan sekali sehari pada Senin sampai Jumat. Syaratnya: (1) Sidang Kesehatan dilaksanakan tepat sehari setelah Sidang Pendidikan; (2) Sidang Anggaran dilaksanakan hari Selasa; (3) Sidang Transportasi dilaksanakan lebih awal daripada Sidang Hukum; (4) Sidang Hukum tidak dilaksanakan hari Rabu. Sidang komisi manakah yang berlangsung pada hari Rabu dan Jumat secara berurutan?",
     "options": [
-      "Replik : Jaksa",
-      "Vonis : Saksi",
-      "Banding : Panitera",
-      "Gugatan : Hakim",
-      "Dakwaan : Pengacara"
+      "Pendidikan dan Hukum",
+      "Transportasi dan Kesehatan",
+      "Kesehatan dan Hukum",
+      "Pendidikan dan Transportasi",
+      "Hukum dan Kesehatan"
     ],
     "correctIndex": 0,
-    "trick": "Pleidoi = nota pembelaan yang diajukan oleh Terdakwa; Replik = jawaban/tanggapan resmi yang diajukan oleh Jaksa penuntut umum.",
-    "explanation": "Dalam hukum acara, Pleidoi diajukan oleh Terdakwa/penasihat hukum, sebagaimana Replik adalah tanggapan atas eksepsi/pleidoi yang diajukan oleh Jaksa. Hubungan tersebut dipenuhi secara tepat oleh \"Replik : Jaksa\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
-    "source": "Bank Soal SiapASN · Paket 5 (Prediksi HOTS II)"
+    "trick": "Tempatkan jadwal tetap (Anggaran = Selasa) lalu uji dua posisi blok (Pendidikan–Kesehatan) pada Rabu–Kamis atau Kamis–Jumat terhadap larangan Hukum ≠ Rabu.",
+    "explanation": "Karena Selasa sudah diisi Sidang Anggaran, pasangan berurutan (Pendidikan, Kesehatan) hanya dapat menempati (Rabu, Kamis) atau (Kamis, Jumat). Jika (Pendidikan, Kesehatan) berada di (Kamis, Jumat), maka hari tersisa adalah Senin dan Rabu sehingga Transportasi = Senin dan Hukum = Rabu—melanggar syarat Hukum tidak hari Rabu. Maka (Pendidikan, Kesehatan) wajib berada di (Rabu, Kamis), sedangkan Senin = Transportasi dan Jumat = Hukum. Jadi jadwal Rabu dan Jumat secara berurutan adalah Pendidikan dan Hukum."
   },
   {
     "id": "p5-tiu-3",
@@ -4114,19 +4114,19 @@
     "pkg": "paket7",
     "subtest": "TIU",
     "level": "Standar",
-    "aspect": "Verbal - Analogi (Pengayaan) · Gangguan & Bidang",
-    "text": "INFLASI : MONETER = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Uji coba penggunaan kompos jerami pada tiga petak sawah tadah hujan di Desa M selama satu musim tanam mencatat kenaikan hasil gabah kering sebesar 9%, 11%, dan 10% dibanding musim sebelumnya. Manakah pernyataan yang MELAMPAUI cakupan data uji coba tersebut?",
     "options": [
-      "Aritmia : Kardiologi",
-      "Resep : Farmasi",
-      "Kompas : Navigasi",
-      "Hakim : Pengadilan",
-      "Banjir : Bendungan"
+      "Kompos jerami terbukti menggandakan produktivitas seluruh lahan pertanian pangan di Indonesia secara permanen",
+      "Ketiga petak sawah uji coba di Desa M mencatat peningkatan hasil gabah pada kisaran 9% hingga 11% selama satu musim tanam",
+      "Hasil uji coba awal pada tiga petak di Desa M menunjukkan kecenderungan positif yang layak dikaji lebih lanjut pada skala lebih luas",
+      "Perbandingan hasil gabah pada ketiga petak tersebut dilakukan terhadap capaian musim tanam sebelumnya",
+      "Belum terdapat bukti dari data ini mengenai dampak kompos jerami pada lahan sawah beririgasi teknis di daerah lain"
     ],
     "correctIndex": 0,
-    "trick": "Kalimat jembatan: \"Inflasi adalah gangguan/ketidakstabilan dalam sistem Moneter\" = \"Aritmia adalah gangguan irama dalam bidang Kardiologi\".",
-    "explanation": "Inflasi merupakan fenomena gangguan dalam sistem moneter, setara dengan Aritmia yang merupakan gangguan irama jantung dalam bidang kardiologi. Hubungan tersebut dipenuhi secara tepat oleh \"Aritmia : Kardiologi\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
-    "source": "Bank Soal SiapASN · Paket 7 (Latihan Prediksi HOTS)"
+    "trick": "Untuk soal \"melampaui data\", cari opsi yang meloncat dari sampel kecil (3 petak, 1 musim) ke klaim nasional/permanen atau membesar-besarkan angka.",
+    "explanation": "Data uji coba hanya meliputi tiga petak sawah tadah hujan di satu desa selama satu musim tanam dengan kenaikan 9%–11%. Mengklaim bahwa kompos jerami \"terbukti menggandakan produktivitas seluruh lahan pertanian pangan di Indonesia secara permanen\" melampaui data sekaligus salah secara besaran (9%–11% bukan menggandakan) dan cakupan wilayah maupun durasi. Keempat opsi lain tetap setia pada batas bukti observasi."
   },
   {
     "id": "p7-tiu-9",
@@ -4609,42 +4609,42 @@
     "trick": "Bedakan nasionalisme terbuka (cinta tanah air tanpa merendahkan bangsa lain) dari chauvinisme sempit atau sikap apatis."
   },
   {
+    "id": "p8-tiu-1",
     "pkg": "paket8",
     "subtest": "TIU",
     "level": "HOTS",
-    "aspect": "Verbal - Analogi (Pengayaan)",
-    "text": "ARSITEK : DENAH = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Silogisme",
+    "text": "Perhatikan premis berikut: (1) Jika seorang pelamar dinyatakan lulus tahap verifikasi berkas, maka ia wajib mengunggah pakta integritas dan mengikuti wawancara panel. (2) Rina tidak mengikuti wawancara panel. Kesimpulan deduktif yang pasti sah adalah...",
     "options": [
-      "Komponis : Partitur",
-      "Pelukis : Kanvas",
-      "Penyair : Panggung",
-      "Sutradara : Bioskop",
-      "Hakim : Palu"
+      "Rina tidak dinyatakan lulus tahap verifikasi berkas",
+      "Rina lulus tahap verifikasi berkas asalkan sudah mengunggah pakta integritas",
+      "Rina pasti belum mengunggah pakta integritas ke portal seleksi",
+      "Semua pelamar yang mengunggah pakta integritas pasti lulus tahap verifikasi berkas",
+      "Tidak ada pelamar yang mengikuti wawancara panel pada tahap seleksi tersebut"
     ],
-    "explanation": "Arsitek merancang karya dalam bentuk denah sebagai panduan konstruksi, sebagaimana komponis merancang karya musik dalam bentuk partitur. Hubungan tersebut dipenuhi secara tepat oleh \"Komponis : Partitur\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
     "correctIndex": 0,
-    "id": "p8-tiu-1",
-    "source": "Bank Soal SiapASN · Paket 8 (Latihan HOTS I)",
-    "trick": "Rumuskan kalimat penghubung yang persis sama arah dan jenis hubungannya antara pasangan kata pertama dan pasangan kata jawaban."
+    "trick": "Pada konsekuen berbentuk konjungsi (P → Q ∧ R), gagalnya salah satu syarat (¬R) sudah menggugurkan (Q ∧ R) sehingga Modus Tollens menghasilkan ¬P.",
+    "explanation": "Premis (1) berbentuk implikasi P → (Q ∧ R), dengan P = lulus verifikasi berkas, Q = mengunggah pakta integritas, dan R = mengikuti wawancara panel. Syarat konjungsi (Q ∧ R) hanya bernilai benar jika kedua komponen terpenuhi. Karena Premis (2) menyatakan Rina tidak mengikuti wawancara panel (¬R), maka (Q ∧ R) bernilai salah. Melalui Modus Tollens, disimpulkan secara sah bahwa Rina tidak dinyatakan lulus tahap verifikasi berkas (¬P). Status unggah pakta integritas Rina sendiri tidak dapat dipastikan dari premis."
   },
   {
+    "id": "p8-tiu-2",
     "pkg": "paket8",
     "subtest": "TIU",
     "level": "Standar",
-    "aspect": "Verbal - Analogi (Pengayaan)",
-    "text": "KOMPREHENSIF : PARSIAL = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Setelah menerapkan penataan ulang kode rak berdasarkan frekuensi pesanan selama dua triwulan, empat gudang distribusi mencatat penurunan rasio keterlambatan pengiriman masing-masing dari 14% menjadi 8%, 12% menjadi 7%, 15% menjadi 9%, dan 11% menjadi 6%. Simpulan induktif yang paling tepat adalah...",
     "options": [
-      "Statis : Dinamis",
-      "Homogen : Seragam",
-      "Abstrak : Konsep",
-      "Empiris : Nyata",
-      "Progresif : Maju"
+      "Penataan ulang kode rak pada keempat gudang tersebut berkaitan dengan penurunan rasio keterlambatan pengiriman selama periode pengamatan",
+      "Seluruh keterlambatan pengiriman pada industri logistik nasional akan langsung menjadi 0% jika kode rak diubah",
+      "Gudang dengan rasio keterlambatan awal 11% memiliki jumlah pekerja paling sedikit di antara keempat gudang",
+      "Penataan ulang kode rak tidak berhubungan sama sekali dengan kecepatan proses penyiapan pesanan di gudang",
+      "Rasio keterlambatan pengiriman pada triwulan berikutnya pasti turun lagi tepat sebesar 5% di setiap gudang"
     ],
-    "explanation": "Komprehensif (menyeluruh) berlawanan makna dengan parsial (sebagian), sebagaimana statis berlawanan dengan dinamis. Hubungan tersebut dipenuhi secara tepat oleh \"Statis : Dinamis\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
     "correctIndex": 0,
-    "id": "p8-tiu-2",
-    "source": "Bank Soal SiapASN · Paket 8 (Latihan HOTS I)",
-    "trick": "Rumuskan kalimat penghubung yang persis sama arah dan jenis hubungannya antara pasangan kata pertama dan pasangan kata jawaban."
+    "trick": "Cocokkan pola konsisten di seluruh unit sampel (keempat gudang turun 5–6 poin persentase) dengan pernyataan asosiatif yang terukur pada periode data.",
+    "explanation": "Keempat gudang secara konsisten mencatat penurunan rasio keterlambatan pengiriman selama dua triwulan setelah penataan ulang kode rak diterapkan. Kesimpulan induktif yang paling sah adalah menyatakan keterkaitan pola penurunan tersebut dalam batas keempat gudang dan periode pengamatan. Opsi lain keliru karena mengklaim 0% secara nasional, mengarang fakta jumlah pekerja, menyangkal pola data, atau memprediksi angka pasti di masa depan."
   },
   {
     "pkg": "paket8",
@@ -6499,42 +6499,42 @@
     "trick": "Identifikasi apakah ancaman bersifat militer atau nirmiliter, lalu pilih wujud Bela Negara yang sesuai peran dan profesi warga negara/ASN."
   },
   {
-    "subtest": "TIU",
-    "level": "HOTS",
-    "aspect": "Verbal - Analogi (Pengayaan)",
-    "text": "HUKUM : KONSTITUSI = ... : ...",
-    "options": [
-      "Agama : Kitab Suci",
-      "Dokter : Stetoskop",
-      "Pengadilan : Hakim",
-      "Negara : Wilayah",
-      "Undang-Undang : Pasal"
-    ],
-    "explanation": "Konstitusi merupakan sumber hukum tertinggi dalam sistem hukum suatu negara, sebagaimana Kitab Suci merupakan sumber ajaran tertinggi dalam agama. Hubungan tersebut dipenuhi secara tepat oleh \"Agama : Kitab Suci\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
-    "correctIndex": 0,
     "id": "p11-tiu-1",
     "pkg": "paket11",
-    "source": "Bank Soal SiapASN · Paket 11 (Ekstra HOTS I)",
-    "trick": "Rumuskan kalimat penghubung yang persis sama arah dan jenis hubungannya antara pasangan kata pertama dan pasangan kata jawaban."
+    "subtest": "TIU",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Analitis",
+    "text": "Enam peserta rapat (Fajar, Gita, Hadi, Intan, Joko, dan Kirana) duduk melingkar pada enam kursi yang berjarak sama. Diketahui: (1) Fajar duduk tepat berhadapan dengan Intan; (2) Gita duduk tepat di antara Fajar dan Hadi; (3) Joko duduk tepat berhadapan dengan Gita. Berdasarkan ketentuan tersebut, siapakah yang duduk tepat berhadapan dengan Kirana?",
+    "options": [
+      "Hadi",
+      "Fajar",
+      "Joko",
+      "Intan",
+      "Gita"
+    ],
+    "correctIndex": 0,
+    "trick": "Pada meja bundar 6 kursi terdapat tepat 3 pasang posisi berhadapan; setelah pasangan (Fajar–Intan) dan (Gita–Joko) terisi, dua peserta tersisa otomatis saling berhadapan.",
+    "explanation": "Pada lingkaran beranggotakan 6 kursi berjarak sama, seluruh peserta terbagi menjadi tepat tiga pasangan yang saling berhadapan (selisih 3 kursi). Syarat (1) menetapkan pasangan berhadapan pertama adalah Fajar–Intan. Syarat (3) menetapkan pasangan berhadapan kedua adalah Gita–Joko. Syarat (2) konsisten karena Gita berada di antara Fajar dan Hadi (sehingga Hadi duduk di sebelah Intan, tidak bentrok dengan pasangan mana pun). Dengan demikian, dua peserta yang tersisa—yakni Hadi dan Kirana—wajib saling berhadapan."
   },
   {
-    "subtest": "TIU",
-    "level": "Standar",
-    "aspect": "Verbal - Analogi (Pengayaan)",
-    "text": "INFLASI : DEFLASI = ... : ...",
-    "options": [
-      "Ekspor : Impor",
-      "Produksi : Distribusi",
-      "Monopoli : Oligopoli",
-      "Surplus : Anggaran",
-      "Kredit : Debitur"
-    ],
-    "explanation": "Inflasi (kenaikan harga umum) berlawanan makna (antonim) dengan deflasi (penurunan harga umum), sebagaimana ekspor berlawanan dengan impor. Hubungan tersebut dipenuhi secara tepat oleh \"Ekspor : Impor\", sedangkan pengecoh lain memiliki arah relasi terbalik atau jenis hubungan makna yang tidak sepadan.",
-    "correctIndex": 0,
     "id": "p11-tiu-2",
     "pkg": "paket11",
-    "source": "Bank Soal SiapASN · Paket 11 (Ekstra HOTS I)",
-    "trick": "Rumuskan kalimat penghubung yang persis sama arah dan jenis hubungannya antara pasangan kata pertama dan pasangan kata jawaban."
+    "subtest": "TIU",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Laporan bulanan empat cabang perpustakaan daerah menunjukkan total peminjaman buku naik 34% pada bulan Oktober. Namun rincian data memperlihatkan tiga cabang hanya naik 2%–4%, sedangkan Cabang Barat melonjak 125% karena menjadi lokasi pekan literasi bagi 18 sekolah dasar. Kesimpulan induktif yang paling akurat dari data tersebut adalah...",
+    "options": [
+      "Lonjakan agregat 34% terutama didorong oleh anomali kegiatan pekan literasi di Cabang Barat, bukan peningkatan tajam yang merata di semua cabang",
+      "Minat baca masyarakat umum di seluruh wilayah kabupaten meningkat seragam di atas 30% pada bulan Oktober",
+      "Tiga cabang perpustakaan lainnya mengalami penurunan drastis jumlah pengunjung sepanjang bulan Oktober",
+      "Pekan literasi sekolah tidak memberikan kontribusi berarti terhadap angka peminjaman buku di Cabang Barat",
+      "Cabang Barat memiliki koleksi buku empat kali lebih banyak dibandingkan gabungan tiga cabang lainnya"
+    ],
+    "correctIndex": 0,
+    "trick": "Saat angka agregat melonjak tajam, periksa sebaran per unit; satu pencilan (outlier) bisa mendominasi rata-rata sehingga tidak mencerminkan tren merata.",
+    "explanation": "Rincian per cabang mengungkap bahwa kenaikan agregat 34% sangat dipengaruhi oleh lonjakan khusus 125% di Cabang Barat akibat acara pekan literasi 18 sekolah dasar, sementara tiga cabang lain hanya tumbuh tipis 2%–4%. Oleh karena itu, simpulan yang akurat harus menyoroti peran anomali Cabang Barat dan menolak anggapan bahwa kenaikan tinggi terjadi merata. Opsi pengecoh bertentangan dengan rincian data atau menambah fakta jumlah koleksi yang tidak disebut."
   },
   {
     "subtest": "TIU",
@@ -10670,19 +10670,19 @@
     "pkg": "paket17",
     "subtest": "TIU",
     "level": "HOTS",
-    "source": "Pengembangan Bank Soal SiapASN 2026",
-    "aspect": "Verbal - Analogi (Pengayaan)",
-    "text": "AUDITOR : LAPORAN KEUANGAN = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Dalam pengamatan klub lari, kelompok pelari yang memakai sepatu karbon seri baru mencatat waktu tempuh 5 km rata-rata 4 menit lebih cepat daripada kelompok sepatu standar. Namun catatan keanggotaan menunjukkan 80% pengguna sepatu karbon adalah pelari berusia di bawah 28 tahun yang rutin berlatih lima kali seminggu, sedangkan mayoritas pengguna sepatu standar adalah pemula yang berlatih dua kali seminggu. Simpulan evaluasi yang paling tepat adalah...",
     "options": [
-      "DOKTER : STETOSKOP",
-      "KURATOR : KOLEKSI MUSEUM",
-      "NELAYAN : SAMUDRA",
-      "HAKIM : PALU SIDANG",
-      "PENULIS : PERPUSTAKAAN"
+      "Sepatu karbon seri baru terbukti secara tunggal memangkas waktu lari 5 km sebesar 4 menit bagi setiap pelari",
+      "Keunggulan waktu tempuh tersebut tidak dapat langsung disimpulkan semata-mata berasal dari sepatu karbon karena tercampur faktor usia dan frekuensi latihan",
+      "Pelari pemula yang berlatih dua kali seminggu dilarang menggunakan sepatu karbon karena tidak memengaruhi kecepatan",
+      "Frekuensi latihan lima kali seminggu tidak memiliki kaitan apa pun dengan catatan waktu tempuh lari 5 km",
+      "Usia di bawah 28 tahun merupakan satu-satunya faktor yang menentukan kecepatan lari tanpa pengaruh perlengkapan atau latihan"
     ],
     "correctIndex": 1,
-    "trick": "Rumuskan relasi spesifik: Auditor bertugas memeriksa/menilai/mengelola keabsahan Laporan Keuangan → Kurator bertugas memeriksa/merawat/mengelola Koleksi Museum (bukan sekadar alat atau tempat!).",
-    "explanation": "Hubungan analogi antara AUDITOR dan LAPORAN KEUANGAN adalah \"profesi : objek utama yang diperiksa, dinilai, atau dikelola keakuratannya\". Relasi yang paling sepadan adalah KURATOR : KOLEKSI MUSEUM. Pengecoh DOKTER : STETOSKOP dan HAKIM : PALU SIDANG keliru karena hubungannya adalah profesi dengan alat kerja, sedangkan NELAYAN : SAMUDRA adalah profesi dengan lokasi kerja."
+    "trick": "Identifikasi variabel perancu (confounding) antar-kelompok pembanding: jika profil usia dan intensitas latihan tidak setara, efek sepatu tidak bisa diisolasi.",
+    "explanation": "Kedua kelompok pelari tidak sebanding sejak awal karena kelompok pengguna sepatu karbon didominasi pelari muda dengan intensitas latihan jauh lebih tinggi (5 kali vs 2 kali seminggu). Kehadiran variabel perancu (usia dan frekuensi latihan) membuat selisih waktu 4 menit tidak dapat diklaim semata-mata sebagai efek sepatu karbon. Pengecoh lain keliru karena mengklaim sebab tunggal, membuat larangan tak berdasar, atau meniadakan faktor lain secara ekstrem."
   },
   {
     "id": "p17-tiu-2",
@@ -11205,19 +11205,19 @@
     "pkg": "paket18",
     "subtest": "TIU",
     "level": "HOTS",
-    "source": "Pengembangan Bank Soal SiapASN 2026",
-    "aspect": "Verbal - Analogi (Pengayaan)",
-    "text": "KATALIS : REAKSI = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Silogisme",
+    "text": "Diketahui tiga premis berikut: (1) Jika pasokan listrik utama gedung arsip terputus, maka generator cadangan menyala otomatis. (2) Jika generator cadangan menyala otomatis, maka lampu indikator merah di ruang kendali berkedip. (3) Saat inspeksi berlangsung, lampu indikator merah di ruang kendali tidak berkedip. Kesimpulan deduktif yang pasti sah adalah...",
     "options": [
-      "REM : KECEPATAN",
-      "PUPUK : PERTUMBUHAN",
-      "JANGKAR : KAPAL",
-      "OBENG : SEKRUP",
-      "PAYUNG : HUJAN"
+      "Pasokan listrik utama terputus, tetapi generator cadangan sedang rusak",
+      "Pasokan listrik utama tidak terputus dan generator cadangan tidak menyala otomatis",
+      "Generator cadangan menyala otomatis tanpa menyalakan lampu indikator merah",
+      "Pasokan listrik utama terputus hanya di sebagian lantai gedung arsip",
+      "Lampu indikator merah berkedip setiap kali inspeksi ruang kendali selesai dilakukan"
     ],
     "correctIndex": 1,
-    "trick": "Cek arah efeknya: Katalis mempercepat/mendorong laju Reaksi → Pupuk mempercepat/mendorong laju Pertumbuhan (sedangkan Rem dan Jangkar bersifat memperlambat/menahan!).",
-    "explanation": "KATALIS berfungsi mempercepat atau mendorong berlangsungnya REAKSI, relasi yang persis sepadan adalah PUPUK yang berfungsi mempercepat atau mendorong PERTUMBUHAN tanaman. Pengecoh REM : KECEPATAN dan JANGKAR : KAPAL memiliki arah berlawanan (menahan/mengurangi gerak), sedangkan PAYUNG : HUJAN adalah pelindung dari gangguan."
+    "trick": "Gunakan silogisme hipotetis (P → Q → R) lalu tarik mundur dengan Modus Tollens dari ¬R menjadi ¬Q dan ¬P secara serentak.",
+    "explanation": "Misalkan P = pasokan listrik utama terputus, Q = generator cadangan menyala otomatis, dan R = lampu indikator merah berkedip. Dari (Q → R) dan (¬R), Modus Tollens langsung menurunkan ¬Q (generator cadangan tidak menyala otomatis). Selanjutnya, dari (P → Q) dan (¬Q), Modus Tollens menurunkan ¬P (pasokan listrik utama tidak terputus). Maka kesimpulan yang pasti sah adalah pasokan listrik utama tidak terputus dan generator cadangan tidak menyala otomatis. Opsi lain melanggar premis atau menambah asumsi luar."
   },
   {
     "id": "p18-tiu-2",
@@ -12275,19 +12275,19 @@
     "pkg": "paket20",
     "subtest": "TIU",
     "level": "HOTS",
-    "source": "Pengembangan Bank Soal SiapASN 2026",
-    "aspect": "Verbal - Analogi (Pengayaan)",
-    "text": "KOMPAS : ARAH = ... : ...",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Analitis",
+    "text": "Enam auditor (Lani, Mita, Nando, Oki, Putri, dan Reza) dibagi rata ke dalam Tim Utara (3 orang) dan Tim Selatan (3 orang). Ketentuannya: (1) Lani dan Mita harus berada dalam satu tim yang sama; (2) Nando dan Oki tidak boleh berada dalam satu tim yang sama; (3) Putri dan Reza keduanya ditugaskan di Tim Selatan. Anggota manakah yang PASTI berada bersama di Tim Utara?",
     "options": [
-      "TERMOMETER : SUHU",
-      "JAM TANGAN : BATERAI",
-      "PETA : KERTAS",
-      "TELESKOP : ASTRONOM",
-      "TIMBANGAN : PASAR"
+      "Lani dan Mita",
+      "Nando dan Oki",
+      "Lani dan Reza",
+      "Mita dan Putri",
+      "Putri dan Oki"
     ],
     "correctIndex": 0,
-    "trick": "Rumuskan relasi: Kompas adalah alat untuk menentukan/mengukur Arah → Termometer adalah alat untuk mengukur Suhu! (Bukan alat:sumber daya, alat:bahan, atau alat:pengguna).",
-    "explanation": "KOMPAS berfungsi sebagai instrumen untuk menunjukkan atau mengukur ARAH, sehingga pasangan yang memiliki hubungan persis sama adalah TERMOMETER yang berfungsi mengukur SUHU. Pengecoh JAM TANGAN : BATERAI adalah hubungan benda dengan sumber dayanya, TELESKOP : ASTRONOM adalah alat dengan penggunanya, dan TIMBANGAN : PASAR adalah alat dengan lokasi pemakaian."
+    "trick": "Hitung sisa kuota tiap tim terlebih dahulu: Tim Selatan sudah terisi 2 orang (Putri, Reza) sehingga blok 2 orang (Lani–Mita) tidak mungkin masuk ke sana.",
+    "explanation": "Tim Selatan berkapasitas 3 orang dan sudah ditempati oleh Putri serta Reza (syarat 3), sehingga hanya tersisa 1 kursi kosong di Tim Selatan. Karena Lani dan Mita harus berada dalam satu tim yang sama (syarat 1) yang membutuhkan 2 kursi sekaligus, keduanya mustahil ditempatkan di Tim Selatan dan wajib masuk ke Tim Utara. Sementara itu, Nando dan Oki (syarat 2) terpisah satu di Utara dan satu di Selatan untuk melengkapi kuota masing-masing tim. Jadi Lani dan Mita pasti bersama di Tim Utara."
   },
   {
     "id": "p20-tiu-2",
@@ -14214,21 +14214,21 @@
   {
     "id": "p23-tiu-7",
     "pkg": "paket23",
-    "level": "Standar",
-    "source": "Pengembangan Bank Soal SiapASN 2026",
     "subtest": "TIU",
-    "aspect": "Verbal - Analogi (Pengayaan) · Relasi",
-    "text": "SEISMOGRAF : GEMPA BUMI = ... : ...",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Pengukuran kualitas biji kopi arabika pada enam kebun rakyat di lereng timur gunung menunjukkan bahwa tiga kebun pada ketinggian 1.300–1.500 mdpl meraih skor cita rasa 84–86, sedangkan tiga kebun pada ketinggian 900–1.050 mdpl meraih skor 78–80. Generalisasi induktif yang paling tepat adalah...",
     "options": [
-      "ANEMOMETER : KECEPATAN ANGIN",
-      "TERMOMETER : CUACA DINGIN",
-      "STETOSKOP : RESEP OBAT",
-      "KOMPAS : JARAK TEMPUH",
-      "BAROMETER : CURAH HUJAN"
+      "Pada keenam kebun di lereng timur tersebut, kebun di ketinggian lebih tinggi cenderung mencatat skor cita rasa biji kopi lebih tinggi",
+      "Kopi arabika yang ditanam di bawah 1.100 mdpl di seluruh dunia pasti tidak laku dijual di pasar ekspor",
+      "Ketinggian lahan merupakan satu-satunya faktor yang menentukan skor cita rasa kopi tanpa pengaruh pascapanen",
+      "Semua kebun kopi di lereng barat gunung pasti memiliki skor cita rasa yang identik dengan lereng timur",
+      "Skor cita rasa kopi akan selalu naik tanpa batas setiap kali ketinggian kebun bertambah 100 meter"
     ],
     "correctIndex": 0,
-    "trick": "Buat kalimat hubungan presisi: \"SEISMOGRAF adalah alat ukur khusus untuk mencatat GEMPA BUMI.\"",
-    "explanation": "Hubungan kedua kata adalah \"instrumen pengukur spesifik : besaran/fenomena yang diukurnya\". Seismograf adalah alat khusus untuk mencatat getaran gempa bumi, setara dengan anemometer sebagai alat khusus untuk mengukur kecepatan angin. Pengecoh lain meleset fungsinya: barometer mengukur tekanan udara (bukan curah hujan), kompas menunjukkan arah mata angin (bukan jarak tempuh), dan termometer mengukur suhu secara umum (bukan hanya dingin)."
+    "trick": "Rangkum perbedaan konsisten antara dua kelompok sampel (84–86 vs 78–80) dengan kata \"cenderung\" tanpa mengekstrapolasi ke seluruh dunia atau mengklaim faktor tunggal.",
+    "explanation": "Data pada enam kebun rakyat di lereng timur memperlihatkan pola konsisten: tiga kebun di ketinggian 1.300–1.500 mdpl memperoleh skor cita rasa lebih tinggi (84–86) daripada tiga kebun di 900–1.050 mdpl (78–80). Simpulan induktif yang tepat merangkum kecenderungan tersebut dalam lingkup keenam kebun sampel. Opsi pengecoh melampaui data dengan klaim pasar ekspor global, faktor tunggal, wilayah lain, atau ekstrapolasi tanpa batas."
   },
   {
     "id": "p23-tiu-8",
@@ -16116,21 +16116,21 @@
   {
     "id": "p26-tiu-7",
     "pkg": "paket26",
-    "level": "Standar",
-    "source": "Pengembangan Bank Soal SiapASN 2026",
     "subtest": "TIU",
-    "aspect": "Verbal - Analogi (Pengayaan) · Sebab-Akibat",
-    "text": "DEFORESTASI : BANJIR BANDANG = ... : ...",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Silogisme",
+    "text": "Perhatikan dua premis berikut: (1) Semua anggota tim survei hidrografi wajib membawa alat pengukur kedalaman. (2) Sebagian taruna kelautan semester akhir adalah anggota tim survei hidrografi. Kesimpulan yang sah secara logika formal adalah...",
     "options": [
-      "EMISI KARBON BERLEBIH : PEMANASAN GLOBAL",
-      "REBOISASI : TANAH LONGSOR",
-      "HUJAN DERAS : KEMARAU PANJANG",
-      "PENGHEMATAN ENERGI : KRISIS LISTRIK",
-      "DAUR ULANG : PENUMPUKAN SAMPAH"
+      "Sebagian taruna kelautan semester akhir wajib membawa alat pengukur kedalaman",
+      "Semua taruna kelautan semester akhir wajib membawa alat pengukur kedalaman",
+      "Semua pembawa alat pengukur kedalaman adalah taruna kelautan semester akhir",
+      "Sebagian anggota tim survei hidrografi tidak membawa alat pengukur kedalaman",
+      "Tidak ada taruna kelautan semester akhir yang menjadi anggota tim survei hidrografi"
     ],
     "correctIndex": 0,
-    "trick": "Pola hubungan: \"Kerusakan/tindakan negatif (sebab) memicu bencana lingkungan (akibat).\"",
-    "explanation": "Deforestasi (penggundulan hutan secara masif) merupakan faktor penyebab yang memicu terjadinya banjir bandang sebagai dampak ekologisnya. Hubungan sebab-akibat negatif yang paling sejajar adalah emisi karbon berlebih yang memicu pemanasan global. Empat pengecoh lain justru membalik hubungan menjadi upaya pencegahan versus dampak negatif (misalnya reboisasi justru mencegah longsor, daur ulang justru mengurangi sampah)."
+    "trick": "Pastikan rantai predikat terhubung (Sebagian C adalah A, dan Semua A adalah B) sehingga deduksi sah menghasilkan Sebagian C adalah B.",
+    "explanation": "Dengan memisalkan A = anggota tim survei hidrografi, B = wajib membawa alat pengukur kedalaman, dan C = taruna kelautan semester akhir, diperoleh Premis (1): Semua A adalah B, dan Premis (2): Sebagian C adalah A. Karena sebagian anggota C berada di dalam himpunan A dan seluruh A berada dalam B, pasti sebagian C adalah B (sebagian taruna kelautan semester akhir wajib membawa alat pengukur kedalaman). Mengubah kuantor menjadi \"semua\" atau membalik subjek-predikat tidak sah secara deduktif."
   },
   {
     "id": "p26-tiu-8",
@@ -17365,21 +17365,21 @@
   {
     "id": "p28-tiu-6",
     "pkg": "paket28",
-    "level": "Standar",
-    "source": "Pengembangan Bank Soal SiapASN 2026",
     "subtest": "TIU",
-    "aspect": "Verbal - Analogi (Pengayaan) · Klasifikasi & Profesi",
-    "text": "KARDIOLOG : JANTUNG = NEFROLOG : ...",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Survei terhadap 40 siswa kelas VIII di satu SMP negeri menemukan bahwa 29 siswa yang rutin sarapan sebelum berangkat sekolah memiliki rata-rata nilai kuis pagi lebih tinggi 11 poin dibandingkan 11 siswa yang melewatkan sarapan. Manakah simpulan yang paling tepat dan TIDAK melampaui data?",
     "options": [
-      "GINJAL",
-      "PARU-PARU",
-      "SARAF",
-      "HATI",
-      "LAMBUNG"
+      "Pada sampel 40 siswa kelas VIII tersebut, kebiasaan rutin sarapan berkaitan dengan rata-rata nilai kuis pagi yang lebih tinggi",
+      "Setiap siswa di seluruh Indonesia yang rutin sarapan pasti selalu memperoleh nilai 100 pada seluruh mata pelajaran",
+      "Melewatkan sarapan merupakan penyebab tunggal rendahnya prestasi akademik semua pelajar tingkat menengah",
+      "Sebelas siswa yang melewatkan sarapan tersebut tidak pernah belajar di rumah sebelum menghadapi kuis pagi",
+      "Sekolah wajib meniadakan seluruh kuis pagi karena nilai siswa yang sarapan selalu lebih tinggi 11 poin"
     ],
     "correctIndex": 0,
-    "trick": "Hubungan: \"Dokter spesialis organ : organ tubuh utama yang ditanganinya\" (nefron = unit fungsional ginjal).",
-    "explanation": "Kardiolog adalah dokter spesialis yang menangani organ jantung (dari akar kata kardio-). Secara sejajar, nefrolog adalah dokter spesialis yang mendalami kesehatan dan penyakit organ ginjal (dari akar kata nefros/nefron sebagai satuan penyaring ginjal). Pengecoh paru-paru ditangani pulmonolog, saraf oleh neurolog, dan hati oleh hepatolog."
+    "trick": "Batasi klaim pada sampel 40 siswa di satu sekolah dan gunakan relasi asosiatif (\"berkaitan dengan\") agar tidak melompat ke kausalitas tunggal atau generalisasi nasional.",
+    "explanation": "Survei ini hanya melibatkan 40 siswa di satu sekolah dan bersifat observasional, sehingga tidak mengontrol variabel lain seperti jam tidur atau persiapan belajar. Simpulan yang tepat dan tidak melampaui data adalah menyatakan bahwa pada sampel tersebut kebiasaan sarapan berkaitan dengan rata-rata nilai kuis pagi yang lebih tinggi. Pengecoh lain keliru karena menggeneralisasi secara nasional, mengklaim penyebab tunggal, atau mengarang informasi kebiasaan belajar."
   },
   {
     "id": "p28-tiu-7",
@@ -18613,21 +18613,21 @@
   {
     "id": "p30-tiu-5",
     "pkg": "paket30",
-    "level": "Standar",
-    "source": "Pengembangan Bank Soal SiapASN 2026",
     "subtest": "TIU",
-    "aspect": "Verbal - Analogi (Pengayaan) · Bertingkat",
-    "text": "ARSITEK : DENAH : GEDUNG = ... : ... : ...",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "aspect": "Verbal - Analitis",
+    "text": "Lima ruang pameran museum (Batik, Keramik, Naskah, Tekstil, dan Wayang) disusun berjejer dari barat ke timur sebagai Ruang 1 hingga Ruang 5. Syaratnya: (1) Ruang Wayang berada di Ruang 1; (2) Ruang Keramik berada tepat di sebelah timur Ruang Batik; (3) Ruang Naskah berada di Ruang 4; (4) Ruang Tekstil tidak bersebelahan dengan Ruang Wayang. Ruang pameran manakah yang terletak di Ruang 3 dan Ruang 5 secara berurutan?",
     "options": [
-      "SUTRADARA : SKENARIO : FILM",
-      "DOKTER : RUMAH SAKIT : PASIEN",
-      "NELAYAN : LAUT : PERAHU",
-      "HAKIM : PENJARA : UNDANG-UNDANG",
-      "PETANI : CANGKUL : SAWAH"
+      "Keramik dan Tekstil",
+      "Batik dan Tekstil",
+      "Keramik dan Batik",
+      "Tekstil dan Keramik",
+      "Batik dan Naskah"
     ],
     "correctIndex": 0,
-    "trick": "Pola relasi 3 unsur: [Perancang/Kreator] menyusun [Rancangan/Cetak Biru] untuk mewujudkan [Karya Akhir].",
-    "explanation": "Hubungan ketiga kata mengikuti pola \"profesi perancang : rancangan cetak biru : produk akhir yang diwujudkan\". Arsitek menggunakan denah sebagai cetak biru untuk membangun gedung; secara sejajar, sutradara menggunakan skenario sebagai rancangan naskah untuk memproduksi film. Empat pengecoh lain tidak mengikuti urutan perancang–rancangan–produk akhir."
+    "trick": "Isi posisi tetap (Wayang = 1, Naskah = 4) terlebih dahulu; satu-satunya dua slot bersebelahan yang tersisa adalah Ruang 2 dan 3 untuk blok Batik–Keramik.",
+    "explanation": "Dengan menetapkan Ruang 1 = Wayang dan Ruang 4 = Naskah, ruang yang masih kosong adalah Ruang 2, Ruang 3, dan Ruang 5. Syarat (2) mengharuskan Ruang Batik dan Ruang Keramik bersebelahan dengan urutan Batik di barat dan Keramik di timur. Dari ruang kosong {2, 3, 5}, satu-satunya pasangan bersebelahan adalah (2, 3), sehingga Ruang 2 = Batik dan Ruang 3 = Keramik. Ruang 5 otomatis ditempati Tekstil (memenuhi syarat tidak bersebelahan dengan Wayang). Jadi Ruang 3 dan Ruang 5 adalah Keramik dan Tekstil."
   },
   {
     "id": "p30-tiu-6",
