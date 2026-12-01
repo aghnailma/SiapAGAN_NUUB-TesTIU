@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-11" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-12" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -1970,6 +1970,8 @@
             </button>
           </div>
         </div>
+        <!-- Filter Turunan Kontekstual (Dynamic Sub-Chips untuk TWK, TIU 2-tingkat, TKP) -->
+        <div id="explorerTopicBar" class="hidden pt-2.5 space-y-2" aria-label="Filter Indikator Subtes"></div>
       </div>
 
       <!-- Baris 2: Toolbar Ringkas (Cari + Filter Status Penguasaan + Chip Cepat Khusus) & Progres Bar Dipahami -->
@@ -2003,11 +2005,6 @@
             <button type="button" data-exp-status="HOTS" aria-pressed="false" class="exp-status-btn exp-quick-chip">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
               <span>HOTS</span>
-            </button>
-            <button type="button" data-exp-status="FIGURAL" aria-pressed="false" class="exp-status-btn exp-quick-chip">
-              <i data-lucide="shapes" class="w-3.5 h-3.5"></i>
-              <span>Figural</span>
-              <span class="exp-quick-chip-count" data-count="figural">150</span>
             </button>
             <button type="button" data-exp-status="BOOKMARK" aria-pressed="false" class="exp-status-btn exp-quick-chip">
               <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
@@ -2623,6 +2620,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-11"></script>
+  <script src="./app.js?v=20261201-12"></script>
 </body>
 </html>

@@ -724,6 +724,81 @@ body.font-xl #moduleReaderPane .exp-box {
   min-width: 40px;
   min-height: 40px;
 }
+/* Contextual Dynamic Sub-Chips for Bank Pembahasan (TWK / TIU 2-level / TKP) */
+.exp-topic-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+.exp-topic-row--sub {
+  padding-top: 0.375rem;
+  border-top: 1px dashed #e2e8f0;
+}
+.exp-topic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.625rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.exp-topic-chip:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+.exp-topic-chip.is-active {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+  font-weight: 700;
+}
+.exp-topic-chip-count {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.05rem 0.35rem;
+  border-radius: 9999px;
+  background-color: #e2e8f0;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+}
+.exp-topic-chip.is-active .exp-topic-chip-count {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+body.dark-mode .exp-topic-row--sub {
+  border-top-color: #2c2742;
+}
+body.dark-mode .exp-topic-chip {
+  background-color: #1a1726;
+  border-color: #4a426e;
+  color: #e2e0ee;
+}
+body.dark-mode .exp-topic-chip:hover {
+  background-color: #242038;
+  border-color: #6d6399;
+  color: #ffffff;
+}
+body.dark-mode .exp-topic-chip.is-active {
+  background-color: #6d28d9;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+body.dark-mode .exp-topic-chip-count {
+  background-color: #2c2742;
+  color: #d4d1e2;
+}
+body.dark-mode .exp-topic-chip.is-active .exp-topic-chip-count {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
 body svg.bg-white,
 body svg.figural-visual,
 body .figural-visual svg {

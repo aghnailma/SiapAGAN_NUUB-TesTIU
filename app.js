@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-11';
+const ASSET_VERSION = '20261201-12';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -598,7 +598,8 @@ const appState = {
   expSub: 'ALL',
   expMastery: 'ALL',
   expStatus: 'ALL',
-  expFiguralCat: 'ALL',
+  expTiuGroup: 'ALL',
+  expTopic: 'ALL',
   expQuery: '',
   expPageSize: 15,
   expLimit: 15,
@@ -4277,42 +4278,151 @@ function renderReviewList() {
 }
 
 // =========================================================================
-// 8. BANK PEMBAHASAN INTERAKTIF (EXPLORER + INFINITE SCROLL + DIPAHAMI)
+// 8. BANK PEMBAHASAN INTERAKTIF (EXPLORER + DYNAMIC SUB-CHIPS + DIPAHAMI)
 // =========================================================================
-function matchesFiguralCategory(q, cat) {
-  if (cat === 'ALL') return true;
-  const asp = (q.aspect || '').toLowerCase();
-  if (cat === 'SERIAL') return asp.includes('figural - serial');
-  if (cat === 'ANALOGI') return asp.includes('figural - analogi');
-  if (cat === 'MATRIKS') return asp.includes('figural - penalaran matriks');
+const EXPLORER_TOPIC_CONFIG = {
+  TWK: [
+    { id: 'ALL', label: 'Semua' },
+    { id: 'Nasionalisme', label: 'Nasionalisme' },
+    { id: 'Integritas', label: 'Integritas' },
+    { id: 'Bela Negara', label: 'Bela Negara' },
+    { id: 'Empat Konsensus Kebangsaan', label: 'Empat Konsensus' },
+    { id: 'Bahasa Indonesia', label: 'Bahasa Indonesia' }
+  ],
+  TIU_GROUPS: [
+    { id: 'ALL', label: 'Semua' },
+    { id: 'Verbal', label: 'Verbal' },
+    { id: 'Numerik', label: 'Numerik' },
+    { id: 'Figural', label: 'Figural' }
+  ],
+  TIU_SUBS: {
+    Verbal: [
+      { id: 'ALL', label: 'Semua' },
+      { id: 'Verbal - Silogisme', label: 'Silogisme' },
+      { id: 'Verbal - Penalaran Induktif', label: 'Penalaran Induktif' },
+      { id: 'Verbal - Analitis', label: 'Analitis' }
+    ],
+    Numerik: [
+      { id: 'ALL', label: 'Semua' },
+      { id: 'Numerik - Berhitung', label: 'Berhitung' },
+      { id: 'Numerik - Deret Angka', label: 'Deret Angka' },
+      { id: 'Numerik - Perbandingan Kuantitatif', label: 'Perbandingan Kuantitatif' },
+      { id: 'Numerik - Soal Cerita', label: 'Soal Cerita' }
+    ],
+    Figural: [
+      { id: 'ALL', label: 'Semua' },
+      { id: 'Figural - Serial', label: 'Serial' },
+      { id: 'Figural - Analogi', label: 'Analogi' },
+      { id: 'Figural - Penalaran Matriks', label: 'Penalaran Matriks' }
+    ]
+  },
+  TKP: [
+    { id: 'ALL', label: 'Semua' },
+    { id: 'Pelayanan Publik', label: 'Pelayanan Publik' },
+    { id: 'Jejaring Kerja', label: 'Jejaring Kerja' },
+    { id: 'Sosial Budaya', label: 'Sosial Budaya' },
+    { id: 'Adaptasi terhadap Perkembangan TIK', label: 'Adaptasi TIK' },
+    { id: 'Profesionalisme', label: 'Profesionalisme' },
+    { id: 'Anti Radikalisme', label: 'Anti Radikalisme' }
+  ]
+};
+
+function getExplorerBaseAspect(q) {
+  return String(q.aspect || '').split('·')[0].trim();
+}
+
+function matchesExplorerBaseFilters(q) {
+  const qTerm = appState.expQuery.trim().toLowerCase();
+  const masteryMap = appState.questionMastery || {};
+  if (appState.expSub !== 'ALL' && q.subtest !== appState.expSub) return false;
+  const entry = masteryMap[q.id] || null;
+  if (appState.expMastery === 'REVIEW' && !(entry && entry.status === 'review')) return false;
+  if (appState.expMastery === 'UNDERSTOOD' && !(entry && entry.status === 'understood')) return false;
+  if (appState.expMastery === 'UNTOUCHED' && entry) return false;
+  if (appState.expStatus === 'HOTS' && q.level !== 'HOTS') return false;
+  if (appState.expStatus === 'BOOKMARK' && !appState.bookmarks.includes(q.id)) return false;
+  if (appState.expStatus === 'ERROR' && !appState.errorBank.includes(q.id)) return false;
+  if (appState.expStatus === 'NOTED' && !(typeof appState.questionNotes?.[q.id] === 'string' ? appState.questionNotes[q.id] : '').trim()) return false;
+  if (qTerm) {
+    const qNoteStr = typeof appState.questionNotes?.[q.id] === 'string' ? appState.questionNotes[q.id] : '';
+    const blob = `${q.text} ${q.aspect} ${q.source || ''} ${q.explanation} ${q.options.join(' ')} ${qNoteStr}`.toLowerCase();
+    if (!blob.includes(qTerm)) return false;
+  }
+  return true;
+}
+
+function matchesExplorerTopicFilter(q, sub, tiuGroup, topic) {
+  if (sub === 'ALL') return true;
+  const baseAsp = getExplorerBaseAspect(q);
+  if (sub === 'TIU') {
+    if (tiuGroup && tiuGroup !== 'ALL' && !baseAsp.startsWith(`${tiuGroup} -`)) return false;
+    if (topic && topic !== 'ALL' && baseAsp !== topic) return false;
+    return true;
+  }
+  if (topic && topic !== 'ALL' && baseAsp !== topic) return false;
   return true;
 }
 
 function getExplorerFilteredQuestions() {
-  const qTerm = appState.expQuery.trim().toLowerCase();
-  const masteryMap = appState.questionMastery || {};
+  return QUESTION_BANK.filter((q) => (
+    matchesExplorerBaseFilters(q) &&
+    matchesExplorerTopicFilter(q, appState.expSub, appState.expTiuGroup, appState.expTopic)
+  ));
+}
 
-  return QUESTION_BANK.filter((q) => {
-    if (appState.expSub !== 'ALL' && q.subtest !== appState.expSub) return false;
-    const entry = masteryMap[q.id] || null;
-    if (appState.expMastery === 'REVIEW' && !(entry && entry.status === 'review')) return false;
-    if (appState.expMastery === 'UNDERSTOOD' && !(entry && entry.status === 'understood')) return false;
-    if (appState.expMastery === 'UNTOUCHED' && entry) return false;
-    if (appState.expStatus === 'HOTS' && q.level !== 'HOTS') return false;
-    if (appState.expStatus === 'FIGURAL') {
-      if (!isFiguralQuestion(q)) return false;
-      if (!matchesFiguralCategory(q, appState.expFiguralCat)) return false;
+function renderExplorerTopicBar() {
+  const bar = document.getElementById('explorerTopicBar');
+  if (!bar) return;
+  const sub = appState.expSub || 'ALL';
+  if (sub === 'ALL') {
+    bar.classList.add('hidden');
+    bar.innerHTML = '';
+    return;
+  }
+  const basePool = QUESTION_BANK.filter(matchesExplorerBaseFilters);
+  const chipHtml = (attrName, id, label, count, active) => `
+    <button type="button" ${attrName}="${escapeHtml(id)}" aria-pressed="${String(active)}" class="exp-topic-chip ${active ? 'is-active' : ''}">
+      <span>${escapeHtml(label)}</span>
+      <span class="exp-topic-chip-count">${count}</span>
+    </button>
+  `;
+
+  if (sub === 'TIU') {
+    const grp = appState.expTiuGroup || 'ALL';
+    const top = appState.expTopic || 'ALL';
+    const row1 = EXPLORER_TOPIC_CONFIG.TIU_GROUPS.map((g) => {
+      const cnt = g.id === 'ALL'
+        ? basePool.length
+        : basePool.filter((q) => getExplorerBaseAspect(q).startsWith(`${g.id} -`)).length;
+      return chipHtml('data-exp-tiu-group', g.id, g.label, cnt, grp === g.id);
+    }).join('');
+
+    let row2Html = '';
+    if (grp !== 'ALL' && EXPLORER_TOPIC_CONFIG.TIU_SUBS[grp]) {
+      const groupPool = basePool.filter((q) => getExplorerBaseAspect(q).startsWith(`${grp} -`));
+      const row2 = EXPLORER_TOPIC_CONFIG.TIU_SUBS[grp].map((t) => {
+        const cnt = t.id === 'ALL'
+          ? groupPool.length
+          : groupPool.filter((q) => getExplorerBaseAspect(q) === t.id).length;
+        return chipHtml('data-exp-topic', t.id, t.label, cnt, top === t.id);
+      }).join('');
+      row2Html = `<div class="exp-topic-row exp-topic-row--sub" role="group" aria-label="Sub-indikator TIU ${escapeHtml(grp)}">${row2}</div>`;
     }
-    if (appState.expStatus === 'BOOKMARK' && !appState.bookmarks.includes(q.id)) return false;
-    if (appState.expStatus === 'ERROR' && !appState.errorBank.includes(q.id)) return false;
-    if (appState.expStatus === 'NOTED' && !(typeof appState.questionNotes?.[q.id] === 'string' ? appState.questionNotes[q.id] : '').trim()) return false;
-    if (qTerm) {
-      const qNoteStr = typeof appState.questionNotes?.[q.id] === 'string' ? appState.questionNotes[q.id] : '';
-      const blob = `${q.text} ${q.aspect} ${q.source || ''} ${q.explanation} ${q.options.join(' ')} ${qNoteStr}`.toLowerCase();
-      if (!blob.includes(qTerm)) return false;
-    }
-    return true;
-  });
+    bar.innerHTML = `<div class="exp-topic-row" role="group" aria-label="Kelompok TIU">${row1}</div>${row2Html}`;
+    bar.classList.remove('hidden');
+    return;
+  }
+
+  const list = EXPLORER_TOPIC_CONFIG[sub] || [];
+  const top = appState.expTopic || 'ALL';
+  const row = list.map((t) => {
+    const cnt = t.id === 'ALL'
+      ? basePool.length
+      : basePool.filter((q) => getExplorerBaseAspect(q) === t.id).length;
+    return chipHtml('data-exp-topic', t.id, t.label, cnt, top === t.id);
+  }).join('');
+  bar.innerHTML = `<div class="exp-topic-row" role="group" aria-label="Indikator ${escapeHtml(sub)}">${row}</div>`;
+  bar.classList.remove('hidden');
 }
 
 function updateExplorerProgressAndCounts() {
@@ -4368,24 +4478,8 @@ function updateExplorerProgressAndCounts() {
   if (trackEl) trackEl.setAttribute('aria-valuenow', String(pct));
 }
 
-function syncExplorerFiguralVisibility() {
-  const showFigural = appState.expSub === 'ALL' || appState.expSub === 'TIU';
-  const figChip = document.querySelector('#explorerStatusTabs [data-exp-status="FIGURAL"]');
-  if (figChip) {
-    figChip.classList.toggle('hidden', !showFigural);
-  }
-  if (!showFigural && appState.expStatus === 'FIGURAL') {
-    appState.expStatus = 'ALL';
-    appState.expFiguralCat = 'ALL';
-    if (figChip) {
-      figChip.classList.remove('is-active');
-      figChip.setAttribute('aria-pressed', 'false');
-    }
-  }
-}
-
 function renderExplorerContextBanner() {
-  syncExplorerFiguralVisibility();
+  renderExplorerTopicBar();
   const banner = document.getElementById('explorerContextBanner');
   if (!banner) return;
 
@@ -4400,36 +4494,6 @@ function renderExplorerContextBanner() {
       <button id="expBannerDrillErrorsBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition ${errCount === 0 ? 'opacity-50 pointer-events-none' : ''}">
         <i data-lucide="zap" class="w-3.5 h-3.5"></i>
         <span>Latih Ulang Soal Salah</span>
-      </button>
-    `;
-    banner.classList.remove('hidden');
-  } else if (appState.expStatus === 'FIGURAL' && (appState.expSub === 'ALL' || appState.expSub === 'TIU')) {
-    const cats = [
-      { id: 'ALL', label: 'Semua' },
-      { id: 'SERIAL', label: 'Serial' },
-      { id: 'ANALOGI', label: 'Analogi' },
-      { id: 'MATRIKS', label: 'Penalaran Matriks' }
-    ];
-    const chipsHtml = cats.map((c) => {
-      const active = appState.expFiguralCat === c.id;
-      const cls = active
-        ? 'exp-fig-sub-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white'
-        : 'exp-fig-sub-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-100';
-      return `<button type="button" data-fig-cat="${c.id}" class="${cls}">${c.label}</button>`;
-    }).join('');
-    const figTotal = QUESTION_BANK.filter((q) => isFiguralQuestion(q)).length;
-    const figSvg = QUESTION_BANK.filter((q) => typeof q.visualSvg === 'string' && q.visualSvg.trim().length > 0).length;
-    const figTxt = Math.max(0, figTotal - figSvg);
-    banner.className = 'rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 text-xs';
-    banner.innerHTML = `
-      <div class="flex flex-wrap items-center gap-1.5">
-        <span class="font-bold text-indigo-900">Figural (${figTotal}):</span>
-        <span class="figural-split-pill">${figSvg} SVG · ${figTxt} Teks</span>
-        ${chipsHtml}
-      </div>
-      <button id="expBannerDrillFiguralBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition">
-        <i data-lucide="shapes" class="w-3.5 h-3.5"></i>
-        <span>Mulai Drill Figural</span>
       </button>
     `;
     banner.classList.remove('hidden');
@@ -6074,7 +6138,8 @@ function bindEvents() {
         const topic = expBtn.getAttribute('data-exp-topic') || '';
         appState.expSub = sub;
         appState.expStatus = 'ALL';
-        appState.expFiguralCat = 'ALL';
+        appState.expTiuGroup = 'ALL';
+        appState.expTopic = 'ALL';
         appState.expQuery = topic;
         const searchEl = document.getElementById('explorerSearchInput');
         if (searchEl) searchEl.value = topic;
@@ -6552,14 +6617,35 @@ function bindEvents() {
       const btn = e.target.closest('.exp-sub-btn');
       if (!btn) return;
       appState.expSub = btn.getAttribute('data-exp-sub') || 'ALL';
+      appState.expTiuGroup = 'ALL';
+      appState.expTopic = 'ALL';
       appState.expLimit = appState.expPageSize;
       expSubTabs.querySelectorAll('.exp-sub-btn').forEach((b) => {
         const active = b.getAttribute('data-exp-sub') === appState.expSub;
         b.classList.toggle('mat-underline-tab-active', active);
         b.setAttribute('aria-selected', String(active));
       });
-      syncExplorerFiguralVisibility();
       renderExplorer();
+    });
+  }
+  // Explorer Contextual Topic Sub-Chips (TWK / TIU 2-level / TKP)
+  const expTopicBar = document.getElementById('explorerTopicBar');
+  if (expTopicBar) {
+    expTopicBar.addEventListener('click', (e) => {
+      const tiuGrpBtn = e.target.closest('[data-exp-tiu-group]');
+      if (tiuGrpBtn) {
+        appState.expTiuGroup = tiuGrpBtn.getAttribute('data-exp-tiu-group') || 'ALL';
+        appState.expTopic = 'ALL';
+        appState.expLimit = appState.expPageSize;
+        renderExplorer();
+        return;
+      }
+      const topicBtn = e.target.closest('[data-exp-topic]');
+      if (topicBtn) {
+        appState.expTopic = topicBtn.getAttribute('data-exp-topic') || 'ALL';
+        appState.expLimit = appState.expPageSize;
+        renderExplorer();
+      }
     });
   }
   // Explorer Mastery Status Filter Chips (Semua | Perlu Diulang | Sudah Dipahami | Belum Dikerjakan)
@@ -6581,7 +6667,6 @@ function bindEvents() {
       if (!btn) return;
       const val = btn.getAttribute('data-exp-status') || 'ALL';
       appState.expStatus = appState.expStatus === val ? 'ALL' : val;
-      appState.expFiguralCat = 'ALL';
       appState.expLimit = appState.expPageSize;
       expStatusTabs.querySelectorAll('.exp-status-btn').forEach((b) => {
         const active = b.getAttribute('data-exp-status') === appState.expStatus;
@@ -6599,21 +6684,9 @@ function bindEvents() {
   const expBanner = document.getElementById('explorerContextBanner');
   if (expBanner) {
     expBanner.addEventListener('click', (e) => {
-      const figChip = e.target.closest('.exp-fig-sub-btn');
-      if (figChip) {
-        appState.expFiguralCat = figChip.getAttribute('data-fig-cat') || 'ALL';
-        appState.expLimit = appState.expPageSize;
-        renderExplorer();
-        return;
-      }
       if (e.target.closest('#expBannerDrillErrorsBtn')) {
         switchView('practice');
         startSession('practice', 'ALL', { special: 'errors' });
-        return;
-      }
-      if (e.target.closest('#expBannerDrillFiguralBtn')) {
-        switchView('practice');
-        startSession('practice', 'TIU', { topic: 'Figural', count: 'ALL', level: 'ALL' });
       }
     });
   }
