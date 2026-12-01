@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-5" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-6" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -148,7 +148,48 @@
               </div>
             </div>
 
-            <!-- Grup 2: Fokus & Audio -->
+            <!-- Grup 2: Latihan & CAT -->
+            <div class="settings-divider pt-3 space-y-2">
+              <div class="settings-group-label">Latihan &amp; CAT</div>
+
+              <!-- Target Harian -->
+              <div class="settings-row">
+                <div>
+                  <label for="dailyGoalSelect" class="settings-row-title block">Target Harian</label>
+                  <div class="settings-row-desc">Soal dijawab per hari</div>
+                </div>
+                <select id="dailyGoalSelect" class="settings-select !w-auto min-w-[7.5rem]">
+                  <option value="10">10 Soal/hari</option>
+                  <option value="15" selected>15 Soal/hari</option>
+                  <option value="25">25 Soal/hari</option>
+                  <option value="40">40 Soal/hari</option>
+                </select>
+              </div>
+
+              <!-- Sembunyikan Timer Saat Ujian (Default OFF) -->
+              <div class="settings-row">
+                <div>
+                  <div class="settings-row-title">Sembunyikan Timer Saat Ujian</div>
+                  <div class="settings-row-desc">Peringatan muncul saat sisa ≤ 5 mnt</div>
+                </div>
+                <button id="hideTimerToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Sembunyikan Timer Saat Ujian" class="ui-switch">
+                  <span class="ui-switch-thumb" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <!-- Acak Urutan Opsi Jawaban (Default ON) -->
+              <div class="settings-row">
+                <div>
+                  <div class="settings-row-title">Acak Urutan Opsi Jawaban</div>
+                  <div class="settings-row-desc">Matikan untuk urutan baku A–E</div>
+                </div>
+                <button id="shuffleOptionsToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Acak Urutan Opsi Jawaban" class="ui-switch">
+                  <span class="ui-switch-thumb" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Grup 3: Fokus & Audio -->
             <div class="settings-divider pt-3 space-y-2">
               <div class="settings-group-label">Fokus &amp; Audio</div>
 
@@ -169,66 +210,45 @@
                 </div>
               </div>
 
-              <!-- Efek Suara: Toggle Switch -->
+              <!-- Kecepatan Suara (TTS) -->
               <div class="settings-row">
                 <div>
-                  <div class="settings-row-title">Efek Suara</div>
-                  <div class="settings-row-desc">Nada halus umpan balik</div>
+                  <label for="ttsRateSelect" class="settings-row-title block">Kecepatan Suara</label>
+                  <div class="settings-row-desc">Pembacaan soal (TTS)</div>
                 </div>
-                <button id="soundToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Efek Suara Umpan Balik" class="ui-switch">
-                  <span class="ui-switch-thumb" aria-hidden="true"></span>
-                </button>
-              </div>
-
-              <!-- 2-Column Grid: Kecepatan Suara (TTS) & Target Harian -->
-              <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <div class="space-y-1">
-                  <label for="ttsRateSelect" class="block text-[11px] font-semibold text-slate-600">Kecepatan Suara</label>
-                  <select id="ttsRateSelect" class="settings-select">
-                    <option value="0.85">0.85× Lambat</option>
-                    <option value="1" selected>1.0× Normal</option>
-                    <option value="1.2">1.2× Cepat</option>
-                  </select>
-                </div>
-                <div class="space-y-1">
-                  <label for="dailyGoalSelect" class="block text-[11px] font-semibold text-slate-600" title="Menghitung jumlah soal yang benar-benar dijawab hari ini">Target Harian (dijawab)</label>
-                  <select id="dailyGoalSelect" class="settings-select">
-                    <option value="10">10 Soal/hari</option>
-                    <option value="15" selected>15 Soal/hari</option>
-                    <option value="25">25 Soal/hari</option>
-                    <option value="40">40 Soal/hari</option>
-                  </select>
-                </div>
+                <select id="ttsRateSelect" class="settings-select !w-auto min-w-[7.5rem]">
+                  <option value="0.85">0.85× Lambat</option>
+                  <option value="1" selected>1.0× Normal</option>
+                  <option value="1.2">1.2× Cepat</option>
+                </select>
               </div>
             </div>
 
-            <!-- Grup 3: Manajemen Data & Progres -->
-            <div class="settings-divider pt-3 space-y-2.5">
-              <div class="settings-group-label">Manajemen Data &amp; Progres</div>
-              <p class="text-[11px] text-slate-500 leading-relaxed">
-                Progres belajar, riwayat tryout, dan target skor disimpan pada browser perangkat ini.
-              </p>
-              <div class="space-y-1.5">
+            <!-- Grup 4: Data & Cadangan -->
+            <div class="settings-divider pt-3 space-y-2">
+              <div class="settings-group-label">Data &amp; Cadangan</div>
+              <div class="grid grid-cols-2 gap-1.5">
                 <button id="settingsExportBackupBtn" type="button" class="settings-ghost-btn justify-center">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                  <span>Ekspor Backup (.json)</span>
+                  <span>Ekspor</span>
                 </button>
                 <label class="settings-ghost-btn justify-center cursor-pointer">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>Pulihkan Backup</span>
+                  <span>Impor</span>
                   <input id="settingsImportBackupInput" type="file" accept="application/json" class="hidden" />
                 </label>
               </div>
-              <div class="pt-2 border-t border-slate-200/80 dark-border-subtle">
-                <button id="settingsResetProgressBtn" type="button" class="settings-ghost-btn settings-danger-btn justify-center">
-                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                  <span>Reset Progres</span>
-                </button>
-              </div>
+              <button id="settingsResetProgressBtn" type="button" class="settings-ghost-btn settings-danger-btn justify-center">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset Semua Data</span>
+              </button>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Progres belajar, riwayat tryout, dan target skor disimpan pada browser perangkat ini.
+              </p>
             </div>
 
-            <!-- Footer Panel -->
-            <div class="settings-divider pt-2.5">
+            <!-- Footer Panel (Desktop only: tersembunyi di mobile < 768px) -->
+            <div class="hidden md:block settings-divider pt-2.5">
               <button id="printCheatBtn" type="button" class="settings-ghost-btn">
                 <i data-lucide="printer" class="w-3.5 h-3.5"></i>
                 <span>Cetak Halaman / Contekan</span>
@@ -1673,39 +1693,71 @@
 
       <!-- Sub-view B: Active Exam / Practice Interface -->
       <div id="practice-runner" class="hidden space-y-4">
-        <!-- Top Exam Status Bar -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="runnerModeBadge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Mini Tryout CAT</span>
-            <span id="runnerSubtestBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">TWK · Empat Konsensus Kebangsaan</span>
-            <span id="runnerLevelBadge" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-bold">HOTS</span>
+        <!-- Top Exam Status Bar + Mobile Drawer Trigger (< 900px) -->
+        <div class="relative bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+              <span id="runnerModeBadge" class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Mini Tryout CAT</span>
+              <span id="runnerSubtestBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">TWK · Empat Konsensus Kebangsaan</span>
+              <span id="runnerLevelBadge" class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-bold">HOTS</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button id="mobileQuestionDrawerBtn" type="button" class="exam-mobile-drawer-trigger" aria-expanded="false" aria-controls="mobileQuestionDrawer">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5 shrink-0"></i>
+                <span id="mobileQDrawerLabel">Daftar Soal (0/30)</span>
+                <span id="mobileQDrawerFlagDot" class="hidden w-2 h-2 rounded-full bg-amber-400 shrink-0" title="Ada soal ditandai ragu"></span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0"></i>
+              </button>
+              <div id="timerBox" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-xs sm:text-sm font-bold whitespace-nowrap">
+                <i data-lucide="clock" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 shrink-0"></i>
+                <span id="timerDisplay">28:00</span>
+              </div>
+              <button id="finishExamBtn" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">
+                Selesai &amp; Nilai
+              </button>
+              <button id="exitExamBtn" type="button" class="p-1.5 sm:p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition" title="Keluar ke Menu" aria-label="Keluar ke Menu">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <div id="timerBox" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-sm font-bold">
-              <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
-              <span id="timerDisplay">28:00</span>
+          <!-- Mobile Question Navigator Pop-Over Drawer (< 900px) -->
+          <div id="mobileQuestionDrawer" class="hidden exam-mobile-drawer rounded-xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-3" role="region" aria-label="Daftar Nomor Soal">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-xs text-slate-900">Daftar Nomor Soal</span>
+                <span id="mobileQDrawerCounter" class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full tabular-nums">0 / 30 Dijawab</span>
+              </div>
+              <button id="closeMobileQDrawerBtn" type="button" class="p-1 rounded-lg text-slate-500 hover:bg-slate-200/70 transition" aria-label="Tutup Daftar Soal">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
             </div>
-            <button id="finishExamBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
-              Selesai & Nilai
-            </button>
-            <button id="exitExamBtn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition" title="Keluar ke Menu" aria-label="Keluar ke Menu">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
+            <div id="mobileQFilterGroup" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter Daftar Soal">
+              <button type="button" data-q-nav-filter="ALL" aria-pressed="true" class="q-nav-filter-btn exp-quick-chip is-active">Semua</button>
+              <button type="button" data-q-nav-filter="UNANSWERED" aria-pressed="false" class="q-nav-filter-btn exp-quick-chip">Belum (<span class="q-nav-unanswered-count">30</span>)</button>
+              <button type="button" data-q-nav-filter="FLAGGED" aria-pressed="false" class="q-nav-filter-btn exp-quick-chip">Ragu (<span class="q-nav-flagged-count">0</span>)</button>
+            </div>
+            <div id="mobileQuestionGrid" class="grid grid-cols-6 gap-1.5 max-h-[48vh] overflow-y-auto thin-scroll p-0.5"></div>
+            <div class="pt-2 border-t border-slate-200/80 dark-border-subtle flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-600">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span>Dijawab</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span>Ragu-ragu</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-slate-200 inline-block"></span>Belum</span>
+            </div>
           </div>
         </div>
 
-        <!-- Exam Body: Question + Number Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Exam Body: Question + Desktop Number Grid (>= 900px) -->
+        <div class="exam-runner-layout">
           <!-- Question Panel -->
-          <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="exam-question-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div class="text-sm font-bold text-slate-800">
                 Soal Nomor <span id="qNumberCurrent" class="text-blue-700">1</span> <span class="text-slate-400 font-normal">dari <span id="qNumberTotal">30</span></span>
                 <span id="qSourceTag" class="ml-2 text-[11px] font-medium text-slate-400 hidden sm:inline"></span>
               </div>
               <div class="flex items-center gap-1.5">
-                <button id="toggleScratchpadBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition" title="Buka papan coretan hitung cepat TIU">
+                <button id="toggleScratchpadBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition" title="Buka papan coretan hitung cepat TIU">
                   <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
                   <span>Coretan</span>
                 </button>
@@ -1716,10 +1768,6 @@
                 <button id="bookmarkQuestionBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition">
                   <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
                   <span id="bookmarkBtnText">Simpan</span>
-                </button>
-                <button id="flagQuestionBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 transition">
-                  <i data-lucide="flag" class="w-3.5 h-3.5"></i>
-                  <span id="flagBtnText">Ragu-Ragu</span>
                 </button>
               </div>
             </div>
@@ -1741,15 +1789,20 @@
             <!-- Instant Explanation Box (Only shown in Practice Mode after answering) -->
             <div id="instantExplanation" class="hidden rounded-xl border p-4 text-sm space-y-2.5"></div>
 
-            <!-- Bottom Navigation -->
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-              <button id="prevQuestionBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold disabled:opacity-40 transition">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <!-- Bottom Thumb Action Bar: < Sebelumnya | ⚑ Ragu | Simpan & Lanjutkan > -->
+            <div class="exam-thumb-bar pt-3 border-t border-slate-100 flex items-center justify-between gap-2 sm:gap-3">
+              <button id="prevQuestionBtn" type="button" class="inline-flex items-center justify-center gap-1 px-2.5 sm:px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold disabled:opacity-40 transition whitespace-nowrap">
+                <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
                 <span>Sebelumnya</span>
               </button>
-              <button id="nextQuestionBtn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
-                <span id="nextBtnLabel">Simpan & Lanjutkan</span>
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              <button id="flagQuestionBtn" type="button" aria-pressed="false" class="exam-flag-btn inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+                <i data-lucide="flag" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+                <span id="flagBtnText">Ragu</span>
+              </button>
+              <button id="nextQuestionBtn" type="button" class="inline-flex items-center justify-center gap-1 px-3 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition whitespace-nowrap">
+                <span id="nextBtnLabel" class="hidden sm:inline">Simpan &amp; Lanjutkan</span>
+                <span id="nextBtnLabelMobile" class="sm:hidden">Lanjut</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
               </button>
             </div>
             <!-- Desktop Keyboard Shortcut Bar (Clean Keycaps) -->
@@ -1762,14 +1815,20 @@
             </div>
           </div>
 
-          <!-- Number Navigator Panel -->
-          <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
+          <!-- Desktop Number Navigator Sidebar (>= 900px only; 100% of numbers visible) -->
+          <div class="exam-nav-sidebar bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
               <h3 class="font-bold text-slate-900 text-sm">Navigasi Nomor Soal</h3>
-              <span id="answeredCounter" class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">0 / 30 Dijawab</span>
+              <span id="answeredCounter" class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full tabular-nums">0 / 30 Dijawab</span>
             </div>
 
-            <div id="questionGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-56 overflow-y-auto thin-scroll p-0.5"></div>
+            <div id="desktopQFilterGroup" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter Navigasi Nomor Soal">
+              <button type="button" data-q-nav-filter="ALL" aria-pressed="true" class="q-nav-filter-btn exp-quick-chip is-active">Semua</button>
+              <button type="button" data-q-nav-filter="UNANSWERED" aria-pressed="false" class="q-nav-filter-btn exp-quick-chip">Belum (<span class="q-nav-unanswered-count">30</span>)</button>
+              <button type="button" data-q-nav-filter="FLAGGED" aria-pressed="false" class="q-nav-filter-btn exp-quick-chip">Ragu (<span class="q-nav-flagged-count">0</span>)</button>
+            </div>
+
+            <div id="questionGrid" class="exam-nav-grid grid grid-cols-5 gap-2 p-0.5"></div>
 
             <div class="pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-[11px] text-slate-600">
               <div class="flex items-center gap-1.5">
@@ -1790,15 +1849,24 @@
       </div>
 
       <!-- Sub-view C: Results & Review -->
-      <div id="practice-results" class="hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <div id="practice-results" class="hidden space-y-5">
+        <!-- History Reopen Top Context Bar (Visible only when opened from Riwayat Sesi) -->
+        <div id="resultHistoryBar" class="hidden no-print bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-2.5">
+          <button id="backToDashboardFromResultBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Kembali ke Beranda</span>
+          </button>
+          <span id="resultHistoryStamp" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 tabular-nums"></span>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-            <div>
+            <div class="min-w-0">
               <div id="resultStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2"></div>
-              <h2 id="resultTitle" class="text-2xl font-extrabold text-slate-900">Hasil Evaluasi Simulasi</h2>
-              <p id="resultSubtitle" class="text-sm text-slate-600 mt-1"></p>
+              <h2 id="resultTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Hasil Evaluasi Simulasi</h2>
+              <p id="resultSubtitle" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed"></p>
             </div>
-            <div class="flex flex-wrap gap-2.5 no-print">
+            <div class="flex flex-wrap gap-2.5 no-print shrink-0">
               <button id="retrySessionBtn" type="button" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition flex items-center gap-1.5">
                 <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                 <span>Ulangi Sesi</span>
@@ -1809,12 +1877,16 @@
             </div>
           </div>
 
-          <div id="resultScoreCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5"></div>
-          <div id="resultTimeAnalysis" class="mt-5 rounded-xl bg-slate-50 border border-slate-200 p-4"></div>
+          <div id="resultScoreCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <!-- Evaluasi & Langkah Berikutnya (Diagnosis Personal Deterministik) -->
+          <div id="resultDiagnosisCard" class="diag-card rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3.5"></div>
+
+          <div id="resultTimeAnalysis" class="rounded-xl bg-slate-50 border border-slate-200 p-4"></div>
         </div>
 
         <!-- Detailed Review -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div id="resultReviewSection" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="font-bold text-slate-900 text-lg">Pembahasan Lengkap Soal</h3>
@@ -1822,7 +1894,7 @@
             </div>
             <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 no-print" id="reviewFilterGroup">
               <button type="button" data-review-filter="all" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm">Semua</button>
-              <button type="button" data-review-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">Perlu Diperbaiki</button>
+              <button type="button" data-review-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">Perlu Dipahami</button>
               <button type="button" data-review-filter="flagged" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900">Ditandai Ragu</button>
             </div>
           </div>
@@ -2511,6 +2583,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-5"></script>
+  <script src="./app.js?v=20261201-6"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@ if (!coreMatch) {
   process.exit(1);
 }
 const core = new Function(
-  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex, isFiguralQuestion, selectFullMarathonQuestions, trimHistoryToLatest, sanitizeSvg, applyDailyProgressLog, sanitizeQuestionMasteryMap, computeQuestionMasteryEntry, applySessionMasteryUpdate, applyManualMasteryOverride, getMasteryBadgeMeta };`
+  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex, isFiguralQuestion, selectFullMarathonQuestions, trimHistoryToLatest, sanitizeSvg, applyDailyProgressLog, sanitizeQuestionMasteryMap, computeQuestionMasteryEntry, applySessionMasteryUpdate, applyManualMasteryOverride, getMasteryBadgeMeta, pruneHistorySnapshots, reconstructSessionFromSnapshot, buildSessionDiagnosis };`
 )();
 
 function mulberry32(seed) {
@@ -585,7 +585,118 @@ if (!sampleTwk || !sampleTiu || !sampleTkp) {
   }
 }
 
-console.log('Uji Unit Audit  : trimHistoryToLatest (500 terbaru) OK | sanitizeSvg (allowlist) OK | applyDailyProgressLog (0 jawab = +0) OK | questionMastery (skor 5, salah, kosong, TKP<5, timpa, manual) OK');
+// 5e. Retensi snapshot riwayat (50 terbaru punya snapshot, ke-51+ dibersihkan tanpa hapus ringkasan)
+const fake65Hist = Array.from({ length: 65 }, (_, i) => ({
+  label: `Sesi ${i + 1}`,
+  projectedTotal: 350 + (i % 50),
+  snapshot: { items: [['twk-1', 0, 12, 0]], mode: 'cat', pkg: 'paket1', title: `Sesi ${i + 1}`, elapsedSec: 60, limitSec: 1680 }
+}));
+const pruned65 = core.pruneHistorySnapshots(fake65Hist, 50);
+const keptSnapCount = pruned65.filter((h) => Boolean(h.snapshot)).length;
+if (pruned65.length !== 65 || keptSnapCount !== 50 || pruned65[14].snapshot !== undefined || !pruned65[15].snapshot || pruned65[0].projectedTotal !== 350) {
+  fail('unit:pruneHistorySnapshots', `retensi 50 snapshot terbaru gagal: len=${pruned65.length}, kept=${keptSnapCount}, idx14=${Boolean(pruned65[14]?.snapshot)}, idx15=${Boolean(pruned65[15]?.snapshot)}`);
+}
+
+// 5f. Rekonstruksi skor snapshot konsisten dengan Acak Opsi ON dan OFF
+const qTwkSnap = questions.find((q) => q.subtest === 'TWK');
+const qTiuSnap1 = questions.find((q) => q.subtest === 'TIU' && q.aspect === 'Figural - Penalaran Matriks');
+const qTiuSnap2 = questions.find((q) => q.subtest === 'TIU' && q.id !== qTiuSnap1?.id);
+const qTkpSnap = questions.find((q) => q.subtest === 'TKP');
+if (qTwkSnap && qTiuSnap1 && qTiuSnap2 && qTkpSnap) {
+  const tkp4Idx = qTkpSnap.weights.indexOf(4);
+  const testSnap = {
+    items: [
+      [qTwkSnap.id, qTwkSnap.correctIndex, 20, 0],
+      [qTiuSnap1.id, (qTiuSnap1.correctIndex + 1) % 5, 72, 1],
+      [qTiuSnap2.id, null, 15, 0],
+      [qTkpSnap.id, tkp4Idx, 25, 0]
+    ],
+    mode: 'cat',
+    pkg: 'paket1',
+    title: 'Uji Snapshot',
+    elapsedSec: 132,
+    limitSec: 1680,
+    targetScoreAtSubmit: 400
+  };
+  const recOff = core.reconstructSessionFromSnapshot(testSnap, questions, { shuffleOptions: false });
+  const recOn = core.reconstructSessionFromSnapshot(testSnap, questions, { shuffleOptions: true, rng: mulberry32(2026) });
+  if (!recOff || !recOn || recOff.res.rawTotal !== 9 || recOn.res.rawTotal !== 9 || recOff.res.rawMax !== 20 || recOn.res.rawMax !== 20) {
+    fail('unit:reconstructSnapshot', `skor rekonstruksi ON/OFF harus 9/20, hasil OFF=${recOff?.res?.rawTotal}/${recOff?.res?.rawMax}, ON=${recOn?.res?.rawTotal}/${recOn?.res?.rawMax}`);
+  }
+  if (!recOff.session.flagged[qTiuSnap1.id] || !recOn.session.flagged[qTiuSnap1.id]) {
+    fail('unit:reconstructSnapshot', 'flag ragu-ragu tidak terekonstruksi');
+  }
+}
+
+// 5g. Diagnosis Personal (buildSessionDiagnosis): 3 skenario wajib
+const pkg1Qs = questions.filter((q) => q.pkg === 'paket1').slice(0, 10);
+// (a) Data belum cukup (0/10 terjawab dalam 5 dtk)
+const diagZero = core.buildSessionDiagnosis({
+  questions: pkg1Qs,
+  answers: {},
+  questionTimes: {},
+  kind: 'mini',
+  pkg: 'sprint',
+  elapsedSeconds: 5,
+  targetScore: 400
+});
+if (diagZero.tier !== 'insufficient_data' || diagZero.weakestAspect !== null || !diagZero.summary.includes('0 dari 10') || !diagZero.summary.includes('00:05')) {
+  fail('unit:buildSessionDiagnosis(insufficient)', `harus insufficient_data tanpa vonis aspek lemah, hasil: ${JSON.stringify({ tier: diagZero.tier, weak: diagZero.weakestAspect, summary: diagZero.summary })}`);
+}
+
+// (b) Ada aspek lemah spesifik + tempo lambat (> 54 dtk/soal)
+const matQs = questions.filter((q) => q.aspect === 'Figural - Penalaran Matriks').slice(0, 2);
+const twk2 = questions.filter((q) => q.subtest === 'TWK' && q.aspect === 'Nasionalisme').slice(0, 2);
+const tkp2 = questions.filter((q) => q.subtest === 'TKP' && q.aspect === 'Pelayanan Publik').slice(0, 2);
+const mixQs = [...twk2, ...matQs, ...tkp2];
+const mixAns = {
+  [twk2[0].id]: twk2[0].correctIndex,
+  [twk2[1].id]: twk2[1].correctIndex,
+  [matQs[0].id]: (matQs[0].correctIndex + 1) % 5,
+  [matQs[1].id]: (matQs[1].correctIndex + 1) % 5,
+  [tkp2[0].id]: tkp2[0].weights.indexOf(5),
+  [tkp2[1].id]: tkp2[1].weights.indexOf(5)
+};
+const mixTimes = {
+  [twk2[0].id]: 25, [twk2[1].id]: 25,
+  [matQs[0].id]: 72, [matQs[1].id]: 68,
+  [tkp2[0].id]: 30, [tkp2[1].id]: 30
+};
+const diagWeak = core.buildSessionDiagnosis({
+  questions: mixQs,
+  answers: mixAns,
+  questionTimes: mixTimes,
+  kind: 'mini',
+  pkg: 'paket1',
+  elapsedSeconds: 250,
+  targetScore: 400
+});
+const paceRowText = (diagWeak.rows.find((r) => r.kind === 'pace') || {}).text || '';
+if (diagWeak.tier !== 'needs_work' || diagWeak.weakestAspect?.aspect !== 'Figural - Penalaran Matriks' || !paceRowText.includes('70 dtk/soal')) {
+  fail('unit:buildSessionDiagnosis(needs_work)', `harus needs_work + aspek Matriks + tempo 70 dtk/soal, hasil: ${JSON.stringify({ tier: diagWeak.tier, weak: diagWeak.weakestAspect, pace: paceRowText })}`);
+}
+
+// (c) Performa sangat kuat (>= 85% & tempo <= 54 dtk/soal)
+const strongAns = {};
+const strongTimes = {};
+pkg1Qs.forEach((q) => {
+  strongAns[q.id] = core.bestOptionIndex(q);
+  strongTimes[q.id] = 30;
+});
+const diagStrong = core.buildSessionDiagnosis({
+  questions: pkg1Qs,
+  answers: strongAns,
+  questionTimes: strongTimes,
+  kind: 'mini',
+  pkg: 'paket1',
+  elapsedSeconds: 300,
+  targetScore: 400
+});
+if (diagStrong.tier !== 'strong' || !diagStrong.actions.some((a) => a.type === 'next_pkg' && a.pkg === 'paket2')) {
+  fail('unit:buildSessionDiagnosis(strong)', `harus strong dengan rekomendasi next_pkg=paket2, hasil: ${JSON.stringify({ tier: diagStrong.tier, actions: diagStrong.actions })}`);
+}
+
+console.log('Uji Unit Audit  : trimHistoryToLatest (500 terbaru) OK | sanitizeSvg (allowlist) OK | applyDailyProgressLog (0 jawab = +0) OK | questionMastery OK | pruneHistorySnapshots (50 terbaru) OK | reconstructSnapshot (ON/OFF) OK | buildSessionDiagnosis (3 kondisi) OK');
 
 if (errors.length) {
   console.error(`\nVALIDASI GAGAL (${errors.length} masalah):`);
