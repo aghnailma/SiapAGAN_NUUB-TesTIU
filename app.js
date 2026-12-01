@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-7';
+const ASSET_VERSION = '20261201-8';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -716,7 +716,7 @@ function applyPreferences() {
 const KW_RULES = [
   {
     cls: 'kw-mark',
-    re: /\b(Pasal \d+[A-Z]?(?: ayat \(\d+\))?|UUD(?: NRI)?(?: Tahun)? 1945|UU(?:\s+No\.\s*\d+(?:\s+Tahun\s+\d+)?)?|Sila ke-[1-5]|Pancasila|Bhinneka Tunggal Ika|Wawasan Nusantara|Sishankamrata|Mahkamah Konstitusi|Mahkamah Agung|Deklarasi Djuanda|Sumpah Pemuda|Staatsfundamentalnorm|Grundnorm|EYD(?:\s+Edisi)?\s+V|kalimat efektif|pasif persona|Modus Tollens|Modus Ponens|silogisme|diagram Venn|deret bertingkat|perbandingan berbalik nilai|perbandingan senilai|diskon bertingkat|bunga tunggal|30 hari kerja|110 soal|100 menit|54 detik|FPB|KPK|TKDN|WBK|rotasi \d+°|cermin (?:vertikal|horizontal)|sumbu simetri|jaring-jaring kubus|tampak atas|a²\s*[−-]\s*b²)\b/gi
+    re: /\b(Pasal \d+[A-Z]?(?: ayat \(\d+\))?|UUD(?: NRI)?(?: Tahun)? 1945|UU(?:\s+No\.\s*\d+(?:\s+Tahun\s+\d+)?)?|Sila ke-[1-5]|Pancasila|Bhinneka Tunggal Ika|Wawasan Nusantara|Sishankamrata|Mahkamah Konstitusi|Mahkamah Agung|Deklarasi Djuanda|Sumpah Pemuda|Staatsfundamentalnorm|Grundnorm|EYD(?:\s+Edisi)?\s+V|kalimat efektif|pasif persona|Modus Tollens|Modus Ponens|silogisme|diagram Venn|deret bertingkat|perbandingan berbalik nilai|perbandingan senilai|diskon bertingkat|bunga tunggal|30 hari kerja|110 soal|100 menit|54 detik|FPB|KPK|TKDN|WBK|rotasi \d+°|cermin (?:vertikal|horizontal)|sumbu simetri|jaring-jaring kubus|tampak atas|a²\s*[−-]\s*b²)(?![A-Za-z0-9_])/gi
   },
   {
     cls: 'kw-warn',

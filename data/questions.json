@@ -110,7 +110,7 @@
       "Mencatat seluruh pengeluaran dinas disertai bukti kuitansi asli"
     ],
     "correctIndex": 1,
-    "explanation": "Titip absen (presensi) merupakan bentuk ketidakjujuran dan manipulasi data kedisiplinan kerja yang melanggar integritas serta kode etik ASN. Sikap \"Meminta rekan kerja melakukan presensi kehadiran mewakili diri\" mencerminkan akuntabilitas dan kepatuhan kode etik ASN, sedangkan pengecoh lain berisiko membuka pelanggaran norma atau benturan kepentingan.",
+    "explanation": "Titip presensi (absen) merupakan bentuk ketidakjujuran dan manipulasi data kehadiran kerja yang melanggar integritas serta disiplin ASN meskipun sering dianggap sepele. Sementara itu, keempat opsi lainnya—mengusulkan perbaikan SOP, lembur sesuai surat tugas, menolak percepatan di luar antrean, dan mencatat pengeluaran dengan kuitansi asli—justru mencerminkan akuntabilitas dan kepatuhan terhadap aturan.",
     "trick": "Pegang teguh 9 nilai integritas KPK (jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, adil) tanpa kompromi."
   },
   {
@@ -2090,15 +2090,15 @@
     "aspect": "Verbal - Penalaran Induktif",
     "text": "Observasi konsumsi energi pada empat gedung perkantoran selama 6 bulan menunjukkan bahwa Gedung I dan II yang memasang sensor pencahayaan otomatis serta mengatur suhu AC pada 25°C berhasil menurunkan tagihan listrik sebesar 22% dan 24%. Sementara itu, Gedung III dan IV yang tidak menerapkannya mengalami kenaikan tagihan listrik sebesar 5% dan 7%. Generalisasi induktif yang paling tepat adalah...",
     "options": [
-      "Pengaturan suhu pendingin ruangan secara terukur dan penggunaan sensor lampu otomatis efektif menekan konsumsi listrik gedung perkantoran",
+      "Pada sampel empat gedung perkantoran tersebut, penggunaan sensor pencahayaan otomatis dan pengaturan suhu AC 25°C berkaitan dengan kecenderungan penurunan tagihan listrik",
       "Seluruh gedung perkantoran wajib mematikan pendingin ruangan selama jam kerja berlangsung",
       "Kenaikan tagihan listrik pada Gedung III dan IV disebabkan oleh kerusakan instalasi kabel utama",
       "Sensor pencahayaan otomatis hanya dapat dipasang pada gedung perkantoran berlantai lebih dari lima",
       "Penghematan energi listrik tidak berpengaruh terhadap efisiensi biaya operasional kantor"
     ],
     "correctIndex": 0,
-    "trick": "Trik Penalaran Induktif: cari kesimpulan umum yang langsung merangkum pola data (sebab → akibat) tanpa menambah informasi baru di luar observasi.",
-    "explanation": "Data konsisten memperlihatkan bahwa intervensi sensor lampu otomatis + pengaturan suhu AC 25°C menghasilkan penurunan listrik 22–24%, sedangkan tanpa intervensi listrik justru naik 5–7%.",
+    "trick": "Trik Penalaran Induktif: pilih simpulan proporsional yang merangkum pola/korelasi pada sampel observasi tanpa mengklaim kepastian sebab-akibat mutlak di luar data.",
+    "explanation": "Penalaran induktif menarik kecenderungan umum yang proporsional dengan bukti sampel. Data observasi pada empat gedung menunjukkan pola yang konsisten: Gedung I dan II yang memasang sensor lampu otomatis dan mengatur suhu AC 25°C mengalami penurunan tagihan listrik 22–24%, sedangkan Gedung III dan IV tanpa penerapan tersebut mengalami kenaikan 5–7%. Meski demikian, data observasi semata menunjukkan pola korelasi/asosiasi pada sampel, bukan pembuktian kausalitas mutlak untuk semua gedung.",
     "source": "Bank Soal SiapASN · Paket 4 (Prediksi HOTS I)"
   },
   {
@@ -2116,7 +2116,7 @@
       "Sebagian proyek renovasi gedung bernilai di bawah Rp200 juta tidak perlu dokumen"
     ],
     "correctIndex": 1,
-    "trick": "Hukum Kuantor: \"Semua\" + \"Sebagian\" → Kesimpulan WAJIB \"Sebagian\"! Langsung coret pilihan yang memakai kata \"Semua\" atau \"Tidak ada\".",
+    "trick": "Kaidah kuantor sahih: Semua A adalah B; sebagian C adalah A → maka sebagian C adalah B (pastikan arah predikat terhubung, bukan sekadar \"Semua + Sebagian\").",
     "explanation": "Karena hanya sebagian proyek renovasi gedung yang nilainya di atas Rp200 juta, maka hanya sebagian proyek renovasi gedung tersebut yang wajib melalui proses tender terbuka.",
     "source": "Bank Soal SiapASN · Paket 4 (Prediksi HOTS I)"
   },
@@ -19367,7 +19367,7 @@
     "text": "Menjelang batas waktu laporan evaluasi kinerja, rekan kerja Anda mengusulkan mengunggah tabel data kependudukan mentah milik dinas ke layanan kecerdasan buatan (AI) publik agar ringkasan analisisnya cepat jadi. Sikap paling tepat yang Anda ambil adalah...",
     "options": [
       "Menolak unggah data mentah ke AI publik lalu memakai fitur olah data internal resmi atau agregat anonim",
-      "Mengusulkan untuk menghapus kolom nama dan alamat warga terlebih dahulu sebelum tetap mengunggah sisa berkas ke layanan AI publik gratis tersebut",
+      "Menolak pengunggahan berkas ke AI publik lalu mengolah ringkasan data kependudukan secara manual di komputer kantor tanpa memanfaatkan fitur otomasi internal",
       "Meminta persetujuan lisan dari ketua tim terlebih dahulu supaya seluruh tanggung jawab keamanan data terbagi bersama di tingkat unit kerja",
       "Membiarkan rekan Anda mengunggah berkas tersebut asalkan ia menggunakan akun pribadi dan langsung menghapus riwayat percakapannya setelah selesai",
       "Menerima usulan rekan Anda demi mengejar tenggat laporan pimpinan karena data tersebut hanya berupa angka statistik wilayah tanpa catatan hukum"
@@ -19380,7 +19380,7 @@
       1
     ],
     "trick": "Lindungi data negara dari AI publik; gunakan data teranonimisasi/agregat aman atau perangkat olah data internal resmi.",
-    "explanation": "Aspek Adaptasi terhadap Perkembangan TIK menuntut pemanfaatan teknologi secara cerdas sekaligus taat perlindungan data pribadi dan informasi negara. Mengunggah data kependudukan mentah ke layanan AI publik berisiko kebocoran permanen dan melanggar UU PDP. Menolak unggah data mentah sembari menawarkan solusi cepat memakai fitur olah data resmi internal atau agregat anonim menjaga kecepatan sekaligus keamanan."
+    "explanation": "Aspek Adaptasi terhadap Perkembangan TIK menuntut pemanfaatan teknologi secara cerdas sekaligus taat perlindungan data pribadi dan informasi negara. Mengunggah data kependudukan mentah ke layanan AI publik berisiko kebocoran permanen dan melanggar UU PDP. Menolak unggah data mentah sembari menawarkan solusi cepat memakai fitur olah data resmi internal atau agregat anonim (skor 5) menjaga kecepatan sekaligus keamanan, lebih efisien daripada menolak AI publik namun mengolah seluruhnya secara manual tanpa fitur otomasi internal (skor 4)."
   },
   {
     "id": "p31-tkp-2",
@@ -22000,7 +22000,7 @@
       "Meminta warga tersebut pulang terlebih dahulu untuk membawa pendamping dari kantor desa yang mampu menerjemahkan seluruh dokumen",
       "Mengangguk saja atas jawaban warga meskipun Anda belum yakin sepenuhnya apakah mereka sudah memahami persyaratan layanan yang dijelaskan",
       "Gunakan bahasa Indonesia sederhana perlahan, minta bantuan rekan penutur lokal, dan mulai pelajari kosakata layanan setempat",
-      "Memasang papan pengumuman bertuliskan bahwa seluruh komunikasi di loket hanya dilayani dalam bahasa Indonesia baku tanpa pengecualian"
+      "Tetap menjelaskan persyaratan memakai bahasa Indonesia standar secara lebih pelan dan ramah tanpa meminta bantuan rekan penutur bahasa lokal"
     ],
     "weights": [
       2,
@@ -22010,7 +22010,7 @@
       4
     ],
     "trick": "Adaptasi sosial budaya menjembatani kendala bahasa warga lewat bahasa sederhana, kolaborasi rekan lokal, dan kemauan belajar kosakata daerah.",
-    "explanation": "Kepekaan sosial budaya menuntut ASN menyesuaikan komunikasi agar layanan benar-benar inklusif bagi seluruh warga. Menyederhanakan bahasa Indonesia, memanfaatkan bantuan rekan yang fasih bahasa setempat, serta aktif mempelajari istilah dasar layanan lokal menunjukkan empati dan penghormatan terhadap masyarakat daerah penugasan."
+    "explanation": "Kepekaan sosial budaya menuntut ASN menyesuaikan komunikasi agar layanan benar-benar inklusif bagi seluruh warga. Menyederhanakan bahasa Indonesia, memanfaatkan bantuan rekan yang fasih bahasa setempat, serta aktif mempelajari istilah dasar layanan lokal (skor 5) menunjukkan empati dan penghormatan terhadap masyarakat daerah penugasan. Berbicara lebih pelan dan ramah memakai bahasa Indonesia standar tanpa melibatkan rekan penutur lokal (skor 4) sudah sopan namun kurang inklusif dibanding solusi skor 5."
   },
   {
     "id": "p35-tkp-6",
@@ -22345,7 +22345,7 @@
     ],
     "correctIndex": 2,
     "trick": "Kolom 1 → cermin horizontal (kiri↔kanan) = Kolom 2; Kolom 2 → cermin vertikal (atas↔bawah) = Kolom 3.",
-    "explanation": "Pada Baris 1 dan Baris 2, bentuk di Kolom 1 dicerminkan terhadap sumbu vertikal (kiri bertukar kanan) untuk membentuk Kolom 2, lalu hasil Kolom 2 dicerminkan terhadap sumbu horizontal (atas bertukar bawah) untuk membentuk Kolom 3. Menerapkan pencerminan vertikal (atas↔bawah) pada gambar Kolom 2 Baris 3 (titik merah di kiri-atas dan panah biru di kanan-bawah) memindahkan titik merah ke kiri-bawah dan panah biru mengarah ke atas di kanan-atas, yaitu Gambar (3)."
+    "explanation": "Pada Baris 1 dan Baris 2, bentuk di Kolom 1 dicerminkan terhadap sumbu vertikal (kiri bertukar kanan) untuk membentuk Kolom 2, lalu hasil Kolom 2 dicerminkan terhadap sumbu horizontal (atas bertukar bawah) untuk membentuk Kolom 3. Menerapkan pencerminan terhadap sumbu horizontal, sehingga atas dan bawah bertukar, pada gambar Kolom 2 Baris 3 (titik merah di kiri-atas dan panah biru di kanan-bawah) memindahkan titik merah ke kiri-bawah dan panah biru mengarah ke atas di kanan-atas, yaitu Gambar (3)."
   },
   {
     "id": "p36-tiu-2",
@@ -23313,7 +23313,7 @@
     "options": [
       "Bagikan tautan video utuh dari sumber resmi secara tenang, ajak diskusi jernih, dan ingatkan bahaya provokasi SARA",
       "Langsung meninggalkan grup alumni tanpa memberikan pelurusan fakta sedikit pun karena tidak ingin terlibat perdebatan panjang",
-      "Membalas unggahan tersebut dengan makian keras dan menuduh pengirimnya sebagai pelaku kejahatan siber di hadapan seluruh alumni",
+      "Mengingatkan anggota grup dengan bahasa sopan agar tidak mudah terprovokasi potongan video tersebut, namun belum menyertakan tautan video utuhnya",
       "Menekan tombol suka pada komentar lain yang membantah secara emosional tanpa mengecek terlebih dahulu sumber video aslinya",
       "Meneruskan video potongan tersebut ke grup lain dengan pertanyaan singkat untuk memastikan apakah berita itu benar atau salah"
     ],
@@ -23325,7 +23325,7 @@
       1
     ],
     "trick": "Tangkal disinformasi provokatif dengan verifikasi sumber utuh, pelurusan fakta yang tenang, dan ajakan menjaga kerukunan tanpa makian.",
-    "explanation": "Video terpotong di luar konteks kerap dipakai memicu polarisasi dan kebencian SARA. Menghadirkan tautan sumber utuh yang terverifikasi secara sejuk dan mengingatkan bahaya provokasi memutus penyebaran hoaks secara edukatif, jauh lebih efektif daripada diam meninggalkan grup atau membalas dengan kemarahan."
+    "explanation": "Video terpotong di luar konteks kerap dipakai memicu polarisasi dan kebencian SARA. Menghadirkan tautan sumber utuh yang terverifikasi secara sejuk dan mengingatkan bahaya provokasi (skor 5) memutus penyebaran hoaks secara tuntas dan edukatif. Mengingatkan grup dengan sopan tanpa melampirkan bukti video utuh (skor 4) sudah tenang namun kurang tuntas meluruskan fakta, jauh lebih baik daripada diam meninggalkan grup (skor 3), mendukung bantahan emosional tanpa verifikasi (skor 2), atau ikut menyebarkan video potongan tersebut (skor 1)."
   },
   {
     "id": "p37-tkp-8",
@@ -23971,7 +23971,7 @@
       "Cukup menempelkan satu lembar pengumuman kecil di pintu lantai satu pada pagi hari pertama renovasi dimulai",
       "Menghentikan seluruh layanan tatap muka selama dua minggu penuh sampai renovasi ruang lantai satu selesai seratus persen",
       "Siapkan meja layanan khusus di lantai dasar bagi lansia dan disabilitas, pasang papan arah mencolok, serta umumkan jauh hari di kanal daring dan luring",
-      "Meminta pemohon lansia atau pengguna kursi roda tetap naik ke lantai dua dengan dibantu dua petugas keamanan yang menggendongnya",
+      "Menugaskan petugas turun menghampiri pemohon lansia atau pengguna kursi roda di lobi lantai dasar secara bergantian saat diperlukan",
       "Mengalihkan seluruh pemohon ke kantor kecamatan tetangga tanpa terlebih dahulu berkoordinasi dengan pimpinan kecamatan tersebut"
     ],
     "weights": [
@@ -23982,7 +23982,7 @@
       1
     ],
     "trick": "Pengalihan layanan sementara wajib tetap menjamin aksesibilitas (meja khusus lantai dasar bagi lansia/disabilitas) dan pengumuman jelas jauh hari.",
-    "explanation": "Renovasi gedung tidak boleh memutus akses pelayanan, terutama bagi lansia, ibu hamil, dan penyandang disabilitas fisik. Menyediakan satu meja layanan aksesibel di lantai dasar, memasang penunjuk arah yang sangat jelas, serta menyosialisasikan pengalihan sejak jauh hari memastikan kontinuitas pelayanan prima."
+    "explanation": "Renovasi gedung tidak boleh memutus akses pelayanan, terutama bagi lansia, ibu hamil, dan penyandang disabilitas fisik. Menyediakan satu meja layanan aksesibel di lantai dasar, memasang penunjuk arah yang sangat jelas, serta menyosialisasikan pengalihan sejak jauh hari (skor 5) memastikan kontinuitas pelayanan prima secara sistematis. Menugaskan petugas turun menghampiri pemohon di lobi secara bergantian saat dibutuhkan (skor 4) tetap aman dan menghargai keselamatan warga, namun kurang sistematis dibanding menyiapkan meja layanan khusus dan informasi dini."
   },
   {
     "id": "p38-tkp-9",
@@ -24232,7 +24232,7 @@
     "subtest": "TIU",
     "aspect": "Figural - Penalaran Matriks",
     "text": "Perhatikan matriks 3×3 segi banyak beraturan berikut. Jumlah sisi bangun pada setiap baris maupun setiap kolom mengikuti pola bilangan tetap yang sama. Gambar manakah yang paling tepat menggantikan tanda tanya (?)?",
-    "visualSvg": "<svg role=\"img\" aria-label=\"Matriks 3 kali 3 bangun segi banyak beraturan dengan jumlah sisi konstan 13 pada setiap baris dan kolom, menanyakan bangun pada sel kanan bawah dengan 5 pilihan gambar bernomor 1 sampai 5\" viewBox=\"0 0 560 334\" class=\"figural-visual w-full max-w-2xl mx-auto\"><rect x=\"2\" y=\"2\" width=\"556\" height=\"330\" rx=\"14\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"280\" y=\"21\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">MATRIKS 3×3 SEGI BANYAK — Tentukan bangun pengganti (?)</text><rect x=\"169\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"169\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"169\" y=\"156\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"156\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"156\" width=\"74\" height=\"62\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"354\" y=\"196\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"#1d4ed8\">?</text><line x1=\"26\" y1=\"231\" x2=\"534\" y2=\"231\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/><rect x=\"32\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"134\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"236\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"338\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"440\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><g fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"218.7,50.3 218.7,75.7 193.3,75.7 193.3,50.3\"/><polygon points=\"280,45 295.6,54 295.6,72 280,81 264.4,72 264.4,54\"/><polygon points=\"354,46 371.3,76 336.7,76\"/><polygon points=\"206,107 223.1,119.4 216.6,139.6 195.4,139.6 188.9,119.4\"/><polygon points=\"280,108 297.3,138 262.7,138\"/><polygon points=\"354,107 371.1,119.4 364.6,139.6 343.4,139.6 336.9,119.4\"/><polygon points=\"218.7,174.3 218.7,199.7 193.3,199.7 193.3,174.3\"/><polygon points=\"292.7,174.3 292.7,199.7 267.3,199.7 267.3,174.3\"/><polygon points=\"77,262 93.5,290.5 60.5,290.5\"/><polygon points=\"191,266 191,290 167,290 167,266\"/><polygon points=\"281,261 297.2,272.7 291,291.8 271,291.8 264.8,272.7\"/><polygon points=\"383,261 397.7,269.5 397.7,286.5 383,295 368.3,286.5 368.3,269.5\"/><polygon points=\"491.5,262.3 500.7,271.5 500.7,284.5 491.5,293.7 478.5,293.7 469.3,284.5 469.3,271.5 478.5,262.3\"/></g><g fill=\"#1d4ed8\"><circle cx=\"218.7\" cy=\"50.3\" r=\"2.2\"/><circle cx=\"218.7\" cy=\"75.7\" r=\"2.2\"/><circle cx=\"193.3\" cy=\"75.7\" r=\"2.2\"/><circle cx=\"193.3\" cy=\"50.3\" r=\"2.2\"/><circle cx=\"280\" cy=\"45\" r=\"2.2\"/><circle cx=\"295.6\" cy=\"54\" r=\"2.2\"/><circle cx=\"295.6\" cy=\"72\" r=\"2.2\"/><circle cx=\"280\" cy=\"81\" r=\"2.2\"/><circle cx=\"264.4\" cy=\"72\" r=\"2.2\"/><circle cx=\"264.4\" cy=\"54\" r=\"2.2\"/><circle cx=\"354\" cy=\"46\" r=\"2.2\"/><circle cx=\"371.3\" cy=\"76\" r=\"2.2\"/><circle cx=\"336.7\" cy=\"76\" r=\"2.2\"/><circle cx=\"206\" cy=\"107\" r=\"2.2\"/><circle cx=\"223.1\" cy=\"119.4\" r=\"2.2\"/><circle cx=\"216.6\" cy=\"139.6\" r=\"2.2\"/><circle cx=\"195.4\" cy=\"139.6\" r=\"2.2\"/><circle cx=\"188.9\" cy=\"119.4\" r=\"2.2\"/><circle cx=\"280\" cy=\"108\" r=\"2.2\"/><circle cx=\"297.3\" cy=\"138\" r=\"2.2\"/><circle cx=\"262.7\" cy=\"138\" r=\"2.2\"/><circle cx=\"354\" cy=\"107\" r=\"2.2\"/><circle cx=\"371.1\" cy=\"119.4\" r=\"2.2\"/><circle cx=\"364.6\" cy=\"139.6\" r=\"2.2\"/><circle cx=\"343.4\" cy=\"139.6\" r=\"2.2\"/><circle cx=\"336.9\" cy=\"119.4\" r=\"2.2\"/><circle cx=\"218.7\" cy=\"174.3\" r=\"2.2\"/><circle cx=\"218.7\" cy=\"199.7\" r=\"2.2\"/><circle cx=\"193.3\" cy=\"199.7\" r=\"2.2\"/><circle cx=\"193.3\" cy=\"174.3\" r=\"2.2\"/><circle cx=\"292.7\" cy=\"174.3\" r=\"2.2\"/><circle cx=\"292.7\" cy=\"199.7\" r=\"2.2\"/><circle cx=\"267.3\" cy=\"199.7\" r=\"2.2\"/><circle cx=\"267.3\" cy=\"174.3\" r=\"2.2\"/><circle cx=\"77\" cy=\"262\" r=\"2.2\"/><circle cx=\"93.5\" cy=\"290.5\" r=\"2.2\"/><circle cx=\"60.5\" cy=\"290.5\" r=\"2.2\"/><circle cx=\"191\" cy=\"266\" r=\"2.2\"/><circle cx=\"191\" cy=\"290\" r=\"2.2\"/><circle cx=\"167\" cy=\"290\" r=\"2.2\"/><circle cx=\"167\" cy=\"266\" r=\"2.2\"/><circle cx=\"281\" cy=\"261\" r=\"2.2\"/><circle cx=\"297.2\" cy=\"272.7\" r=\"2.2\"/><circle cx=\"291\" cy=\"291.8\" r=\"2.2\"/><circle cx=\"271\" cy=\"291.8\" r=\"2.2\"/><circle cx=\"264.8\" cy=\"272.7\" r=\"2.2\"/><circle cx=\"383\" cy=\"261\" r=\"2.2\"/><circle cx=\"397.7\" cy=\"269.5\" r=\"2.2\"/><circle cx=\"397.7\" cy=\"286.5\" r=\"2.2\"/><circle cx=\"383\" cy=\"295\" r=\"2.2\"/><circle cx=\"368.3\" cy=\"286.5\" r=\"2.2\"/><circle cx=\"368.3\" cy=\"269.5\" r=\"2.2\"/><circle cx=\"491.5\" cy=\"262.3\" r=\"2.2\"/><circle cx=\"500.7\" cy=\"271.5\" r=\"2.2\"/><circle cx=\"500.7\" cy=\"284.5\" r=\"2.2\"/><circle cx=\"491.5\" cy=\"293.7\" r=\"2.2\"/><circle cx=\"478.5\" cy=\"293.7\" r=\"2.2\"/><circle cx=\"469.3\" cy=\"284.5\" r=\"2.2\"/><circle cx=\"469.3\" cy=\"271.5\" r=\"2.2\"/><circle cx=\"478.5\" cy=\"262.3\" r=\"2.2\"/></g><g text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"77\" y=\"324\">(1)</text><text x=\"179\" y=\"324\">(2)</text><text x=\"281\" y=\"324\">(3)</text><text x=\"383\" y=\"324\">(4)</text><text x=\"485\" y=\"324\">(5)</text></g></svg>",
+    "visualSvg": "<svg role=\"img\" aria-label=\"Matriks figural 3x3 segi banyak beraturan dengan tanda tanya di sel kanan bawah dan 5 pilihan gambar (1) sampai (5)\" viewBox=\"0 0 560 334\" class=\"figural-visual w-full max-w-2xl mx-auto\"><rect x=\"2\" y=\"2\" width=\"556\" height=\"330\" rx=\"14\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"280\" y=\"21\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">MATRIKS 3×3 SEGI BANYAK — Tentukan bangun pengganti (?)</text><rect x=\"169\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"169\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"169\" y=\"156\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"156\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"156\" width=\"74\" height=\"62\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"354\" y=\"196\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"#1d4ed8\">?</text><line x1=\"26\" y1=\"231\" x2=\"534\" y2=\"231\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/><rect x=\"32\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"134\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"236\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"338\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"440\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><g fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"218.7,50.3 218.7,75.7 193.3,75.7 193.3,50.3\"/><polygon points=\"280,45 295.6,54 295.6,72 280,81 264.4,72 264.4,54\"/><polygon points=\"354,46 371.3,76 336.7,76\"/><polygon points=\"206,107 223.1,119.4 216.6,139.6 195.4,139.6 188.9,119.4\"/><polygon points=\"280,108 297.3,138 262.7,138\"/><polygon points=\"354,107 371.1,119.4 364.6,139.6 343.4,139.6 336.9,119.4\"/><polygon points=\"218.7,174.3 218.7,199.7 193.3,199.7 193.3,174.3\"/><polygon points=\"292.7,174.3 292.7,199.7 267.3,199.7 267.3,174.3\"/><polygon points=\"77,262 93.5,290.5 60.5,290.5\"/><polygon points=\"191,266 191,290 167,290 167,266\"/><polygon points=\"281,261 297.2,272.7 291,291.8 271,291.8 264.8,272.7\"/><polygon points=\"383,261 397.7,269.5 397.7,286.5 383,295 368.3,286.5 368.3,269.5\"/><polygon points=\"491.5,262.3 500.7,271.5 500.7,284.5 491.5,293.7 478.5,293.7 469.3,284.5 469.3,271.5 478.5,262.3\"/></g><g fill=\"#1d4ed8\"><circle cx=\"218.7\" cy=\"50.3\" r=\"2.2\"/><circle cx=\"218.7\" cy=\"75.7\" r=\"2.2\"/><circle cx=\"193.3\" cy=\"75.7\" r=\"2.2\"/><circle cx=\"193.3\" cy=\"50.3\" r=\"2.2\"/><circle cx=\"280\" cy=\"45\" r=\"2.2\"/><circle cx=\"295.6\" cy=\"54\" r=\"2.2\"/><circle cx=\"295.6\" cy=\"72\" r=\"2.2\"/><circle cx=\"280\" cy=\"81\" r=\"2.2\"/><circle cx=\"264.4\" cy=\"72\" r=\"2.2\"/><circle cx=\"264.4\" cy=\"54\" r=\"2.2\"/><circle cx=\"354\" cy=\"46\" r=\"2.2\"/><circle cx=\"371.3\" cy=\"76\" r=\"2.2\"/><circle cx=\"336.7\" cy=\"76\" r=\"2.2\"/><circle cx=\"206\" cy=\"107\" r=\"2.2\"/><circle cx=\"223.1\" cy=\"119.4\" r=\"2.2\"/><circle cx=\"216.6\" cy=\"139.6\" r=\"2.2\"/><circle cx=\"195.4\" cy=\"139.6\" r=\"2.2\"/><circle cx=\"188.9\" cy=\"119.4\" r=\"2.2\"/><circle cx=\"280\" cy=\"108\" r=\"2.2\"/><circle cx=\"297.3\" cy=\"138\" r=\"2.2\"/><circle cx=\"262.7\" cy=\"138\" r=\"2.2\"/><circle cx=\"354\" cy=\"107\" r=\"2.2\"/><circle cx=\"371.1\" cy=\"119.4\" r=\"2.2\"/><circle cx=\"364.6\" cy=\"139.6\" r=\"2.2\"/><circle cx=\"343.4\" cy=\"139.6\" r=\"2.2\"/><circle cx=\"336.9\" cy=\"119.4\" r=\"2.2\"/><circle cx=\"218.7\" cy=\"174.3\" r=\"2.2\"/><circle cx=\"218.7\" cy=\"199.7\" r=\"2.2\"/><circle cx=\"193.3\" cy=\"199.7\" r=\"2.2\"/><circle cx=\"193.3\" cy=\"174.3\" r=\"2.2\"/><circle cx=\"292.7\" cy=\"174.3\" r=\"2.2\"/><circle cx=\"292.7\" cy=\"199.7\" r=\"2.2\"/><circle cx=\"267.3\" cy=\"199.7\" r=\"2.2\"/><circle cx=\"267.3\" cy=\"174.3\" r=\"2.2\"/><circle cx=\"77\" cy=\"262\" r=\"2.2\"/><circle cx=\"93.5\" cy=\"290.5\" r=\"2.2\"/><circle cx=\"60.5\" cy=\"290.5\" r=\"2.2\"/><circle cx=\"191\" cy=\"266\" r=\"2.2\"/><circle cx=\"191\" cy=\"290\" r=\"2.2\"/><circle cx=\"167\" cy=\"290\" r=\"2.2\"/><circle cx=\"167\" cy=\"266\" r=\"2.2\"/><circle cx=\"281\" cy=\"261\" r=\"2.2\"/><circle cx=\"297.2\" cy=\"272.7\" r=\"2.2\"/><circle cx=\"291\" cy=\"291.8\" r=\"2.2\"/><circle cx=\"271\" cy=\"291.8\" r=\"2.2\"/><circle cx=\"264.8\" cy=\"272.7\" r=\"2.2\"/><circle cx=\"383\" cy=\"261\" r=\"2.2\"/><circle cx=\"397.7\" cy=\"269.5\" r=\"2.2\"/><circle cx=\"397.7\" cy=\"286.5\" r=\"2.2\"/><circle cx=\"383\" cy=\"295\" r=\"2.2\"/><circle cx=\"368.3\" cy=\"286.5\" r=\"2.2\"/><circle cx=\"368.3\" cy=\"269.5\" r=\"2.2\"/><circle cx=\"491.5\" cy=\"262.3\" r=\"2.2\"/><circle cx=\"500.7\" cy=\"271.5\" r=\"2.2\"/><circle cx=\"500.7\" cy=\"284.5\" r=\"2.2\"/><circle cx=\"491.5\" cy=\"293.7\" r=\"2.2\"/><circle cx=\"478.5\" cy=\"293.7\" r=\"2.2\"/><circle cx=\"469.3\" cy=\"284.5\" r=\"2.2\"/><circle cx=\"469.3\" cy=\"271.5\" r=\"2.2\"/><circle cx=\"478.5\" cy=\"262.3\" r=\"2.2\"/></g><g text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"77\" y=\"324\">(1)</text><text x=\"179\" y=\"324\">(2)</text><text x=\"281\" y=\"324\">(3)</text><text x=\"383\" y=\"324\">(4)</text><text x=\"485\" y=\"324\">(5)</text></g></svg>",
     "options": [
       "Gambar (1)",
       "Gambar (2)",
@@ -27007,7 +27007,7 @@
       "Memasang satu lembar kertas pengumuman fotokopi di pintu gerbang gedung lama pada hari pertama renovasi dimulai tanpa pengumuman daring sebelumnya",
       "Mengandalkan penyebaran informasi dari mulut ke mulut antarwarga yang sudah pernah berkunjung karena lokasi aula pengganti dianggap cukup dikenal",
       "Mengumumkan lokasi baru jauh hari di kanal daring dan lokal, memasang penunjuk arah di gedung lama, serta menyiagakan pemandu",
-      "Menutup total layanan tatap muka selama dua bulan masa renovasi dan menunda seluruh permohonan warga sampai gedung utama selesai diperbaiki",
+      "Mengumumkan perpindahan lokasi lewat media sosial dinas seminggu sebelum renovasi dan memasang spanduk arah di gerbang gedung lama tanpa pemandu",
       "Memindahkan lokasi tanpa pemberitahuan awal terlebih dahulu karena fokus utama panitia adalah memindahkan meja dan perangkat komputer dengan cepat"
     ],
     "weights": [
@@ -27018,7 +27018,7 @@
       1
     ],
     "trick": "Transisi lokasi layanan menuntut informasi dini lintas kanal, rambu petunjuk jelas di lokasi lama, dan petugas pemandu di hari-hari awal.",
-    "explanation": "Skor tertinggi (5) memastikan kontinuitas dan kenyamanan warga saat transisi lokasi: sosialisasi dini lewat berbagai kanal, penunjuk arah yang terang di gedung lama, serta petugas pemandu untuk mencegah pemohon bolak-balik kebingungan. Menutup total layanan (skor 4) menghambat hak warga, pengumuman selembar pada hari-H (skor 3), mengandalkan kabar lisan (skor 2), dan pindah tanpa pengumuman (skor 1) menimbulkan kekecewaan publik."
+    "explanation": "Skor tertinggi (5) memastikan kontinuitas dan kenyamanan warga saat transisi lokasi: sosialisasi dini lewat berbagai kanal, penunjuk arah yang terang di gedung lama, serta petugas pemandu untuk mencegah pemohon bolak-balik kebingungan. Mengumumkan lewat media sosial seminggu sebelumnya dan memasang spanduk tanpa petugas pemandu (skor 4) sudah aman namun belum menjangkau warga non-daring secara komprehensif, sedangkan pengumuman selembar pada hari-H (skor 3), mengandalkan kabar lisan (skor 2), dan pindah tanpa pengumuman (skor 1) menimbulkan kekecewaan publik."
   },
   {
     "id": "p43-tkp-4",
@@ -28772,7 +28772,7 @@
     "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
     "subtest": "TIU",
     "aspect": "Numerik - Berhitung",
-    "text": "Gunakan trik selisih kuadrat dan operasi akar untuk menentukan nilai eksak dari (63² − 37²) / 52 + √225!",
+    "text": "Gunakan trik selisih kuadrat dan operasi akar untuk menentukan nilai eksak dari (63² − 37²) / 52 + √225.",
     "options": [
       "55",
       "60",
@@ -30036,7 +30036,7 @@
     "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
     "subtest": "TIU",
     "aspect": "Numerik - Berhitung",
-    "text": "Hitung nilai eksak dari operasi cepat berikut: 75% × 120 + 18 × 14 − 18 × 9!",
+    "text": "Hitung nilai eksak dari operasi cepat berikut: 75% × 120 + 18 × 14 − 18 × 9.",
     "options": [
       "180",
       "160",
@@ -30519,12 +30519,12 @@
       "Simpulan pengamat sepenuhnya benar karena sampah kantin hanya dihitung dari bungkus makanan saja",
       "Simpulan pengamat akurat karena penurunan 68% botol plastik dianggap terlalu kecil untuk dihitung",
       "Simpulan pengamat kurang tepat hanya karena tidak mencantumkan warna botol minum yang dibawa siswa",
-      "Simpulan pengamat terlalu menyamaratakan dan keliru: kebijakan botol isi ulang terbukti berhasil menekan 68% sampah plastik minuman, sedangkan sampah bungkus makanan memerlukan kebijakan pendamping tersendiri bagi pedagang kantin",
+      "Simpulan pengamat terlalu menyamaratakan: setelah kebijakan botol isi ulang diterapkan, timbulan sampah plastik minuman di kantin tercatat turun 68%, sedangkan sampah bungkus makanan berada di luar sasaran kebijakan tersebut sehingga memerlukan langkah pendamping tersendiri",
       "Kebijakan botol isi ulang justru menyebabkan bertambahnya jumlah kemasan styrofoam yang dipakai pedagang"
     ],
     "correctIndex": 3,
-    "trick": "Pisahkan target kebijakan yang tercapai (−68% botol plastik minuman) dari jenis sampah lain yang belum disasar (bungkus makanan) — jangan menyebutnya \"gagal total\".",
-    "explanation": "Secara logika evaluasi teks, kebijakan botol minum isi ulang memang menargetkan pengurangan sampah kemasan minuman dan terbukti berhasil menurunkan 68% timbulan plastik minuman. Tidak berubahnya sampah bungkus makanan styrofoam menandakan perlunya kebijakan tambahan untuk wadah makanan, bukan berarti kebijakan botol isi ulang \"gagal total\"."
+    "trick": "Pisahkan indikator yang tercatat turun (−68% sampah plastik minuman setelah kebijakan berjalan) dari jenis sampah lain yang belum disasar (bungkus makanan) — jangan menyebutnya \"gagal total\", dan hindari klaim kausalitas mutlak di luar data teks.",
+    "explanation": "Secara logika evaluasi teks, menyebut kebijakan tersebut \"gagal total\" adalah generalisasi keliru karena data justru mencatat penurunan 68% timbulan sampah plastik kemasan minuman setelah kewajiban botol isi ulang berjalan. Meski pola penurunan pada data pengamatan tersebut belum otomatis membuktikan kausalitas tunggal tanpa mempertimbangkan faktor lain, tidak berubahnya sampah bungkus makanan styrofoam jelas menunjukkan cakupan sasaran yang berbeda sehingga memerlukan kebijakan pendamping bagi pedagang kantin."
   },
   {
     "id": "p49-twk-10",
@@ -30668,7 +30668,7 @@
     "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
     "subtest": "TIU",
     "aspect": "Numerik - Berhitung",
-    "text": "Tentukan hasil perhitungan tepat dari (87,5% × 160) − (2/3 × 81) + (0,25 × 56)!",
+    "text": "Tentukan hasil perhitungan tepat dari (87,5% × 160) − (2/3 × 81) + (0,25 × 56).",
     "options": [
       "90",
       "96",
@@ -31300,7 +31300,7 @@
     "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
     "subtest": "TIU",
     "aspect": "Numerik - Berhitung",
-    "text": "Manfaatkan sifat aljabar selisih kuadrat dan akar desimal untuk menghitung hasil dari (54² − 46²) / 40 + √2,25!",
+    "text": "Manfaatkan sifat aljabar selisih kuadrat dan akar desimal untuk menghitung hasil dari (54² − 46²) / 40 + √2,25.",
     "options": [
       "19,5",
       "20,5",

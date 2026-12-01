@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-7" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-8" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -2207,7 +2207,7 @@
                 <li><strong>Berpapasan vs Menyusul:</strong> Berlawanan arah = kecepatan <strong>DIJUMLAH</strong>; Searah menyusul = kecepatan <strong>DIKURANG</strong>.</li>
                 <li><strong>Diskon Bertingkat (20% + 10%):</strong> Bukan 30%! Kalikan sisanya: <code>0,8 × 0,9 = 0,72</code> → Harga Awal = Bayar ÷ 0,72.</li>
                 <li><strong>Pecahan Murni (0 &lt; p &lt; q):</strong> <code>p/q &lt; (p+1)/(q+1)</code>. Selalu uji cepat dengan <code>p=1, q=2</code>!</li>
-                <li><strong>Silogisme &amp; Penalaran Induktif:</strong> "Semua + Sebagian" → Wajib <strong>Sebagian</strong>; pada Induktif, coret korelasi=kausalitas, over-generalisasi &amp; diksi ekstrem.</li>
+                <li><strong>Silogisme &amp; Penalaran Induktif:</strong> Kaidah kuantor sahih: <strong>Semua A adalah B; sebagian C adalah A → maka sebagian C adalah B</strong> (cek arah predikat; relasi tak terhubung tidak dapat disimpulkan, mis. <em>Semua kucing adalah hewan; sebagian hewan adalah burung → tidak dapat disimpulkan sebagian kucing adalah burung</em>). Pada Induktif, coret korelasi=kausalitas, over-generalisasi &amp; diksi ekstrem.</li>
                 <li><strong>Figural &amp; Penalaran Matriks 3×3:</strong> Eliminasi lewat 1 atribut dulu; cek 5 pola Matriks (Latin Square, XOR/Union/Intersection, rotasi, jumlah elemen, 2 variabel).</li>
               </ul>
             </div>
@@ -2275,7 +2275,7 @@
                   <tr><td class="py-2 pr-2 font-bold text-slate-900 whitespace-nowrap">Proyek Terhenti</td><td class="py-2">Sisa Beban = P×(T − H_kerja) · Pekerja Baru = Sisa Beban ÷ Sisa Hari.</td></tr>
                   <tr><td class="py-2 pr-2 font-bold text-slate-900 whitespace-nowrap">Harga Awal Diskon</td><td class="py-2"><strong>Harga Awal = Harga Akhir ÷ (100% − %Diskon)</strong>.</td></tr>
                   <tr><td class="py-2 pr-2 font-bold text-slate-900 whitespace-nowrap">Harga Beli (Untung)</td><td class="py-2"><strong>Harga Beli = Harga Jual ÷ (100% + %Untung)</strong>.</td></tr>
-                  <tr><td class="py-2 pr-2 font-bold text-slate-900 whitespace-nowrap">Kuantor Silogisme</td><td class="py-2">Semua + Semua → Semua · Semua + Sebagian → <strong>Sebagian</strong> · Sebagian + Sebagian → Tidak sah.</td></tr>
+                  <tr><td class="py-2 pr-2 font-bold text-slate-900 whitespace-nowrap">Kuantor Silogisme</td><td class="py-2"><strong>Semua A adalah B; sebagian C adalah A → maka sebagian C adalah B</strong>. Relasi predikat yang tidak terhubung tidak dapat disimpulkan (contoh kontra: <em>Semua kucing adalah hewan; sebagian hewan adalah burung → tidak dapat disimpulkan sebagian kucing adalah burung</em>).</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2584,6 +2584,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-7"></script>
+  <script src="./app.js?v=20261201-8"></script>
 </body>
 </html>
