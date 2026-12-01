@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-15';
+const ASSET_VERSION = '20261201-16';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -3435,9 +3435,8 @@ function renderZoomableVisualSvg(rawSvg) {
   return `
     <div class="figural-zoom-wrap">
       ${clean}
-      <button type="button" class="figural-zoom-btn no-print" aria-label="Perbesar Gambar Figural" title="Perbesar Gambar">
-        <i data-lucide="maximize-2" class="w-3.5 h-3.5 shrink-0"></i>
-        <span>Perbesar Gambar</span>
+      <button type="button" class="figural-zoom-btn no-print" aria-label="Perbesar gambar" title="Perbesar gambar">
+        <i data-lucide="maximize-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
       </button>
     </div>
   `;
@@ -6874,13 +6873,20 @@ function bindEvents() {
     });
   }
 
-  // UX-05: Delegasi Lightbox Zoom untuk seluruh visual SVG Figural
+  // UX-05: Delegasi Lightbox Zoom untuk seluruh visual SVG Figural (ikon pojok + klik langsung pada SVG)
   document.addEventListener('click', (e) => {
     const zoomBtn = e.target.closest('.figural-zoom-btn');
     if (zoomBtn) {
       const wrap = zoomBtn.closest('.figural-zoom-wrap');
       const svgEl = wrap && wrap.querySelector('svg');
       if (svgEl) openSvgLightbox(svgEl.outerHTML, zoomBtn);
+      return;
+    }
+    const zoomSvg = e.target.closest('.figural-zoom-wrap svg');
+    if (zoomSvg) {
+      const wrap = zoomSvg.closest('.figural-zoom-wrap');
+      const btn = wrap && wrap.querySelector('.figural-zoom-btn');
+      openSvgLightbox(zoomSvg.outerHTML, btn || zoomSvg);
       return;
     }
     if (e.target.id === 'svgLightbox' || e.target.closest('#closeSvgLightboxBtn')) {

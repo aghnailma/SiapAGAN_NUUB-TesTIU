@@ -669,29 +669,63 @@ body.font-xl #moduleReaderPane .exp-box {
 .figural-zoom-wrap {
   position: relative;
   display: block;
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+.figural-zoom-wrap > svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  cursor: zoom-in;
 }
 .figural-zoom-btn {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 8px;
+  right: 8px;
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  min-height: 2rem;
-  padding: 0.25rem 0.6rem;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border-radius: 0.5rem;
-  border: 1px solid rgba(15, 23, 42, 0.16);
-  background: rgba(255, 255, 255, 0.92);
-  color: #1e293b;
-  font-size: 0.7rem;
-  font-weight: 700;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
-  transition: background-color 150ms ease, transform 150ms ease;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.88);
+  color: #334155;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  cursor: zoom-in;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 .figural-zoom-btn:hover {
   background: #ffffff;
+  border-color: #2563eb;
   color: #1d4ed8;
+  transform: scale(1.04);
+}
+.figural-zoom-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+body.dark-mode .figural-zoom-btn {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+body.dark-mode .figural-zoom-btn:hover {
+  background: #ffffff !important;
+  border-color: #7c3aed !important;
+  color: #5b21b6 !important;
+}
+@media (max-width: 640px) {
+  .figural-zoom-btn {
+    top: 6px;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+  }
 }
 .svg-lightbox-scroll {
   overflow: auto;
