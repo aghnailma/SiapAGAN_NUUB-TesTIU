@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-8';
+const ASSET_VERSION = '20261201-9';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -1856,16 +1856,13 @@ const OFFICIAL_ASPECTS_BY_SUBTEST = {
     'Verbal - Silogisme',
     'Verbal - Penalaran Induktif',
     'Verbal - Analitis',
-    'Verbal - Analogi (Pengayaan)',
     'Numerik - Berhitung',
     'Numerik - Deret Angka',
     'Numerik - Perbandingan Kuantitatif',
     'Numerik - Soal Cerita',
     'Figural - Serial',
     'Figural - Analogi',
-    'Figural - Penalaran Matriks',
-    'Figural - Ketidaksamaan (Pengayaan)',
-    'Figural - Ruang & Pencerminan (Pengayaan)'
+    'Figural - Penalaran Matriks'
   ],
   TKP: [
     'Pelayanan Publik',
@@ -1935,11 +1932,7 @@ const KISI_674_DATA = {
           updated2026: false,
           desc: 'Menganalisis informasi berupa urutan, syarat, jadwal, atau pengelompokan untuk menarik kesimpulan tepat.'
         }
-      ],
-      enrichment: {
-        name: 'Analogi Kata (Pengayaan)',
-        drillTopic: 'Verbal - Analogi (Pengayaan)'
-      }
+      ]
     },
     {
       group: 'Kemampuan Numerik',
@@ -1992,11 +1985,7 @@ const KISI_674_DATA = {
           prevLabel: 'Menggantikan Ketidaksamaan pada kisi-kisi resmi 2026',
           desc: 'Menentukan gambar yang melengkapi pola konsisten berdasarkan baris, kolom, atau kisi matriks gambar.'
         }
-      ],
-      enrichment: {
-        name: 'Ketidaksamaan & Ruang/Pencerminan (Pengayaan)',
-        drillTopic: 'Figural - Ketidaksamaan (Pengayaan)'
-      }
+      ]
     }
   ],
   TKP: [
@@ -3904,7 +3893,6 @@ function matchesFiguralCategory(q, cat) {
   if (cat === 'SERIAL') return asp.includes('figural - serial');
   if (cat === 'ANALOGI') return asp.includes('figural - analogi');
   if (cat === 'MATRIKS') return asp.includes('figural - penalaran matriks');
-  if (cat === 'PENGAYAAN') return asp.includes('(pengayaan)');
   return true;
 }
 
@@ -4027,8 +4015,7 @@ function renderExplorerContextBanner() {
       { id: 'ALL', label: 'Semua' },
       { id: 'SERIAL', label: 'Serial' },
       { id: 'ANALOGI', label: 'Analogi' },
-      { id: 'MATRIKS', label: 'Penalaran Matriks' },
-      { id: 'PENGAYAAN', label: 'Pengayaan' }
+      { id: 'MATRIKS', label: 'Penalaran Matriks' }
     ];
     const chipsHtml = cats.map((c) => {
       const active = appState.expFiguralCat === c.id;

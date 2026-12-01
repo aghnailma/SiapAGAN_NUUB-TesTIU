@@ -199,6 +199,49 @@ if (levelCounts.Standar + levelCounts.HOTS !== questions.length) {
   fail('questions.json', `Standar (${levelCounts.Standar}) + HOTS (${levelCounts.HOTS}) !== ${questions.length}`);
 }
 
+// Kunci ketat 21 indikator resmi KepmenPANRB No. 674/2026 (0 soal Pengayaan)
+const OFFICIAL_21_INDICATORS = {
+  TWK: new Set([
+    'Nasionalisme',
+    'Integritas',
+    'Bela Negara',
+    'Empat Konsensus Kebangsaan',
+    'Bahasa Indonesia'
+  ]),
+  TIU: new Set([
+    'Verbal - Silogisme',
+    'Verbal - Penalaran Induktif',
+    'Verbal - Analitis',
+    'Numerik - Berhitung',
+    'Numerik - Deret Angka',
+    'Numerik - Perbandingan Kuantitatif',
+    'Numerik - Soal Cerita',
+    'Figural - Serial',
+    'Figural - Analogi',
+    'Figural - Penalaran Matriks'
+  ]),
+  TKP: new Set([
+    'Pelayanan Publik',
+    'Jejaring Kerja',
+    'Sosial Budaya',
+    'Adaptasi terhadap Perkembangan TIK',
+    'Profesionalisme',
+    'Anti Radikalisme'
+  ])
+};
+questions.forEach((q) => {
+  const asp = String(q.aspect || '').trim();
+  if (/\(Pengayaan\)/i.test(asp)) {
+    fail(q.id, `aspek masih mengandung label Pengayaan: "${asp}"`);
+    return;
+  }
+  const baseAsp = asp.split('·')[0].trim();
+  const allowed = OFFICIAL_21_INDICATORS[q.subtest];
+  if (!allowed || !allowed.has(baseAsp)) {
+    fail(q.id, `aspek di luar 21 indikator resmi 2026 (${q.subtest}): "${asp}"`);
+  }
+});
+
 // Koreksi spesifik
 const byId = Object.fromEntries(questions.map((q) => [q.id, q]));
 const p7 = byId['p7-twk-1'];
