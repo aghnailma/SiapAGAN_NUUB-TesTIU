@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-4';
+const ASSET_VERSION = '20261201-5';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -578,6 +578,8 @@ const appState = {
   dailyLog: persisted.dailyLog || {},
   prefs: persisted.prefs,
   chartMode: 'compare',
+  historyFilter: 'ALL',
+  historyLimit: 5,
   activeWeaknessSubtest: 'TWK',
   activeKisiTab: 'TWK',
   selectedCatPackage: 'marathon',
@@ -660,6 +662,7 @@ function updateDynamicCounts() {
 
 function applyPreferences() {
   const isDark = Boolean(appState.prefs.darkMode);
+  document.documentElement.classList.toggle('dark-mode', isDark);
   document.body.classList.toggle('dark-mode', isDark);
   const scale = Number(appState.prefs.fontScale) || 0;
   document.body.classList.toggle('font-lg', scale === 1);
@@ -1720,48 +1723,161 @@ function historyPct(h) {
   return 0;
 }
 
-function renderHistoryTable(rows, kind) {
-  if (!rows.length) {
-    return '<div class="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">Belum ada sesi pada kategori ini.</div>';
+function formatCompactHistoryDate(dateLabel) {
+  const raw = String(dateLabel || '').trim();
+  if (!raw) return '—';
+  // Ubah "01 Des 14.05" / "01 Des 14:05" menjadi "01 Des · 14.05"
+  return raw.replace(/^(\d{1,2}\s+\S+)\s+(\d{1,2}[:.]\d{2})$/, '$1 · $2');
+}
+
+function renderHistorySection() {
+  const historyList = document.getElementById('historyList');
+  const historyBadge = document.getElementById('historyCountBadge');
+  const totalSessions = appState.history.length;
+  if (historyBadge) historyBadge.textContent = `${totalSessions} riwayat`;
+
+  const indexedNewest = appState.history
+    .map((h, origIdx) => ({ h, origIdx, kind: getSessionKind(h) }))
+    .reverse();
+  const fullItems = indexedNewest.filter((item) => item.kind === 'full');
+  const otherItems = indexedNewest.filter((item) => item.kind !== 'full');
+
+  const cAll = document.getElementById('histCountAll');
+  const cFull = document.getElementById('histCountFull');
+  const cOther = document.getElementById('histCountOther');
+  if (cAll) cAll.textContent = String(indexedNewest.length);
+  if (cFull) cFull.textContent = String(fullItems.length);
+  if (cOther) cOther.textContent = String(otherItems.length);
+
+  document.querySelectorAll('#historyFilterTabs .hist-filter-btn').forEach((btn) => {
+    const active = (btn.getAttribute('data-hist-filter') || 'ALL') === (appState.historyFilter || 'ALL');
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  if (!historyList) return;
+
+  if (totalSessions === 0) {
+    historyList.innerHTML = `
+      <div class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-slate-500">
+        <p class="font-medium text-slate-700">Belum ada riwayat latihan atau simulasi.</p>
+        <p class="text-xs mt-1">Mulai Paket Tryout CAT atau Latihan per Topik untuk merekam perkembangan skor Anda.</p>
+      </div>
+    `;
+    return;
   }
-  const body = rows.map((h) => {
-    let badge;
-    let score;
+
+  const filtered = appState.historyFilter === 'FULL'
+    ? fullItems
+    : appState.historyFilter === 'OTHER'
+      ? otherItems
+      : indexedNewest;
+
+  if (!filtered.length) {
+    const emptyMsg = appState.historyFilter === 'FULL'
+      ? 'Belum ada sesi Full Marathon 110 soal. Selesaikan Full Marathon untuk melihat proyeksi kelulusan skala 550.'
+      : 'Belum ada sesi Tryout Paket atau Latihan pada filter ini.';
+    historyList.innerHTML = `<div class="rounded-xl border border-dashed border-slate-200 p-5 text-center text-xs text-slate-500">${emptyMsg}</div>`;
+    return;
+  }
+
+  const limit = Math.max(5, Number(appState.historyLimit) || 5);
+  const visible = filtered.slice(0, limit);
+  const remaining = filtered.length - visible.length;
+
+  const getBadgeAndScore = (h, kind) => {
     if (kind === 'full') {
-      badge = h.passed
-        ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">MEMENUHI PG</span>'
-        : '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">BELUM PG</span>';
-      score = escapeHtml(h.totalDisplay);
-    } else {
-      badge = '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">ESTIMASI LATIHAN</span>';
-      score = escapeHtml(historyPct(h) + '% (' + (h.totalDisplay || '') + ')');
+      const badgeCls = h.passed ? 'hist-status-pill hist-status-pill--pass' : 'hist-status-pill hist-status-pill--fail';
+      const badgeTxt = h.passed ? 'MEMENUHI PG' : 'BELUM PG';
+      const score = Number.isFinite(Number(h.projectedTotal)) && Number(h.projectedTotal) > 0
+        ? `${h.projectedTotal}/550`
+        : String(h.totalDisplay || '—');
+      return { badgeCls, badgeTxt, score };
     }
+    return {
+      badgeCls: 'hist-status-pill hist-status-pill--est',
+      badgeTxt: 'ESTIMASI LATIHAN',
+      score: `${historyPct(h)}% (${h.totalDisplay || '—'})`
+    };
+  };
+
+  const desktopRows = visible.map(({ h, origIdx, kind }) => {
+    const { badgeCls, badgeTxt, score } = getBadgeAndScore(h, kind);
+    const timeStr = escapeHtml(formatCompactHistoryDate(h.dateLabel));
+    const labelStr = escapeHtml(h.label || 'Sesi Latihan');
     return `
-      <tr>
-        <td class="py-2.5 pr-3 text-slate-600 whitespace-nowrap">${escapeHtml(h.dateLabel)}</td>
-        <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(h.label)}</td>
-        <td class="py-2.5 px-3 text-center font-medium">${escapeHtml(h.twkDisplay)}</td>
-        <td class="py-2.5 px-3 text-center font-medium">${escapeHtml(h.tiuDisplay)}</td>
-        <td class="py-2.5 px-3 text-center font-medium">${escapeHtml(h.tkpDisplay)}</td>
-        <td class="py-2.5 pl-3 text-right whitespace-nowrap">${badge} <span class="ml-1.5 font-bold text-slate-900">${score}</span></td>
-      </tr>`;
+      <div class="hist-grid-row hist-grid-item" data-hist-idx="${origIdx}">
+        <div class="hist-col-time">${timeStr}</div>
+        <div class="hist-col-label" title="${labelStr}">${labelStr}</div>
+        <div class="hist-col-num">${escapeHtml(h.twkDisplay || '-')}</div>
+        <div class="hist-col-num">${escapeHtml(h.tiuDisplay || '-')}</div>
+        <div class="hist-col-num">${escapeHtml(h.tkpDisplay || '-')}</div>
+        <div class="hist-col-status">
+          <span class="${badgeCls}">${badgeTxt}</span>
+          <span class="hist-score-val">${escapeHtml(score)}</span>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" data-del-hist-idx="${origIdx}" class="hist-del-btn" title="Hapus sesi ini" aria-label="Hapus sesi ${labelStr}">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    `;
   }).join('');
-  return `
-    <div class="overflow-x-auto">
-      <table class="w-full text-left border-collapse text-xs sm:text-sm">
-        <thead>
-          <tr class="border-b border-slate-200 text-slate-500 text-xs">
-            <th class="py-2.5 pr-3 font-semibold">Waktu</th>
-            <th class="py-2.5 px-3 font-semibold">Mode / Paket</th>
-            <th class="py-2.5 px-3 font-semibold text-center">TWK</th>
-            <th class="py-2.5 px-3 font-semibold text-center">TIU</th>
-            <th class="py-2.5 px-3 font-semibold text-center">TKP</th>
-            <th class="py-2.5 pl-3 font-semibold text-right">Status / Skor</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100">${body}</tbody>
-      </table>
-    </div>`;
+
+  const mobileCards = visible.map(({ h, origIdx, kind }) => {
+    const { badgeCls, badgeTxt, score } = getBadgeAndScore(h, kind);
+    const timeStr = escapeHtml(formatCompactHistoryDate(h.dateLabel));
+    const labelStr = escapeHtml(h.label || 'Sesi Latihan');
+    return `
+      <article class="hist-mobile-card" data-hist-idx="${origIdx}">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="font-bold text-xs text-slate-900 leading-snug break-words">${labelStr}</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="${badgeCls}">${badgeTxt}</span>
+              <span class="hist-score-val">${escapeHtml(score)}</span>
+            </div>
+          </div>
+          <button type="button" data-del-hist-idx="${origIdx}" class="hist-del-btn" title="Hapus sesi ini" aria-label="Hapus sesi ${labelStr}">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70 dark-border-subtle">
+          <span class="hist-col-time">${timeStr}</span>
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="hist-sub-pill">TWK ${escapeHtml(h.twkDisplay || '-')}</span>
+            <span class="hist-sub-pill">TIU ${escapeHtml(h.tiuDisplay || '-')}</span>
+            <span class="hist-sub-pill">TKP ${escapeHtml(h.tkpDisplay || '-')}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  const footerHtml = remaining > 0 ? `
+    <div class="pt-3 mt-1 flex flex-wrap items-center justify-center gap-2">
+      <button id="histShowMoreBtn" type="button" class="hist-more-btn">Tampilkan Lebih Banyak (+${Math.min(5, remaining)})</button>
+      ${remaining > 5 ? `<button id="histShowAllBtn" type="button" class="hist-more-btn">Tampilkan Semua (${filtered.length})</button>` : ''}
+    </div>
+  ` : '';
+
+  historyList.innerHTML = `
+    <div id="histDesktopTable" class="hist-desktop-table">
+      <div class="hist-grid-row hist-grid-head">
+        <div>Waktu</div>
+        <div>Mode &amp; Paket</div>
+        <div class="text-center">TWK</div>
+        <div class="text-center">TIU</div>
+        <div class="text-center">TKP</div>
+        <div class="text-right">Status / Estimasi</div>
+        <div class="text-right">Aksi</div>
+      </div>
+      <div>${desktopRows}</div>
+    </div>
+    <div id="histMobileList" class="hist-mobile-list">${mobileCards}</div>
+    ${footerHtml}
+  `;
 }
 
 function getMergedAspectStats() {
@@ -1895,37 +2011,7 @@ function renderDashboard() {
   renderHomeSubtestBars(catSessions);
   renderWeaknessDiagnostics();
   renderKisiKisiBlock();
-
-  const historyList = document.getElementById('historyList');
-  const historyBadge = document.getElementById('historyCountBadge');
-  if (historyBadge) historyBadge.textContent = `${totalSessions} riwayat`;
-
-  if (historyList) {
-    if (totalSessions === 0) {
-      historyList.innerHTML = `
-        <div class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-slate-500">
-          <p class="font-medium text-slate-700">Belum ada riwayat latihan atau simulasi.</p>
-          <p class="text-xs mt-1">Mulai Paket Tryout CAT atau Latihan per Topik untuk merekam perkembangan skor Anda.</p>
-        </div>
-      `;
-    } else {
-      const recentOf = (kinds) => [...appState.history].filter((h) => kinds.includes(getSessionKind(h))).reverse().slice(0, 8);
-      historyList.innerHTML = `
-        <div class="space-y-5">
-          <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-2">Full Marathon CAT (110 Soal) · Proyeksi skala 550</h3>
-            ${renderHistoryTable(recentOf(['full']), 'full')}
-          </div>
-          <div>
-            <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1">Mini Tryout, Tes Kesiapan &amp; Latihan</h3>
-            <p class="text-[11px] text-slate-500 mb-2">Estimasi latihan, bukan prediksi kelulusan — dihitung sebagai persentase capaian.</p>
-            ${renderHistoryTable(recentOf(['mini', 'practice']), 'mini')}
-          </div>
-        </div>
-      `;
-    }
-  }
-
+  renderHistorySection();
   renderDashboardChart(catSessions);
   if (window.lucide) lucide.createIcons();
 }
@@ -4923,11 +5009,13 @@ function bindEvents() {
             renderDashboard();
             updateSmartBankBadges();
             renderCatPackageProgress();
+            updateCalculator();
             if (appState.currentView === 'explorer') {
               renderExplorer();
             }
-            if (appState.currentView === 'materials' && appState.activeModuleId) {
-              renderModuleReader(appState.activeModuleId);
+            if (appState.currentView === 'materials') {
+              if (appState.activeModuleId) renderModuleReader(appState.activeModuleId);
+              else { renderMaterials(); renderLearningPath(); }
             }
             if (savedOk) {
               showToast(validated.historyTrimmedCount > 0
@@ -4948,9 +5036,7 @@ function bindEvents() {
     reader.readAsText(file);
   }
 
-  document.getElementById('exportBackupBtn')?.addEventListener('click', exportBackupData);
   document.getElementById('settingsExportBackupBtn')?.addEventListener('click', exportBackupData);
-  document.getElementById('importBackupInput')?.addEventListener('change', handleImportBackupFile);
   document.getElementById('settingsImportBackupInput')?.addEventListener('change', handleImportBackupFile);
 
   // Nav & Hero buttons
@@ -5099,16 +5185,67 @@ function bindEvents() {
     });
   }
 
-  // Reset Progress (Beranda & Modal Setelan)
+  // History Filter Tabs, Pagination (+5 / Semua), and Delete Single Session
+  document.getElementById('historyFilterTabs')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.hist-filter-btn');
+    if (!btn) return;
+    appState.historyFilter = btn.getAttribute('data-hist-filter') || 'ALL';
+    appState.historyLimit = 5;
+    renderHistorySection();
+    if (window.lucide) lucide.createIcons();
+  });
+
+  document.getElementById('historyList')?.addEventListener('click', (e) => {
+    if (e.target.closest('#histShowMoreBtn')) {
+      appState.historyLimit = (Number(appState.historyLimit) || 5) + 5;
+      renderHistorySection();
+      if (window.lucide) lucide.createIcons();
+      return;
+    }
+    if (e.target.closest('#histShowAllBtn')) {
+      appState.historyLimit = Math.max(appState.history.length, 500);
+      renderHistorySection();
+      if (window.lucide) lucide.createIcons();
+      return;
+    }
+    const delBtn = e.target.closest('.hist-del-btn');
+    if (delBtn) {
+      const idx = Number(delBtn.getAttribute('data-del-hist-idx'));
+      if (!Number.isInteger(idx) || idx < 0 || idx >= appState.history.length) return;
+      const target = appState.history[idx];
+      openModal({
+        title: 'Hapus 1 Riwayat Sesi?',
+        body: `Sesi "${target.label || 'Latihan'}" (${formatCompactHistoryDate(target.dateLabel)}) akan dihapus dari riwayat. Sesi lain tetap aman.`,
+        confirmText: 'Hapus Sesi',
+        danger: true,
+        onConfirm: () => {
+          appState.history.splice(idx, 1);
+          savePersistedState();
+          renderDashboard();
+          renderCatPackageProgress();
+          updateCalculator();
+          showToast('1 riwayat sesi berhasil dihapus.');
+        }
+      });
+    }
+  });
+
+  // Reset Progres (Tersentralisasi di Modal Setelan dengan Peringatan Backup)
   function promptResetAllProgress() {
     if (typeof toggleSettingsPopover === 'function') toggleSettingsPopover(false);
     openModal({
       title: 'Reset Semua Progres Belajar?',
-      body: 'Seluruh riwayat latihan, status penguasaan soal, bank kesalahan, bookmark, catatan pribadi, hafalan flashcard, dan tanda materi akan dihapus permanen.',
-      confirmText: 'Ya, Reset',
+      body: 'Seluruh riwayat sesi, status penguasaan soal, bank kesalahan, bookmark, catatan pribadi, hafalan flashcard, dan progres materi akan dihapus permanen (pengaturan tema tampilan tetap dipertahankan). Disarankan Ekspor Backup (.json) terlebih dahulu sebelum melanjutkan.',
+      confirmText: 'Ya, Reset Progres',
+      altText: 'Ekspor Backup Dulu',
+      onAlt: () => {
+        exportBackupData();
+      },
       danger: true,
       onConfirm: () => {
         appState.history = [];
+        appState.historyFilter = 'ALL';
+        appState.historyLimit = 5;
         appState.studiedMaterials = [];
         appState.masteredFlashcards = [];
         appState.materialNotes = {};
@@ -5121,22 +5258,29 @@ function bindEvents() {
         appState.dailyLog = {};
         appState.moduleQuizAnswers = {};
         appState.moduleQuizOrders = {};
+        appState.prefs.targetScore = 400;
+        const targetInp = document.getElementById('calcPersonalTarget');
+        if (targetInp) targetInp.value = '400';
         Object.keys(moduleQuizShuffleCache).forEach((k) => delete moduleQuizShuffleCache[k]);
         clearActiveSession();
         try { localStorage.removeItem(QUESTION_MASTERY_KEY); } catch (e) {}
         savePersistedState();
+        applyPreferences();
         renderDashboard();
         updateSmartBankBadges();
         renderCatPackageProgress();
+        updateCalculator();
         if (appState.currentView === 'explorer') {
           renderExplorer();
         }
-        updateCalculator();
-        showToast('Progres belajar berhasil direset.');
+        if (appState.currentView === 'materials') {
+          renderMaterials();
+          renderLearningPath();
+        }
+        showToast('Seluruh progres belajar berhasil direset.');
       }
     });
   }
-  document.getElementById('resetProgressBtn')?.addEventListener('click', promptResetAllProgress);
   document.getElementById('settingsResetProgressBtn')?.addEventListener('click', promptResetAllProgress);
 
   document.getElementById('modalCancelBtn')?.addEventListener('click', () => {
