@@ -20,7 +20,7 @@ if (!coreMatch) {
   process.exit(1);
 }
 const core = new Function(
-  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex, isFiguralQuestion, selectFullMarathonQuestions, trimHistoryToLatest, sanitizeSvg, applyDailyProgressLog };`
+  `${coreMatch[0]}\nreturn { shuffleArray, prepareQuestion, scoreQuestion, bestOptionIndex, isFiguralQuestion, selectFullMarathonQuestions, trimHistoryToLatest, sanitizeSvg, applyDailyProgressLog, sanitizeQuestionMasteryMap, computeQuestionMasteryEntry, applySessionMasteryUpdate, applyManualMasteryOverride, getMasteryBadgeMeta };`
 )();
 
 function mulberry32(seed) {
@@ -514,7 +514,78 @@ if (testLog['2026-11-30'] !== 5) {
   fail('unit:applyDailyProgressLog', `2 + 3 jawaban harus = 5, hasil: ${testLog['2026-11-30']}`);
 }
 
-console.log('Uji Unit Audit  : trimHistoryToLatest (500 terbaru) OK | sanitizeSvg (allowlist) OK | applyDailyProgressLog (0 jawab = +0) OK');
+// 5d. Sinkronisasi status penguasaan soal (CAT/Latihan -> Bank Pembahasan)
+const sampleTwk = questions.find((q) => q.subtest === 'TWK');
+const sampleTiu = questions.find((q) => q.subtest === 'TIU');
+const sampleTkp = questions.find((q) => q.subtest === 'TKP');
+if (!sampleTwk || !sampleTiu || !sampleTkp) {
+  fail('unit:questionMastery', 'sampel TWK/TIU/TKP tidak ditemukan');
+} else {
+  const twkWrongIdx = (sampleTwk.correctIndex + 1) % 5;
+  const tkpIdx5 = sampleTkp.weights.indexOf(5);
+  const tkpIdx4 = sampleTkp.weights.indexOf(4);
+
+  // (i) TWK benar=5 -> understood/correct, TIU salah=0 -> review/wrong, kosong -> review/skipped, TKP 4 -> review/tkp_suboptimal
+  let m = core.applySessionMasteryUpdate({}, [sampleTwk, sampleTiu, sampleTkp], {
+    [sampleTwk.id]: sampleTwk.correctIndex,
+    [sampleTiu.id]: (sampleTiu.correctIndex + 1) % 5,
+    [sampleTkp.id]: tkpIdx4
+  }, 1700000001);
+  if (m[sampleTwk.id]?.status !== 'understood' || m[sampleTwk.id]?.lastScore !== 5 || m[sampleTwk.id]?.reason !== 'correct') {
+    fail('unit:questionMastery', `TWK benar harus understood/5/correct, hasil: ${JSON.stringify(m[sampleTwk.id])}`);
+  }
+  if (m[sampleTiu.id]?.status !== 'review' || m[sampleTiu.id]?.lastScore !== 0 || m[sampleTiu.id]?.reason !== 'wrong') {
+    fail('unit:questionMastery', `TIU salah harus review/0/wrong, hasil: ${JSON.stringify(m[sampleTiu.id])}`);
+  }
+  if (m[sampleTkp.id]?.status !== 'review' || m[sampleTkp.id]?.lastScore !== 4 || m[sampleTkp.id]?.reason !== 'tkp_suboptimal') {
+    fail('unit:questionMastery', `TKP skor 4 harus review/4/tkp_suboptimal, hasil: ${JSON.stringify(m[sampleTkp.id])}`);
+  }
+  if (core.getMasteryBadgeMeta(m[sampleTkp.id])?.text !== 'Perlu Diulang · TKP 4/5') {
+    fail('unit:questionMastery', `badge TKP 4/5 tidak sesuai: ${core.getMasteryBadgeMeta(m[sampleTkp.id])?.text}`);
+  }
+
+  // (ii) Kosong -> review/skipped, TWK salah -> menimpa understood lama, TKP 5 -> menimpa review lama menjadi understood
+  m = core.applySessionMasteryUpdate(m, [sampleTwk, sampleTiu, sampleTkp], {
+    [sampleTwk.id]: twkWrongIdx,
+    [sampleTkp.id]: tkpIdx5
+    // sampleTiu sengaja kosong (skipped)
+  }, 1700000002);
+  if (m[sampleTwk.id]?.status !== 'review' || m[sampleTwk.id]?.reason !== 'wrong') {
+    fail('unit:questionMastery', `hasil terakhir TWK salah harus menimpa status understood lama: ${JSON.stringify(m[sampleTwk.id])}`);
+  }
+  if (m[sampleTiu.id]?.status !== 'review' || m[sampleTiu.id]?.lastScore !== 0 || m[sampleTiu.id]?.reason !== 'skipped') {
+    fail('unit:questionMastery', `soal kosong harus review/0/skipped: ${JSON.stringify(m[sampleTiu.id])}`);
+  }
+  if (core.getMasteryBadgeMeta(m[sampleTiu.id])?.text !== 'Perlu Diulang · Terlewat') {
+    fail('unit:questionMastery', `badge soal kosong tidak sesuai: ${core.getMasteryBadgeMeta(m[sampleTiu.id])?.text}`);
+  }
+  if (m[sampleTkp.id]?.status !== 'understood' || m[sampleTkp.id]?.lastScore !== 5 || m[sampleTkp.id]?.reason !== 'correct') {
+    fail('unit:questionMastery', `hasil terakhir TKP 5 harus menimpa review lama menjadi understood: ${JSON.stringify(m[sampleTkp.id])}`);
+  }
+  if (core.getMasteryBadgeMeta(m[sampleTkp.id])?.text !== '✓ Sudah Dipahami') {
+    fail('unit:questionMastery', `badge understood tidak sesuai: ${core.getMasteryBadgeMeta(m[sampleTkp.id])?.text}`);
+  }
+
+  // (iii) Override manual (review <-> understood) + sanitasi payload rusak
+  m = core.applyManualMasteryOverride(m, sampleTwk.id, 'understood', 1700000003);
+  if (m[sampleTwk.id]?.status !== 'understood' || m[sampleTwk.id]?.reason !== 'manual') {
+    fail('unit:questionMastery', `override manual -> understood gagal: ${JSON.stringify(m[sampleTwk.id])}`);
+  }
+  m = core.applyManualMasteryOverride(m, sampleTwk.id, 'review', 1700000004);
+  if (m[sampleTwk.id]?.status !== 'review' || m[sampleTwk.id]?.reason !== 'manual' || core.getMasteryBadgeMeta(m[sampleTwk.id])?.text !== 'Perlu Diulang') {
+    fail('unit:questionMastery', `override manual -> review gagal: ${JSON.stringify(m[sampleTwk.id])}`);
+  }
+  const san = core.sanitizeQuestionMasteryMap({
+    [sampleTwk.id]: m[sampleTwk.id],
+    bad1: { status: 'invalid', lastScore: 99 },
+    bad2: 'corrupt'
+  });
+  if (Object.keys(san).length !== 1 || !san[sampleTwk.id]) {
+    fail('unit:questionMastery', `sanitizeQuestionMasteryMap gagal menyaring entri rusak: ${JSON.stringify(san)}`);
+  }
+}
+
+console.log('Uji Unit Audit  : trimHistoryToLatest (500 terbaru) OK | sanitizeSvg (allowlist) OK | applyDailyProgressLog (0 jawab = +0) OK | questionMastery (skor 5, salah, kosong, TKP<5, timpa, manual) OK');
 
 if (errors.length) {
   console.error(`\nVALIDASI GAGAL (${errors.length} masalah):`);

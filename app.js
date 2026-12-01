@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-2';
+const ASSET_VERSION = '20261201-3';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -80,6 +80,7 @@ function showDataLoadError(err) {
 // 4. STATE & PERSISTENCE (try/catch localStorage)
 // =========================================================================
 const STORAGE_KEY = 'siapasn_cpns_2026_v4';
+const QUESTION_MASTERY_KEY = 'siapasn_question_mastery_v1';
 const ACTIVE_SESSION_KEY = 'siapasn_cpns_2026_active_session_v1';
 const MAX_BACKUP_BYTES = 2 * 1024 * 1024; // 2 MB
 const MAX_HISTORY_ITEMS = 500;
@@ -93,10 +94,45 @@ function safeStorageSet(key, value, { silent = false } = {}) {
   } catch (e) {
     if (!silent && Date.now() - lastStorageWarnAt > 4000) {
       lastStorageWarnAt = Date.now();
-      showToast('Peringatan: gagal menyimpan ke penyimpanan browser (kuota penuh atau mode privat). Progres mungkin tidak tersimpan.');
+      showToast('Peringatan: gagal menyimpan progres (ruang penyimpanan penuh atau mode privat).');
     }
     return false;
   }
+}
+
+function loadQuestionMastery(legacyUnderstood = []) {
+  let map = {};
+  let migrated = false;
+  try {
+    const raw = localStorage.getItem(QUESTION_MASTERY_KEY);
+    if (raw) {
+      map = sanitizeQuestionMasteryMap(JSON.parse(raw));
+    }
+  } catch (e) {
+    map = {};
+  }
+  if (Array.isArray(legacyUnderstood) && legacyUnderstood.length) {
+    const nowTs = Date.now();
+    legacyUnderstood.forEach((qid) => {
+      if (typeof qid === 'string' && qid.trim() && !map[qid]) {
+        map[qid] = { status: 'understood', lastScore: 5, reason: 'manual', updatedAt: nowTs };
+        migrated = true;
+      }
+    });
+  }
+  if (migrated) {
+    safeStorageSet(QUESTION_MASTERY_KEY, JSON.stringify(map), { silent: true });
+  }
+  return map;
+}
+
+function saveQuestionMastery() {
+  return safeStorageSet(QUESTION_MASTERY_KEY, JSON.stringify(appState.questionMastery || {}));
+}
+
+function syncUnderstoodArrayFromMastery() {
+  const map = appState.questionMastery || {};
+  appState.understoodQuestions = Object.keys(map).filter((qid) => map[qid] && map[qid].status === 'understood');
 }
 
 function loadPersistedState() {
@@ -163,7 +199,9 @@ function getTodayCompletedCount() {
 
 function savePersistedState() {
   appState.history = trimHistoryToLatest(appState.history, MAX_HISTORY_ITEMS);
-  return safeStorageSet(STORAGE_KEY, JSON.stringify({
+  syncUnderstoodArrayFromMastery();
+  const masteryOk = saveQuestionMastery();
+  const mainOk = safeStorageSet(STORAGE_KEY, JSON.stringify({
     history: appState.history,
     studiedMaterials: appState.studiedMaterials,
     masteredFlashcards: appState.masteredFlashcards,
@@ -178,6 +216,7 @@ function savePersistedState() {
     moduleQuizOrders: appState.moduleQuizOrders,
     prefs: appState.prefs
   }));
+  return mainOk && masteryOk;
 }
 
 function getValidSavedActiveSession() {
@@ -363,7 +402,7 @@ function saveActiveSession({ silent = false } = {}) {
     autosaveWarnedOnce = false;
   } else if (silent && !autosaveWarnedOnce) {
     autosaveWarnedOnce = true;
-    showToast('Peringatan: autosave sesi gagal disimpan (penyimpanan browser penuh/diblokir). Hindari muat ulang halaman agar jawaban tidak hilang.');
+    showToast('Peringatan: autosave sesi gagal disimpan (ruang penyimpanan penuh atau mode privat). Hindari muat ulang halaman agar jawaban tidak hilang.');
   }
   updateResumeCatHeaderBtn();
   return savedOk;
@@ -522,6 +561,7 @@ function tryResumeSavedSession() {
 }
 
 const persisted = loadPersistedState();
+const initialQuestionMastery = loadQuestionMastery(persisted.understoodQuestions);
 
 const appState = {
   currentView: 'dashboard',
@@ -532,7 +572,8 @@ const appState = {
   questionNotes: persisted.questionNotes,
   errorBank: persisted.errorBank,
   bookmarks: persisted.bookmarks,
-  understoodQuestions: persisted.understoodQuestions,
+  questionMastery: initialQuestionMastery,
+  understoodQuestions: Object.keys(initialQuestionMastery).filter((qid) => initialQuestionMastery[qid].status === 'understood'),
   aspectStats: persisted.aspectStats,
   dailyLog: persisted.dailyLog || {},
   prefs: persisted.prefs,
@@ -549,7 +590,7 @@ const appState = {
   reviewFilter: 'all',
   // Explorer state
   expSub: 'ALL',
-  expProgress: 'ALL',
+  expMastery: 'ALL',
   expStatus: 'ALL',
   expFiguralCat: 'ALL',
   expQuery: '',
@@ -1186,6 +1227,97 @@ function sanitizeSvg(rawMarkup) {
     return `<${canonTag}${cleanAttrs.length ? ' ' + cleanAttrs.join(' ') : ''}${selfClose ? '/' : ''}>`;
   });
   return s;
+}
+
+// Status Penguasaan Soal per ID (Sinkron otomatis CAT/Latihan -> Bank Pembahasan)
+function isValidMasteryReason(reason) {
+  return reason === 'correct' ||
+    reason === 'wrong' ||
+    reason === 'skipped' ||
+    reason === 'tkp_suboptimal' ||
+    reason === 'manual';
+}
+
+function sanitizeQuestionMasteryMap(raw, maxEntries = 5000) {
+  const out = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  let count = 0;
+  for (const [k, v] of Object.entries(raw)) {
+    if (count >= maxEntries) break;
+    if (typeof k !== 'string' || !k.trim() || !v || typeof v !== 'object' || Array.isArray(v)) continue;
+    const status = v.status === 'understood' || v.status === 'review' ? v.status : null;
+    if (!status) continue;
+    const lastScore = Math.max(0, Math.min(5, Math.floor(Number(v.lastScore) || 0)));
+    const reason = isValidMasteryReason(v.reason)
+      ? v.reason
+      : (status === 'understood' ? 'manual' : 'wrong');
+    const updatedAt = Number.isFinite(Number(v.updatedAt)) && Number(v.updatedAt) >= 0
+      ? Math.floor(Number(v.updatedAt))
+      : 0;
+    out[k.trim().slice(0, 80)] = { status, lastScore, reason, updatedAt };
+    count += 1;
+  }
+  return out;
+}
+
+function computeQuestionMasteryEntry(question, selectedIndex, nowTs = Date.now()) {
+  const ts = Number.isFinite(Number(nowTs)) ? Math.floor(Number(nowTs)) : Date.now();
+  if (selectedIndex === undefined || selectedIndex === null) {
+    return { status: 'review', lastScore: 0, reason: 'skipped', updatedAt: ts };
+  }
+  const score = Math.max(0, Math.min(5, Math.floor(Number(scoreQuestion(question, selectedIndex)) || 0)));
+  if (score === 5) {
+    return { status: 'understood', lastScore: 5, reason: 'correct', updatedAt: ts };
+  }
+  if (question && question.subtest === 'TKP') {
+    return { status: 'review', lastScore: Math.max(0, Math.min(4, score)), reason: 'tkp_suboptimal', updatedAt: ts };
+  }
+  return { status: 'review', lastScore: 0, reason: 'wrong', updatedAt: ts };
+}
+
+function applySessionMasteryUpdate(masteryMap, questions, answers, nowTs = Date.now()) {
+  const next = masteryMap && typeof masteryMap === 'object' && !Array.isArray(masteryMap) ? { ...masteryMap } : {};
+  if (!Array.isArray(questions)) return next;
+  const ansMap = answers && typeof answers === 'object' ? answers : {};
+  questions.forEach((q) => {
+    if (!q || !q.id) return;
+    next[q.id] = computeQuestionMasteryEntry(q, ansMap[q.id], nowTs);
+  });
+  return next;
+}
+
+function applyManualMasteryOverride(masteryMap, questionId, targetStatus, nowTs = Date.now()) {
+  const next = masteryMap && typeof masteryMap === 'object' && !Array.isArray(masteryMap) ? { ...masteryMap } : {};
+  if (typeof questionId !== 'string' || !questionId.trim()) return next;
+  const ts = Number.isFinite(Number(nowTs)) ? Math.floor(Number(nowTs)) : Date.now();
+  const qid = questionId.trim();
+  if (targetStatus === 'understood') {
+    next[qid] = { status: 'understood', lastScore: 5, reason: 'manual', updatedAt: ts };
+  } else {
+    next[qid] = { status: 'review', lastScore: 0, reason: 'manual', updatedAt: ts };
+  }
+  return next;
+}
+
+function getMasteryBadgeMeta(entry) {
+  if (!entry || typeof entry !== 'object') return null;
+  if (entry.status === 'understood') {
+    return { text: '✓ Sudah Dipahami', cls: 'mastery-badge mastery-badge--understood' };
+  }
+  if (entry.status === 'review') {
+    if (entry.reason === 'wrong') {
+      return { text: 'Perlu Diulang · Salah', cls: 'mastery-badge mastery-badge--wrong' };
+    }
+    if (entry.reason === 'skipped') {
+      return { text: 'Perlu Diulang · Terlewat', cls: 'mastery-badge mastery-badge--skipped' };
+    }
+    if (entry.reason === 'tkp_suboptimal') {
+      const sc = Math.max(0, Math.min(4, Math.floor(Number(entry.lastScore) || 0)));
+      return { text: `Perlu Diulang · TKP ${sc}/5`, cls: 'mastery-badge mastery-badge--tkp' };
+    }
+    return { text: 'Perlu Diulang', cls: 'mastery-badge mastery-badge--manual' };
+  }
+  return null;
 }
 // </SHARED-CORE>
 
@@ -2627,9 +2759,6 @@ function evaluateSession() {
     const errIdx = appState.errorBank.indexOf(q.id);
     if (isError) {
       if (errIdx === -1) appState.errorBank.push(q.id);
-      // Cabut status Dipahami jika pengguna kembali salah menjawab soal ini
-      const undIdx = appState.understoodQuestions.indexOf(q.id);
-      if (undIdx !== -1) appState.understoodQuestions.splice(undIdx, 1);
     } else if (errIdx !== -1) {
       appState.errorBank.splice(errIdx, 1);
     }
@@ -2643,6 +2772,15 @@ function evaluateSession() {
     appState.aspectStats[aspKey].count += 1;
     appState.aspectStats[aspKey].totalSec = (appState.aspectStats[aspKey].totalSec || 0) + qSec;
   });
+
+  // Sinkron otomatis status penguasaan soal (skor ketat 5 = Sudah Dipahami, <5 atau kosong = Perlu Diulang)
+  appState.questionMastery = applySessionMasteryUpdate(
+    appState.questionMastery,
+    s.questions,
+    s.answers,
+    Date.now()
+  );
+  syncUnderstoodArrayFromMastery();
 
   const projTwk = stats.TWK.maxRaw > 0 ? Math.round((stats.TWK.raw / stats.TWK.maxRaw) * 150) : null;
   const projTiu = stats.TIU.maxRaw > 0 ? Math.round((stats.TIU.raw / stats.TIU.maxRaw) * 175) : null;
@@ -2937,12 +3075,14 @@ function matchesFiguralCategory(q, cat) {
 
 function getExplorerFilteredQuestions() {
   const qTerm = appState.expQuery.trim().toLowerCase();
-  const understoodSet = new Set(appState.understoodQuestions);
+  const masteryMap = appState.questionMastery || {};
 
   return QUESTION_BANK.filter((q) => {
     if (appState.expSub !== 'ALL' && q.subtest !== appState.expSub) return false;
-    if (appState.expProgress === 'UNREAD' && understoodSet.has(q.id)) return false;
-    if (appState.expProgress === 'READ' && !understoodSet.has(q.id)) return false;
+    const entry = masteryMap[q.id] || null;
+    if (appState.expMastery === 'REVIEW' && !(entry && entry.status === 'review')) return false;
+    if (appState.expMastery === 'UNDERSTOOD' && !(entry && entry.status === 'understood')) return false;
+    if (appState.expMastery === 'UNTOUCHED' && entry) return false;
     if (appState.expStatus === 'HOTS' && q.level !== 'HOTS') return false;
     if (appState.expStatus === 'FIGURAL') {
       if (!isFiguralQuestion(q)) return false;
@@ -2960,22 +3100,37 @@ function getExplorerFilteredQuestions() {
 }
 
 function updateExplorerProgressAndCounts() {
-  const understoodSet = new Set(appState.understoodQuestions);
+  const masteryMap = appState.questionMastery || {};
   const subScope = appState.expSub === 'ALL'
     ? QUESTION_BANK
     : QUESTION_BANK.filter((q) => q.subtest === appState.expSub);
   const totalScope = subScope.length;
-  const readScope = subScope.filter((q) => understoodSet.has(q.id)).length;
-  const unreadScope = Math.max(0, totalScope - readScope);
-  const pct = totalScope > 0 ? Math.round((readScope / totalScope) * 100) : 0;
+  let reviewScope = 0;
+  let understoodScope = 0;
+  let untouchedScope = 0;
+  subScope.forEach((q) => {
+    const entry = masteryMap[q.id];
+    if (!entry) untouchedScope += 1;
+    else if (entry.status === 'understood') understoodScope += 1;
+    else if (entry.status === 'review') reviewScope += 1;
+    else untouchedScope += 1;
+  });
+  const pct = totalScope > 0 ? Math.round((understoodScope / totalScope) * 100) : 0;
 
-  const progSelect = document.getElementById('explorerProgressSelect');
-  if (progSelect) {
-    const optUnread = progSelect.querySelector('option[value="UNREAD"]');
-    const optRead = progSelect.querySelector('option[value="READ"]');
-    if (optUnread) optUnread.textContent = `Belum Dipahami (${unreadScope})`;
-    if (optRead) optRead.textContent = `Sudah Dipahami (${readScope})`;
-    progSelect.value = appState.expProgress || 'ALL';
+  const revCountEl = document.getElementById('expMasteryReviewCount');
+  const undCountEl = document.getElementById('expMasteryUnderstoodCount');
+  const untCountEl = document.getElementById('expMasteryUntouchedCount');
+  if (revCountEl) revCountEl.textContent = String(reviewScope);
+  if (undCountEl) undCountEl.textContent = String(understoodScope);
+  if (untCountEl) untCountEl.textContent = String(untouchedScope);
+
+  const masteryTabs = document.getElementById('explorerMasteryTabs');
+  if (masteryTabs) {
+    masteryTabs.querySelectorAll('.exp-mastery-btn').forEach((b) => {
+      const active = (b.getAttribute('data-exp-mastery') || 'ALL') === (appState.expMastery || 'ALL');
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
   }
 
   const titleEl = document.getElementById('explorerUnderstoodTitle');
@@ -2987,7 +3142,7 @@ function updateExplorerProgressAndCounts() {
   const trackEl = document.getElementById('explorerProgressTrack');
   const scopePrefix = appState.expSub === 'ALL' ? '' : ` (${appState.expSub})`;
   if (titleEl) titleEl.textContent = `Dipahami${scopePrefix}`;
-  const countText = `${readScope} / ${totalScope} soal`;
+  const countText = `${understoodScope} / ${totalScope} soal`;
   const pctText = `(${pct}%)`;
   if (labelEl) labelEl.textContent = countText;
   if (pctEl) pctEl.textContent = pctText;
@@ -3024,7 +3179,7 @@ function renderExplorerContextBanner() {
     banner.innerHTML = `
       <div class="flex items-center gap-2 text-rose-900">
         <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0"></i>
-        <span><strong>Pernah Salah (${errCount} soal):</strong> Daftar otomatis soal yang pernah keliru. Klik <strong>Tandai Dipahami</strong> untuk menghapusnya dari daftar ini.</span>
+        <span><strong>Pernah Salah (${errCount} soal):</strong> Daftar otomatis soal yang pernah keliru. Klik <strong>Tandai Sudah Dipahami</strong> untuk menghapusnya dari daftar ini.</span>
       </div>
       <button id="expBannerDrillErrorsBtn" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition ${errCount === 0 ? 'opacity-50 pointer-events-none' : ''}">
         <i data-lucide="zap" class="w-3.5 h-3.5"></i>
@@ -3072,8 +3227,10 @@ function renderExplorerContextBanner() {
 function buildExplorerCardHtml(q, idx, animate = false) {
   const letters = ['A', 'B', 'C', 'D', 'E'];
   const isBm = appState.bookmarks.includes(q.id);
-  const isErr = appState.errorBank.includes(q.id);
-  const isUnderstood = appState.understoodQuestions.includes(q.id);
+  const mastery = (appState.questionMastery && appState.questionMastery[q.id]) || null;
+  const isUnderstood = Boolean(mastery && mastery.status === 'understood');
+  const isReview = Boolean(mastery && mastery.status === 'review');
+  const badgeMeta = getMasteryBadgeMeta(mastery);
   const noteVal = appState.questionNotes[q.id] || '';
   const isRevealed = !appState.expActiveRecall || Boolean(appState.expRevealedIds[q.id]);
 
@@ -3099,17 +3256,19 @@ function buildExplorerCardHtml(q, idx, animate = false) {
   const understoodBtnCls = isUnderstood
     ? 'q-understood-btn exp-action-btn exp-understood-btn is-understood px-2.5 py-1.5'
     : 'q-understood-btn exp-action-btn exp-understood-btn px-2.5 py-1.5';
+  const cardBorderCls = isUnderstood ? 'border-emerald-200' : isReview ? 'border-rose-200' : 'border-slate-200';
+  const cardStateCls = isUnderstood ? 'is-understood-card ' : isReview ? 'is-review-card ' : '';
 
   const hasNote = Boolean(noteVal.trim());
   return `
-    <article data-exp-qid="${q.id}" class="${animate ? 'anim-feedback-reveal ' : ''}explorer-q-card ${isUnderstood ? 'is-understood-card ' : ''}bg-white rounded-2xl border ${isUnderstood ? 'border-emerald-200' : 'border-slate-200'} p-4 sm:p-5 shadow-sm space-y-3 print-avoid-break">
-      <!-- Header Kartu: Hanya Metadata Soal -->
-      <div class="flex flex-wrap items-center gap-1.5">
+    <article data-exp-qid="${q.id}" class="${animate ? 'anim-feedback-reveal ' : ''}explorer-q-card ${cardStateCls}bg-white rounded-2xl border ${cardBorderCls} p-4 sm:p-5 shadow-sm space-y-3 print-avoid-break">
+      <!-- Header Kartu: Metadata Soal & Badge Status Penguasaan -->
+      <div class="exp-card-meta flex flex-wrap items-center gap-1.5">
         <span class="font-extrabold text-xs text-slate-500">#${idx + 1}</span>
         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${q.subtest === 'TWK' ? 'bg-blue-100 text-blue-800' : q.subtest === 'TIU' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">${q.subtest}</span>
         <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${q.aspect}</span>
         ${q.level === 'HOTS' ? '<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">HOTS</span>' : ''}
-        ${isErr ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Pernah Salah</span>' : ''}
+        ${badgeMeta ? `<span data-mastery-badge class="${badgeMeta.cls}">${badgeMeta.text}</span>` : ''}
         <span class="text-[11px] text-slate-400 hidden sm:inline">· ${q.source || 'Bank Soal SiapASN'}</span>
       </div>
 
@@ -3132,13 +3291,13 @@ function buildExplorerCardHtml(q, idx, animate = false) {
       <!-- Footer Kartu Responsif: Catatan Pribadi + 4 Tombol Aksi -->
       <div class="pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center gap-2.5 md:gap-3">
         <div class="q-note-wrap flex-1 min-w-0 ${hasNote ? 'has-note' : ''}">
-          <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini (tersimpan otomatis)..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <div class="q-note-print text-xs text-slate-700"><strong>Catatan Pribadi:</strong> <span class="q-note-print-text">${escapeHtml(noteVal)}</span></div>
         </div>
         <div class="flex items-center justify-between md:justify-end gap-1.5 shrink-0 no-print">
           <button type="button" data-q-understood="${q.id}" class="${understoodBtnCls}" aria-pressed="${isUnderstood}">
-            <i data-lucide="${isUnderstood ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>${isUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>
+            <i data-lucide="${isUnderstood ? 'rotate-cw' : 'check-circle-2'}" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>${isUnderstood ? 'Tandai Perlu Diulang' : 'Tandai Sudah Dipahami'}</span>
           </button>
           <button type="button" data-q-bm="${q.id}" class="q-bm-btn exp-action-btn exp-bm-btn px-2.5 py-1.5 ${isBm ? 'is-bookmarked' : ''}">
             <i data-lucide="bookmark" class="w-3.5 h-3.5 shrink-0"></i>
@@ -3615,7 +3774,7 @@ function renderModuleReader(modId) {
       </div>
 
       <div>
-        <label for="readerNoteInput" class="block text-xs font-bold text-slate-600 mb-1.5">Catatan Pribadi Anda untuk Modul Ini (Tersimpan Otomatis):</label>
+        <label for="readerNoteInput" class="block text-xs font-bold text-slate-600 mb-1.5">Catatan Pribadi Anda untuk Modul Ini:</label>
         <textarea id="readerNoteInput" rows="2" placeholder="Tulis kata kunci hafalan atau rangkuman versi Anda sendiri..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${escapeHtml(noteVal)}</textarea>
       </div>
     </article>
@@ -4373,7 +4532,7 @@ function bindEvents() {
     const recognizedKeys = [
       'history', 'studiedMaterials', 'masteredFlashcards',
       'materialNotes', 'questionNotes', 'errorBank',
-      'bookmarks', 'understoodQuestions', 'aspectStats',
+      'bookmarks', 'understoodQuestions', 'questionMastery', 'aspectStats',
       'dailyLog', 'moduleQuizAnswers', 'moduleQuizOrders', 'prefs'
     ];
     if (!recognizedKeys.some((k) => Object.prototype.hasOwnProperty.call(raw, k))) {
@@ -4381,7 +4540,7 @@ function bindEvents() {
     }
 
     const boundStr = (v, maxLen = 200) => (typeof v === 'string' ? v.slice(0, maxLen) : '');
-    const cleanStringArray = (arr, maxItems = 1000, maxLen = 80) => {
+    const cleanStringArray = (arr, maxItems = 2500, maxLen = 80) => {
       if (!Array.isArray(arr)) return [];
       const out = [];
       const seen = new Set();
@@ -4397,7 +4556,7 @@ function bindEvents() {
       }
       return out;
     };
-    const cleanNotesMap = (obj, maxEntries = 1000, maxLen = 5000) => {
+    const cleanNotesMap = (obj, maxEntries = 2500, maxLen = 5000) => {
       const out = {};
       if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return out;
       let count = 0;
@@ -4541,6 +4700,18 @@ function bindEvents() {
       }
     }
 
+    const cleanUnderstood = cleanStringArray(raw.understoodQuestions);
+    const cleanQuestionMastery = sanitizeQuestionMasteryMap(raw.questionMastery);
+    if (cleanUnderstood.length) {
+      const nowTs = Date.now();
+      cleanUnderstood.forEach((qid) => {
+        if (!cleanQuestionMastery[qid]) {
+          cleanQuestionMastery[qid] = { status: 'understood', lastScore: 5, reason: 'manual', updatedAt: nowTs };
+        }
+      });
+    }
+    const mergedUnderstood = Object.keys(cleanQuestionMastery).filter((qid) => cleanQuestionMastery[qid].status === 'understood');
+
     return {
       exportedAt: boundStr(raw.exportedAt, 40),
       history: cleanHistory,
@@ -4551,7 +4722,8 @@ function bindEvents() {
       questionNotes: cleanNotesMap(raw.questionNotes),
       errorBank: cleanStringArray(raw.errorBank),
       bookmarks: cleanStringArray(raw.bookmarks),
-      understoodQuestions: cleanStringArray(raw.understoodQuestions),
+      understoodQuestions: mergedUnderstood,
+      questionMastery: cleanQuestionMastery,
       aspectStats: cleanAspectStats,
       dailyLog: cleanDailyLog,
       moduleQuizAnswers: cleanModuleQuizAnswers,
@@ -4560,10 +4732,11 @@ function bindEvents() {
     };
   }
 
-  document.getElementById('exportBackupBtn')?.addEventListener('click', () => {
+  function exportBackupData() {
+    syncUnderstoodArrayFromMastery();
     const dataStr = JSON.stringify({
       app: 'SiapASN',
-      version: 3,
+      version: 4,
       exportedAt: new Date().toISOString(),
       history: trimHistoryToLatest(appState.history, MAX_HISTORY_ITEMS),
       studiedMaterials: appState.studiedMaterials,
@@ -4573,6 +4746,7 @@ function bindEvents() {
       errorBank: appState.errorBank,
       bookmarks: appState.bookmarks,
       understoodQuestions: appState.understoodQuestions,
+      questionMastery: appState.questionMastery || {},
       aspectStats: appState.aspectStats,
       dailyLog: appState.dailyLog,
       moduleQuizAnswers: appState.moduleQuizAnswers,
@@ -4589,9 +4763,9 @@ function bindEvents() {
     a.remove();
     URL.revokeObjectURL(url);
     showToast('Backup progres & catatan pribadi berhasil diunduh.');
-  });
+  }
 
-  document.getElementById('importBackupInput')?.addEventListener('change', (e) => {
+  function handleImportBackupFile(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     if (file.size > MAX_BACKUP_BYTES) {
@@ -4606,6 +4780,8 @@ function bindEvents() {
         const validated = validateBackupPayload(parsed);
         const noteCount = Object.keys(validated.materialNotes).length + Object.keys(validated.questionNotes).length;
         const quizModCount = Object.keys(validated.moduleQuizAnswers || {}).length;
+        const masteryEntries = Object.values(validated.questionMastery || {});
+        const reviewCount = masteryEntries.filter((x) => x && x.status === 'review').length;
         const dateInfo = validated.exportedAt ? `Tanggal ekspor: ${validated.exportedAt.slice(0, 10)}. ` : '';
         const trimNote = validated.historyTrimmedCount > 0
           ? ` Catatan: file berisi ${validated.history.length + validated.historyTrimmedCount} riwayat sehingga ${validated.historyTrimmedCount} sesi terlama dipangkas dan ${MAX_HISTORY_ITEMS} sesi terbaru dipertahankan.`
@@ -4614,14 +4790,16 @@ function bindEvents() {
           `${dateInfo}Isi backup yang akan memulihkan data Anda: ` +
           `${validated.history.length} riwayat sesi, ` +
           `${validated.studiedMaterials.length} modul selesai, ` +
-          `${quizModCount} kuis modul tersimpan, ` +
+          `${quizModCount} kuis modul, ` +
           `${validated.masteredFlashcards.length} flashcard hafal, ` +
           `${noteCount} catatan pribadi, ` +
           `${validated.bookmarks.length} bookmark, ` +
-          `${validated.understoodQuestions.length} soal dipahami, dan ` +
+          `${validated.understoodQuestions.length} soal sudah dipahami, ` +
+          `${reviewCount} soal perlu diulang, dan ` +
           `${validated.errorBank.length} bank kesalahan.${trimNote} ` +
-          `Progres saat ini di browser akan ditimpa. Lanjutkan?`;
+          `Progres belajar saat ini akan ditimpa. Lanjutkan?`;
 
+        if (typeof toggleSettingsPopover === 'function') toggleSettingsPopover(false);
         openModal({
           title: 'Pratinjau & Konfirmasi Impor Backup',
           body: previewText,
@@ -4634,7 +4812,8 @@ function bindEvents() {
             appState.questionNotes = validated.questionNotes;
             appState.errorBank = validated.errorBank;
             appState.bookmarks = validated.bookmarks;
-            appState.understoodQuestions = validated.understoodQuestions;
+            appState.questionMastery = validated.questionMastery || {};
+            syncUnderstoodArrayFromMastery();
             appState.aspectStats = validated.aspectStats;
             appState.dailyLog = validated.dailyLog || {};
             appState.moduleQuizAnswers = validated.moduleQuizAnswers || {};
@@ -4646,6 +4825,9 @@ function bindEvents() {
             renderDashboard();
             updateSmartBankBadges();
             renderCatPackageProgress();
+            if (appState.currentView === 'explorer') {
+              renderExplorer();
+            }
             if (appState.currentView === 'materials' && appState.activeModuleId) {
               renderModuleReader(appState.activeModuleId);
             }
@@ -4666,7 +4848,12 @@ function bindEvents() {
       e.target.value = '';
     };
     reader.readAsText(file);
-  });
+  }
+
+  document.getElementById('exportBackupBtn')?.addEventListener('click', exportBackupData);
+  document.getElementById('settingsExportBackupBtn')?.addEventListener('click', exportBackupData);
+  document.getElementById('importBackupInput')?.addEventListener('change', handleImportBackupFile);
+  document.getElementById('settingsImportBackupInput')?.addEventListener('change', handleImportBackupFile);
 
   // Nav & Hero buttons
   document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -4814,11 +5001,12 @@ function bindEvents() {
     });
   }
 
-  // Reset Progress
-  document.getElementById('resetProgressBtn')?.addEventListener('click', () => {
+  // Reset Progress (Beranda & Modal Setelan)
+  function promptResetAllProgress() {
+    if (typeof toggleSettingsPopover === 'function') toggleSettingsPopover(false);
     openModal({
       title: 'Reset Semua Progres Belajar?',
-      body: 'Seluruh riwayat latihan, bank kesalahan, bookmark, catatan pribadi, hafalan flashcard, dan tanda materi akan dihapus dari perangkat ini.',
+      body: 'Seluruh riwayat latihan, status penguasaan soal, bank kesalahan, bookmark, catatan pribadi, hafalan flashcard, dan tanda materi akan dihapus permanen.',
       confirmText: 'Ya, Reset',
       danger: true,
       onConfirm: () => {
@@ -4829,6 +5017,7 @@ function bindEvents() {
         appState.questionNotes = {};
         appState.errorBank = [];
         appState.bookmarks = [];
+        appState.questionMastery = {};
         appState.understoodQuestions = [];
         appState.aspectStats = {};
         appState.dailyLog = {};
@@ -4836,14 +5025,20 @@ function bindEvents() {
         appState.moduleQuizOrders = {};
         Object.keys(moduleQuizShuffleCache).forEach((k) => delete moduleQuizShuffleCache[k]);
         clearActiveSession();
+        try { localStorage.removeItem(QUESTION_MASTERY_KEY); } catch (e) {}
         savePersistedState();
         renderDashboard();
         updateSmartBankBadges();
         renderCatPackageProgress();
+        if (appState.currentView === 'explorer') {
+          renderExplorer();
+        }
         showToast('Progres belajar berhasil direset.');
       }
     });
-  });
+  }
+  document.getElementById('resetProgressBtn')?.addEventListener('click', promptResetAllProgress);
+  document.getElementById('settingsResetProgressBtn')?.addEventListener('click', promptResetAllProgress);
 
   document.getElementById('modalCancelBtn')?.addEventListener('click', () => {
     const fn = appState.modalCancelAction;
@@ -5117,11 +5312,13 @@ function bindEvents() {
       renderExplorer();
     });
   }
-  // Explorer Progress Filter Dropdown (Semua Progres / Belum Dipahami / Sudah Dipahami)
-  const expProgressSel = document.getElementById('explorerProgressSelect');
-  if (expProgressSel) {
-    expProgressSel.addEventListener('change', () => {
-      appState.expProgress = expProgressSel.value || 'ALL';
+  // Explorer Mastery Status Filter Chips (Semua | Perlu Diulang | Sudah Dipahami | Belum Dikerjakan)
+  const expMasteryTabs = document.getElementById('explorerMasteryTabs');
+  if (expMasteryTabs) {
+    expMasteryTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.exp-mastery-btn');
+      if (!btn) return;
+      appState.expMastery = btn.getAttribute('data-exp-mastery') || 'ALL';
       appState.expLimit = appState.expPageSize;
       renderExplorer();
     });
@@ -5178,47 +5375,61 @@ function bindEvents() {
     const understoodBtn = e.target.closest('.q-understood-btn');
     if (understoodBtn) {
       const qid = understoodBtn.getAttribute('data-q-understood');
-      const idx = appState.understoodQuestions.indexOf(qid);
-      const nowUnderstood = idx < 0;
+      const cur = appState.questionMastery && appState.questionMastery[qid];
+      const targetStatus = cur && cur.status === 'understood' ? 'review' : 'understood';
+      const nowUnderstood = targetStatus === 'understood';
+      appState.questionMastery = applyManualMasteryOverride(appState.questionMastery, qid, targetStatus, Date.now());
+      syncUnderstoodArrayFromMastery();
       let removedFromErr = false;
       if (nowUnderstood) {
-        appState.understoodQuestions.push(qid);
-        // Satukan logika: Tandai Dipahami otomatis menghapus dari Pernah Salah
         const errIdx = appState.errorBank.indexOf(qid);
         if (errIdx !== -1) {
           appState.errorBank.splice(errIdx, 1);
           removedFromErr = true;
         }
-      } else {
-        appState.understoodQuestions.splice(idx, 1);
       }
       savePersistedState();
       updateExplorerProgressAndCounts();
       if (removedFromErr) updateSmartBankBadges();
-      if (appState.expProgress === 'UNREAD' || appState.expProgress === 'READ' || (removedFromErr && appState.expStatus === 'ERROR')) {
+      if (appState.expMastery !== 'ALL' || (removedFromErr && appState.expStatus === 'ERROR')) {
         renderExplorer();
       } else {
         understoodBtn.setAttribute('aria-pressed', String(nowUnderstood));
         understoodBtn.classList.toggle('is-understood', nowUnderstood);
-        understoodBtn.innerHTML = `<i data-lucide="${nowUnderstood ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5 shrink-0"></i><span>${nowUnderstood ? '✓ Sudah Dipahami' : 'Tandai Dipahami'}</span>`;
+        understoodBtn.innerHTML = `<i data-lucide="${nowUnderstood ? 'rotate-cw' : 'check-circle-2'}" class="w-3.5 h-3.5 shrink-0"></i><span>${nowUnderstood ? 'Tandai Perlu Diulang' : 'Tandai Sudah Dipahami'}</span>`;
         const card = understoodBtn.closest('article');
         if (card) {
           card.classList.toggle('is-understood-card', nowUnderstood);
+          card.classList.toggle('is-review-card', !nowUnderstood);
           card.classList.toggle('border-emerald-200', nowUnderstood);
-          card.classList.toggle('border-slate-200', !nowUnderstood);
-          if (removedFromErr) {
-            card.querySelectorAll('span').forEach((sp) => {
-              if (sp.textContent.trim() === 'Pernah Salah') sp.remove();
-            });
+          card.classList.toggle('border-rose-200', !nowUnderstood);
+          card.classList.remove('border-slate-200');
+          const badgeMeta = getMasteryBadgeMeta(appState.questionMastery[qid]);
+          let badgeEl = card.querySelector('[data-mastery-badge]');
+          if (badgeMeta) {
+            if (!badgeEl) {
+              badgeEl = document.createElement('span');
+              badgeEl.setAttribute('data-mastery-badge', '');
+              const metaRow = card.querySelector('.exp-card-meta');
+              if (metaRow) {
+                const sourceSpan = metaRow.querySelector('.text-slate-400');
+                if (sourceSpan) metaRow.insertBefore(badgeEl, sourceSpan);
+                else metaRow.appendChild(badgeEl);
+              }
+            }
+            badgeEl.className = badgeMeta.cls;
+            badgeEl.textContent = badgeMeta.text;
+          } else if (badgeEl) {
+            badgeEl.remove();
           }
         }
         if (window.lucide) lucide.createIcons();
         pulseButtonIcon(understoodBtn);
       }
       showToast(
-        removedFromErr
-          ? 'Ditandai dipahami & dihapus dari daftar Pernah Salah.'
-          : (nowUnderstood ? 'Ditandai sebagai sudah dipahami.' : 'Tanda dipahami dibatalkan.')
+        nowUnderstood
+          ? (removedFromErr ? 'Ditandai Sudah Dipahami & dihapus dari daftar Pernah Salah.' : 'Ditandai Sudah Dipahami.')
+          : 'Ditandai Perlu Diulang.'
       );
       return;
     }
