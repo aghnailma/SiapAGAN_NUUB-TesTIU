@@ -37,12 +37,12 @@ function mulberry32(seed) {
 // ---------------------------------------------------------------------------
 // 1. Skema seluruh bank soal
 // ---------------------------------------------------------------------------
-const EXPECTED_TOTAL = 1440;
-const EXPECTED_SUBTESTS = { TWK: 480, TIU: 480, TKP: 480 };
-const EXPECTED_PACKAGES = 48;
-const EXPECTED_FIGURAL_SVG = 116;
+const EXPECTED_TOTAL = 1500;
+const EXPECTED_SUBTESTS = { TWK: 500, TIU: 500, TKP: 500 };
+const EXPECTED_PACKAGES = 50;
+const EXPECTED_FIGURAL_SVG = 120;
 const EXPECTED_FIGURAL_TEXT = 30;
-const EXPECTED_FIGURAL_TOTAL = 146;
+const EXPECTED_FIGURAL_TOTAL = 150;
 const SUBTESTS = ['TWK', 'TIU', 'TKP'];
 const LEVELS = ['Standar', 'HOTS'];
 
@@ -447,7 +447,14 @@ function summarizeTkpRange(fromPkg, toPkg) {
 const tkpRange1 = summarizeTkpRange(1, 20);
 const tkpRange2 = summarizeTkpRange(21, 30);
 const tkpRange3 = summarizeTkpRange(31, 40);
-const tkpRange4 = summarizeTkpRange(41, 48);
+const tkpRange4 = summarizeTkpRange(41, 50);
+
+if (levelCounts.Standar !== 500 || levelCounts.HOTS !== 1000) {
+  fail('level-balance', `distribusi level Standar=${levelCounts.Standar}, HOTS=${levelCounts.HOTS}, seharusnya 500 Standar + 1000 HOTS`);
+}
+if (tkpPos5Counts.some((c) => c !== 100)) {
+  fail('TKP-pos5-exact', `distribusi posisi skor 5 TKP harus tepat 100 per huruf A–E, hasil: [${tkpPos5Counts.join(', ')}]`);
+}
 
 console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU} [Figural ${figuralTotal}: ${figuralSvg} SVG + ${figuralText} teks], TKP ${counts.TKP})`);
 console.log(`Level soal      : Standar ${levelCounts.Standar} + HOTS ${levelCounts.HOTS} = ${levelCounts.Standar + levelCounts.HOTS}`);
@@ -460,7 +467,7 @@ console.log(`Bias Panjang TKP: ${tkp5LongestTotal}/${tkpQuestions.length} (${tkp
 console.log(`  - Paket 1–20  : ${tkpRange1.longest}/${tkpRange1.count} (${tkpRange1.pct}%) [ketat: ${tkpRange1.strict}/${tkpRange1.count}] | pos5 A–E: [${tkpRange1.p5.join(', ')}]`);
 console.log(`  - Paket 21–30 : ${tkpRange2.longest}/${tkpRange2.count} (${tkpRange2.pct}%) [ketat: ${tkpRange2.strict}/${tkpRange2.count}] | pos5 A–E: [${tkpRange2.p5.join(', ')}]`);
 console.log(`  - Paket 31–40 : ${tkpRange3.longest}/${tkpRange3.count} (${tkpRange3.pct}%) [ketat: ${tkpRange3.strict}/${tkpRange3.count}] | pos5 A–E: [${tkpRange3.p5.join(', ')}]`);
-console.log(`  - Paket 41–48 : ${tkpRange4.longest}/${tkpRange4.count} (${tkpRange4.pct}%) [ketat: ${tkpRange4.strict}/${tkpRange4.count}] | pos5 A–E: [${tkpRange4.p5.join(', ')}]`);
+console.log(`  - Paket 41–50 : ${tkpRange4.longest}/${tkpRange4.count} (${tkpRange4.pct}%) [ketat: ${tkpRange4.strict}/${tkpRange4.count}] | pos5 A–E: [${tkpRange4.p5.join(', ')}]`);
 console.log(`Rata2 Karakter  : ${tkpAvgSummary}`);
 console.log('Per Paket (S5 terpanjang):');
 pkgs.forEach((pkg) => {

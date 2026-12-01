@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-1';
+const ASSET_VERSION = '20261201-2';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -1714,7 +1714,7 @@ function renderHomeSubtestBars(catSessions) {
     }
   });
 
-  // Target Harian & Progres 40 Paket
+  // Target Harian & Progres 50 Paket
   const todayDone = getTodayCompletedCount();
   const dailyGoal = Number(appState.prefs.dailyGoal) || 15;
   const dailyPct = Math.min(100, Math.round((todayDone / dailyGoal) * 100));
@@ -1727,7 +1727,7 @@ function renderHomeSubtestBars(catSessions) {
   }
   if (dailyBar) dailyBar.style.width = `${dailyPct}%`;
 
-  const totalPkgs = document.querySelectorAll('#catRegularPackagesGrid .cat-pkg-card').length || 40;
+  const totalPkgs = document.querySelectorAll('#catRegularPackagesGrid .cat-pkg-card').length || 50;
   const donePkgsSet = new Set();
   appState.history.forEach((h) => {
     if (h.pkg && /^paket\d+$/.test(h.pkg)) donePkgsSet.add(h.pkg);
@@ -2183,6 +2183,16 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
         ...QUESTION_BANK.filter((q) => q.pkg === pkg && q.subtest === 'TKP')
       ];
       const pkgNames = {
+        paket50: 'Tryout CAT Paket 50 (Evaluasi Akhir 1.500 Soal SKD)',
+        paket49: 'Tryout CAT Paket 49 (Perppu 22, Bank Sentral & BCP)',
+        paket48: 'Tryout CAT Paket 48 (Ekonomi Hijau & MK vs MA)',
+        paket47: 'Tryout CAT Paket 47 (Industri Maritim & Pasal 17)',
+        paket46: 'Tryout CAT Paket 46 (Warisan Budaya & Pemilu 22E)',
+        paket45: 'Tryout CAT Paket 45 (Hilirisasi, PLBN & Tap MPR)',
+        paket44: 'Tryout CAT Paket 44 (Agraria, Masyarakat Adat & DPR)',
+        paket43: 'Tryout CAT Paket 43 (Kemandirian Farmasi & Pasal 34)',
+        paket42: 'Tryout CAT Paket 42 (Diplomasi Pendidikan & HAM 28I)',
+        paket41: 'Tryout CAT Paket 41 (Ekonomi Kreatif & Pasal 22D)',
         paket40: 'Tryout CAT Paket 40 (Kedaulatan ZEE & Transformasi SPBE)',
         paket39: 'Tryout CAT Paket 39 (Indikasi Geografis & Interoperabilitas)',
         paket38: 'Tryout CAT Paket 38 (Diplomasi KMB & Ruang Digital)',
@@ -3948,6 +3958,7 @@ function applyCatPackageGroupFilter() {
     else if (group === '11-20') show = num >= 11 && num <= 20;
     else if (group === '21-30') show = num >= 21 && num <= 30;
     else if (group === '31-40') show = num >= 31 && num <= 40;
+    else if (group === '41-50') show = num >= 41 && num <= 50;
     else if (group === 'TODO') show = !isDone;
     card.classList.toggle('hidden', !show);
     if (show) visibleCount += 1;
@@ -3979,9 +3990,9 @@ function renderCatPackageProgress() {
     }
   }
 
-  // 2. Regular Package Cards (40 Packages)
+  // 2. Regular Package Cards (50 Packages)
   const cards = Array.from(document.querySelectorAll('#catRegularPackagesGrid .cat-pkg-card'));
-  const totalPkgs = cards.length || 40;
+  const totalPkgs = cards.length || 50;
   let doneCount = 0;
   cards.forEach((card) => {
     const pkg = card.getAttribute('data-cat-pkg');

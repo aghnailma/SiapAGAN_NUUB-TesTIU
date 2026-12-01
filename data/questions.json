@@ -30354,5 +30354,1269 @@
     ],
     "trick": "Keselamatan jiwa tim dan kejujuran data tak terpisahkan: tunda titik berbahaya saat cuaca ekstrem dan lanjutkan saat aman tanpa mengarang data.",
     "explanation": "Skor tertinggi (5) memadukan standar keselamatan kerja (K3) dan integritas data survei: menghentikan sementara pekerjaan di titik berisiko tinggi saat kabut dan hujan deras, mendokumentasikan batas progres dengan rapi, lalu menuntaskannya esok pagi saat aman. Membatalkan sebulan dan menghapus data sah (skor 4) tidak proporsional, menyuruh rekan turun sendiri (skor 3) atau ikut nekat tanpa pengaman (skor 2) membahayakan nyawa, dan mengarang angka dari mobil (skor 1) memalsukan data."
+  },
+  {
+    "id": "p49-twk-1",
+    "pkg": "paket49",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Nasionalisme · Ekonomi Kreatif Berbasis Kuliner & Tenun Tradisional",
+    "text": "Pengembangan sentra tenun ikat dan kuliner rempah autentik melalui kurasi kemasan higienis, cerita asal-usul budaya, serta pemasaran lokapasar memperlihatkan wajah nasionalisme kontemporer yang...",
+    "options": [
+      "Menghidupkan kebanggaan warisan leluhur sekaligus menggerakkan kesejahteraan pengrajin daerah secara berdaya saing",
+      "Melarang restoran dan gerai kuliner tradisional memanfaatkan transaksi pembayaran elektronik modern",
+      "Memusatkan keuntungan usaha kriya daerah hanya pada satu jaringan ritel asing berskala besar",
+      "Menghapus ciri khas resep turun-temurun agar seluruh makanan daerah memiliki rasa seragam",
+      "Membatasi penenun desa agar tidak memasarkan karyanya keluar dari batas kabupaten asal"
+    ],
+    "correctIndex": 0,
+    "trick": "Nasionalisme kreatif memadukan pelestarian warisan kuliner/tenun Nusantara dengan inovasi kemasan dan pasar modern demi kesejahteraan pengrajin.",
+    "explanation": "Kearifan kuliner dan tenun Nusantara menyimpan nilai budaya sekaligus potensi ekonomi rakyat yang besar. Sentuhan inovasi kemasan, narasi budaya, dan akses lokapasar menjaga keberlanjutan tradisi sekaligus memperkuat kemandirian ekonomi pengrajin lokal sebagai wujud nyata nasionalisme masa kini."
+  },
+  {
+    "id": "p49-twk-2",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Nasionalisme · Solidaritas Antarwilayah Menghadapi Krisis Pasokan Logistik",
+    "text": "Saat akses jembatan utama penghubung dua kabupaten terputus diterjang banjir sehingga harga bahan kebutuhan pokok melonjak tajam di wilayah terisolasi, koperasi petani dari provinsi tetangga segera menyalurkan pasokan sayur dan beras melalui jalur udara perintis dengan harga wajar tanpa menaikkan margin keuntungan. Sikap tersebut menegaskan nilai nasionalisme berupa...",
+    "options": [
+      "Pemanfaatan situasi kelangkaan logistik guna memaksimalkan laba perdagangan antardaerah",
+      "Kesetiakawanan sosial dan kesadaran satu kesatuan ekonomi bangsa yang menolak egoisme wilayah saat krisis",
+      "Pengalihan permanen seluruh kewenangan perdagangan pangan dari pemerintah kepada spekulan swasta",
+      "Penutupan arus distribusi barang dari wilayah surplus ke wilayah terdampak bencana",
+      "Persaingan antarprovinsi untuk menentukan daerah mana yang paling mandiri tanpa bantuan pihak lain"
+    ],
+    "correctIndex": 1,
+    "trick": "Menyalurkan pasokan dengan harga wajar saat wilayah lain terisolasi mencerminkan kesetiakawanan kebangsaan dan kesatuan ekonomi NKRI.",
+    "explanation": "Ujian nyata rasa sebangsa muncul saat sebagian wilayah mengalami kelangkaan logistik akibat bencana. Keputusan koperasi daerah lain memasok kebutuhan pokok dengan harga wajar tanpa mencari keuntungan spekulatif menunjukkan kokohnya solidaritas sosial dan kesadaran NKRI sebagai satu kesatuan ekonomi."
+  },
+  {
+    "id": "p49-twk-3",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Integritas · Penolakan Gratifikasi Terselubung Berkedok Beasiswa Keluarga",
+    "text": "Suryo menjabat kepala tim evaluasi kelayakan izin tambang mineral daerah. Menjelang rapat penetapan rekomendasi, direktur salah satu perusahaan pemohon menawarkan \"beasiswa penuh studi luar negeri\" khusus bagi putra Suryo melalui yayasan terafiliasi perusahaan tersebut. Tindakan paling berintegritas yang wajib diambil Suryo adalah...",
+    "options": [
+      "Menerima tawaran beasiswa tersebut dengan alasan penerimanya adalah putra Suryo dan disalurkan lewat yayasan berbeda",
+      "Meminta perusahaan menunda pencairan beasiswa hingga satu bulan setelah surat rekomendasi izin tambang terbit",
+      "Menolak tegas tawaran beasiswa tersebut karena merupakan gratifikasi terselubung yang berhubungan dengan jabatan serta berpotensi mencederai objektivitas perizinan",
+      "Menyetujui beasiswa tersebut sambil tetap berjanji memeriksa dokumen lingkungan perusahaan secara ketat di dalam rapat",
+      "Mengalihkan beasiswa tersebut kepada keponakan dekat agar nama putra Suryo tidak tercatat pada laporan yayasan"
+    ],
+    "correctIndex": 2,
+    "trick": "Fasilitas pendidikan bagi anggota keluarga dari pihak yang sedang mengurus perizinan di unit kita adalah gratifikasi terselubung—wajib ditolak tegas.",
+    "explanation": "Pengendalian gratifikasi tidak hanya mencakup uang tunai langsung kepada pejabat, melainkan juga fasilitas beasiswa, perjalanan, atau kemudahan bagi keluarga yang diberikan oleh pihak berkepentingan dengan jabatan. Menerimanya—bahkan lewat yayasan terafiliasi atau ditunda pencairannya—menimbulkan benturan kepentingan serius dan melanggar prinsip integritas ASN."
+  },
+  {
+    "id": "p49-twk-4",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Integritas · Kejujuran Pencatatan Inventaris Barang Milik Negara",
+    "text": "Dalam inventarisasi tahunan aset kantor, Ambarwati mendapati dua unit kamera dokumentasi dinas tercatat masih berstatus \"baik di gudang\" pada aplikasi aset, padahal kenyataannya satu unit telah rusak berat saat peliputan banjir dan satu unit lagi masih dibawa pulang seorang pegawai yang sudah mutasi. Langkah paling berintegritas Ambarwati adalah...",
+    "options": [
+      "Tetap menyalin status \"baik di gudang\" dari laporan tahun lalu agar proses pelaporan neraca aset cepat ditutup tanpa temuan",
+      "Menghapus kedua nomor seri kamera tersebut diam-diam dari daftar inventaris agar tidak menjadi pertanyaan pemeriksa keuangan",
+      "Meminta pegawai lain menandatangani berita acara keberadaan kamera tanpa memeriksa barang fisiknya secara langsung",
+      "Mencatat kondisi fisik apa adanya secara jujur, memproses usulan penghapusan aset rusak sesuai aturan, dan menagih pengembalian aset dari pegawai yang mutasi secara resmi",
+      "Membeli kamera bekas murah dengan uang pribadi lalu mengganti stiker kode inventarisnya agar jumlah barang tampak cocok"
+    ],
+    "correctIndex": 3,
+    "trick": "Integritas pengelolaan BMN mewajibkan kesesuaian data dengan fakta fisik (opname nyata), penarikan aset dari pegawai mutasi, dan penghapusan prosedural.",
+    "explanation": "Akuntabilitas Barang Milik Negara menuntut kecocokan mutlak antara catatan pembukuan dan keberadaan fisik aset. Menyalin status lama, menghapus sepihak, atau menukar kode barang merupakan manipulasi laporan keuangan. Mencatat kondisi aktual, menagih pengembalian aset dinas secara formal, dan mengusulkan penghapusan barang rusak berat sesuai regulasi adalah wujud integritas sejati."
+  },
+  {
+    "id": "p49-twk-5",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Bela Negara · Kemandirian Energi Desa Berbasis Mikrohidro & Biogas",
+    "text": "Kelompok ternak dan perangkat desa pegunungan memanfaatkan limbah kotoran sapi menjadi digester biogas untuk memasak serta memelihara turbin mikrohidro kecil guna menerangi jalan dan balai belajar malam. Langkah swadaya tersebut selaras dengan konsep Bela Negara nonmiliter karena...",
+    "options": [
+      "Mengharuskan seluruh warga desa memutus langganan listrik resmi milik negara secara sepihak",
+      "Mengubah fungsi balai belajar desa menjadi pusat perdagangan bahan bakar fosil komersial",
+      "Menggantikan tugas badan pengawas energi nasional dengan aturan adat desa yang tidak tertulis",
+      "Menolak segala bentuk bantuan infrastruktur ketenagalistrikan dari pemerintah provinsi dan pusat",
+      "Mengurangi kerentanan energi lokal, menjaga kebersihan lingkungan, serta menumbuhkan kemandirian masyarakat menghadapi gejolak pasokan energi"
+    ],
+    "correctIndex": 4,
+    "trick": "Kemandirian energi terbarukan skala desa (biogas + mikrohidro) memperkuat ketahanan energi nasional dari akar rumput.",
+    "explanation": "Ketahanan energi merupakan bagian penting dari ketahanan nasional dalam konsepsi Bela Negara nonmiliter. Pemanfaatan biogas dan mikrohidro secara swadaya menekan ketergantungan pada energi fosil, mengolah limbah menjadi energi bersih, dan menjaga keberlangsungan aktivitas pendidikan serta ekonomi warga desa."
+  },
+  {
+    "id": "p49-twk-6",
+    "pkg": "paket49",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Bela Negara · Kesiapsiagaan Sipil Menghadapi Penipuan Siber Lintas Negara",
+    "text": "Sindikat kejahatan siber lintas negara kerap menyebarkan berkas undangan palsu berekstensi aplikasi berbahaya (APK) melalui pesan singkat untuk menguras rekening tabungan warga dan mengambil alih akun instansi. Kesiapsiagaan warga negara yang mencerminkan kesadaran Bela Negara di ruang digital adalah...",
+    "options": [
+      "Tidak pernah memasang berkas aplikasi tak dikenal dari pesan singkat, mengaktifkan verifikasi dua langkah, serta aktif mengedukasi keluarga dan rekan soal modus penipuan digital",
+      "Membuka seluruh lampiran pesan tak dikenal terlebih dahulu agar mengetahui sendiri cara kerja sindikat kejahatan siber",
+      "Menyebarkan ulang file aplikasi mencurigakan tersebut ke grup warga sebagai contoh tanpa memberi peringatan bahaya",
+      "Berhenti memanfaatkan seluruh layanan pemerintahan berbasis elektronik maupun perbankan nasional",
+      "Menyerahkan kode verifikasi sekali pakai (OTP) kepada penelepon yang mengaku petugas agar urusan cepat selesai"
+    ],
+    "correctIndex": 0,
+    "trick": "Waspada APK palsu, lindungi OTP/2FA, dan edukasi lingkungan sekitar adalah bentuk nyata kesiapsiagaan sipil di front keamanan siber.",
+    "explanation": "Kejahatan finansial siber lintas batas mengancam keamanan ekonomi rumah tangga dan integritas sistem digital nasional. Kewaspadaan individu menolak file APK mencurigakan, menjaga kerahasiaan OTP, mengaktifkan 2FA, serta menyebarkan literasi keamanan digital kepada lingkungan sekitar merupakan kontribusi konkret Bela Negara di era digital."
+  },
+  {
+    "id": "p49-twk-7",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Empat Konsensus Kebangsaan · Kewenangan Perppu & Persetujuan DPR Pasal 22 UUD 1945",
+    "text": "Dalam hal ihwal kegentingan yang memaksa, Presiden berhak menetapkan Peraturan Pemerintah sebagai Pengganti Undang-Undang (Perppu) berdasarkan Pasal 22 UUD NRI Tahun 1945. Ketentuan konstitusional mengenai mekanisme persetujuan DPR atas Perppu tersebut adalah...",
+    "options": [
+      "Perppu berlaku permanen setingkat undang-undang tanpa pernah perlu diajukan kepada DPR",
+      "Perppu harus mendapat persetujuan DPR dalam persidangan yang berikut; jika tidak mendapat persetujuan, maka Perppu itu harus dicabut",
+      "Perppu baru dapat berlaku setelah terlebih dahulu memperoleh pengesahan bulat dari seluruh anggota MPR dan DPD",
+      "Apabila DPR menolak Perppu, Presiden berhak tetap memberlakukannya selama tiga tahun ke depan tanpa pencabutan",
+      "Perppu hanya dapat diterbitkan oleh Mahkamah Agung atas permintaan tertulis dari para gubernur provinsi"
+    ],
+    "correctIndex": 1,
+    "trick": "Pasal 22 ayat (1)–(3) UUD 1945: kegentingan memaksa → Presiden tetapkan Perppu → wajib persetujuan DPR pada sidang berikut → jika ditolak, wajib dicabut!",
+    "explanation": "Pasal 22 UUD NRI Tahun 1945 memuat mekanisme darurat yang tetap diawasi prinsip checks and balances: ayat (1) memberi hak Presiden menetapkan Perppu dalam hal ihwal kegentingan memaksa; ayat (2) mewajibkan Perppu mendapat persetujuan DPR dalam persidangan berikutnya; dan ayat (3) menegaskan jika tidak mendapat persetujuan, Perppu itu harus dicabut."
+  },
+  {
+    "id": "p49-twk-8",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Empat Konsensus Kebangsaan · Kedudukan Bank Sentral Pasal 23D UUD 1945",
+    "text": "Pasal 23D UUD NRI Tahun 1945 menyatakan bahwa negara memiliki suatu bank sentral yang susunan, kedudukan, kewenangan, tanggung jawab, dan independensinya diatur dengan undang-undang. Alasan konstitusional pentingnya jaminan independensi bank sentral (Bank Indonesia) dalam sistem ketatanegaraan adalah...",
+    "options": [
+      "Agar bank sentral dapat menyusun dan mengesahkan seluruh pos belanja kementerian pada APBN menggantikan DPR",
+      "Supaya bank sentral bebas mencari keuntungan komersial maksimal bagi pemegang saham swasta asing",
+      "Untuk menjaga kestabilan nilai rupiah, kebijakan moneter, dan sistem pembayaran secara profesional bebas dari campur tangan kepentingan politik jangka pendek",
+      "Agar bank sentral tidak perlu mempertanggungjawabkan pengelolaan keuangannya kepada Badan Pemeriksa Keuangan",
+      "Untuk menghapus kewenangan pemerintah dan DPR dalam menentukan kebijakan fiskal serta perpajakan nasional"
+    ],
+    "correctIndex": 2,
+    "trick": "Pasal 23D UUD 1945 menjamin independensi bank sentral agar stabilitas moneter dan nilai rupiah terjaga profesional tanpa intervensi politik sesaat.",
+    "explanation": "Independensi bank sentral yang diamanatkan Pasal 23D UUD NRI Tahun 1945 bertujuan melindungi pengambilan keputusan kebijakan moneter, pengendalian inflasi, dan stabilitas nilai rupiah dari tekanan politik jangka pendek. Meski independen, bank sentral tetap akuntabel kepada publik dan diperiksa sesuai ketentuan undang-undang."
+  },
+  {
+    "id": "p49-twk-9",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Bahasa Indonesia · Evaluasi Kesahihan Simpulan pada Teks Kebijakan",
+    "text": "Bacalah kutipan teks berikut: \"Setelah sekolah menengah di Kecamatan L mewajibkan siswa membawa botol minum isi ulang sejak Januari, timbulan sampah plastik kemasan minuman di kantin berkurang 68%. Namun pada saat yang sama, volume sampah bungkus makanan sekali pakai di kantin tidak berubah karena pedagang masih memakai kemasan styrofoam. Oleh sebab itu, seorang pengamat menyimpulkan kebijakan botol isi ulang tersebut gagal total mengurangi sampah kantin.\" Evaluasi paling tepat terhadap simpulan pengamat tersebut adalah...",
+    "options": [
+      "Simpulan pengamat sepenuhnya benar karena sampah kantin hanya dihitung dari bungkus makanan saja",
+      "Simpulan pengamat akurat karena penurunan 68% botol plastik dianggap terlalu kecil untuk dihitung",
+      "Simpulan pengamat kurang tepat hanya karena tidak mencantumkan warna botol minum yang dibawa siswa",
+      "Simpulan pengamat terlalu menyamaratakan dan keliru: kebijakan botol isi ulang terbukti berhasil menekan 68% sampah plastik minuman, sedangkan sampah bungkus makanan memerlukan kebijakan pendamping tersendiri bagi pedagang kantin",
+      "Kebijakan botol isi ulang justru menyebabkan bertambahnya jumlah kemasan styrofoam yang dipakai pedagang"
+    ],
+    "correctIndex": 3,
+    "trick": "Pisahkan target kebijakan yang tercapai (−68% botol plastik minuman) dari jenis sampah lain yang belum disasar (bungkus makanan) — jangan menyebutnya \"gagal total\".",
+    "explanation": "Secara logika evaluasi teks, kebijakan botol minum isi ulang memang menargetkan pengurangan sampah kemasan minuman dan terbukti berhasil menurunkan 68% timbulan plastik minuman. Tidak berubahnya sampah bungkus makanan styrofoam menandakan perlunya kebijakan tambahan untuk wadah makanan, bukan berarti kebijakan botol isi ulang \"gagal total\"."
+  },
+  {
+    "id": "p49-twk-10",
+    "pkg": "paket49",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Bahasa Indonesia · EYD V Partikel per, Koma Anak Kalimat & Kata Baku",
+    "text": "Manakah kalimat berikut yang seluruh penulisan partikel \"per\", tanda koma sesudah anak kalimat pembuka, serta kata bakunya paling tepat sesuai EYD Edisi V dan KBBI?",
+    "options": [
+      "Karena anggaran sudah cair, distribusi bantuan dimulai per-Januari dengan kuota Rp50.000,00 perorang secara aktip.",
+      "Karena anggaran sudah cair distribusi bantuan dimulai per Januari dengan kuota Rp50.000,00 per orang secara aktif.",
+      "Karena anggaran sudah cair, distribusi bantuan dimulai perJanuari dengan kuota Rp50.000,00 per orang secara aktip.",
+      "Karena anggaran sudah cair, distribusi bantuan dimulai per Januari dengan kuota Rp50.000,00 perorang secara aktif.",
+      "Karena anggaran sudah cair, distribusi bantuan dimulai per Januari dengan kuota Rp50.000,00 per orang secara aktif."
+    ],
+    "correctIndex": 4,
+    "trick": "Partikel \"per\" bermakna \"mulai/demi/tiap\" ditulis TERPISAH (\"per Januari\", \"per orang\"), anak kalimat di depan induk diikuti koma, dan kata baku \"aktif\" (bukan aktip).",
+    "explanation": "Sesuai EYD Edisi V: (1) anak kalimat yang mendahului induk kalimat dipisahkan tanda koma (\"Karena anggaran sudah cair, ...\"); (2) partikel \"per\" yang berarti \"mulai\", \"demi\", atau \"tiap\" ditulis terpisah dari kata yang mengikutinya (\"per Januari\", \"per orang\"); serta (3) bentuk baku KBBI adalah \"aktif\" (bukan \"aktip\")."
+  },
+  {
+    "id": "p49-tiu-1",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Figural - Penalaran Matriks",
+    "text": "Amati matriks 3×3 berikut yang memuat dua lapisan unsur: empat kuadran tepi biru muda dan satu simbol inti di pusat lingkaran putih. Kedua unsur mengikuti pola teratur yang berbeda. Gambar manakah yang paling tepat menggantikan tanda tanya (?)?",
+    "visualSvg": "<svg role=\"img\" aria-label=\"Matriks 3 kali 3 gabungan empat kuadran tepi kolom 1 dan kolom 2 membentuk kolom 3 disertai simbol inti mengikuti pola Latin Square tiga bentuk, menanyakan sel kanan bawah dengan 5 pilihan bernomor 1 sampai 5\" viewBox=\"0 0 560 334\" class=\"figural-visual w-full max-w-2xl mx-auto\"><rect x=\"2\" y=\"2\" width=\"556\" height=\"330\" rx=\"14\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"280\" y=\"21\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">MATRIKS 3×3 UNION KUADRAN &amp; INTI — Tentukan pengganti (?)</text><rect x=\"169\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"169\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"169\" y=\"156\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"156\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"156\" width=\"74\" height=\"62\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"354\" y=\"196\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"#1d4ed8\">?</text><rect x=\"32\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"134\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"236\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"338\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"440\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><path d=\"M183 40h23v23h-23zM280 40h23v23h-23zM280 63h23v23h-23zM331 40h23v23h-23zM354 40h23v23h-23zM354 63h23v23h-23zM206 102h23v23h-23zM183 125h23v23h-23zM280 125h23v23h-23zM354 102h23v23h-23zM354 125h23v23h-23zM331 125h23v23h-23zM183 164h23v23h-23zM183 187h23v23h-23zM280 164h23v23h-23zM54 255h23v23h-23zM77 255h23v23h-23zM54 278h23v23h-23zM156 255h23v23h-23zM179 255h23v23h-23zM179 278h23v23h-23zM258 255h23v23h-23zM281 255h23v23h-23zM258 278h23v23h-23zM360 255h23v23h-23zM383 255h23v23h-23zM383 278h23v23h-23zM360 278h23v23h-23zM462 255h23v23h-23zM462 278h23v23h-23z\" fill=\"#93c5fd\"/><path d=\"M183 40h46v46h-46zM206 40v46M183 63h46M257 40h46v46h-46zM280 40v46M257 63h46M331 40h46v46h-46zM354 40v46M331 63h46M183 102h46v46h-46zM206 102v46M183 125h46M257 102h46v46h-46zM280 102v46M257 125h46M331 102h46v46h-46zM354 102v46M331 125h46M183 164h46v46h-46zM206 164v46M183 187h46M257 164h46v46h-46zM280 164v46M257 187h46M54 255h46v46h-46zM77 255v46M54 278h46M156 255h46v46h-46zM179 255v46M156 278h46M258 255h46v46h-46zM281 255v46M258 278h46M360 255h46v46h-46zM383 255v46M360 278h46M462 255h46v46h-46zM485 255v46M462 278h46\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.2\"/><g fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.3\"><circle cx=\"206\" cy=\"63\" r=\"11\"/><circle cx=\"280\" cy=\"63\" r=\"11\"/><circle cx=\"354\" cy=\"63\" r=\"11\"/><circle cx=\"206\" cy=\"125\" r=\"11\"/><circle cx=\"280\" cy=\"125\" r=\"11\"/><circle cx=\"354\" cy=\"125\" r=\"11\"/><circle cx=\"206\" cy=\"187\" r=\"11\"/><circle cx=\"280\" cy=\"187\" r=\"11\"/><circle cx=\"77\" cy=\"278\" r=\"11\"/><circle cx=\"179\" cy=\"278\" r=\"11\"/><circle cx=\"281\" cy=\"278\" r=\"11\"/><circle cx=\"383\" cy=\"278\" r=\"11\"/><circle cx=\"485\" cy=\"278\" r=\"11\"/></g><g fill=\"#2563eb\"><circle cx=\"206\" cy=\"63\" r=\"5.5\"/><circle cx=\"354\" cy=\"125\" r=\"5.5\"/><circle cx=\"280\" cy=\"187\" r=\"5.5\"/><circle cx=\"77\" cy=\"278\" r=\"5.5\"/></g><g fill=\"#dc2626\"><polygon points=\"280,57 274,68 286,68\"/><polygon points=\"206,119 200,130 212,130\"/><polygon points=\"179,272 173,283 185,283\"/><polygon points=\"281,272 275,283 287,283\"/><polygon points=\"383,272 377,283 389,283\"/><polygon points=\"485,272 479,283 491,283\"/></g><g fill=\"#059669\"><polygon points=\"354,56.5 360.5,63 354,69.5 347.5,63\"/><polygon points=\"280,118.5 286.5,125 280,131.5 273.5,125\"/><polygon points=\"206,180.5 212.5,187 206,193.5 199.5,187\"/></g><line x1=\"26\" y1=\"231\" x2=\"534\" y2=\"231\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/><g text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"77\" y=\"324\">(1)</text><text x=\"179\" y=\"324\">(2)</text><text x=\"281\" y=\"324\">(3)</text><text x=\"383\" y=\"324\">(4)</text><text x=\"485\" y=\"324\">(5)</text></g></svg>",
+    "options": [
+      "Gambar (1)",
+      "Gambar (2)",
+      "Gambar (3)",
+      "Gambar (4)",
+      "Gambar (5)"
+    ],
+    "correctIndex": 2,
+    "trick": "Kuadran tepi = gabungan (K1 ∪ K2 = K3), sehingga Baris 3 menghasilkan {Kiri Atas, Kanan Atas, Kiri Bawah}; inti pusat mengikuti Latin Square 3 simbol (Baris 3 kurang Segitiga Merah).",
+    "explanation": "Terdapat dua aturan independen pada matriks ini. Pertama, pada empat kuadran tepi, arsiran biru muda di Kolom 3 merupakan gabungan (union) dari arsiran Kolom 1 dan Kolom 2: pada Baris 3, Kolom 1 mengarsir {Kiri Atas, Kiri Bawah} dan Kolom 2 mengarsir {Kanan Atas}, sehingga gabungannya adalah {Kiri Atas, Kanan Atas, Kiri Bawah} (hanya Kanan Bawah tetap putih). Kedua, simbol inti di tengah mengikuti pola Latin Square sehingga setiap baris dan kolom memuat Lingkaran Biru, Segitiga Merah, dan Belah Ketupat Hijau tepat sekali; karena Baris 3 sudah berisi Belah Ketupat dan Lingkaran, sel kanan bawah wajib berisi Segitiga Merah. Hasilnya adalah Gambar (3)."
+  },
+  {
+    "id": "p49-tiu-2",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Figural - Serial",
+    "text": "Perhatikan deret empat kotak berikut yang memuat batang berujung lingkaran biru–merah serta satu titik sudut hitam. Orientasi batang, ukuran kedua lingkaran, dan letak titik sudut berubah secara konsisten di setiap tahap. Gambar kelima manakah yang tepat menggantikan tanda tanya (?)?",
+    "visualSvg": "<svg role=\"img\" aria-label=\"Deret serial 4 kotak batang berujung lingkaran biru dan merah yang berotasi 45 derajat searah jarum jam disertai pertukaran skala besar kecil dan perpindahan titik sudut searah jarum jam, menanyakan kotak kelima dengan 5 pilihan bernomor 1 sampai 5\" viewBox=\"0 0 560 262\" class=\"figural-visual w-full max-w-2xl mx-auto\"><rect x=\"2\" y=\"2\" width=\"556\" height=\"258\" rx=\"14\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"280\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">SERIAL ROTASI 45°, SKALA BERBALIK &amp; TITIK SUDUT — Pilih (?)</text><rect x=\"26\" y=\"36\" width=\"92\" height=\"82\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><path d=\"M120 77h7m-2.5-3 3 3-3 3\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><rect x=\"130\" y=\"36\" width=\"92\" height=\"82\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><path d=\"M224 77h7m-2.5-3 3 3-3 3\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><rect x=\"234\" y=\"36\" width=\"92\" height=\"82\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><path d=\"M328 77h7m-2.5-3 3 3-3 3\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><rect x=\"338\" y=\"36\" width=\"92\" height=\"82\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><path d=\"M432 77h7m-2.5-3 3 3-3 3\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"/><rect x=\"442\" y=\"36\" width=\"92\" height=\"82\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"488\" y=\"86\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"800\" fill=\"#1d4ed8\">?</text><rect x=\"26\" y=\"152\" width=\"92\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"130\" y=\"152\" width=\"92\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"234\" y=\"152\" width=\"92\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"338\" y=\"152\" width=\"92\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"442\" y=\"152\" width=\"92\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><line x1=\"24\" y1=\"135\" x2=\"536\" y2=\"135\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/><path d=\"M72 96L72 58M162.6 90.4L189.4 63.6M261 77L299 77M370.6 63.6L397.4 90.4M72 173L72 211M176 173L176 211M293.4 178.6L266.6 205.4M384 211L384 173M488 173L488 211\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.2\"/><g fill=\"#2563eb\"><circle cx=\"72\" cy=\"58\" r=\"7.2\"/><circle cx=\"189.4\" cy=\"63.6\" r=\"3.8\"/><circle cx=\"299\" cy=\"77\" r=\"7.2\"/><circle cx=\"397.4\" cy=\"90.4\" r=\"3.8\"/><circle cx=\"72\" cy=\"211\" r=\"7.2\"/><circle cx=\"176\" cy=\"211\" r=\"3.8\"/><circle cx=\"266.6\" cy=\"205.4\" r=\"7.2\"/><circle cx=\"384\" cy=\"173\" r=\"7.2\"/><circle cx=\"488\" cy=\"211\" r=\"7.2\"/></g><g fill=\"#dc2626\"><circle cx=\"72\" cy=\"96\" r=\"3.8\"/><circle cx=\"162.6\" cy=\"90.4\" r=\"7.2\"/><circle cx=\"261\" cy=\"77\" r=\"3.8\"/><circle cx=\"370.6\" cy=\"63.6\" r=\"7.2\"/><circle cx=\"72\" cy=\"173\" r=\"3.8\"/><circle cx=\"176\" cy=\"173\" r=\"7.2\"/><circle cx=\"293.4\" cy=\"178.6\" r=\"3.8\"/><circle cx=\"384\" cy=\"211\" r=\"3.8\"/><circle cx=\"488\" cy=\"173\" r=\"3.8\"/></g><g fill=\"#0f172a\"><circle cx=\"36\" cy=\"46\" r=\"3.4\"/><circle cx=\"212\" cy=\"46\" r=\"3.4\"/><circle cx=\"316\" cy=\"108\" r=\"3.4\"/><circle cx=\"348\" cy=\"108\" r=\"3.4\"/><circle cx=\"108\" cy=\"162\" r=\"3.4\"/><circle cx=\"140\" cy=\"162\" r=\"3.4\"/><circle cx=\"244\" cy=\"162\" r=\"3.4\"/><circle cx=\"348\" cy=\"162\" r=\"3.4\"/><circle cx=\"452\" cy=\"162\" r=\"3.4\"/></g><g text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"72\" y=\"249\">(1)</text><text x=\"176\" y=\"249\">(2)</text><text x=\"280\" y=\"249\">(3)</text><text x=\"384\" y=\"249\">(4)</text><text x=\"488\" y=\"249\">(5)</text></g></svg>",
+    "options": [
+      "Gambar (1)",
+      "Gambar (2)",
+      "Gambar (3)",
+      "Gambar (4)",
+      "Gambar (5)"
+    ],
+    "correctIndex": 4,
+    "trick": "Cek 3 perubahan: batang rotasi +45° CW (135° → 180°, Biru ke Bawah), skala besar-kecil bergantian (Biru kembali BESAR, Merah KECIL), dan titik sudut +1 CW (Kiri Bawah → Kiri Atas).",
+    "explanation": "Tiga perubahan berlangsung serentak di setiap langkah. Pertama, batang berotasi +45° searah jarum jam: ujung biru bergerak Atas (0°) → Timur Laut (45°) → Kanan (90°) → Tenggara (135°) → Bawah (180°), sedangkan ujung merah berlawanan di Atas. Kedua, ukuran lingkaran biru dan merah selalu bertukar besar ↔ kecil di setiap langkah (Kotak 1 Biru besar → Kotak 2 kecil → Kotak 3 besar → Kotak 4 kecil → Kotak 5 Biru BESAR, Merah KECIL). Ketiga, titik sudut hitam berpindah +1 sudut searah jarum jam (Kiri Atas → Kanan Atas → Kanan Bawah → Kiri Bawah → kembali Kiri Atas). Kombinasi tepat tersebut adalah Gambar (5)."
+  },
+  {
+    "id": "p49-tiu-3",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Tiga skema jadwal layanan loket diuji masing-masing selama satu bulan dengan jumlah petugas sama: Skema 1 (buka 08.00–15.00, jeda istirahat serentak 1 jam) mencatat rata-rata tunggu 34 menit dan 42 keluhan; Skema 2 (buka 08.00–15.00, istirahat bergantian tanpa tutup loket) mencatat rata-rata tunggu 19 menit dan 11 keluhan; Skema 3 (buka 07.30–14.30, istirahat bergantian tanpa tutup loket) mencatat rata-rata tunggu 15 menit dan 8 keluhan. Kesimpulan perbandingan paling akurat dari ketiga skema tersebut adalah...",
+    "options": [
+      "Menghilangkan penutupan loket saat istirahat melalui giliran petugas menjadi faktor terbesar pemangkasan waktu tunggu dan keluhan, lalu pembukaan lebih pagi pukul 07.30 memberi perbaikan tambahan",
+      "Pembukaan pukul 07.30 adalah satu-satunya faktor yang menurunkan keluhan dari 42 menjadi 8 tanpa pengaruh sistem istirahat bergantian",
+      "Skema 1 merupakan pilihan paling efisien karena petugas mendapatkan waktu istirahat serentak pada siang hari",
+      "Menambah jumlah keluhan dari 8 menjadi 42 akan otomatis memangkas waktu tunggu warga menjadi 15 menit",
+      "Ketiga skema menghasilkan tingkat keluhan yang nyaris identik sehingga tidak ada perbedaan kinerja layanan"
+    ],
+    "correctIndex": 0,
+    "trick": "Bandingkan berpasangan: Skema 1→2 (hanya ubah istirahat bergantian) pangkas 15 menit & 31 keluhan; Skema 2→3 (geser buka 07.30) tambah efisiensi 4 menit & 3 keluhan.",
+    "explanation": "Dengan membandingkan perubahan satu variabel per tahap: beralih dari Skema 1 ke Skema 2 (mengganti tutup serentak menjadi istirahat bergantian) langsung memangkas waktu tunggu 15 menit (34 → 19 menit) dan menurunkan keluhan 74% (42 → 11). Selanjutnya dari Skema 2 ke Skema 3 (memajukan jam buka ke 07.30) memberikan perbaikan tambahan 4 menit (19 → 15 menit) dan menurunkan keluhan menjadi 8. Maka dampak terbesar berasal dari istirahat bergantian, diperkuat pembukaan lebih awal."
+  },
+  {
+    "id": "p49-tiu-4",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Pada sebuah kabupaten, tercatat 80 kecelakaan lalu lintas melibatkan kendaraan roda dua dan 20 kecelakaan melibatkan truk berat dalam satu triwulan. Padahal populasi kendaraan aktif di kabupaten tersebut terdiri atas 100.000 sepeda motor dan hanya 2.000 truk berat. Seorang pengamat menyimpulkan bahwa sepeda motor empat kali lebih berbahaya per unit dibandingkan truk berat. Kekeliruan penalaran utama (base-rate fallacy) dalam kesimpulan pengamat tersebut adalah...",
+    "options": [
+      "Menjumlahkan seluruh kecelakaan dalam satu triwulan tanpa memisahkan kejadian pada hari Senin dan Selasa",
+      "Hanya membandingkan angka absolut kejadian (80 vs 20) sambil mengabaikan proporsi populasi dasarnya, padahal laju kecelakaan per 1.000 unit justru jauh lebih tinggi pada truk berat (10 per 1.000) dibandingkan sepeda motor (0,8 per 1.000)",
+      "Menganggap truk berat memiliki jumlah roda yang sama dengan sepeda motor di jalan raya",
+      "Tidak mencantumkan warna kendaraan yang terlibat dalam 100 kejadian kecelakaan tersebut",
+      "Menyimpulkan bahwa 80 dibagi 20 bernilai 4, padahal secara aritmetika 80 dibagi 20 bernilai 5"
+    ],
+    "correctIndex": 1,
+    "trick": "Waspadai base-rate fallacy: cek laju per populasi! Motor = 80/100.000 (0,08%), Truk = 20/2.000 (1,0%) — per unit truk justru 12,5× lebih tinggi risikonya!",
+    "explanation": "Pengamat terjebak pada kekeliruan mengabaikan angka dasar (base-rate fallacy) karena hanya melihat jumlah mentah 80 vs 20 tanpa membaginya dengan populasi masing-masing kendaraan. Jika dihitung per 1.000 kendaraan aktif, laju kecelakaan sepeda motor adalah 80 / 100 = 0,8 per 1.000 unit, sedangkan truk berat mencapai 20 / 2 = 10 per 1.000 unit (12,5 kali lebih tinggi per unit)."
+  },
+  {
+    "id": "p49-tiu-5",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Verbal - Silogisme",
+    "text": "Perhatikan tiga premis berikut: (1) Jika sebuah proyek strategis daerah selesai tepat jadwal, maka seluruh izin lahannya tuntas pada semester pertama dan pendanaannya cair tanpa hambatan. (2) Proyek Pembangunan Embung R mengalami hambatan pencairan pendanaan. (3) Setiap proyek yang tidak selesai tepat jadwal wajib menjalani evaluasi kontrak ulang. Simpulan yang paling sah secara logika adalah...",
+    "options": [
+      "Seluruh izin lahan Proyek Pembangunan Embung R pasti belum tuntas pada semester pertama",
+      "Proyek Pembangunan Embung R tetap selesai tepat jadwal meskipun pendanaannya mengalami hambatan",
+      "Proyek Pembangunan Embung R tidak perlu menjalani evaluasi kontrak ulang apabila izin lahannya sudah tuntas",
+      "Proyek Pembangunan Embung R tidak selesai tepat jadwal sehingga wajib menjalani evaluasi kontrak ulang",
+      "Semua proyek yang menjalani evaluasi kontrak ulang pasti mengalami hambatan pencairan pendanaan"
+    ],
+    "correctIndex": 3,
+    "trick": "Gagal satu syarat konjungsi (pendanaan terhambat) → tidak selesai tepat jadwal (modus tollens) → wajib evaluasi kontrak ulang (premis 3).",
+    "explanation": "Premis (1) berbentuk Tepat jadwal → (Izin tuntas ∧ Dana lancar). Karena premis (2) menyatakan Proyek Embung R mengalami hambatan pencairan dana (¬Dana lancar), konsekuen konjungsi tidak terpenuhi sehingga menurut modus tollens proyek tersebut tidak selesai tepat jadwal. Menggabungkannya dengan premis (3) (Tidak tepat jadwal → Wajib evaluasi kontrak ulang), simpulan sah yang dihasilkan adalah Proyek Embung R tidak selesai tepat jadwal dan wajib menjalani evaluasi kontrak ulang."
+  },
+  {
+    "id": "p49-tiu-6",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Verbal - Analitis",
+    "text": "Tim inspeksi kualitas air akan mengunjungi lima kota—Kota P, Kota Q, Kota R, Kota S, dan Kota T—secara berurutan dari kunjungan ke-1 hingga ke-5 dengan ketentuan: (1) Kota Q dikunjungi tepat satu urutan setelah Kota P; (2) Terdapat tepat satu kota yang dikunjungi di antara Kota Q dan Kota S; (3) Kota T dikunjungi paling akhir (urutan ke-5); dan (4) Kota R dikunjungi setelah Kota Q. Kota manakah yang pasti dikunjungi pada urutan ke-3?",
+    "options": [
+      "Kota P",
+      "Kota Q",
+      "Kota R",
+      "Kota S",
+      "Kota T"
+    ],
+    "correctIndex": 2,
+    "trick": "T = 5. Di slot {1..4}, blok (P, Q) diikuti jeda 1 kota menuju S hanya muat pada P=1, Q=2, (slot 3), S=4 → satu-satunya kota sisa di slot 3 adalah Kota R!",
+    "explanation": "Dari syarat (3), Kota T menempati urutan 5, menyisakan urutan {1, 2, 3, 4} untuk P, Q, R, dan S. Dari syarat (1), P tepat sebelum Q (blok P–Q). Dari syarat (2), ada tepat satu kota di antara Q dan S; karena di sebelah kiri Q sudah terisi P, posisi S wajib berada dua langkah sesudah Q (Q+2). Dalam empat slot {1, 2, 3, 4}, pola P, Q, _, S hanya bisa menempati P = 1, Q = 2, slot 3 kosong, dan S = 4. Satu-satunya kota tersisa yakni Kota R pasti menempati urutan ke-3 (sekaligus memenuhi syarat 4 bahwa R sesudah Q)."
+  },
+  {
+    "id": "p49-tiu-7",
+    "pkg": "paket49",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Numerik - Berhitung",
+    "text": "Tentukan hasil perhitungan tepat dari (87,5% × 160) − (2/3 × 81) + (0,25 × 56)!",
+    "options": [
+      "90",
+      "96",
+      "104",
+      "108",
+      "100"
+    ],
+    "correctIndex": 4,
+    "trick": "87,5% = 7/8 → (7/8)×160 = 140; (2/3)×81 = 54; 0,25×56 = 14 → 140 − 54 + 14 = 100.",
+    "explanation": "Ubah persen dan desimal ke pecahan istimewa agar mudah disederhanakan: 87,5% = 7/8 sehingga (7/8) × 160 = 7 × 20 = 140; kemudian (2/3) × 81 = 2 × 27 = 54; serta 0,25 × 56 = (1/4) × 56 = 14. Gabungkan hasilnya: 140 − 54 + 14 = 86 + 14 = 100."
+  },
+  {
+    "id": "p49-tiu-8",
+    "pkg": "paket49",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Numerik - Deret Angka",
+    "text": "Rangkaian bilangan berikut disusun mengikuti pola kenaikan kuadrat bilangan ganjil: 4, 5, 14, 39, 88, ..., ... Pasangan angka keenam dan ketujuh pada rangkaian tersebut adalah...",
+    "options": [
+      "169 dan 290",
+      "167 dan 288",
+      "169 dan 286",
+      "171 dan 292",
+      "165 dan 284"
+    ],
+    "correctIndex": 0,
+    "trick": "Selisih antar-suku adalah kuadrat bilangan ganjil: +1 (1²), +9 (3²), +25 (5²), +49 (7²), sehingga berikutnya +81 (9²) → 169 dan +121 (11²) → 290.",
+    "explanation": "Hitung beda antar-suku pada barisan 4, 5, 14, 39, 88: 5−4 = 1 (1²), 14−5 = 9 (3²), 39−14 = 25 (5²), dan 88−39 = 49 (7²). Pola selisihnya adalah kuadrat bilangan ganjil berurutan, sehingga dua selisih selanjutnya adalah 9² = 81 dan 11² = 121. Maka suku keenam = 88 + 81 = 169, dan suku ketujuh = 169 + 121 = 290."
+  },
+  {
+    "id": "p49-tiu-9",
+    "pkg": "paket49",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Numerik - Perbandingan Kuantitatif",
+    "text": "Diketahui nilai K = 3³ + 4² dan L = (2⁵ + 11). Pernyataan perbandingan manakah yang sesuai antara nilai K dan L?",
+    "options": [
+      "K > L",
+      "K = L",
+      "K < L",
+      "K = L − 2",
+      "Hubungan K dan L tidak dapat ditentukan"
+    ],
+    "correctIndex": 1,
+    "trick": "Hitung eksponen langsung: K = 27 + 16 = 43, sedangkan L = 32 + 11 = 43 → jadi K = L.",
+    "explanation": "Evaluasi masing-masing ekspresi pangkat: 3³ = 27 dan 4² = 16 sehingga K = 27 + 16 = 43. Pada sisi lain, 2⁵ = 32 sehingga L = 32 + 11 = 43. Karena kedua kuantitas bernilai persis 43, hubungan yang benar adalah K = L."
+  },
+  {
+    "id": "p49-tiu-10",
+    "pkg": "paket49",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Numerik - Soal Cerita",
+    "text": "Sebuah bengkel percetakan mengerahkan 12 pekerja untuk menyelesaikan pencetakan formulir sensus dalam 15 hari. Setelah 5 hari berjalan, pekerjaan dihentikan selama 2 hari untuk kalibrasi mesin. Berapa pekerja tambahan yang diperlukan agar sisa cetakan tetap rampung sesuai batas waktu awal 15 hari?",
+    "options": [
+      "2 pekerja",
+      "4 pekerja",
+      "5 pekerja",
+      "3 pekerja",
+      "6 pekerja"
+    ],
+    "correctIndex": 3,
+    "trick": "Sisa beban = 12 × (15 − 5) = 120 orang-hari; sisa waktu = 15 − 5 − 2 = 8 hari → butuh 120/8 = 15 pekerja (+3 tambahan).",
+    "explanation": "Total beban awal pekerjaan adalah 12 × 15 = 180 orang-hari. Selama 5 hari pertama telah terselesaikan 12 × 5 = 60 orang-hari, menyisakan 180 − 60 = 120 orang-hari. Setelah jeda kalibrasi 2 hari, sisa hari yang tersedia tinggal 15 − 5 − 2 = 8 hari. Total pekerja yang diperlukan agar selesai tepat waktu = 120 / 8 = 15 pekerja. Maka tambahan pekerja yang dibutuhkan adalah 15 − 12 = 3 pekerja."
+  },
+  {
+    "id": "p49-tkp-1",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Adaptasi terhadap Perkembangan TIK · Prosedur Cadangan Luring (Business Continuity) saat Sistem Pusat Mati",
+    "text": "Layanan pendaftaran pasien puskesmas Anda sudah sepenuhnya digital, namun bulan lalu sempat terjadi pemadaman server pusat selama empat jam yang melumpuhkan seluruh loket pendaftaran karena tidak ada prosedur cadangan. Langkah strategis paling tepat yang Anda susun bersama tim adalah...",
+    "options": [
+      "Menyusun prosedur kesinambungan layanan (business continuity) berupa formulir antrean luring terstandar dan lembar pencatatan lokal aman yang langsung disinkronkan ke sistem begitu server pulih disertai simulasi berkala",
+      "Mengembalikan seluruh pendaftaran pasien harian ke buku tulis manual secara permanen supaya puskesmas tidak pernah lagi bergantung pada koneksi server pusat",
+      "Menutup loket pendaftaran sementara setiap kali server pusat mengalami gangguan dan meminta seluruh pasien menunggu di ruang tunggu sampai koneksi kembali normal",
+      "Meminta petugas loket mencatat data identitas serta riwayat penyakit pasien di grup percakapan ponsel pribadi untuk disalin belakangan bila sempat",
+      "Menunggu instruksi pembaruan infrastruktur dari kementerian kesehatan tanpa menyiapkan langkah mitigasi lokal apa pun di tingkat puskesmas"
+    ],
+    "weights": [
+      5,
+      3,
+      4,
+      1,
+      2
+    ],
+    "trick": "Layanan digital tangguh selalu menyiapkan Business Continuity Plan (BCP): cadangan luring aman terstandar + sinkronisasi otomatis saat sistem pulih.",
+    "explanation": "Skor tertinggi (5) mewujudkan tata kelola TIK yang tangguh (resilient): menyiapkan prosedur cadangan luring terstandar sehingga layanan kesehatan warga tetap jalan saat server pusat padam, lalu disinkronkan rapi begitu jaringan pulih. Menunggu pulih (skor 4) menghambat pasien darurat, kembali ke manual permanen (skor 3) mundur dari digitalisasi, pasif tanpa mitigasi (skor 2) tidak siap krisis, dan mencatat rekam medis di grup ponsel pribadi (skor 1) melanggar kerahasiaan medis."
+  },
+  {
+    "id": "p49-tkp-2",
+    "pkg": "paket49",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Adaptasi terhadap Perkembangan TIK · Keterbukaan Informasi Publik Digital dengan Penyamaran Data Pribadi",
+    "text": "Untuk memenuhi transparansi publik, dinas Anda diminta mengunggah daftar penerima beasiswa daerah ke portal web resmi, tetapi berkas mentah dari bidang teknis masih memuat kolom NIK utuh, nomor telepon pribadi, dan alamat rumah lengkap mahasiswa. Tindakan paling tepat Anda adalah...",
+    "options": [
+      "Langsung mengunggah berkas mentah tersebut apa adanya ke portal web demi membuktikan keterbukaan penuh dinas kepada masyarakat luas",
+      "Mengunggah daftar penerima dengan menyamarkan data sensitif (hanya nama dan nomor registrasi) demi menjaga privasi",
+      "Menolak mengunggah daftar penerima beasiswa sama sekali di portal web agar tidak perlu repot menyunting kolom identitas mahasiswa",
+      "Mengubah berkas mentah menjadi format gambar tangkapan layar tanpa menghapus kolom NIK dan nomor telepon agar tidak bisa disalin teksnya",
+      "Mengunggah berkas lengkap berisi NIK utuh hanya selama dua hari lalu menghapusnya kembali secara diam-diam dari portal resmi"
+    ],
+    "weights": [
+      1,
+      5,
+      4,
+      3,
+      2
+    ],
+    "trick": "Transparansi publik wajib berjalan beriringan dengan UU Pelindungan Data Pribadi: tampilkan informasi akuntabilitas, samarkan/hapus NIK, HP, dan alamat detail.",
+    "explanation": "Skor tertinggi (5) menyeimbangkan UU Keterbukaan Informasi Publik dan UU Pelindungan Data Pribadi secara cerdas: tetap memublikasikan daftar penerima demi transparansi sambil menghapus atau menyamarkan kolom sensitif seperti NIK utuh, nomor HP, dan alamat rumah. Menolak unggah total (skor 4) menghambat transparansi, format gambar tanpa hapus NIK (skor 3), unggah 2 hari (skor 2), dan unggah mentah (skor 1) tetap mengekspos data pribadi warga."
+  },
+  {
+    "id": "p49-tkp-3",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Pelayanan Publik · Kepedulian terhadap Kenyamanan Ibu Menyusui & Lansia di Ruang Pelayanan",
+    "text": "Saat bertugas di ruang tunggu kantor pelayanan terpadu, Anda melihat seorang ibu yang membawa bayi kesulitan mencari tempat teduh untuk menyusui karena ruang laktasi sedang dikunci dan dipakai menyimpan kardus arsip sementara oleh bagian gudang. Tindakan paling tanggap Anda adalah...",
+    "options": [
+      "Meminta ibu tersebut menyusui bayinya di bangku luar dekat area parkir kendaraan agar tidak mengganggu antrean pengunjung di dalam gedung",
+      "Menyampaikan permohonan maaf singkat bahwa ruang laktasi sedang dipakai gudang tanpa berupaya mencarikan tempat layak ataupun melaporkannya",
+      "Segera mencarikan ruang tenang sementara yang nyaman bagi ibu tersebut, lalu berkoordinasi dengan bagian umum mengosongkan dan membuka kembali ruang laktasi",
+      "Meminta ibu tersebut pulang terlebih dahulu dan menitipkan berkasnya kepada orang lain karena ruang tunggu sedang penuh dan ruang laktasi terkunci",
+      "Melaporkan kondisi ruang laktasi yang terkunci kepada bagian umum melalui formulir daring tanpa sempat mencarikan tempat duduk nyaman sementara bagi ibu tersebut"
+    ],
+    "weights": [
+      1,
+      2,
+      5,
+      3,
+      4
+    ],
+    "trick": "Dahulukan solusi cepat bagi warga di depan mata (carikan ruang nyaman segera), lalu benahi akar masalah fasilitas (kembalikan fungsi ruang laktasi).",
+    "explanation": "Skor tertinggi (5) memadukan empati tanggap cepat dan pembenahan standar fasilitas publik: segera menyediakan ruang tenang yang nyaman bagi ibu dan bayi saat itu juga, sekaligus berkoordinasi mengembalikan ruang laktasi ke fungsi semestinya. Melapor daring tanpa menolong segera (skor 4) sudah berniat memperbaiki fasilitas namun lupa kebutuhan mendesak warga, menyuruh pulang (skor 3), pasrah meminta maaf saja (skor 2), dan menyuruh ke area parkir (skor 1) melukai kenyamanan publik."
+  },
+  {
+    "id": "p49-tkp-4",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Jejaring Kerja · Membangun Keselarasan Kerja dengan Tim Audit Eksternal",
+    "text": "Tim pemeriksa eksternal meminta puluhan dokumen bukti transaksi dua tahun terakhir dalam waktu tiga hari kerja, sementara beberapa rekan di bidang keuangan tampak tegang dan cenderung menutup diri karena khawatir terjadi temuan. Sikap paling konstruktif yang Anda ambil adalah...",
+    "options": [
+      "Menunda penyerahan dokumen hingga batas menit terakhir agar tim pemeriksa tidak memiliki cukup waktu memeriksa rincian berkas secara mendalam",
+      "Hanya menyerahkan dokumen yang dianggap paling aman dan menyembunyikan berkas yang catatannya kurang rapi sampai diminta ulang berkali-kali",
+      "Menyalahkan rekan keuangan di hadapan pemeriksa eksternal agar Anda dinilai sebagai satu-satunya pegawai yang kooperatif di kantor",
+      "Menenangkan tim bahwa audit adalah sarana perbaikan tata kelola lalu mengoordinasikan penyusunan berkas tepat waktu",
+      "Meminta tim pemeriksa eksternal mencari sendiri berkas fisik di ruang arsip gudang tanpa pendampingan pegawai karena staf sedang sibuk"
+    ],
+    "weights": [
+      2,
+      1,
+      3,
+      5,
+      4
+    ],
+    "trick": "Sikapi audit eksternal sebagai mitra perbaikan tata kelola—kooperatif, transparan, dan terkoordinasi menyiapkan dokumen tepat waktu.",
+    "explanation": "Skor tertinggi (5) membangun jejaring kerja akuntabel sekaligus menjaga ketenangan tim: memandang pemeriksaan sebagai bagian penguatan tata kelola dan mengoordinasikan penyediaan berkas lengkap secara terbuka serta tepat waktu. Melepas pemeriksa cari sendiri (skor 4) kurang kooperatif, menyalahkan rekan (skor 3) merusak tim, menunda sengaja (skor 2) dan menyembunyikan berkas (skor 1) menghambat transparansi."
+  },
+  {
+    "id": "p49-tkp-5",
+    "pkg": "paket49",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Sosial Budaya · Sikap Adaptif pada Tradisi Musyawarah Lingkungan Penempatan Baru",
+    "text": "Tirtayasa baru ditempatkan di kecamatan perdesaan yang warganya terbiasa menggelar rembuk desa pada malam hari selepas magrib karena siang hari mayoritas penduduk bekerja di kebun dan melaut. Cara paling bijak Tirtayasa menyosialisasikan program layanan baru adalah...",
+    "options": [
+      "Tetap mewajibkan pertemuan sosialisasi digelar pukul sembilan pagi di kantor kecamatan meskipun sebagian besar warga sedang bekerja mencari nafkah",
+      "Membatalkan seluruh kegiatan sosialisasi tatap muka dan menganggap warga sudah cukup memahami program lewat baliho di pinggir jalan raya",
+      "Meminta kepala desa menjatuhkan denda sosial kepada warga yang tidak meninggalkan kebunnya untuk hadir pada rapat siang hari di kecamatan",
+      "Hanya mengundang lima perangkat desa saja pada siang hari tanpa pernah menjadwalkan dialog langsung bersama kelompok petani dan nelayan setempat",
+      "Menyesuaikan jadwal sosialisasi mengikuti waktu luang warga pada malam hari bersama tokoh desa agar partisipasi dan dialog berjalan hangat"
+    ],
+    "weights": [
+      2,
+      3,
+      1,
+      4,
+      5
+    ],
+    "trick": "Kepekaan sosial budaya menuntut penyesuaian jadwal pelayanan dan sosialisasi terhadap ritme mata pencaharian masyarakat setempat.",
+    "explanation": "Skor tertinggi (5) menunjukkan kemampuan adaptasi sosial budaya yang tinggi: menghormati ritme kerja petani dan nelayan dengan hadir pada rembuk malam bersama tokoh desa sehingga sosialisasi tepat sasaran dan partisipatif. Mengundang perangkat desa saja (skor 4) kurang menjangkau warga langsung, mengandalkan baliho (skor 3) satu arah, memaksa jadwal pagi (skor 2) dan mengancam denda (skor 1) mengabaikan realitas sosial warga."
+  },
+  {
+    "id": "p49-tkp-6",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Profesionalisme · Menjaga Mutu Kerja saat Menghadapi Tekanan Pekerjaan Ganda",
+    "text": "Menjelang penutupan semester, Anda merangkap tugas sementara sebagai penanggung jawab verifikasi laporan dua seksi karena satu rekan sedang menjalani cuti melahirkan. Beban berkas meningkat tajam dan tenggat tinggal lima hari kerja. Langkah manajemen profesional paling tepat Anda adalah...",
+    "options": [
+      "Memetakan prioritas berkas berisiko tinggi dan tenggat terdekat, menyusun daftar periksa verifikasi standar, serta melaporkan kapasitas riil kepada atasan guna menyepakati dukungan pembagian beban bila perlu",
+      "Bekerja lembur hingga larut malam setiap hari tanpa menyusun prioritas maupun memberi tahu atasan tentang lonjakan beban kerja hingga kondisi fisik menurun drastis",
+      "Menurunkan standar ketelitian pemeriksaan berkas pada seksi tambahan yang Anda rangkap supaya seluruh tumpukan terlihat selesai cepat sebelum akhir pekan",
+      "Menolak sepenuhnya penugasan sementara tersebut secara sepihak karena merasa membantu seksi rekan yang cuti melahirkan bukan bagian uraian jabatan Anda",
+      "Menunda seluruh verifikasi berkas pada seksi tambahan tersebut sampai rekan yang bersangkutan selesai menjalani masa cuti melahirkan tiga bulan kemudian"
+    ],
+    "weights": [
+      5,
+      4,
+      2,
+      3,
+      1
+    ],
+    "trick": "Saat merangkap beban sementara: prioritaskan berbasis risiko/tenggat, pertahankan checklist mutu, dan komunikasikan kapasitas riil kepada atasan.",
+    "explanation": "Skor tertinggi (5) menampilkan manajemen kerja yang matang dan berkelanjutan: memetakan prioritas, menjaga kualitas lewat checklist baku, serta berkomunikasi transparan dengan atasan mengenai kapasitas agar tidak terjadi kesalahan atau kelelahan ekstrem. Memaksakan lembur tanpa prioritas/komunikasi (skor 4) berisiko burnout dan salah hitung, menolak membantu (skor 3) kurang kolaboratif, menurunkan ketelitian (skor 2) merusak mutu, dan menunda 3 bulan (skor 1) melumpuhkan layanan."
+  },
+  {
+    "id": "p49-tkp-7",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Anti Radikalisme · Merespons Penyebaran Ujaran Kebencian pada Grup Komunitas Warga",
+    "text": "Di grup pesan lingkungan tempat tinggal Anda, seorang penghuni mengunggah artikel yang mengadu domba umat beragama dan menyerukan pengusiran warga berlatar belakang tertentu dari kompleks perumahan. Sebagai ASN dan bagian dari warga, sikap paling tepat Anda adalah...",
+    "options": [
+      "Mengabaikan unggahan tersebut lalu membisukan notifikasi grup selama sebulan penuh agar tidak terganggu oleh perdebatan antarpenghuni",
+      "Menanggapi sejuk menolak diskriminasi, menekankan kerukunan dan hukum, serta berkoordinasi dengan pengurus RT/RW",
+      "Membalas dengan kata-kata kasar dan ancaman pribadi kepada penghuni tersebut di grup agar ia segera menghapus unggahannya",
+      "Menyetujui sebagian isi artikel tersebut secara samar supaya tidak dimusuhi oleh beberapa penghuni kompleks yang sependapat dengannya",
+      "Menyalin dan menyebarkan tangkapan layar artikel hasutan tersebut ke grup kantor Anda tanpa konteks sehingga memicu perdebatan baru di lingkungan kerja"
+    ],
+    "weights": [
+      4,
+      5,
+      3,
+      1,
+      2
+    ],
+    "trick": "Tunjukkan sikap tegas namun sejuk menolak diskriminasi, tegakkan nilai kerukunan dan hukum, serta libatkan pengurus lingkungan secara prosedural.",
+    "explanation": "Skor tertinggi (5) memerankan fungsi ASN sebagai perekat bangsa di tengah masyarakat: menolak tegas ajakan diskriminatif dengan bahasa menyejukkan, mengingatkan perlindungan hukum bagi seluruh warga, dan menggerakkan pengurus RT/RW menanganinya secara bijak. Diam membisukan grup (skor 4) menghindari konflik namun membiarkan hasutan menyebar, membalas kasar (skor 3) memperkeruh suasana, menyebarkan ulang ke grup kantor (skor 2) memperluas propaganda, dan menyetujui samar (skor 1) melanggar nilai kebangsaan."
+  },
+  {
+    "id": "p49-tkp-8",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Pelayanan Publik · Menjaga Standar Komunikasi Jelas pada Layanan Telepon Pengaduan",
+    "text": "Saat Anda bertugas di pusat layanan telepon pengaduan, seorang penelpon berbicara cepat dengan logat daerah yang kurang Anda kenali sambil menyampaikan keluhan panjang tentang tagihan retribusi pasar yang menurutnya keliru. Sikap paling tepat Anda adalah...",
+    "options": [
+      "Memutus sambungan telepon dengan berpura-pura sinyal terputus karena Anda kesulitan memahami penjelasan penelpon yang berbicara terlalu cepat",
+      "Mengiyakan saja seluruh keluhannya tanpa mencatat nomor kios maupun rincian tagihan agar pembicaraan di telepon cepat berakhir",
+      "Menyimak penuh perhatian, meminta pengulangan pelan dengan sopan, lalu mengonfirmasi ulang ringkasan dan nomor tiket",
+      "Meminta penelpon mengganti orang lain yang lebih fasih berbahasa baku untuk menelepon kembali ke pusat layanan besok siang",
+      "Menjawab singkat bahwa keluhan tagihan retribusi tidak dapat diterima lewat telepon padahal saluran tersebut memang khusus melayani aduan retribusi"
+    ],
+    "weights": [
+      1,
+      2,
+      5,
+      3,
+      4
+    ],
+    "trick": "Komunikasi empatik di call center: simak tenang, minta pengulangan dengan sopan, ulangi ringkasan (read-back) untuk verifikasi, dan berikan nomor tiket.",
+    "explanation": "Skor tertinggi (5) mempraktikkan standar komunikasi pelayanan prima: menyimak dengan hormat, meminta pengulangan secara santun tanpa merendahkan logat warga, melakukan konfirmasi ulang (read-back) agar tidak salah catat, dan memberikan nomor tiket pelacakan. Menolak lewat telepon padahal fungsinya (skor 4) kurang sesuai SOP, meminta ganti penelpon (skor 3) tidak ramah, mengiyakan tanpa mencatat (skor 2) dan memutus pura-pura gangguan (skor 1) mengecewakan warga."
+  },
+  {
+    "id": "p49-tkp-9",
+    "pkg": "paket49",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Jejaring Kerja · Memberikan Umpan Balik Konstruktif pada Hasil Kerja Rekan",
+    "text": "Rekan satu tim Anda baru saja menyelesaikan draf materi presentasi untuk audiensi bersama DPRD besok pagi, tetapi Anda menemukan dua grafik datanya belum mencantumkan sumber tahun dan satu kesimpulan masih terlalu panjang. Cara paling bijak menyampaikan masukan Anda adalah...",
+    "options": [
+      "Mengkritik draf tersebut dengan nada meremehkan di grup tim sambil menyebut kualitas pengerjaannya jauh di bawah standar instansi",
+      "Membiarkan kekurangan grafik dan kesimpulan tersebut apa adanya supaya rekan Anda merasakan sendiri kritik langsung dari anggota dewan besok",
+      "Mengubah diam-diam seluruh isi slide presentasi rekan Anda tanpa memberi tahu atau berdiskusi dengannya sedikit pun",
+      "Mengapresiasi kerjanya lebih dulu lalu memberi masukan santun soal sumber grafik sambil menawarkan bantuan revisi",
+      "Menyampaikan keluhan tentang kekurangan draf rekan tersebut langsung kepada kepala dinas sebelum sempat berbicara berdua dengan rekan Anda"
+    ],
+    "weights": [
+      1,
+      2,
+      4,
+      5,
+      3
+    ],
+    "trick": "Umpan balik tim yang efektif dimulai dengan apresiasi tulus, dilanjutkan poin perbaikan spesifik secara santun, dan tawaran kolaborasi menyempurnakan.",
+    "explanation": "Skor tertinggi (5) memperkuat kepercayaan dan kualitas karya tim: menghargai usaha rekan lebih dahulu, menunjukkan secara spesifik bagian yang perlu dilengkapi (sumber tahun grafik dan ringkasan), serta menawarkan kerja sama memperbaikinya. Mengedit diam-diam (skor 4) memperbaiki hasil namun kurang menghargai komunikasi, langsung mengadu ke pimpinan (skor 3), membiarkan salah di forum DPRD (skor 2), dan meremehkan di grup (skor 1) merusak jejaring tim."
+  },
+  {
+    "id": "p49-tkp-10",
+    "pkg": "paket49",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Profesionalisme · Konsistensi Integritas saat Diberi Keleluasaan Kerja Jarak Jauh",
+    "text": "Instansi Anda menerapkan skema kerja fleksibel (hybrid) dua hari dalam sepekan dengan target output harian yang terukur. Seorang rekan menyarankan Anda cukup mengisi daftar hadir daring pagi hari lalu mengurus urusan pribadi hingga sore karena tidak ada pengawasan tatap muka. Sikap paling profesional Anda adalah...",
+    "options": [
+      "Mengikuti saran rekan tersebut pada hari-hari kerja dari rumah karena merasa jam kerja kantor selama ini sudah cukup melelahkan",
+      "Menyelesaikan hanya separuh target kerja harian saat bekerja dari rumah sambil menumpuk sisanya untuk dikerjakan saat masuk kantor esok hari",
+      "Mengisi daftar hadir daring lalu mematikan seluruh notifikasi komunikasi kerja hingga sore hari agar tidak terganggu oleh panggilan koordinasi tim",
+      "Menolak skema kerja fleksibel secara mutlak dan meminta pimpinan membatalkan kebijakan tersebut bagi seluruh pegawai di instansi",
+      "Menjaga disiplin jam kerja, responsif berkoordinasi, dan menuntaskan target output berkualitas sama seperti di kantor"
+    ],
+    "weights": [
+      1,
+      3,
+      2,
+      4,
+      5
+    ],
+    "trick": "Kepercayaan kerja fleksibel dijaga lewat disiplin mandiri: responsif saat koordinasi dan konsisten menuntaskan output berkualitas tinggi.",
+    "explanation": "Skor tertinggi (5) membuktikan profesionalisme berbasis integritas dan hasil: menjaga disiplin waktu, tetap mudah dihubungi tim, dan mempertahankan mutu output meski tanpa pengawasan fisik langsung. Meminta pembatalan skema untuk semua orang (skor 4) kurang adaptif, menunda separuh target (skor 3) menghambat alur kerja, mematikan notifikasi (skor 2) memutus koordinasi, dan meninggalkan tugas untuk urusan pribadi (skor 1) melanggar disiplin ASN."
+  },
+  {
+    "id": "p50-twk-1",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Nasionalisme · Diplomasi Kebudayaan & Pelestarian Kawasan Konservasi Strategis",
+    "text": "Penetapan taman nasional laut dan cagar biosfer kepulauan sebagai warisan alam dunia yang dikelola bersama masyarakat adat lokal untuk ekowisata berkelanjutan sekaligus riset keanekaragaman hayati mencerminkan wajah nasionalisme Indonesia karena...",
+    "options": [
+      "Menyerahkan kedaulatan penuh atas pengelolaan pulau konservasi kepada lembaga luar negeri tanpa keterlibatan pemerintah Indonesia",
+      "Merawat kekayaan hayati Nusantara sebagai kebanggaan bangsa yang diakui dunia sekaligus meningkatkan kesejahteraan lestari masyarakat setempat",
+      "Mengusir seluruh masyarakat adat yang selama ratusan tahun menjaga kelestarian alam dari kawasan penyangga ekowisata",
+      "Membuka eksploitasi tambang terbuka di inti cagar biosfer demi memperoleh pendapatan daerah dalam waktu singkat",
+      "Melarang peneliti nasional mempelajari kekayaan plasma nutfah asli Indonesia di taman nasional laut"
+    ],
+    "correctIndex": 1,
+    "trick": "Konservasi hayati berbasis masyarakat lokal dan ekowisata berkelanjutan mengukuhkan kebanggaan bangsa sekaligus merawat kedaulatan ekologis Nusantara.",
+    "explanation": "Keanekaragaman hayati Nusantara merupakan aset kedaulatan sekaligus daya tarik diplomasi Indonesia di dunia. Mengelola kawasan konservasi bersama masyarakat adat melalui ekowisata berkelanjutan dan riset ilmiah memadukan cinta tanah air, pelestarian alam, serta peningkatan ekonomi warga tanpa mengorbankan kedaulatan."
+  },
+  {
+    "id": "p50-twk-2",
+    "pkg": "paket50",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Nasionalisme · Penguatan Rasa Kebangsaan Melalui Layanan Merata di Nusantara",
+    "text": "Pembangunan jembatan gantung antardesa, jaringan sinyal telekomunikasi perintis, serta puskesmas terapung yang menjangkau kecamatan terpencil di seluruh kepulauan memiliki dampak strategis bagi persatuan nasional karena...",
+    "options": [
+      "Memusatkan seluruh anggaran infrastruktur negara hanya pada kota-kota besar berpenduduk padat",
+      "Mengharuskan penduduk pulau-pulau kecil meninggalkan kampung halamannya untuk pindah ke pusat kota",
+      "Mempersempit ketimpangan pembangunan sehingga setiap warga di pelosok merasakan keadilan dan kehadiran nyata negara dalam bingkai NKRI",
+      "Menggantikan peran pemerintahan daerah dengan kontraktor swasta dalam menentukan kebijakan publik desa",
+      "Menghapus keragaman bahasa dan adat istiadat masyarakat pesisir agar seluruh desa menjadi seragam"
+    ],
+    "correctIndex": 2,
+    "trick": "Pemerataan infrastruktur dasar hingga pelosok memperkuat ikatan kebangsaan lewat bukti nyata keadilan sosial di seluruh NKRI.",
+    "explanation": "Nasionalisme dan keutuhan NKRI tumbuh subur ketika warga di seluruh penjuru negeri merasakan keadilan pembangunan. Hadirnya jembatan desa, jaringan telekomunikasi, dan layanan kesehatan hingga wilayah terpencil membuktikan komitmen negara melindungi dan menyejahterakan seluruh tumpah darah Indonesia tanpa kecuali."
+  },
+  {
+    "id": "p50-twk-3",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Integritas · Transparansi Seleksi Vendor Layanan Publik",
+    "text": "Listyani menyusun spesifikasi teknis pengadaan aplikasi antrean layanan rumah sakit daerah. Seorang staf pemasaran vendor tertentu menghubunginya dan menawarkan draf spesifikasi yang secara tersembunyi mengunci satu merek perangkat keras milik mereka saja dengan imbalan komisi purnajual. Langkah berintegritas yang harus diambil Listyani adalah...",
+    "options": [
+      "Menggunakan draf spesifikasi dari vendor tersebut karena dianggap menghemat waktu penyusunan dokumen lelang rumah sakit",
+      "Menerima draf spesifikasi tersebut lalu mengganti dua kalimat di halaman depan agar tidak terlihat mengarah pada satu merek",
+      "Menunda seluruh pengadaan aplikasi antrean tanpa batas waktu sambil tetap berkomunikasi informal dengan staf pemasaran vendor tersebut",
+      "Menolak tawaran serta draf mengunci merek tersebut, menyusun spesifikasi teknis terbuka berbasis kinerja standar agar persaingan sehat, dan melaporkan indikasi suap sesuai prosedur",
+      "Menyetujui penguncian merek tersebut selama pihak vendor bersedia menurunkan harga perangkat sebesar lima persen dari harga pasar"
+    ],
+    "correctIndex": 3,
+    "trick": "Pengadaan berintegritas memakai spesifikasi berbasis fungsi/kinerja terbuka (non-merek) agar persaingan adil dan bebas komisi terselubung.",
+    "explanation": "Mengunci spesifikasi teknis agar hanya dapat dipenuhi satu merek tertentu melanggar asas persaingan sehat, transparansi, dan efisiensi pengadaan barang/jasa pemerintah. Sikap berintegritas menuntut penyusunan spesifikasi objektif berbasis kebutuhan kinerja layanan, penolakan tegas atas imbalan komisi, serta pelaporan upaya intervensi."
+  },
+  {
+    "id": "p50-twk-4",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Integritas · Akuntabilitas Koreksi Kesalahan Administratif Tanpa Menutupi",
+    "text": "Saat memeriksa ulang surat keputusan tunjangan kinerja bulanan yang baru saja dicetak, Budiyanto menyadari ada kekeliruan input golongan pada dua pegawai sehingga nominal pembayaran keduanya tercatat lebih tinggi dari hak seharusnya. Rekan kerja menyarankan membiarkannya saja bulan ini lalu memotongnya diam-diam pada bulan depan. Tindakan paling berintegritas Budiyanto adalah...",
+    "options": [
+      "Membiarkan kelebihan bayar tersebut tetap cair lalu meminta kedua pegawai mengembalikan selisihnya secara tunai ke meja Budiyanto",
+      "Menyembunyikan kekeliruan input tersebut dari pejabat pembuat komitmen karena nominal selisihnya dianggap tidak terlalu besar",
+      "Memotong tunjangan pegawai lain secara diam-diam pada bulan depan supaya total anggaran belanja pegawai tetap tampak seimbang",
+      "Menghapus berkas arsip daftar usulan awal agar tidak dapat ditelusuri siapa yang melakukan kekeliruan input golongan",
+      "Segera melaporkan kekeliruan tersebut secara terbuka kepada atasan dan bendahara untuk dilakukan koreksi surat keputusan sebelum pencairan—atau mekanisme penyetoran resmi bila sudah terlanjur cair"
+    ],
+    "correctIndex": 4,
+    "trick": "Kesalahan administrasi keuangan wajib dikoreksi terbuka melalui jalur resmi (sebelum cair atau setor resmi)—jangan pernah ditutup-tutupi atau dipotong diam-diam.",
+    "explanation": "Integritas administrasi keuangan menuntut keberanian mengakui kekeliruan secara dini dan memperbaikinya lewat prosedur sah. Menutupi kesalahan, menarik pengembalian secara tunai pribadi, atau memotong diam-diam di bulan berikutnya menciptakan ketidaksesuaian pembukuan dan melanggar akuntabilitas keuangan negara."
+  },
+  {
+    "id": "p50-twk-5",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Bela Negara · Literasi Hukum Masyarakat Melawan Berita Bohong",
+    "text": "Penyuluhan hukum terpadu oleh aparatur bersama perguruan tinggi yang membekali warga desa kemampuan mengenali berita bohong, memahami konsekuensi hukum penyebaran fitnah digital, serta mengetahui saluran pengaduan resmi merupakan wujud Bela Negara karena...",
+    "options": [
+      "Membangun kesadaran hukum dan ketahanan informasi masyarakat agar ruang sosial tidak mudah diadu domba oleh disinformasi",
+      "Melarang warga desa menyampaikan kritik sopan maupun laporan kekurangan fasilitas publik kepada pemerintah daerah",
+      "Mewajibkan setiap warga desa menghafalkan seluruh pasal kitab undang-undang sebelum boleh menggunakan ponsel pintar",
+      "Menghapus kewajiban aparat penegak hukum memproses pelaku pembuat berita bohong secara profesional",
+      "Membatasi kebebasan pers independen dalam memberitakan hasil pemeriksaan keuangan instansi pemerintah"
+    ],
+    "correctIndex": 0,
+    "trick": "Literasi hukum digital menumbuhkan warga yang taat hukum, kritis terhadap hoaks, dan tetap aktif berpartisipasi sehat menjaga persatuan.",
+    "explanation": "Kesadaran hukum dan ketahanan informasi warga merupakan benteng utama menghadapi ancaman perpecahan akibat hoaks serta provokasi digital. Penyuluhan hukum yang edukatif menumbuhkan sikap bertanggung jawab di ruang publik sekaligus menjaga hak konstitusional warga menyampaikan aspirasi secara tertib."
+  },
+  {
+    "id": "p50-twk-6",
+    "pkg": "paket50",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Bela Negara · Pengabdian Profesi ASN di Wilayah Kepulauan & 3T",
+    "text": "Seorang guru dan tenaga bidan ASN yang menerima penugasan di pulau terluar tetap hadir tulus mengajar anak-anak nelayan serta melayani persalinan ibu hamil meski akses transportasi laut bergantung pada musim gelombang. Pengabdian tersebut merupakan perwujudan nyata Bela Negara berupa...",
+    "options": [
+      "Bentuk kerja paksa yang tidak memiliki kaitan dengan nilai kesadaran berbangsa dan bernegara",
+      "Pengabdian profesi dan pengorbanan nyata demi mencerdaskan serta melindungi warga bangsa di garda terdepan wilayah NKRI",
+      "Alasan untuk meminta pembebasan dari seluruh standar etika profesi pendidikan dan kesehatan",
+      "Penggantian peran militer bersenjata oleh guru dan bidan di perbatasan negara",
+      "Pembatasan hak tenaga pendidik dan medis untuk memperoleh pengembangan kompetensi karier"
+    ],
+    "correctIndex": 1,
+    "trick": "Mengabdi tulus sesuai profesi (guru/nakes/ASN) di wilayah 3T dan pulau terluar adalah aktualisasi tertinggi rela berkorban dalam Bela Negara.",
+    "explanation": "Kehadiran guru, tenaga kesehatan, dan ASN lainnya di pulau terluar dan wilayah 3T secara langsung menjalankan amanat Pembukaan UUD 1945 untuk mencerdaskan kehidupan bangsa serta melindungi segenap rakyat. Pengabdian profesi di tengah keterbatasan akses tersebut adalah wujud luhur nilai cinta tanah air dan rela berkorban."
+  },
+  {
+    "id": "p50-twk-7",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Empat Konsensus Kebangsaan · Kewarganegaraan & Hak Pekerjaan Layak Pasal 26–27",
+    "text": "Ketentuan mengenai siapa yang menjadi warga negara Indonesia (orang-orang bangsa Indonesia asli dan orang-orang bangsa lain yang disahkan dengan undang-undang) serta hak tiap-tiap warga negara atas pekerjaan dan penghidupan yang layak bagi kemanusiaan tercantum secara berturut-turut dalam UUD NRI Tahun 1945 pada...",
+    "options": [
+      "Pasal 18 ayat (1) dan Pasal 19 ayat (1) mengenai pemerintahan daerah dan keanggotaan DPR",
+      "Pasal 29 ayat (1) dan Pasal 30 ayat (1) mengenai dasar Ketuhanan serta hak dan kewajiban pertahanan negara",
+      "Pasal 26 ayat (1) mengenai warga negara Indonesia dan Pasal 27 ayat (2) mengenai hak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan",
+      "Pasal 31 ayat (1) mengenai hak pendidikan dan Pasal 32 ayat (1) mengenai kebudayaan nasional Indonesia",
+      "Pasal 24 ayat (1) mengenai kekuasaan kehakiman yang merdeka dan Pasal 25A mengenai negara kepulauan Nusantara"
+    ],
+    "correctIndex": 2,
+    "trick": "Ingat Pasal 26–27 UUD 1945: Pasal 26 ayat (1) = WNI; Pasal 27 ayat (1) = persamaan hukum; Pasal 27 ayat (2) = pekerjaan & penghidupan layak; Pasal 27 ayat (3) = bela negara.",
+    "explanation": "Pasal 26 ayat (1) UUD NRI Tahun 1945 menegaskan bahwa yang menjadi warga negara ialah orang-orang bangsa Indonesia asli dan orang-orang bangsa lain yang disahkan dengan undang-undang sebagai warga negara. Selanjutnya Pasal 27 ayat (2) menjamin bahwa tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan."
+  },
+  {
+    "id": "p50-twk-8",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Empat Konsensus Kebangsaan · Sinergi Empat Konsensus Mencegah Intoleransi Struktural",
+    "text": "Apabila sebuah rancangan peraturan daerah memuat syarat layanan publik yang diskriminatif terhadap warga berdasarkan latar belakang agama atau asal suku tertentu, mekanisme pengujian konstitusional dan sinergi Empat Konsensus Kebangsaan menempatkan rancangan tersebut sebagai...",
+    "options": [
+      "Kewenangan penuh daerah otonom yang kebal dari evaluasi norma hukum nasional maupun Pancasila",
+      "Kebijakan sah sepanjang didukung oleh sebagian kelompok mayoritas di tingkat kecamatan",
+      "Urusan internal pemerintah daerah yang tidak memiliki kaitan dengan nilai persatuan dalam Bhinneka Tunggal Ika",
+      "Norma yang bertentangan dengan Pancasila, jaminan persamaan hak warga dalam UUD NRI Tahun 1945, keutuhan NKRI, serta semangat Bhinneka Tunggal Ika sehingga wajib ditolak atau dibatalkan sesuai mekanisme hukum",
+      "Aturan yang cukup dipertahankan selama tidak dipublikasikan secara terbuka di situs web daerah"
+    ],
+    "correctIndex": 3,
+    "trick": "Empat Konsensus Kebangsaan saling mengunci: aturan diskriminatif melanggar Pancasila, UUD 1945 (Pasal 27 & 28I ayat 2), keutuhan NKRI, dan Bhinneka Tunggal Ika.",
+    "explanation": "Pancasila, UUD NRI Tahun 1945, NKRI, dan Bhinneka Tunggal Ika membentuk satu kesatuan sistem nilai yang menolak segala bentuk diskriminasi struktural. Pasal 28I ayat (2) UUD 1945 secara tegas menjamin hak setiap orang bebas dari perlakuan diskriminatif atas dasar apa pun, sehingga setiap rancangan regulasi daerah yang diskriminatif wajib dikoreksi atau dibatalkan."
+  },
+  {
+    "id": "p50-twk-9",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Bahasa Indonesia · Hubungan Antarparagraf & Gagasan Utama Teks",
+    "text": "Bacalah dua paragraf singkat berikut: Paragraf 1: \"Penerapan sistem pembayaran pajak daerah berbasis kode QR di 14 kabupaten berhasil meningkatkan kepatuhan wajib pajak restoran sebesar 31% sekaligus memangkas potensi kebocoran setoran tunai.\" Paragraf 2: \"Keberhasilan tersebut mendorong pemerintah provinsi menyusun peta jalan integrasi data transaksi di seluruh kabupaten/kota disertai pelatihan pendampingan bagi pelaku usaha mikro agar transisi berlangsung inklusif.\" Hubungan logis antara Paragraf 1 dan Paragraf 2 adalah...",
+    "options": [
+      "Paragraf 2 membantah seluruh capaian peningkatan kepatuhan pajak yang disampaikan pada Paragraf 1",
+      "Paragraf 2 menyajikan contoh kegagalan sistem pembayaran kode QR di sektor usaha mikro",
+      "Paragraf 1 dan Paragraf 2 membahas dua topik terpisah yang sama sekali tidak berkaitan",
+      "Paragraf 1 merupakan rincian anggaran belanja dari peta jalan yang terlebih dahulu diumumkan pada Paragraf 2",
+      "Paragraf 2 merupakan tindak lanjut atau akibat kebijakan yang didorong oleh capaian keberhasilan pada Paragraf 1"
+    ],
+    "correctIndex": 4,
+    "trick": "Perhatikan penanda kohesi \"Keberhasilan tersebut mendorong...\" di awal Paragraf 2: jelas menunjukkan hubungan sebab–akibat / tindak lanjut dari Paragraf 1.",
+    "explanation": "Frasa rujukan \"Keberhasilan tersebut mendorong...\" pada kalimat pembuka Paragraf 2 mengaitkan langsung capaian di Paragraf 1 (kenaikan kepatuhan 31% dan berkurangnya kebocoran tunai) sebagai pemicu lahirnya langkah lanjutan di Paragraf 2 (peta jalan integrasi lintas kabupaten/kota dan pendampingan UMKM). Jadi hubungan logisnya adalah sebab–akibat berupa tindak lanjut kebijakan."
+  },
+  {
+    "id": "p50-twk-10",
+    "pkg": "paket50",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TWK",
+    "aspect": "Bahasa Indonesia · Kalimat Efektif, Penulisan Judul & Akronim EYD V",
+    "text": "Manakah penulisan judul karangan ilmiah/laporan resmi dan akronim instansi di bawah ini yang paling tepat sesuai kaidah EYD Edisi V?",
+    "options": [
+      "Strategi Penguatan Layanan Publik pada Era Transformasi Digital oleh Bappenas",
+      "Strategi Penguatan Layanan Publik Pada Era Transformasi Digital Oleh BAPPENAS",
+      "Strategi penguatan layanan publik pada era transformasi digital oleh Bappenas",
+      "Strategi Penguatan Layanan Publik di Era Transformasi Digital Oleh Bappenas",
+      "Strategi Penguatan Layanan Publik Pada Era Transformasi Digital oleh bappenas"
+    ],
+    "correctIndex": 0,
+    "trick": "EYD V: pada judul, kata tugas (\"pada\", \"oleh\", \"di\") ditulis huruf kecil; akronim nama lembaga berupa gabungan suku kata (\"Bappenas\") ditulis kapital hanya huruf awalnya.",
+    "explanation": "Sesuai EYD Edisi V: (1) setiap kata dalam judul ditulis dengan awal huruf kapital kecuali kata tugas seperti \"pada\", \"di\", \"ke\", \"dari\", \"dan\", \"yang\", serta \"oleh\" yang tidak terletak pada posisi awal; (2) akronim nama diri berupa gabungan suku kata atau huruf dan suku kata seperti \"Bappenas\" (Badan Perencanaan Pembangunan Nasional) ditulis dengan huruf kapital hanya pada huruf awalnya, bukan kapital seluruhnya."
+  },
+  {
+    "id": "p50-tiu-1",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Figural - Penalaran Matriks",
+    "text": "Perhatikan matriks 3×3 berikut yang memiliki garis diagonal utama putus-putus, batang siku biru, dan titik penanda merah simetris. Posisi batang siku dan banyak titik penanda berubah secara teratur antar-baris maupun antar-kolom. Gambar manakah yang paling tepat menggantikan tanda tanya (?)?",
+    "visualSvg": "<svg role=\"img\" aria-label=\"Matriks 3 kali 3 pola batang siku biru yang dicerminkan terhadap diagonal utama antar baris dan bertambah satu penanda titik merah simetris antar kolom dan baris, menanyakan sel kanan bawah dengan 5 pilihan bernomor 1 sampai 5\" viewBox=\"0 0 560 334\" class=\"figural-visual w-full max-w-2xl mx-auto\"><rect x=\"2\" y=\"2\" width=\"556\" height=\"330\" rx=\"14\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"280\" y=\"21\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">MATRIKS 3×3 CERMIN DIAGONAL &amp; PENANDA — Tentukan (?)</text><rect x=\"169\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"32\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"169\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"94\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"169\" y=\"156\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"243\" y=\"156\" width=\"74\" height=\"62\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"317\" y=\"156\" width=\"74\" height=\"62\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"354\" y=\"196\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"#1d4ed8\">?</text><rect x=\"32\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"134\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"236\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"338\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"440\" y=\"248\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><path d=\"M183 41L229 85M257 41L303 85M331 41L377 85M183 103L229 147M257 103L303 147M331 103L377 147M183 165L229 209M257 165L303 209M54 257L100 299M156 257L202 299M258 257L304 299M360 257L406 299M462 257L508 299\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><path d=\"M189 41L229 41L229 79M263 41L303 41L303 79M337 41L377 41L377 79M183 109L183 147L223 147M257 109L257 147L297 147M331 109L331 147L371 147M189 165L229 165L229 203M263 165L303 165L303 203M54 263L54 299L94 299M162 257L202 257L202 293M264 257L304 257L304 293M366 257L406 257L406 293M462 293L462 257L502 257\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g fill=\"#dc2626\"><circle cx=\"229\" cy=\"41\" r=\"3.1\"/><circle cx=\"263\" cy=\"41\" r=\"3.1\"/><circle cx=\"303\" cy=\"79\" r=\"3.1\"/><circle cx=\"337\" cy=\"41\" r=\"3.1\"/><circle cx=\"377\" cy=\"41\" r=\"3.1\"/><circle cx=\"377\" cy=\"79\" r=\"3.1\"/><circle cx=\"183\" cy=\"109\" r=\"3.1\"/><circle cx=\"223\" cy=\"147\" r=\"3.1\"/><circle cx=\"257\" cy=\"109\" r=\"3.1\"/><circle cx=\"257\" cy=\"147\" r=\"3.1\"/><circle cx=\"297\" cy=\"147\" r=\"3.1\"/><circle cx=\"331\" cy=\"109\" r=\"3.1\"/><circle cx=\"331\" cy=\"134.3\" r=\"3.1\"/><circle cx=\"344.3\" cy=\"147\" r=\"3.1\"/><circle cx=\"371\" cy=\"147\" r=\"3.1\"/><circle cx=\"189\" cy=\"165\" r=\"3.1\"/><circle cx=\"229\" cy=\"165\" r=\"3.1\"/><circle cx=\"229\" cy=\"203\" r=\"3.1\"/><circle cx=\"263\" cy=\"165\" r=\"3.1\"/><circle cx=\"289.7\" cy=\"165\" r=\"3.1\"/><circle cx=\"303\" cy=\"177.7\" r=\"3.1\"/><circle cx=\"303\" cy=\"203\" r=\"3.1\"/><circle cx=\"54\" cy=\"263\" r=\"3.1\"/><circle cx=\"54\" cy=\"281\" r=\"3.1\"/><circle cx=\"54\" cy=\"299\" r=\"3.1\"/><circle cx=\"74\" cy=\"299\" r=\"3.1\"/><circle cx=\"94\" cy=\"299\" r=\"3.1\"/><circle cx=\"162\" cy=\"257\" r=\"3.1\"/><circle cx=\"182\" cy=\"257\" r=\"3.1\"/><circle cx=\"202\" cy=\"257\" r=\"3.1\"/><circle cx=\"202\" cy=\"275\" r=\"3.1\"/><circle cx=\"202\" cy=\"293\" r=\"3.1\"/><circle cx=\"264\" cy=\"257\" r=\"3.1\"/><circle cx=\"290.7\" cy=\"257\" r=\"3.1\"/><circle cx=\"304\" cy=\"269\" r=\"3.1\"/><circle cx=\"304\" cy=\"293\" r=\"3.1\"/><circle cx=\"366\" cy=\"257\" r=\"3.1\"/><circle cx=\"382\" cy=\"257\" r=\"3.1\"/><circle cx=\"398\" cy=\"257\" r=\"3.1\"/><circle cx=\"406\" cy=\"264.2\" r=\"3.1\"/><circle cx=\"406\" cy=\"278.6\" r=\"3.1\"/><circle cx=\"406\" cy=\"293\" r=\"3.1\"/><circle cx=\"462\" cy=\"293\" r=\"3.1\"/><circle cx=\"462\" cy=\"275\" r=\"3.1\"/><circle cx=\"462\" cy=\"257\" r=\"3.1\"/><circle cx=\"482\" cy=\"257\" r=\"3.1\"/><circle cx=\"502\" cy=\"257\" r=\"3.1\"/></g><line x1=\"26\" y1=\"231\" x2=\"534\" y2=\"231\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/><g text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"77\" y=\"324\">(1)</text><text x=\"179\" y=\"324\">(2)</text><text x=\"281\" y=\"324\">(3)</text><text x=\"383\" y=\"324\">(4)</text><text x=\"485\" y=\"324\">(5)</text></g></svg>",
+    "options": [
+      "Gambar (1)",
+      "Gambar (2)",
+      "Gambar (3)",
+      "Gambar (4)",
+      "Gambar (5)"
+    ],
+    "correctIndex": 1,
+    "trick": "Antar-baris batang siku biru dicerminkan terhadap diagonal utama (Kanan-Atas ↔ Kiri-Bawah ↔ Kanan-Atas); jumlah titik merah bertambah +1 per kolom & per baris (Baris 3: 3 → 4 → 5).",
+    "explanation": "Amati dua aturan konsisten pada matriks ini. Pertama, dari atas ke bawah antar-baris, batang siku biru selalu dicerminkan terhadap sumbu diagonal utama (Kiri Atas ke Kanan Bawah): Baris 1 di sudut Kanan Atas, Baris 2 tercermin ke sudut Kiri Bawah, sehingga Baris 3 kembali tercermin ke sudut Kanan Atas. Kedua, jumlah titik penanda merah simetris bertambah +1 setiap berpindah kolom ke kanan maupun turun satu baris: Baris 1 (1 → 2 → 3), Baris 2 (2 → 3 → 4), maka Baris 3 (3 → 4 → 5 titik). Kombinasi batang siku Kanan Atas dengan 5 titik merah ditunjukkan oleh Gambar (2)."
+  },
+  {
+    "id": "p50-tiu-2",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Figural - Analogi",
+    "text": "Amati perubahan orientasi bangun, gaya garis tepi, serta jumlah titik hitam pada pasangan analogi di sisi kiri, lalu terapkan perubahan serupa pada bangun pentagon atap di sisi kanan. Diagram manakah yang tepat mengisi kotak bertanda tanya (?)?",
+    "visualSvg": "<svg role=\"img\" aria-label=\"Analogi gambar rotasi 180 derajat disertai inversi garis solid dan putus-putus serta pengurangan satu titik internal, diterapkan pada pentagon atap dengan 5 pilihan bernomor 1 sampai 5\" viewBox=\"0 0 560 264\" class=\"figural-visual w-full max-w-2xl mx-auto\"><rect x=\"2\" y=\"2\" width=\"556\" height=\"260\" rx=\"14\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"280\" y=\"22\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#334155\">ANALOGI ROTASI 180°, GARIS &amp; −1 TITIK — Pilih pasangan (?)</text><rect x=\"28\" y=\"38\" width=\"96\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"152\" y=\"38\" width=\"96\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"312\" y=\"38\" width=\"96\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.4\"/><rect x=\"436\" y=\"38\" width=\"96\" height=\"80\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"484\" y=\"87\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"800\" fill=\"#1d4ed8\">?</text><text x=\"138\" y=\"84\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"#334155\">:</text><text x=\"280\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"800\" fill=\"#1d4ed8\">::</text><text x=\"422\" y=\"84\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"800\" fill=\"#334155\">:</text><rect x=\"26\" y=\"152\" width=\"92\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"130\" y=\"152\" width=\"92\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"234\" y=\"152\" width=\"92\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"338\" y=\"152\" width=\"92\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><rect x=\"442\" y=\"152\" width=\"92\" height=\"80\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.4\"/><line x1=\"24\" y1=\"135\" x2=\"536\" y2=\"135\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 3\"/><g fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><polygon points=\"76,51 46,102 106,102\"/><polygon points=\"176,165 201,187 201,216 151,216 151,187\"/><polygon points=\"280,219 305,197 305,168 255,168 255,197\"/><polygon points=\"384,219 409,197 409,168 359,168 359,197\"/><polygon points=\"488,219 513,197 513,168 463,168 463,197\"/></g><g fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" stroke-dasharray=\"4 3\" stroke-linejoin=\"round\"><polygon points=\"200,105 170,54 230,54\"/><polygon points=\"360,51 385,73 385,102 335,102 335,73\"/><polygon points=\"72,219 97,197 97,168 47,168 47,197\"/></g><g fill=\"#0f172a\"><circle cx=\"76\" cy=\"75\" r=\"3.4\"/><circle cx=\"66\" cy=\"91\" r=\"3.4\"/><circle cx=\"76\" cy=\"91\" r=\"3.4\"/><circle cx=\"86\" cy=\"91\" r=\"3.4\"/><circle cx=\"200\" cy=\"77\" r=\"3.4\"/><circle cx=\"192\" cy=\"65\" r=\"3.4\"/><circle cx=\"208\" cy=\"65\" r=\"3.4\"/><circle cx=\"350\" cy=\"74\" r=\"3.4\"/><circle cx=\"370\" cy=\"74\" r=\"3.4\"/><circle cx=\"360\" cy=\"82\" r=\"3.4\"/><circle cx=\"350\" cy=\"91\" r=\"3.4\"/><circle cx=\"370\" cy=\"91\" r=\"3.4\"/><circle cx=\"63\" cy=\"181\" r=\"3.4\"/><circle cx=\"81\" cy=\"181\" r=\"3.4\"/><circle cx=\"63\" cy=\"196\" r=\"3.4\"/><circle cx=\"81\" cy=\"196\" r=\"3.4\"/><circle cx=\"167\" cy=\"189\" r=\"3.4\"/><circle cx=\"185\" cy=\"189\" r=\"3.4\"/><circle cx=\"167\" cy=\"204\" r=\"3.4\"/><circle cx=\"185\" cy=\"204\" r=\"3.4\"/><circle cx=\"270\" cy=\"180\" r=\"3.4\"/><circle cx=\"290\" cy=\"180\" r=\"3.4\"/><circle cx=\"280\" cy=\"188\" r=\"3.4\"/><circle cx=\"270\" cy=\"197\" r=\"3.4\"/><circle cx=\"290\" cy=\"197\" r=\"3.4\"/><circle cx=\"375\" cy=\"181\" r=\"3.4\"/><circle cx=\"393\" cy=\"181\" r=\"3.4\"/><circle cx=\"375\" cy=\"196\" r=\"3.4\"/><circle cx=\"393\" cy=\"196\" r=\"3.4\"/><circle cx=\"488\" cy=\"194\" r=\"3.4\"/><circle cx=\"480\" cy=\"182\" r=\"3.4\"/><circle cx=\"496\" cy=\"182\" r=\"3.4\"/></g><g text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1e293b\"><text x=\"72\" y=\"249\">(1)</text><text x=\"176\" y=\"249\">(2)</text><text x=\"280\" y=\"249\">(3)</text><text x=\"384\" y=\"249\">(4)</text><text x=\"488\" y=\"249\">(5)</text></g></svg>",
+    "options": [
+      "Gambar (1)",
+      "Gambar (2)",
+      "Gambar (3)",
+      "Gambar (4)",
+      "Gambar (5)"
+    ],
+    "correctIndex": 3,
+    "trick": "Tiga perubahan serentak: rotasi 180° (puncak menghadap bawah), balik gaya garis (putus-putus → solid), dan kurangi 1 titik hitam (5 → 4).",
+    "explanation": "Pada pasangan pertama, segitiga menghadap atas bergaris solid berisi 4 titik hitam berubah menjadi segitiga menghadap bawah (rotasi 180°) bergaris putus-putus (inversi gaya garis) berisi 3 titik hitam (berkurang 1). Ketika tiga aturan persis sama diterapkan pada pentagon atap menghadap atas bergaris putus-putus berisi 5 titik hitam, hasilnya adalah pentagon atap menghadap bawah (rotasi 180°) bergaris solid (utuh) berisi 4 titik hitam, yaitu Gambar (4)."
+  },
+  {
+    "id": "p50-tiu-3",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Data kinerja layanan administrasi pertanahan selama empat triwulan menunjukkan: Triwulan I (rata-rata selesai 14 hari, kesalahan berkas pemohon 38%); Triwulan II setelah dibuka klinik konsultasi prapendaftaran (selesai 9 hari, kesalahan berkas 21%); Triwulan III setelah ditambah contoh isian video singkat (selesai 6 hari, kesalahan berkas 11%); Triwulan IV saat jumlah berkas masuk naik 25% tanpa penambahan pegawai (selesai 6,2 hari, kesalahan berkas 10%). Hipotesis paling didukung data lintas triwulan tersebut adalah...",
+    "options": [
+      "Penurunan drastis kesalahan berkas sejak tahap prapendaftaran secara langsung mempercepat penyelesaian layanan dan menjaga waktu proses tetap stabil meski volume permohonan meningkat 25%",
+      "Kenaikan volume berkas sebesar 25% pada Triwulan IV menyebabkan waktu layanan kembali memburuk hingga 14 hari",
+      "Video contoh isian pada Triwulan III terbukti menaikkan tingkat kesalahan berkas dari 11% menjadi 38%",
+      "Satu-satunya cara menurunkan waktu layanan dari 14 hari menjadi 6 hari adalah melipatgandakan jumlah pegawai loket",
+      "Klinik konsultasi prapendaftaran pada Triwulan II tidak memberikan perubahan apa pun terhadap tingkat kesalahan berkas"
+    ],
+    "correctIndex": 0,
+    "trick": "Lacak hubungan dua metrik: turunnya kesalahan berkas pemohon (38%→21%→11%→10%) berjalan serentak dengan pemangkasan waktu proses (14→9→6→6,2 hari) meski beban +25%.",
+    "explanation": "Data empat triwulan memperlihatkan korelasi operasional yang kuat dan konsisten: setiap penurunan kesalahan berkas di hulu (dari 38% turun ke 21% lalu 11%–10%) memangkas pekerjaan revisi ulang sehingga waktu penyelesaian turun drastis dari 14 hari menjadi ~6 hari, dan tetap stabil di 6,2 hari pada Triwulan IV walau volume naik 25% tanpa tambahan staf."
+  },
+  {
+    "id": "p50-tiu-4",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Verbal - Penalaran Induktif",
+    "text": "Uji coba integrasi loket layanan kependudukan dengan rumah sakit bersalin di lima kabupaten—memungkinkan orang tua pulang membawa akta kelahiran dan pembaruan kartu keluarga bayi sebelum keluar rumah sakit—mencatat cakupan kepemilikan akta bayi usia di bawah 1 bulan naik dari 46% menjadi 89% serta menghemat rata-rata 2 kali perjalanan keluarga ke kantor dinas. Generalisasi paling proporsional dari hasil uji coba tersebut adalah...",
+    "options": [
+      "Seluruh kantor dinas kependudukan tingkat kabupaten sebaiknya ditutup permanen karena seluruh layanan dapat dipindahkan ke rumah sakit bersalin",
+      "Kenaikan cakupan menjadi 89% membuktikan bahwa 11% keluarga sisanya menolak memiliki akta kelahiran anak secara permanen",
+      "Integrasi layanan pencatatan kelahiran langsung di fasilitas kesehatan terbukti efektif mempercepat kepemilikan dokumen bayi dan layak diperluas ke rumah sakit serta puskesmas bersalin lain",
+      "Penghematan dua kali perjalanan warga tidak memiliki dampak positif apa pun terhadap kenyamanan pelayanan publik",
+      "Program tersebut gagal karena cakupan kepemilikan akta bayi usia di bawah 1 bulan belum menyentuh angka 100% pada uji coba pertama"
+    ],
+    "correctIndex": 2,
+    "trick": "Pilih simpulan proporsional berbasis bukti kuat (46% → 89% + hemat 2 perjalanan): efektif dan layak diperluas ke fasilitas bersalin lain, tanpa klaim ekstrem.",
+    "explanation": "Peningkatan cakupan akta bayi dini dari 46% ke 89% pada lima kabupaten uji coba disertai penghematan 2 perjalanan warga merupakan bukti induktif kuat atas efektivitas layanan terintegrasi di titik peristiwa kehidupan (life-event service). Generalisasi paling proporsional merekomendasikan perluasan ke rumah sakit dan puskesmas bersalin lain tanpa pernyataan ekstrem."
+  },
+  {
+    "id": "p50-tiu-5",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Verbal - Silogisme",
+    "text": "Diketahui pernyataan majemuk berikut: \"Ada satuan kerja yang belum memperbarui standar pelayanan atau belum menyediakan ruang ramah disabilitas.\" Manakah negasi (ingkaran) yang paling tepat secara logika dari pernyataan tersebut?",
+    "options": [
+      "Ada satuan kerja yang sudah memperbarui standar pelayanan dan sudah menyediakan ruang ramah disabilitas",
+      "Semua satuan kerja belum memperbarui standar pelayanan dan belum menyediakan ruang ramah disabilitas",
+      "Tidak ada satuan kerja yang sudah memperbarui standar pelayanan maupun ruang ramah disabilitas",
+      "Semua satuan kerja sudah memperbarui standar pelayanan atau sudah menyediakan ruang ramah disabilitas",
+      "Semua satuan kerja sudah memperbarui standar pelayanan dan sudah menyediakan ruang ramah disabilitas"
+    ],
+    "correctIndex": 4,
+    "trick": "Negasi \"Ada yang (¬P atau ¬Q)\" adalah \"Semua (P dan Q)\" sesuai hukum kuantor ¬∃x ≡ ∀x ¬ dan De Morgan ¬(¬P ∨ ¬Q) ≡ (P ∧ Q).",
+    "explanation": "Pernyataan awal berbentuk kuantor eksistensial disjungsi: ∃x (¬P(x) ∨ ¬Q(x)). Berdasarkan hukum negasi kuantor dan De Morgan: ¬[∃x (¬P(x) ∨ ¬Q(x))] ≡ ∀x ¬(¬P(x) ∨ ¬Q(x)) ≡ ∀x (P(x) ∧ Q(x)). Artinya: \"Semua satuan kerja sudah memperbarui standar pelayanan dan sudah menyediakan ruang ramah disabilitas.\""
+  },
+  {
+    "id": "p50-tiu-6",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Verbal - Analitis",
+    "text": "Enam peserta lokakarya—Supriyadi, Yuliastuti, Subekti, Nugrahini, Kuswanto, dan Sumarni—duduk pada dua baris bangku saling berhadapan (Baris Depan: Bangku 1, 2, 3 dari kiri ke kanan; Baris Belakang tepat di hadapannya: Bangku 4 di depan 1, Bangku 5 di depan 2, Bangku 6 di depan 3) dengan ketentuan: (1) Subekti duduk di Bangku 1; (2) Nugrahini duduk tepat berhadapan dengan Subekti; (3) Kuswanto duduk di Bangku 3; (4) Yuliastuti duduk tepat berhadapan dengan Kuswanto; dan (5) Supriyadi duduk di Baris Belakang. Siapakah yang duduk di Bangku 2?",
+    "options": [
+      "Supriyadi",
+      "Sumarni",
+      "Yuliastuti",
+      "Nugrahini",
+      "Kuswanto"
+    ],
+    "correctIndex": 1,
+    "trick": "Baris Depan: 1=Subekti, 3=Kuswanto → tersisa Bangku 2; Baris Belakang: 4=Nugrahini, 6=Yuliastuti → tersisa Bangku 5 yang wajib diisi Supriyadi (syarat 5) → maka Bangku 2 pasti Sumarni!",
+    "explanation": "Petakan posisi masing-masing bangku secara berurutan. Dari syarat (1), Bangku 1 = Subekti. Dari syarat (2), tepat di hadapan Bangku 1 yaitu Bangku 4 = Nugrahini. Dari syarat (3), Bangku 3 = Kuswanto. Dari syarat (4), tepat di hadapan Bangku 3 yaitu Bangku 6 = Yuliastuti. Tersisa dua bangku kosong: Bangku 2 (Baris Depan) dan Bangku 5 (Baris Belakang) untuk Supriyadi dan Sumarni. Karena syarat (5) menempatkan Supriyadi di Baris Belakang (Bangku 5), maka satu-satunya peserta yang pasti duduk di Bangku 2 adalah Sumarni."
+  },
+  {
+    "id": "p50-tiu-7",
+    "pkg": "paket50",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Numerik - Berhitung",
+    "text": "Manfaatkan sifat aljabar selisih kuadrat dan akar desimal untuk menghitung hasil dari (54² − 46²) / 40 + √2,25!",
+    "options": [
+      "19,5",
+      "20,5",
+      "22,5",
+      "21,5",
+      "23,5"
+    ],
+    "correctIndex": 3,
+    "trick": "54² − 46² = (54−46)(54+46) = 8 × 100 = 800; dibagi 40 = 20; ditambah √2,25 = 1,5 → total 21,5.",
+    "explanation": "Gunakan identitas selisih dua kuadrat: 54² − 46² = (54 − 46) × (54 + 46) = 8 × 100 = 800. Bagi dengan 40: 800 / 40 = 20. Selanjutnya hitung akar desimal: karena 15² = 225, maka √2,25 = 1,5. Jumlahkan kedua hasil tersebut: 20 + 1,5 = 21,5."
+  },
+  {
+    "id": "p50-tiu-8",
+    "pkg": "paket50",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Numerik - Deret Angka",
+    "text": "Amati urutan dua larik angka bergantian yang memiliki aturan berbeda berikut: 3, 88, 6, 80, 12, 72, 24, 64, ..., ... Pasangan nilai kesembilan dan kesepuluh dari urutan tersebut adalah...",
+    "options": [
+      "48 dan 56",
+      "48 dan 54",
+      "36 dan 56",
+      "46 dan 56",
+      "48 dan 58"
+    ],
+    "correctIndex": 0,
+    "trick": "Larik ganjil (3, 6, 12, 24) selalu dikali 2 → 48; larik genap (88, 80, 72, 64) selalu dikurangi 8 → 56.",
+    "explanation": "Pisahkan menjadi dua larik berselang-seling. Larik posisi ganjil: 3, 6, 12, 24 membentuk barisan geometri dengan rasio ×2, sehingga suku ke-9 = 24 × 2 = 48. Larik posisi genap: 88, 80, 72, 64 membentuk barisan aritmetika dengan beda tetap −8, sehingga suku ke-10 = 64 − 8 = 56. Jadi dua angka penerusnya adalah 48 dan 56."
+  },
+  {
+    "id": "p50-tiu-9",
+    "pkg": "paket50",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Numerik - Perbandingan Kuantitatif",
+    "text": "Lima paket pengiriman logistik memiliki berat masing-masing 12 kg, 15 kg, 18 kg, 21 kg, dan 24 kg. Apabila U menyatakan rata-rata (mean) berat kelima paket dan V menyatakan berat paket median ditambah 2 kg, pernyataan hubungan manakah yang tepat antara U dan V?",
+    "options": [
+      "U > V",
+      "U = V",
+      "U < V",
+      "U = V + 2",
+      "Hubungan U dan V tidak dapat ditentukan"
+    ],
+    "correctIndex": 2,
+    "trick": "Barisan aritmetika simetris 12, 15, 18, 21, 24 punya mean U = 18 kg dan median = 18 kg; maka V = 18 + 2 = 20 kg → U < V.",
+    "explanation": "Hitung rata-rata berat lima paket: U = (12 + 15 + 18 + 21 + 24) / 5 = 90 / 5 = 18 kg. Nilai tengah (median) dari lima data terurut tersebut adalah data ke-3, yakni 18 kg, sehingga V = 18 + 2 = 20 kg. Karena 18 < 20, hubungan yang benar adalah U < V."
+  },
+  {
+    "id": "p50-tiu-10",
+    "pkg": "paket50",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TIU",
+    "aspect": "Numerik - Soal Cerita",
+    "text": "Dua kendaraan operasional berangkat pada waktu bersamaan pukul 08.00 dari dua kantor cabang yang terpisah jarak 210 km dan saling menuju satu sama lain melalui jalur yang sama. Kendaraan Pertama melaju dengan kecepatan tetap 55 km/jam, sedangkan Kendaraan Kedua melaju 50 km/jam. Pada pukul berapakah kedua kendaraan tersebut berpapasan?",
+    "options": [
+      "09.30",
+      "10.30",
+      "11.00",
+      "09.45",
+      "10.00"
+    ],
+    "correctIndex": 4,
+    "trick": "Waktu berpapasan = jarak total / (v₁ + v₂) = 210 / (55 + 50) = 210 / 105 = 2 jam sejak pukul 08.00 → pukul 10.00.",
+    "explanation": "Karena kedua kendaraan berangkat pada waktu yang sama (pukul 08.00) dari arah berlawanan, kecepatan saling mendekatnya adalah jumlah kecepatan keduanya: 55 + 50 = 105 km/jam. Waktu tempuh hingga berpapasan = jarak total / kecepatan gabungan = 210 / 105 = 2 jam. Jadi keduanya tepat berpapasan pada pukul 08.00 + 2 jam = 10.00."
+  },
+  {
+    "id": "p50-tkp-1",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Adaptasi terhadap Perkembangan TIK · Audit Izin Akses Aplikasi Pihak Ketiga pada Akun Dinas",
+    "text": "Saat memeriksa menu pengaturan keamanan akun surel dan penyimpanan awan dinas Anda, terlihat tujuh aplikasi pihak ketiga yang dulu pernah Anda coba untuk mengonversi file masih memiliki izin membaca seluruh dokumen dan surel kantor secara otomatis. Langkah pengamanan TIK paling tepat yang Anda ambil adalah...",
+    "options": [
+      "Membiarkan seluruh izin aplikasi pihak ketiga tersebut tetap aktif selama Anda belum melihat adanya pesan aneh yang masuk ke kotak surat dinas",
+      "Segera mencabut izin akses seluruh aplikasi pihak ketiga yang tidak resmi atau tidak diperlukan, memeriksa log aktivitas login, mengganti sandi bila mencurigakan, serta mengingatkan rekan tim melakukan audit serupa",
+      "Menghapus beberapa dokumen rahasia dari penyimpanan awan tanpa mencabut izin akses tujuh aplikasi pihak ketiga yang masih terhubung ke akun Anda",
+      "Mengganti nama akun tampilan surel dinas Anda tanpa mengubah kata sandi ataupun mencabut tautan aplikasi konversi file pihak ketiga tersebut",
+      "Menutup akun surel dinas resmi Anda dan mengalihkan seluruh pengiriman berkas kantor ke akun surel pribadi gratis mulai minggu depan"
+    ],
+    "weights": [
+      2,
+      5,
+      4,
+      3,
+      1
+    ],
+    "trick": "Lakukan audit OAuth/aplikasi pihak ketiga secara berkala: cabut izin tak resmi, cek log aktivitas, dan sebarkan kebiasaan aman ke tim.",
+    "explanation": "Skor tertinggi (5) menjalankan kebersihan keamanan digital (cyber hygiene) menyeluruh: segera mencabut izin OAuth aplikasi pihak ketiga yang tidak resmi/tidak terpakai, memeriksa riwayat aktivitas untuk memastikan tidak ada kebocoran, serta mengedukasi rekan tim. Memindahkan dokumen tanpa mencabut izin (skor 4) masih menyisakan akses surel terbuka, sekadar ganti nama tampilan (skor 3) tidak memutus akses, membiarkan (skor 2) rawan penyalahgunaan, dan pindah ke surel pribadi gratis (skor 1) melanggar tata kelola."
+  },
+  {
+    "id": "p50-tkp-2",
+    "pkg": "paket50",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Adaptasi terhadap Perkembangan TIK · Pelatihan Digital Sejawat Inklusif Lintas Generasi",
+    "text": "Instansi Anda baru menerapkan aplikasi tata naskah dinas elektronik baru, namun beberapa pegawai senior menjelang purnatugas tampak cemas dan lambat beradaptasi dibandingkan pegawai muda sehingga disposisi surat sempat tersendat. Inisiatif paling bijak yang Anda gagas adalah...",
+    "options": [
+      "Mengusulkan agar seluruh pegawai senior dibebastugaskan sementara dari alur persuratan digital dan hanya diberi tugas arsip fisik saja",
+      "Meminta pegawai senior belajar sendiri dari video tutorial berbahasa asing berdurasi panjang di luar jam kerja kantor masing-masing",
+      "Menginisiasi pendampingan sejawat berpasangan yang sabar plus panduan bergambar ringkas bagi pegawai lintas generasi",
+      "Menyindir keterlambatan adaptasi pegawai senior di dalam rapat evaluasi bulanan supaya mereka merasa terdorong untuk belajar lebih cepat",
+      "Mengerjakan seluruh disposisi elektronik menggunakan akun dan kata sandi milik pegawai senior secara langsung tanpa pernah mengajari mereka"
+    ],
+    "weights": [
+      3,
+      4,
+      5,
+      2,
+      1
+    ],
+    "trick": "Transformasi digital berhasil bila inklusif lintas generasi: buat pendampingan sejawat (buddy system) yang sabar + panduan visual ringkas, jangan pakai akun orang lain.",
+    "explanation": "Skor tertinggi (5) memadukan adaptasi TIK dengan empati kolaborasi lintas generasi: membentuk pendampingan sejawat yang ramah dilengkapi panduan bergambar sederhana sehingga pegawai senior makin percaya diri dan mandiri. Menyuruh belajar mandiri dari video asing (skor 4) kurang inklusif, membebastugaskan dari alur kerja (skor 3) meminggirkan peran mereka, menyindir di rapat (skor 2) menurunkan mental, dan memakai kata sandi akun orang lain (skor 1) melanggar keamanan informasi."
+  },
+  {
+    "id": "p50-tkp-3",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Pelayanan Publik · Evaluasi & Penyesuaian Jam Layanan Berdasarkan Kebutuhan Warga",
+    "text": "Laporan bulanan menunjukkan 60% pemohon layanan administrasi di kecamatan Anda adalah pekerja pabrik yang baru pulang bekerja pukul 16.00 sehingga mereka kesulitan mengurus berkas pada jam kantor reguler 08.00–15.30. Usulan inovasi pelayanan publik paling tepat Anda adalah...",
+    "options": [
+      "Menyampaikan kepada seluruh pekerja pabrik bahwa mereka wajib mengambil cuti kerja tanpa dibayar setiap kali hendak mengurus dokumen kependudukan",
+      "Mempertahankan jam layanan reguler apa adanya tanpa mencoba mencari terobosan karena jadwal tersebut sudah berlaku selama dua puluh tahun",
+      "Membuka layanan malam hari setiap hari dengan memaksa seluruh petugas bekerja lembur tujuh hari sepekan tanpa pengaturan shift yang adil",
+      "Mengusulkan loket sore terjadwal atau akhir pekan bergilir disertai kanal daring agar pekerja terlayani secara adil",
+      "Mengizinkan petugas loket menerima berkas titipan di rumah pribadi masing-masing pada malam hari tanpa nomor pendaftaran resmi kantor"
+    ],
+    "weights": [
+      2,
+      3,
+      4,
+      5,
+      1
+    ],
+    "trick": "Inovasi jam layanan publik harus menjawab kebutuhan nyata warga (pekerja pabrik) sekaligus tetap terukur dan adil bagi petugas (shift bergilir + kanal daring).",
+    "explanation": "Skor tertinggi (5) menghadirkan inovasi pelayanan publik yang adaptif dan berkelanjutan: mengusulkan jadwal layanan sore/akhir pekan bergilir secara resmi plus dukungan pendaftaran daring sehingga pekerja terlayani tanpa mengorbankan kesehatan petugas. Memaksa lembur tiap malam (skor 4) tidak berkelanjutan, pasif pada jadwal usang (skor 3) dan menyuruh warga cuti potong gaji (skor 2) kurang empatik, serta menerima berkas di rumah pribadi tanpa registrasi (skor 1) rawan penyimpangan."
+  },
+  {
+    "id": "p50-tkp-4",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Jejaring Kerja · Menyelaraskan Visi Proyek Bersama Komunitas Lokal",
+    "text": "Program penghijauan kawasan sempadan sungai yang dikelola dinas Anda sempat kurang terawat tahun lalu karena bibit pohon hanya ditanam saat seremoni tanpa melibatkan warga bantaran sungai dalam pemilihannya. Tahun ini Anda ditunjuk sebagai koordinator. Langkah kolaboratif paling efektif Anda adalah...",
+    "options": [
+      "Menanam jumlah bibit pohon dua kali lebih banyak pada acara seremoni tahun ini tanpa berkonsultasi terlebih dahulu dengan warga bantaran sungai",
+      "Memasang pagar kawat tinggi di sepanjang sempadan sungai agar warga setempat tidak dapat mendekati bibit pohon yang baru ditanam dinas",
+      "Menyerahkan tumpukan bibit pohon secara mendadak di halaman rumah ketua RT lalu mewajibkan warga menanam dan merawatnya tanpa pendampingan",
+      "Memilih sendiri jenis tanaman hias mahal dari katalog dinas agar kawasan sungai terlihat indah pada foto laporan akhir tahun",
+      "Mengajak warga bermusyawarah memilih pohon pelindung produktif lalu membentuk kelompok perawat bersama secara lestari"
+    ],
+    "weights": [
+      2,
+      1,
+      4,
+      3,
+      5
+    ],
+    "trick": "Program berbasis masyarakat lestari saat warga dilibatkan sejak pemilihan jenis pohon yang bermanfaat ekologis sekaligus ekonomis bagi mereka.",
+    "explanation": "Skor tertinggi (5) membangun jejaring kerja partisipatif yang menumbuhkan rasa memiliki warga: bermusyawarah memilih pohon pelindung tebing yang juga produktif (misalnya buah/bambu) serta membentuk kelompok perawat bersama. Menyerahkan bibit ke RT tanpa pendampingan (skor 4) kurang kolaboratif, memilih tanaman hias sepihak (skor 3) dan sekadar seremoni (skor 2) mengulang kegagalan, serta memagari warga (skor 1) memutus kemitraan."
+  },
+  {
+    "id": "p50-tkp-5",
+    "pkg": "paket50",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Sosial Budaya · Menghargai Keragaman Pendapat & Latar Belakang dalam Forum Warga",
+    "text": "Widarto memandu diskusi penyusunan jadwal kerja bakti tingkat kelurahan yang dihadiri warga berbagai agama dengan waktu ibadah rutin yang berbeda pada akhir pekan. Agar seluruh warga merasa dihargai dan dapat ikut serta, keputusan paling bijak yang difasilitasi Widarto adalah...",
+    "options": [
+      "Menyepakati jadwal kerja bakti yang menghormati jam ibadah lintas agama atau sesi fleksibel agar semua nyaman hadir",
+      "Menetapkan jadwal kerja bakti sepihak pada jam ibadah salah satu kelompok warga karena jumlah anggotanya paling sedikit di kelurahan tersebut",
+      "Menghapus tradisi gotong royong kerja bakti kelurahan secara permanen supaya tidak perlu lagi menyelaraskan waktu ibadah antarwarga",
+      "Meminta warga yang waktu ibadahnya berbenturan cukup membayar uang pengganti tunai setiap pekan tanpa perlu diajak mencari jadwal bersama",
+      "Menyelenggarakan dua kerja bakti terpisah berdasarkan kelompok agama masing-masing agar tidak perlu saling menyesuaikan jadwal di lingkungan"
+    ],
+    "weights": [
+      5,
+      1,
+      2,
+      4,
+      3
+    ],
+    "trick": "Kerukunan sosial budaya diwujudkan lewat musyawarah jadwal inklusif yang menghormati jam ibadah seluruh warga tanpa memisahkan kelompok.",
+    "explanation": "Skor tertinggi (5) merawat persatuan dalam keberagaman: memfasilitasi kesepakatan jadwal yang menghormati waktu ibadah semua warga atau sesi fleksibel agar gotong royong tetap inklusif. Uang pengganti tanpa musyawarah jadwal (skor 4) mengurangi kebersamaan, kerja bakti terpisah per agama (skor 3) menciptakan sekat sosial, menghapus gotong royong (skor 2) menghilangkan modal sosial, dan memaksakan jadwal minoritas (skor 1) tidak toleran."
+  },
+  {
+    "id": "p50-tkp-6",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Profesionalisme · Menjaga Standar Mutu Layanan Saat Rekan Kerja Absen Mendadak",
+    "text": "Pada pagi hari saat antrean layanan sedang penuh, dua rekan loket Anda tiba-tiba tidak dapat masuk karena sakit mendadak sehingga hanya tersisa Anda dan satu pegawai baru untuk melayani seluruh pemohon. Tindakan paling profesional yang Anda ambil adalah...",
+    "options": [
+      "Langsung menutup separuh nomor antrean warga yang sudah telanjur datang sejak subuh sambil menyalahkan kedua rekan yang sakit di depan umum",
+      "Melapor ke atasan minta bantuan, membagi tugas cepat dengan pegawai baru, dan memberi estimasi ramah kepada antrean",
+      "Meminta pegawai baru menangani seluruh antrean pemohon sendirian di loket depan sementara Anda fokus menyelesaikan laporan administrasi di ruang belakang",
+      "Tetap bekerja dalam diam tanpa memberi tahu atasan maupun pengunjung meskipun waktu tunggu warga melonjak hingga tiga jam lamanya",
+      "Mempercepat layanan dengan melewati pemeriksaan kelengkapan identitas pemohon agar antrean segera habis sebelum pukul dua belas siang"
+    ],
+    "weights": [
+      2,
+      5,
+      3,
+      4,
+      1
+    ],
+    "trick": "Hadapi kekosongan personel mendadak dengan eskalasi cepat minta bantuan atasan, pembagian peran cerdas bersama rekan baru, dan komunikasi ramah kepada antrean.",
+    "explanation": "Skor tertinggi (5) menampilkan kepemimpinan situasional dan profesionalisme layanan: segera berkoordinasi dengan atasan untuk tenaga perbantuan, membagi peran secara efektif bersama pegawai baru, serta menjaga komunikasi ramah dan transparan dengan warga. Diam saja tanpa eskalasi (skor 4) membiarkan antrean menumpuk parah, melepas pegawai baru sendirian (skor 3) tidak suportif, memotong antrean sambil menyalahkan rekan sakit (skor 2) tidak etis, dan melewatkan verifikasi identitas (skor 1) melanggar SOP."
+  },
+  {
+    "id": "p50-tkp-7",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Anti Radikalisme · Penguatan Budaya Dialog Moderasi di Lingkungan Kerja Instansi",
+    "text": "Belakangan Anda melihat gejala terbentuknya kelompok-kelompok eksklusif di lingkungan kantor yang mulai enggan berinteraksi dalam kegiatan sosial maupun kerja tim dengan rekan berbeda latar belakang serta kerap menyebarkan pesan bernada intoleran secara tertutup. Sebagai ASN yang peduli pada keutuhan organisasi, langkah konstruktif paling tepat Anda adalah...",
+    "options": [
+      "Ikut membentuk kelompok eksklusif tandingan dari kalangan rekan yang sepaham dengan Anda agar posisi kedua kubu di kantor menjadi seimbang",
+      "Membiarkan gejala pengotakan tersebut berkembang karena menganggap interaksi sosial pegawai di luar tugas teknis bukan urusan organisasi",
+      "Menginisiasi kegiatan kerja kolaboratif dan dialog lintas latar belakang yang inklusif, menjaga sikap terbuka kepada semua rekan, serta melaporkan secara objektif kepada pimpinan pembina bila ditemukan indikasi penyebaran paham intoleran",
+      "Langsung menuduh seluruh anggota kelompok tersebut sebagai penganut paham radikal di forum rapat umum tanpa bukti maupun pendekatan pembinaan",
+      "Mengajukan pindah unit kerja secepatnya tanpa pernah menyampaikan catatan pengamatan yang objektif kepada atasan pembina kepegawaian"
+    ],
+    "weights": [
+      1,
+      2,
+      5,
+      3,
+      4
+    ],
+    "trick": "Cairkan eksklusivisme di instansi lewat ruang kolaborasi inklusif lintas latar belakang sambil melaporkan objektif ke pimpinan pembina jika ada indikasi intoleransi.",
+    "explanation": "Skor tertinggi (5) menggabungkan pencegahan kultural dan pengawasan struktural yang proporsional: mencairkan sekat eksklusif melalui aktivitas kolaboratif inklusif, menjadi teladan keterbukaan, serta melapor objektif ke pimpinan pembina apabila muncul penyebaran paham intoleran. Pindah unit diam-diam (skor 4) menghindari risiko pribadi namun membiarkan masalah tumbuh, menuduh tanpa bukti di rapat umum (skor 3) memicu perpecahan, membiarkan (skor 2) dan membuat kubu tandingan (skor 1) memperparah polarisasi."
+  },
+  {
+    "id": "p50-tkp-8",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Pelayanan Publik · Tindak Lanjut Tuntas atas Pengaduan Masyarakat",
+    "text": "Seorang warga melaporkan melalui portal pengaduan resmi bahwa saluran drainase di depan sekolah dasar tersumbat dan memicu genangan setiap hujan. Setelah tim teknis selesai membersihkan saluran tiga hari kemudian, langkah penutup layanan publik paling tepat yang Anda lakukan adalah...",
+    "options": [
+      "Langsung menutup tiket pengaduan di sistem tanpa memberi kabar apa pun kepada warga pelapor karena pekerjaan lapangan dianggap sudah selesai",
+      "Meminta warga pelapor mengecek sendiri ke lokasi sekolah setiap hujan turun tanpa mengirimkan dokumentasi hasil perbaikan dari dinas",
+      "Menyimpan foto hasil pengerukan hanya di komputer pribadi staf lapangan untuk kepentingan laporan akhir tahun dinas saja",
+      "Mengirimkan foto hasil perbaikan dan ringkasan tindak lanjut lewat portal resmi lalu meminta konfirmasi pelapor",
+      "Memasang spanduk besar berisi pujian kinerja dinas di depan gerbang sekolah tanpa menjawab tiket pengaduan resmi warga di portal"
+    ],
+    "weights": [
+      3,
+      4,
+      2,
+      5,
+      1
+    ],
+    "trick": "Siklus pengaduan publik baru benar-benar tuntas sesudah hasil perbaikan didokumentasikan, diinformasikan balik ke pelapor, dan dikonfirmasi kepuasannya.",
+    "explanation": "Skor tertinggi (5) menutup siklus pelayanan pengaduan secara akuntabel dan transparan (closed-loop): mengirim bukti foto serta ringkasan perbaikan kepada pelapor lewat portal resmi lalu meminta konfirmasi kepuasan sebelum menutup tiket. Menyuruh warga cek sendiri (skor 4) dan menutup tanpa kabar (skor 3) meninggalkan celah komunikasi, menyimpan foto pribadi (skor 2) dan sekadar memasang spanduk pencitraan (skor 1) tidak menjawab kebutuhan pelapor."
+  },
+  {
+    "id": "p50-tkp-9",
+    "pkg": "paket50",
+    "level": "Standar",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Jejaring Kerja · Menjaga Hubungan Profesional dengan Mitra Setelah Proyek Berakhir",
+    "text": "Program pendampingan UMKM binaan selama satu tahun bersama dinas koperasi, perbankan daerah, dan komunitas pelaku usaha telah resmi berakhir dengan capaian melampaui target. Sikap terbaik Anda untuk menjaga keberlanjutan jejaring kerja adalah...",
+    "options": [
+      "Langsung keluar dari seluruh grup komunikasi koordinasi begitu laporan akhir ditandatangani karena kontrak kerja sama sudah selesai",
+      "Menghapus seluruh daftar kontak narahubung mitra eksternal dari buku catatan kerja karena merasa tidak akan bekerja sama lagi",
+      "Hanya menyapa kembali pihak mitra ketika suatu saat instansi Anda sedang membutuhkan bantuan mendadak menjelang tenggat acara",
+      "Mengirimkan tagihan evaluasi kelemahan kinerja masing-masing mitra tanpa menyampaikan apresiasi atas keberhasilan capaian bersama",
+      "Menyampaikan terima kasih serta ringkasan capaian bersama lalu menjaga komunikasi berkala untuk sinergi berikutnya"
+    ],
+    "weights": [
+      2,
+      1,
+      3,
+      4,
+      5
+    ],
+    "trick": "Jejaring kerja strategis dirawat melampaui satu proyek: sampaikan apresiasi, bagikan laporan dampak bersama, dan pelihara komunikasi hangat.",
+    "explanation": "Skor tertinggi (5) merawat modal sosial dan kemitraan jangka panjang: menutup proyek dengan ucapan terima kasih tulus, berbagi ringkasan capaian dampak bersama, serta menjaga silaturahmi profesional bagi kolaborasi mendatang. Mengirim evaluasi kritis tanpa apresiasi (skor 4) terasa dingin, menghubungi hanya saat butuh mendadak (skor 3) transaksional, langsung keluar grup (skor 2) dan menghapus kontak mitra (skor 1) memutus jejaring strategis."
+  },
+  {
+    "id": "p50-tkp-10",
+    "pkg": "paket50",
+    "level": "HOTS",
+    "source": "Pengembangan Bank Soal SiapASN 2026 (KepmenPANRB 674/2026)",
+    "subtest": "TKP",
+    "aspect": "Profesionalisme · Komitmen Pembelajaran Berkelanjutan demi Mutu Pengabdian ASN",
+    "text": "Setelah lima tahun bertugas di posisi yang sama dan telah menguasai seluruh rutinitas harian dengan lancar, Anda melihat standar tata kelola data dan analisis kebijakan publik berkembang pesat ke arah pemanfaatan dasbor analitik interaktif. Sikap paling profesional Anda adalah...",
+    "options": [
+      "Menyusun rencana belajar, mengikuti pelatihan analitik data, lalu menerapkannya untuk meningkatkan mutu analisis unit",
+      "Merasa cukup puas dengan keterampilan lama karena seluruh tugas rutin saat ini masih dapat diselesaikan tepat waktu tanpa mempelajari metode baru",
+      "Menunggu sampai pimpinan mengeluarkan surat teguran atau kewajiban mutlak sebelum bersedia membuka materi pembelajaran teknologi analitik",
+      "Menyerahkan seluruh pekerjaan pengolahan dasbor analitik kepada pegawai baru yang lebih muda sambil mempertahankan cara rekap manual di meja Anda",
+      "Mengikuti pelatihan daring sekadar demi mengejar jumlah jam pelajaran sertifikat tahunan tanpa berniat mempraktikkannya pada tugas unit kerja"
+    ],
+    "weights": [
+      5,
+      3,
+      2,
+      4,
+      1
+    ],
+    "trick": "ASN unggul menerapkan prinsip belajar sepanjang hayat (Kompeten & Adaptif dalam BerAKHLAK): terus perbarui keterampilan dan terapkan nyata bagi kinerja unit.",
+    "explanation": "Skor tertinggi (5) mewujudkan nilai Kompeten dan Adaptif ASN: tidak terlena di zona nyaman rutinitas, melainkan proaktif merancang peningkatan kapabilitas analitik data dan menerapkannya untuk memperkaya kualitas kebijakan unit. Mengandalkan pegawai muda (skor 4) atau puas dengan cara lama (skor 3) menghambat pertumbuhan, menunggu teguran (skor 2) pasif, dan ikut pelatihan sekadar berburu sertifikat tanpa praktik (skor 1) tidak berdampak."
   }
 ]
