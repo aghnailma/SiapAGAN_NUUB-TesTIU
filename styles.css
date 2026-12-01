@@ -668,6 +668,62 @@ body.font-xl #moduleReaderPane .exp-box {
   height: auto;
   border-radius: 0.75rem;
 }
+.figural-zoom-wrap {
+  position: relative;
+  display: block;
+}
+.figural-zoom-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e293b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+.figural-zoom-btn:hover {
+  background: #ffffff;
+  color: #1d4ed8;
+}
+.svg-lightbox-scroll {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  max-height: calc(100vh - 6.5rem);
+}
+.svg-lightbox-stage svg {
+  display: block;
+  min-width: 680px;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 0.875rem;
+}
+/* UX-06: Minimum 40-44px mobile touch targets */
+.touch-target-40 {
+  min-width: 40px;
+  min-height: 40px;
+}
+.touch-target-44 {
+  min-width: 44px;
+  min-height: 44px;
+}
+#mobileQuestionGrid .q-jump-btn {
+  min-width: 40px;
+  min-height: 40px;
+}
 body svg.bg-white,
 body svg.figural-visual,
 body .figural-visual svg {
@@ -2074,7 +2130,7 @@ body.dark-mode {
   --accent-primary: #a78bfa;
   --accent-primary-hover: #c4b5fd;
   --accent-cta-bg: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-  --accent-cta-bg-hover: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  --accent-cta-bg-hover: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
   --accent-cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px -4px rgba(124, 58, 237, 0.45);
   --accent-soft-bg: rgba(167, 139, 250, 0.16);
   --accent-soft-hover: rgba(167, 139, 250, 0.24);
@@ -2129,7 +2185,7 @@ html.dark-mode,
 body.dark-mode,
 body.dark-mode * {
   scrollbar-width: thin;
-  scrollbar-color: #4c4173 #0e0c18;
+  scrollbar-color: #635891 #0e0c18;
 }
 html.dark-mode::-webkit-scrollbar-track,
 body.dark-mode::-webkit-scrollbar-track,
@@ -2139,7 +2195,7 @@ body.dark-mode *::-webkit-scrollbar-track {
 html.dark-mode::-webkit-scrollbar-thumb,
 body.dark-mode::-webkit-scrollbar-thumb,
 body.dark-mode *::-webkit-scrollbar-thumb {
-  background-color: #4c4173;
+  background-color: #635891;
   border-radius: 9999px;
   border: 2px solid #0e0c18;
 }
@@ -2150,7 +2206,7 @@ body.dark-mode *::-webkit-scrollbar-thumb:hover {
 }
 body.dark-mode .thin-scroll::-webkit-scrollbar-track { background: transparent; }
 body.dark-mode .thin-scroll::-webkit-scrollbar-thumb {
-  background-color: #4c4173;
+  background-color: #635891;
   border: 1px solid transparent;
 }
 body.dark-mode .no-scrollbar { scrollbar-width: none; }
@@ -2329,14 +2385,20 @@ body.dark-mode .text-slate-500,
 body.dark-mode .text-slate-400 { color: #8e8aa8 !important; }
 body.dark-mode .text-white { color: #ffffff !important; }
 
-/* Dark Mode: Inputs, Selects, Textareas */
+/* Dark Mode: Inputs, Selects, Textareas (UX-07: >= 3:1 border contrast over #1a1726) */
 body.dark-mode input[type="text"],
 body.dark-mode input[type="number"],
 body.dark-mode select,
 body.dark-mode textarea {
   background-color: #1a1726 !important;
   color: #f5f4fa !important;
-  border-color: #2c2742 !important;
+  border-color: #60588a !important;
+}
+body.dark-mode .bg-emerald-700 {
+  background-color: #047857 !important;
+}
+body.dark-mode .hover\:bg-emerald-800:hover {
+  background-color: #065f46 !important;
 }
 body.dark-mode input::placeholder,
 body.dark-mode textarea::placeholder {

@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-10" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-11" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -74,7 +74,7 @@
             <span class="sm:hidden">Lanjut CAT</span>
             <span class="hidden sm:inline">Lanjutkan CAT</span>
           </button>
-          <button id="mobileMenuBtn" type="button" class="lg:hidden p-1.5 sm:p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Buka Menu Navigasi">
+          <button id="mobileMenuBtn" type="button" class="lg:hidden touch-target-40 inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="mobileNav">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
 
@@ -184,6 +184,17 @@
                   <div class="settings-row-desc">Matikan untuk urutan baku A–E</div>
                 </div>
                 <button id="shuffleOptionsToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Acak Urutan Opsi Jawaban" class="ui-switch">
+                  <span class="ui-switch-thumb" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <!-- Pintasan Keyboard A-E, R (Default ON) -->
+              <div class="settings-row">
+                <div>
+                  <div class="settings-row-title">Pintasan Keyboard (A–E, R)</div>
+                  <div class="settings-row-desc">Pilih opsi &amp; tandai ragu via papan ketik</div>
+                </div>
+                <button id="keyboardShortcutsToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Pintasan Keyboard A sampai E dan R" class="ui-switch">
                   <span class="ui-switch-thumb" aria-hidden="true"></span>
                 </button>
               </div>
@@ -883,7 +894,7 @@
               <div class="lg:col-span-8 tryout-featured-card">
                 <div class="space-y-2">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold tracking-wide">110 SOAL · STANDAR CAT BKN</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-bold tracking-wide">110 SOAL · STANDAR CAT BKN</span>
                     <span class="text-xs font-semibold text-blue-700">Skor Proyeksi Asli 0–550</span>
                     <span id="marathonBestBadge" class="hidden pkg-score-pill pkg-score-pill--good"></span>
                   </div>
@@ -1713,10 +1724,10 @@
                 <i data-lucide="clock" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 shrink-0"></i>
                 <span id="timerDisplay">28:00</span>
               </div>
-              <button id="finishExamBtn" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">
+              <button id="finishExamBtn" type="button" class="px-3 sm:px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">
                 Selesai &amp; Nilai
               </button>
-              <button id="exitExamBtn" type="button" class="p-1.5 sm:p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition" title="Keluar ke Menu" aria-label="Keluar ke Menu">
+              <button id="exitExamBtn" type="button" class="touch-target-40 inline-flex items-center justify-center p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition" title="Keluar ke Menu" aria-label="Keluar ke Menu">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
@@ -1729,7 +1740,7 @@
                 <span class="font-bold text-xs text-slate-900">Daftar Nomor Soal</span>
                 <span id="mobileQDrawerCounter" class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full tabular-nums">0 / 30 Dijawab</span>
               </div>
-              <button id="closeMobileQDrawerBtn" type="button" class="p-1 rounded-lg text-slate-500 hover:bg-slate-200/70 transition" aria-label="Tutup Daftar Soal">
+              <button id="closeMobileQDrawerBtn" type="button" class="touch-target-40 inline-flex items-center justify-center p-2 rounded-lg text-slate-500 hover:bg-slate-200/70 transition" aria-label="Tutup Daftar Soal">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
@@ -1778,13 +1789,13 @@
                   <span>Papan Coretan Hitung Cepat (Otomatis bersih saat sesi selesai)</span>
                   <button id="clearScratchpadBtn" type="button" class="text-amber-700 hover:underline">Bersihkan</button>
                 </div>
-                <textarea id="scratchpadInput" rows="3" placeholder="Tulis coretan deret, rumus (a+b)(a-b), atau urutan posisi P < R < S di sini..." class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-400 resize-y"></textarea>
+                <textarea id="scratchpadInput" rows="3" aria-label="Papan coretan hitung cepat" placeholder="Tulis coretan deret, rumus (a+b)(a-b), atau urutan posisi P < R < S di sini..." class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-amber-400 resize-y"></textarea>
               </div>
               <div id="questionText" class="text-slate-800 text-sm sm:text-base leading-relaxed font-medium whitespace-pre-line"></div>
             <div id="questionVisual" class="hidden"></div>
 
             <!-- Options -->
-            <div id="optionsContainer" class="space-y-2.5"></div>
+            <div id="optionsContainer" class="space-y-2.5" role="radiogroup" aria-label="Pilihan Jawaban"></div>
 
             <!-- Instant Explanation Box (Only shown in Practice Mode after answering) -->
             <div id="instantExplanation" class="hidden rounded-xl border p-4 text-sm space-y-2.5"></div>
@@ -1965,7 +1976,7 @@
       <div id="explorerFilterCard" class="no-print bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-2.5 sm:space-y-3">
         <div class="relative w-full min-w-0">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="explorerSearchInput" type="text" placeholder="Cari soal, pasal, rumus, pembahasan..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="explorerSearchInput" type="text" aria-label="Cari soal, pasal, rumus, atau pembahasan" placeholder="Cari soal, pasal, rumus, pembahasan..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
 
         <!-- Baris Filter Chip Status Penguasaan (Sinkron otomatis dari Simulasi CAT & Latihan) -->
@@ -2116,7 +2127,7 @@
           </div>
           <div class="relative sm:w-64">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="materialSearchInput" type="text" placeholder="Cari topik atau kata kunci..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input id="materialSearchInput" type="text" aria-label="Cari topik atau kata kunci materi" placeholder="Cari topik atau kata kunci..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
 
@@ -2154,7 +2165,7 @@
                 <div id="flashFrontText" class="text-lg sm:text-xl font-bold text-center leading-snug px-2"></div>
                 <div class="text-center text-[11px] text-blue-200/70">Pertanyaan / Konsep</div>
               </div>
-              <div class="flashcard-face flashcard-back absolute inset-0 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-6 flex flex-col justify-between shadow-md">
+              <div class="flashcard-face flashcard-back absolute inset-0 rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-800 text-white p-6 flex flex-col justify-between shadow-md">
                 <div class="flex items-center justify-between">
                   <span id="flashBackTag" class="px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold">Jawaban & Inti</span>
                   <span class="text-xs text-emerald-100 flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Klik untuk kembali</span>
@@ -2411,7 +2422,7 @@
             </div>
             <div class="relative sm:w-64 no-print">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="glossarySearchInput" type="text" placeholder="Cari istilah (mis. Grasi, Modulo)..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input id="glossarySearchInput" type="text" aria-label="Cari istilah kunci SKD" placeholder="Cari istilah (mis. Grasi, Modulo)..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
           <div id="glossaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
@@ -2554,6 +2565,19 @@
     </section>
   </main>
 
+  <!-- UX-05: Lightbox Zoom untuk Gambar Figural SVG -->
+  <div id="svgLightbox" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex flex-col items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Perbesar Gambar Figural">
+    <div class="w-full max-w-5xl flex items-center justify-between gap-3 mb-2.5">
+      <span class="text-xs sm:text-sm font-bold text-slate-100">Tampilan Diperbesar · Geser horizontal jika perlu</span>
+      <button id="closeSvgLightboxBtn" type="button" class="touch-target-44 inline-flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition" aria-label="Tutup Perbesaran Gambar">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="svgLightboxBody" class="svg-lightbox-scroll w-full max-w-5xl rounded-2xl bg-slate-900/70 border border-slate-700 p-2 sm:p-4">
+      <div id="svgLightboxStage" class="svg-lightbox-stage"></div>
+    </div>
+  </div>
+
   <!-- In-Page Modal (Confirmation / Info) -->
   <div id="appModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
     <div id="modalDialogPanel" tabindex="-1" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4 focus:outline-none">
@@ -2599,6 +2623,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-10"></script>
+  <script src="./app.js?v=20261201-11"></script>
 </body>
 </html>

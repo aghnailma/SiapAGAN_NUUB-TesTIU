@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-10';
+const ASSET_VERSION = '20261201-11';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -703,6 +703,10 @@ function applyPreferences() {
   if (shuffleOptBtn) {
     shuffleOptBtn.setAttribute('aria-checked', String(appState.prefs.shuffleOptions !== false));
   }
+  const kbShortcutBtn = document.getElementById('keyboardShortcutsToggleBtn');
+  if (kbShortcutBtn) {
+    kbShortcutBtn.setAttribute('aria-checked', String(appState.prefs.keyboardShortcuts !== false));
+  }
   const zenBtn = document.getElementById('zenToggleBtn');
   if (zenBtn) {
     zenBtn.setAttribute('aria-checked', String(document.body.classList.contains('zen-mode')));
@@ -1042,7 +1046,10 @@ function doSwitchView(viewName) {
   });
 
   const mobileNav = document.getElementById('mobileNav');
-  if (mobileNav && isOverlayVisible(mobileNav)) animateOverlayClose(mobileNav, 160);
+  if (mobileNav && isOverlayVisible(mobileNav)) {
+    animateOverlayClose(mobileNav, 160);
+    document.getElementById('mobileMenuBtn')?.setAttribute('aria-expanded', 'false');
+  }
 
   if (viewName === 'dashboard') {
     renderDashboard();
@@ -1994,6 +2001,7 @@ function validateBackupPayloadCore(raw, { defaultPrefs = {}, maxHistoryItems = 5
     }
     if (typeof raw.prefs.hideTimer === 'boolean') cleanPrefs.hideTimer = raw.prefs.hideTimer;
     if (typeof raw.prefs.shuffleOptions === 'boolean') cleanPrefs.shuffleOptions = raw.prefs.shuffleOptions;
+    if (typeof raw.prefs.keyboardShortcuts === 'boolean') cleanPrefs.keyboardShortcuts = raw.prefs.keyboardShortcuts;
   }
 
   const cleanDailyLog = {};
@@ -3413,6 +3421,47 @@ function renderTkpRankStrip(q) {
   `;
 }
 
+function renderZoomableVisualSvg(rawSvg) {
+  if (!rawSvg) return '';
+  const clean = sanitizeSvg(rawSvg);
+  if (!clean) return '';
+  return `
+    <div class="figural-zoom-wrap">
+      ${clean}
+      <button type="button" class="figural-zoom-btn no-print" aria-label="Perbesar Gambar Figural" title="Perbesar Gambar">
+        <i data-lucide="maximize-2" class="w-3.5 h-3.5 shrink-0"></i>
+        <span>Perbesar Gambar</span>
+      </button>
+    </div>
+  `;
+}
+
+let svgLightboxLastFocus = null;
+function openSvgLightbox(svgHtml, triggerEl = null) {
+  const lb = document.getElementById('svgLightbox');
+  const stage = document.getElementById('svgLightboxStage');
+  if (!lb || !stage || !svgHtml) return;
+  svgLightboxLastFocus = triggerEl || document.activeElement;
+  stage.innerHTML = sanitizeSvg(svgHtml);
+  lb.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  if (window.lucide) lucide.createIcons();
+  document.getElementById('closeSvgLightboxBtn')?.focus();
+}
+
+function closeSvgLightbox() {
+  const lb = document.getElementById('svgLightbox');
+  const stage = document.getElementById('svgLightboxStage');
+  if (!lb || lb.classList.contains('hidden')) return;
+  lb.classList.add('hidden');
+  if (stage) stage.innerHTML = '';
+  document.body.style.overflow = '';
+  if (svgLightboxLastFocus && typeof svgLightboxLastFocus.focus === 'function') {
+    svgLightboxLastFocus.focus();
+  }
+  svgLightboxLastFocus = null;
+}
+
 function renderCurrentQuestion() {
   const s = appState.session;
   if (!s) return;
@@ -3438,7 +3487,7 @@ function renderCurrentQuestion() {
 
   const visualEl = document.getElementById('questionVisual');
   if (q.visualSvg) {
-    visualEl.innerHTML = sanitizeSvg(q.visualSvg);
+    visualEl.innerHTML = renderZoomableVisualSvg(q.visualSvg);
     visualEl.classList.remove('hidden');
   } else {
     visualEl.innerHTML = '';
@@ -3484,16 +3533,16 @@ function renderCurrentQuestion() {
         extraBadge = `<span class="ml-auto shrink-0 whitespace-nowrap px-2 py-0.5 rounded-md text-[11px] font-bold ${w === 5 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">Poin ${w}</span>`;
         if (isSelected) {
           cardClass = w === 5 ? 'border-emerald-500 bg-emerald-50 text-emerald-950' : 'border-blue-500 bg-blue-50 text-blue-950';
-          badgeClass = w === 5 ? 'bg-emerald-600 text-white' : 'bg-blue-600 text-white';
+          badgeClass = w === 5 ? 'bg-emerald-700 text-white' : 'bg-blue-600 text-white';
         } else if (w === 5) {
           cardClass = 'border-emerald-300 bg-emerald-50/50 text-emerald-900';
-          badgeClass = 'bg-emerald-600 text-white';
+          badgeClass = 'bg-emerald-700 text-white';
         }
       } else {
         const isCorrect = idx === q.correctIndex;
         if (isCorrect) {
           cardClass = 'border-emerald-500 bg-emerald-50 text-emerald-950';
-          badgeClass = 'bg-emerald-600 text-white';
+          badgeClass = 'bg-emerald-700 text-white';
           extraBadge = '<span class="ml-auto shrink-0 whitespace-nowrap px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800">Benar (+5)</span>';
         } else if (isSelected && !isCorrect) {
           cardClass = 'border-rose-400 bg-rose-50 text-rose-950';
@@ -3507,7 +3556,7 @@ function renderCurrentQuestion() {
     }
 
     return `
-      <button type="button" data-option-idx="${idx}" ${isLocked ? 'disabled aria-disabled="true"' : ''} class="option-btn ${isLocked ? 'option-locked ' : ''}w-full text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${cardClass}">
+      <button type="button" role="radio" aria-checked="${isSelected ? 'true' : 'false'}" data-option-idx="${idx}" ${isLocked ? 'disabled aria-disabled="true"' : ''} class="option-btn ${isLocked ? 'option-locked ' : ''}w-full text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${cardClass}">
         <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeClass}">${letters[idx]}</span>
         <span class="text-sm leading-relaxed flex-1 min-w-0">${escapeHtml(optText)}</span>
         ${extraBadge}
@@ -3620,13 +3669,18 @@ function renderQuestionGrid() {
       if (isFlagged) {
         cls = 'bg-amber-400 text-amber-950 border-amber-500';
       } else if (isAnswered) {
-        cls = 'bg-emerald-500 text-white border-emerald-600';
+        cls = 'bg-emerald-700 text-white border-emerald-800';
       }
       if (isCurrent) {
         cls += ' ring-2 ring-blue-600 ring-offset-1 font-extrabold';
       }
+      const statusParts = [`Soal ${idx + 1}`];
+      if (isCurrent) statusParts.push('aktif');
+      statusParts.push(isAnswered ? 'dijawab' : 'belum dijawab');
+      if (isFlagged) statusParts.push('ditandai ragu');
+      const ariaCurrentAttr = isCurrent ? ' aria-current="step"' : '';
       return `
-        <button type="button" data-q-jump="${idx}" class="q-jump-btn h-9 rounded-lg border text-xs font-bold transition ${cls}">
+        <button type="button" data-q-jump="${idx}"${ariaCurrentAttr} aria-label="${statusParts.join(', ')}" class="q-jump-btn h-9 rounded-lg border text-xs font-bold transition ${cls}">
           ${idx + 1}
         </button>
       `;
@@ -4204,7 +4258,7 @@ function renderReviewList() {
           </div>
         </div>
         <p class="text-sm font-medium text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(q.text)}</p>
-        ${q.visualSvg ? sanitizeSvg(q.visualSvg) : ''}
+        ${q.visualSvg ? renderZoomableVisualSvg(q.visualSvg) : ''}
         <div class="space-y-1.5">${optRows}</div>
         <div class="exp-box rounded-lg bg-blue-50/70 border border-blue-100 p-3 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5">
           <div><strong class="text-blue-900">Pembahasan:</strong> ${hl(q.explanation)}</div>
@@ -4434,7 +4488,7 @@ function buildExplorerCardHtml(q, idx, animate = false) {
       </div>
 
       <p class="text-sm font-medium text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(q.text)}</p>
-      ${q.visualSvg ? sanitizeSvg(q.visualSvg) : ''}
+      ${q.visualSvg ? renderZoomableVisualSvg(q.visualSvg) : ''}
       <div class="space-y-1.5">${optHtml}</div>
 
       ${isRevealed ? `
@@ -4978,7 +5032,7 @@ function renderModuleReader(modId) {
                 ${isAnswered ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${scoreText}</span>` : ''}
               </div>
               <p class="text-sm font-medium text-slate-900 leading-relaxed">${hl(q.text)}</p>
-              ${q.visualSvg ? `<div class="my-2">${sanitizeSvg(q.visualSvg)}</div>` : ''}
+              ${q.visualSvg ? `<div class="my-2">${renderZoomableVisualSvg(q.visualSvg)}</div>` : ''}
               <div class="space-y-2">
                 ${q.options.map((opt, optIdx) => {
                   let btnCls = 'border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 text-slate-800';
@@ -5923,9 +5977,15 @@ function bindEvents() {
   document.getElementById('brandHomeBtn')?.addEventListener('click', () => switchView('dashboard'));
   document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
     const mobileNav = document.getElementById('mobileNav');
+    const menuBtn = document.getElementById('mobileMenuBtn');
     if (!mobileNav) return;
-    if (isOverlayVisible(mobileNav)) animateOverlayClose(mobileNav, 160);
-    else animateOverlayOpen(mobileNav);
+    if (isOverlayVisible(mobileNav)) {
+      animateOverlayClose(mobileNav, 160);
+      menuBtn?.setAttribute('aria-expanded', 'false');
+    } else {
+      animateOverlayOpen(mobileNav);
+      menuBtn?.setAttribute('aria-expanded', 'true');
+    }
   });
 
   document.getElementById('resumeCatHeaderBtn')?.addEventListener('click', () => {
@@ -6311,6 +6371,9 @@ function bindEvents() {
     renderCurrentQuestion();
     renderQuestionGrid();
     saveActiveSession({ silent: true });
+    // UX-08: Pulihkan fokus keyboard ke tombol opsi terpilih
+    const activeOptBtn = document.querySelector(`#optionsContainer .option-btn[data-option-idx="${optIdx}"]`);
+    if (activeOptBtn && !activeOptBtn.disabled) activeOptBtn.focus({ preventScroll: true });
   });
 
   document.getElementById('questionGrid')?.addEventListener('click', (e) => {
@@ -6720,6 +6783,31 @@ function bindEvents() {
         : 'Urutan opsi jawaban diatur ke urutan baku A–E pada sesi berikutnya.');
     });
   }
+  const keyboardShortcutsToggleBtn = document.getElementById('keyboardShortcutsToggleBtn');
+  if (keyboardShortcutsToggleBtn) {
+    keyboardShortcutsToggleBtn.addEventListener('click', () => {
+      appState.prefs.keyboardShortcuts = appState.prefs.keyboardShortcuts === false ? true : false;
+      savePersistedState();
+      applyPreferences();
+      showToast(appState.prefs.keyboardShortcuts
+        ? 'Pintasan keyboard (A–E, R) diaktifkan untuk layar ujian.'
+        : 'Pintasan keyboard (A–E, R) dimatikan.');
+    });
+  }
+
+  // UX-05: Delegasi Lightbox Zoom untuk seluruh visual SVG Figural
+  document.addEventListener('click', (e) => {
+    const zoomBtn = e.target.closest('.figural-zoom-btn');
+    if (zoomBtn) {
+      const wrap = zoomBtn.closest('.figural-zoom-wrap');
+      const svgEl = wrap && wrap.querySelector('svg');
+      if (svgEl) openSvgLightbox(svgEl.outerHTML, zoomBtn);
+      return;
+    }
+    if (e.target.id === 'svgLightbox' || e.target.closest('#closeSvgLightboxBtn')) {
+      closeSvgLightbox();
+    }
+  });
   // Automatic Light-Mode Print / PDF Export Management (Ctrl+P & #printCheatBtn)
   let wasDarkBeforePrint = false;
   let isPrintModeActive = false;
@@ -7318,25 +7406,44 @@ function bindEvents() {
     });
   });
 
-  // Keyboard shortcuts for CAT runner
+  // Keyboard shortcuts for CAT runner (UX-04: hanya aktif saat layar soal terbuka, tanpa overlay/modal, dan fokus aman)
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const lb = document.getElementById('svgLightbox');
+      if (lb && !lb.classList.contains('hidden')) {
+        e.preventDefault();
+        closeSvgLightbox();
+        return;
+      }
+    }
+    if (appState.prefs.keyboardShortcuts === false) return;
     if (!appState.session || appState.session.finished || appState.currentView !== 'practice') return;
+    const runnerHidden = document.getElementById('practice-runner')?.classList.contains('hidden');
+    if (runnerHidden) return;
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-    const modalHidden = document.getElementById('appModal')?.classList.contains('hidden');
-    if (!modalHidden) return;
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
+    if ((tag === 'button' || tag === 'a') && !e.target.closest('#optionsContainer')) return;
+    const modalOpen = !document.getElementById('appModal')?.classList.contains('hidden');
+    const lightboxOpen = !document.getElementById('svgLightbox')?.classList.contains('hidden');
+    const drawerOpen = !document.getElementById('mobileQuestionDrawer')?.classList.contains('hidden');
+    const mobileNavOpen = !document.getElementById('mobileNav')?.classList.contains('hidden');
+    if (modalOpen || lightboxOpen || drawerOpen || mobileNavOpen) return;
 
     const key = e.key.toLowerCase();
     const optMap = { a: 0, b: 1, c: 2, d: 3, e: 4 };
     if (key in optMap) {
+      if (checkActiveCatDeadline()) return;
       const s = appState.session;
       const q = s.questions[s.currentIndex];
       // Blokir shortcut A-E jika soal sudah dijawab di Mode Belajar (pembahasan instan)
       if (s.mode === 'practice' && s.answers[q.id] !== undefined) return;
-      s.answers[q.id] = optMap[key];
+      const optIdx = optMap[key];
+      s.answers[q.id] = optIdx;
       renderCurrentQuestion();
       renderQuestionGrid();
       saveActiveSession({ silent: true });
+      const activeOptBtn = document.querySelector(`#optionsContainer .option-btn[data-option-idx="${optIdx}"]`);
+      if (activeOptBtn && !activeOptBtn.disabled) activeOptBtn.focus({ preventScroll: true });
     } else if (e.key === 'ArrowRight') {
       if (appState.session.currentIndex < appState.session.questions.length - 1) {
         navigateToQuestion(appState.session.currentIndex + 1);
@@ -7346,6 +7453,7 @@ function bindEvents() {
         navigateToQuestion(appState.session.currentIndex - 1);
       }
     } else if (key === 'r') {
+      if (checkActiveCatDeadline()) return;
       const q = appState.session.questions[appState.session.currentIndex];
       appState.session.flagged[q.id] = !appState.session.flagged[q.id];
       renderCurrentQuestion();
