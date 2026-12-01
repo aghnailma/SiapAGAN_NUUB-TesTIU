@@ -37,12 +37,12 @@ function mulberry32(seed) {
 // ---------------------------------------------------------------------------
 // 1. Skema seluruh bank soal
 // ---------------------------------------------------------------------------
-const EXPECTED_TOTAL = 1020;
-const EXPECTED_SUBTESTS = { TWK: 340, TIU: 340, TKP: 340 };
-const EXPECTED_PACKAGES = 34;
-const EXPECTED_FIGURAL_SVG = 85;
-const EXPECTED_FIGURAL_TEXT = 26;
-const EXPECTED_FIGURAL_TOTAL = 111;
+const EXPECTED_TOTAL = 1140;
+const EXPECTED_SUBTESTS = { TWK: 380, TIU: 380, TKP: 380 };
+const EXPECTED_PACKAGES = 38;
+const EXPECTED_FIGURAL_SVG = 95;
+const EXPECTED_FIGURAL_TEXT = 27;
+const EXPECTED_FIGURAL_TOTAL = 122;
 const SUBTESTS = ['TWK', 'TIU', 'TKP'];
 const LEVELS = ['Standar', 'HOTS'];
 
@@ -446,7 +446,7 @@ function summarizeTkpRange(fromPkg, toPkg) {
 
 const tkpRange1 = summarizeTkpRange(1, 20);
 const tkpRange2 = summarizeTkpRange(21, 30);
-const tkpRange3 = summarizeTkpRange(31, 34);
+const tkpRange3 = summarizeTkpRange(31, 38);
 
 console.log(`Soal dicek      : ${questions.length} (TWK ${counts.TWK}, TIU ${counts.TIU} [Figural ${figuralTotal}: ${figuralSvg} SVG + ${figuralText} teks], TKP ${counts.TKP})`);
 console.log(`Level soal      : Standar ${levelCounts.Standar} + HOTS ${levelCounts.HOTS} = ${levelCounts.Standar + levelCounts.HOTS}`);
@@ -458,7 +458,7 @@ console.log(`Posisi Skor5 TKP: ${tkpPosSummary}`);
 console.log(`Bias Panjang TKP: ${tkp5LongestTotal}/${tkpQuestions.length} (${tkpBiasPct}%) opsi skor 5 terpanjang [ketat: ${tkp5StrictlyLongest}/${tkpQuestions.length}]`);
 console.log(`  - Paket 1–20  : ${tkpRange1.longest}/${tkpRange1.count} (${tkpRange1.pct}%) [ketat: ${tkpRange1.strict}/${tkpRange1.count}] | pos5 A–E: [${tkpRange1.p5.join(', ')}]`);
 console.log(`  - Paket 21–30 : ${tkpRange2.longest}/${tkpRange2.count} (${tkpRange2.pct}%) [ketat: ${tkpRange2.strict}/${tkpRange2.count}] | pos5 A–E: [${tkpRange2.p5.join(', ')}]`);
-console.log(`  - Paket 31–34 : ${tkpRange3.longest}/${tkpRange3.count} (${tkpRange3.pct}%) [ketat: ${tkpRange3.strict}/${tkpRange3.count}] | pos5 A–E: [${tkpRange3.p5.join(', ')}]`);
+console.log(`  - Paket 31–38 : ${tkpRange3.longest}/${tkpRange3.count} (${tkpRange3.pct}%) [ketat: ${tkpRange3.strict}/${tkpRange3.count}] | pos5 A–E: [${tkpRange3.p5.join(', ')}]`);
 console.log(`Rata2 Karakter  : ${tkpAvgSummary}`);
 console.log('Per Paket (S5 terpanjang):');
 pkgs.forEach((pkg) => {
