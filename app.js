@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261130-2';
+const ASSET_VERSION = '20261201-1';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -1714,7 +1714,7 @@ function renderHomeSubtestBars(catSessions) {
     }
   });
 
-  // Target Harian & Progres 30 Paket
+  // Target Harian & Progres 40 Paket
   const todayDone = getTodayCompletedCount();
   const dailyGoal = Number(appState.prefs.dailyGoal) || 15;
   const dailyPct = Math.min(100, Math.round((todayDone / dailyGoal) * 100));
@@ -1727,7 +1727,7 @@ function renderHomeSubtestBars(catSessions) {
   }
   if (dailyBar) dailyBar.style.width = `${dailyPct}%`;
 
-  const totalPkgs = 30;
+  const totalPkgs = document.querySelectorAll('#catRegularPackagesGrid .cat-pkg-card').length || 40;
   const donePkgsSet = new Set();
   appState.history.forEach((h) => {
     if (h.pkg && /^paket\d+$/.test(h.pkg)) donePkgsSet.add(h.pkg);
@@ -2183,6 +2183,16 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
         ...QUESTION_BANK.filter((q) => q.pkg === pkg && q.subtest === 'TKP')
       ];
       const pkgNames = {
+        paket40: 'Tryout CAT Paket 40 (Kedaulatan ZEE & Transformasi SPBE)',
+        paket39: 'Tryout CAT Paket 39 (Indikasi Geografis & Interoperabilitas)',
+        paket38: 'Tryout CAT Paket 38 (Diplomasi KMB & Ruang Digital)',
+        paket37: 'Tryout CAT Paket 37 (Industri Strategis & LHKPN)',
+        paket36: 'Tryout CAT Paket 36 (UNCLOS 1982 & Diaspora Riset)',
+        paket35: 'Tryout CAT Paket 35 (Bahasa Daerah & Ketahanan Siber)',
+        paket34: 'Tryout CAT Paket 34 (Sumpah Pemuda & Akuntabilitas)',
+        paket33: 'Tryout CAT Paket 33 (Ekonomi Maritim & Energi)',
+        paket32: 'Tryout CAT Paket 32 (Diplomasi Budaya & Netralitas)',
+        paket31: 'Tryout CAT Paket 31 (Kedaulatan Ekonomi & SPBE)',
         paket30: 'Tryout CAT Paket 30 (Evaluasi Komprehensif SKD)',
         paket29: 'Tryout CAT Paket 29 (Ideologi Terbuka & Proyeksi)',
         paket28: 'Tryout CAT Paket 28 (Ketahanan Pangan & Netralitas)',
@@ -3937,6 +3947,7 @@ function applyCatPackageGroupFilter() {
     if (group === '1-10') show = num >= 1 && num <= 10;
     else if (group === '11-20') show = num >= 11 && num <= 20;
     else if (group === '21-30') show = num >= 21 && num <= 30;
+    else if (group === '31-40') show = num >= 31 && num <= 40;
     else if (group === 'TODO') show = !isDone;
     card.classList.toggle('hidden', !show);
     if (show) visibleCount += 1;
@@ -3968,9 +3979,9 @@ function renderCatPackageProgress() {
     }
   }
 
-  // 2. Regular Package Cards (30 Packages)
+  // 2. Regular Package Cards (40 Packages)
   const cards = Array.from(document.querySelectorAll('#catRegularPackagesGrid .cat-pkg-card'));
-  const totalPkgs = cards.length || 30;
+  const totalPkgs = cards.length || 40;
   let doneCount = 0;
   cards.forEach((card) => {
     const pkg = card.getAttribute('data-cat-pkg');

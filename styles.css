@@ -1065,7 +1065,7 @@ body.zen-mode main {
   color: #ffffff;
 }
 
-/* Package Group Filter Bar (30 Packages — clean wrap on desktop & mobile) */
+/* Package Group Filter Bar (40 Packages — clean wrap on desktop & mobile) */
 .cat-pkg-group-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1073,7 +1073,7 @@ body.zen-mode main {
   gap: 0.4rem;
 }
 
-/* Figural Split Pill (75 SVG · 25 Teks) */
+/* Figural Split Pill (100 SVG · 28 Teks) */
 .figural-split-pill {
   display: inline-flex;
   align-items: center;
