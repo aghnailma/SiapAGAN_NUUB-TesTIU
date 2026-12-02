@@ -2561,19 +2561,25 @@ body.zen-mode main {
 }
 .anim-icon-pop { animation: iconMicroPop 200ms var(--ease-snappy); }
 
-.dashboard-accordion > summary {
+.dashboard-accordion > summary,
+.materials-kisi-accordion > summary {
   list-style: none;
   transition: background-color 150ms var(--ease-snappy);
 }
-.dashboard-accordion > summary::-webkit-details-marker { display: none; }
-.dashboard-accordion > summary:focus-visible {
+.dashboard-accordion > summary::-webkit-details-marker,
+.materials-kisi-accordion > summary::-webkit-details-marker { display: none; }
+.dashboard-accordion > summary:focus-visible,
+.materials-kisi-accordion > summary:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
   border-radius: 0.75rem;
 }
-.dashboard-accordion .accordion-chevron { transition: transform 180ms var(--ease-snappy); }
-.dashboard-accordion[open] .accordion-chevron { transform: rotate(180deg); }
-.dashboard-accordion[open] > div { animation: viewEnter 160ms var(--ease-snappy) both; }
+.dashboard-accordion .accordion-chevron,
+.materials-kisi-accordion .accordion-chevron { transition: transform 180ms var(--ease-snappy); }
+.dashboard-accordion[open] .accordion-chevron,
+.materials-kisi-accordion[open] .accordion-chevron { transform: rotate(180deg); }
+.dashboard-accordion[open] > div,
+.materials-kisi-accordion[open] > div { animation: viewEnter 160ms var(--ease-snappy) both; }
 
 /* Shared snappy interactive transitions (exam swaps stay instant) */
 .nav-btn,
@@ -2695,7 +2701,8 @@ body.zen-mode main {
   .mq-opt-btn:hover:not(:disabled) {
     box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.16);
   }
-  .dashboard-accordion > summary:hover {
+  .dashboard-accordion > summary:hover,
+  .materials-kisi-accordion > summary:hover {
     background-color: var(--bg-subtle);
   }
 }
@@ -3720,7 +3727,8 @@ body.dark-mode div.figural-visual span {
   body.dark-mode .mq-opt-btn:hover:not(:disabled) {
     box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.55);
   }
-  body.dark-mode .dashboard-accordion > summary:hover {
+  body.dark-mode .dashboard-accordion > summary:hover,
+  body.dark-mode .materials-kisi-accordion > summary:hover {
     background-color: #221e33;
   }
 }
@@ -4274,7 +4282,12 @@ body.dark-mode .footer-guide-link:hover {
   #youtubeVideosGrid > article,
   #glossaryGrid > div,
   #resultScoreCards > div,
-  #materials-cheat-pane tr {
+  #materials-cheat-pane tr,
+  #materialsKisiAccordion,
+  #kisiKisiContent > div,
+  #calcPassingGradeRef,
+  .home-pg-big-card,
+  #calcPassingGradeRef tr {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }

@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-19" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-20" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -555,125 +555,6 @@
 
         <div id="weaknessAnalysisBox" class="space-y-2.5"></div>
       </section>
-
-      <!-- BLOK 4: KISI-KISI RESMI SKD 2026 (KEPMENPANRB 674/2026) INTERAKTIF -->
-      <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4" aria-labelledby="homeKisiHeading">
-        <div class="flex flex-wrap items-start justify-between gap-2.5">
-          <div>
-            <h2 id="homeKisiHeading" class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
-              <i data-lucide="book-check" class="w-4 h-4 sm:w-5 sm:h-5 text-blue-600"></i>
-              <span>Kisi-Kisi Resmi SKD 2026</span>
-            </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Mengacu Lampiran I Huruf F angka 1 <strong>KepmenPANRB No. 674 Tahun 2026</strong> beserta penanda aspek yang diperbarui.</p>
-          </div>
-          <span class="kisi-update-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0">
-            <i data-lucide="sparkles" class="w-3 h-3"></i>
-            <span>5 Pembaruan 2026</span>
-          </span>
-        </div>
-
-        <div id="kisiSubtestTabs" class="home-pill-tabs" role="tablist" aria-label="Kisi-Kisi Resmi SKD 2026">
-          <button type="button" data-kisi-tab="TWK" role="tab" aria-selected="true" class="kisi-tab-btn home-pill-tab is-active">TWK · 5 Aspek</button>
-          <button type="button" data-kisi-tab="TIU" role="tab" aria-selected="false" class="kisi-tab-btn home-pill-tab">TIU · 3 Kelompok</button>
-          <button type="button" data-kisi-tab="TKP" role="tab" aria-selected="false" class="kisi-tab-btn home-pill-tab">TKP · 6 Aspek</button>
-        </div>
-
-        <div id="kisiKisiContent" class="space-y-3"></div>
-      </section>
-
-      <!-- BLOK 5: NILAI AMBANG BATAS 2026 (3 KARTU BESAR) + ALUR BELAJAR 2×2 -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Nilai Ambang Batas 2026 -->
-        <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm flex flex-col justify-between gap-4" aria-labelledby="homePgHeading">
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 id="homePgHeading" class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
-                  <i data-lucide="award" class="w-4 h-4 sm:w-5 sm:h-5 text-indigo-600"></i>
-                  <span>Nilai Ambang Batas SKD 2026</span>
-                </h2>
-                <p class="text-xs text-slate-500 mt-0.5">Formasi Umum wajib memenuhi ketiganya (Kumulatif minimal <strong>311 / 550</strong>).</p>
-              </div>
-              <button id="homeOpenCalcBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold transition">
-                <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
-                <span>Kalkulator Skor</span>
-              </button>
-            </div>
-
-            <!-- 3 Big Passing Grade Cards -->
-            <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5">
-              <div class="home-pg-big-card rounded-xl border border-blue-200 bg-blue-50/70 p-3 sm:p-4 text-center space-y-1">
-                <div class="text-[11px] sm:text-xs font-extrabold text-blue-800 uppercase tracking-wide">TWK</div>
-                <div class="text-2xl sm:text-4xl font-extrabold text-slate-900 tabular-nums leading-none">65</div>
-                <div class="text-[11px] text-slate-600 font-medium pt-1">30 soal · maks 150</div>
-              </div>
-              <div class="home-pg-big-card rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 sm:p-4 text-center space-y-1">
-                <div class="text-[11px] sm:text-xs font-extrabold text-indigo-800 uppercase tracking-wide">TIU</div>
-                <div class="text-2xl sm:text-4xl font-extrabold text-slate-900 tabular-nums leading-none">80</div>
-                <div class="text-[11px] text-slate-600 font-medium pt-1">35 soal · maks 175</div>
-              </div>
-              <div class="home-pg-big-card rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 sm:p-4 text-center space-y-1">
-                <div class="text-[11px] sm:text-xs font-extrabold text-emerald-800 uppercase tracking-wide">TKP</div>
-                <div class="text-2xl sm:text-4xl font-extrabold text-slate-900 tabular-nums leading-none">166</div>
-                <div class="text-[11px] text-slate-600 font-medium pt-1">45 soal · maks 225</div>
-              </div>
-            </div>
-
-            <!-- Kebutuhan Khusus Compact Strip -->
-            <div class="home-special-box rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs space-y-1.5">
-              <div class="font-bold text-slate-800">Kebutuhan Khusus (Lampiran II KepmenPANRB 674/2026)</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-600">
-                <div>• <strong>Cumlaude &amp; Diaspora:</strong> TIU ≥ 85 · Kumulatif ≥ 311</div>
-                <div>• <strong>Disabilitas &amp; Papua:</strong> TIU ≥ 60 · Kumulatif ≥ 286</div>
-              </div>
-              <p class="text-[11px] text-slate-500 leading-relaxed">
-                <strong>Olahragawan Berprestasi</strong> mengikuti ketentuan khusus sesuai Kepmen/pengumuman instansi. Waktu SKD 100 menit (130 menit khusus disabilitas sensorik netra pada formasi kebutuhan khusus disabilitas). Nilai salah/kosong = 0.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Alur Belajar 2×2 -->
-        <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm flex flex-col justify-between gap-4" aria-labelledby="homeFlowHeading">
-          <div>
-            <h2 id="homeFlowHeading" class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
-              <i data-lucide="footprints" class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600"></i>
-              <span>Alur Belajar Efektif</span>
-            </h2>
-            <p class="text-xs text-slate-500 mt-0.5">4 langkah urut agar progresmu konsisten hingga hari ujian.</p>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-3 flex-1">
-            <button type="button" data-home-flow="materials" class="home-flow-card text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-blue-400 transition flex flex-col justify-between gap-2">
-              <span class="home-flow-num">1</span>
-              <div>
-                <div class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">Pahami Materi</div>
-                <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">30 modul &amp; 100 flashcard</div>
-              </div>
-            </button>
-            <button type="button" data-home-flow="custom" class="home-flow-card text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-indigo-400 transition flex flex-col justify-between gap-2">
-              <span class="home-flow-num">2</span>
-              <div>
-                <div class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">Latihan per Topik</div>
-                <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">Filter aspek 674/2026</div>
-              </div>
-            </button>
-            <button type="button" data-home-flow="tryout" class="home-flow-card text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-emerald-400 transition flex flex-col justify-between gap-2">
-              <span class="home-flow-num">3</span>
-              <div>
-                <div class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">Tryout CAT <span data-count="packages">50</span> Paket</div>
-                <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">Paket seragam &amp; Marathon</div>
-              </div>
-            </button>
-            <button type="button" data-home-flow="explorer" class="home-flow-card text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-amber-400 transition flex flex-col justify-between gap-2">
-              <span class="home-flow-num">4</span>
-              <div>
-                <div class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">Evaluasi &amp; Perbaiki</div>
-                <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">Bank <span data-count="questions">1500</span> soal &amp; soal salah</div>
-              </div>
-            </button>
-          </div>
-        </section>
-      </div>
 
       <!-- ANALITIK LANJUTAN: FULL-WIDTH STACKED (ANALISIS & TREN SKOR + RIWAYAT SESI LATIHAN) -->
       <div class="space-y-5">
@@ -2085,6 +1966,41 @@
         </div>
       </div>
 
+      <!-- REFERENSI RESMI: KISI-KISI 21 INDIKATOR SKD 2026 (COLLAPSIBLE, TERTUTUP DEFAULT AGAR RINGKAS DI MOBILE) -->
+      <details id="materialsKisiAccordion" class="materials-kisi-accordion bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between gap-2.5 px-4 py-3 sm:px-5 sm:py-3.5 cursor-pointer select-none">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="p-1.5 rounded-lg bg-blue-50 text-blue-600 shrink-0"><i data-lucide="book-check" class="w-4 h-4"></i></span>
+            <div class="min-w-0">
+              <div id="materialsKisiHeading" class="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug truncate">Kisi-Kisi Resmi 21 Indikator SKD 2026</div>
+              <div class="text-[11px] text-slate-500 leading-snug truncate">Acuan Lampiran I KepmenPANRB No. 674/2026 · klik untuk lihat aspek &amp; latihan</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="kisi-update-badge hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold">
+              <i data-lucide="sparkles" class="w-3 h-3"></i>
+              <span>5 Pembaruan 2026</span>
+            </span>
+            <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+          </div>
+        </summary>
+        <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-100 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-slate-500 leading-relaxed">Mengacu Lampiran I Huruf F angka 1 <strong>KepmenPANRB No. 674 Tahun 2026</strong> beserta penanda aspek yang diperbarui.</p>
+            <span class="kisi-update-badge sm:hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0">
+              <i data-lucide="sparkles" class="w-3 h-3"></i>
+              <span>5 Pembaruan 2026</span>
+            </span>
+          </div>
+          <div id="kisiSubtestTabs" class="home-pill-tabs" role="tablist" aria-label="Kisi-Kisi Resmi SKD 2026">
+            <button type="button" data-kisi-tab="TWK" role="tab" aria-selected="true" class="kisi-tab-btn home-pill-tab is-active">TWK · 5 Aspek</button>
+            <button type="button" data-kisi-tab="TIU" role="tab" aria-selected="false" class="kisi-tab-btn home-pill-tab">TIU · 3 Kelompok</button>
+            <button type="button" data-kisi-tab="TKP" role="tab" aria-selected="false" class="kisi-tab-btn home-pill-tab">TKP · 6 Aspek</button>
+          </div>
+          <div id="kisiKisiContent" class="space-y-3"></div>
+        </div>
+      </details>
+
       <!-- Mode 0: Jalur Belajar Pemula (Sequential Guided Path + Inline Lesson & Quiz Reader) -->
       <div id="materials-path-pane" class="space-y-5">
         <!-- Roadmap Overview -->
@@ -2543,6 +2459,86 @@
           <div id="calcAdviceBox" class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600 leading-relaxed"></div>
         </div>
       </div>
+
+      <!-- REFERENSI RESMI: NILAI AMBANG BATAS & KETENTUAN PEMBOBOTAN SKD 2026 -->
+      <section id="calcPassingGradeRef" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4" aria-labelledby="calcPgRefHeading">
+        <div>
+          <h2 id="calcPgRefHeading" class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4 sm:w-5 sm:h-5 text-indigo-600"></i>
+            <span>Nilai Ambang Batas &amp; Ketentuan Resmi SKD 2026</span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">Mengacu Lampiran II <strong>KepmenPANRB No. 674 Tahun 2026</strong>. Formasi Umum wajib memenuhi ketiga ambang batas subtes (kumulatif minimal <strong>311 / 550</strong>).</p>
+        </div>
+
+        <!-- 3 Big Passing Grade Cards (Formasi Umum) -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+          <div class="home-pg-big-card rounded-xl border border-blue-200 bg-blue-50/70 p-3 sm:p-4 text-center space-y-1">
+            <div class="text-[11px] sm:text-xs font-extrabold text-blue-800 uppercase tracking-wide">TWK</div>
+            <div class="text-2xl sm:text-4xl font-extrabold text-slate-900 tabular-nums leading-none">65</div>
+            <div class="text-[11px] text-slate-600 font-medium pt-1">30 soal · maks 150</div>
+          </div>
+          <div class="home-pg-big-card rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 sm:p-4 text-center space-y-1">
+            <div class="text-[11px] sm:text-xs font-extrabold text-indigo-800 uppercase tracking-wide">TIU</div>
+            <div class="text-2xl sm:text-4xl font-extrabold text-slate-900 tabular-nums leading-none">80</div>
+            <div class="text-[11px] text-slate-600 font-medium pt-1">35 soal · maks 175</div>
+          </div>
+          <div class="home-pg-big-card rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 sm:p-4 text-center space-y-1">
+            <div class="text-[11px] sm:text-xs font-extrabold text-emerald-800 uppercase tracking-wide">TKP</div>
+            <div class="text-2xl sm:text-4xl font-extrabold text-slate-900 tabular-nums leading-none">166</div>
+            <div class="text-[11px] text-slate-600 font-medium pt-1">45 soal · maks 225</div>
+          </div>
+        </div>
+
+        <!-- Tabel Ambang Batas Lintas Kategori Formasi (Aman Gulir Horizontal di Mobile 375px) -->
+        <div class="overflow-x-auto max-w-full rounded-xl border border-slate-200">
+          <table class="w-full text-xs text-left border-collapse min-w-[460px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                <th class="py-2.5 px-3 font-bold">Kategori Formasi</th>
+                <th class="py-2.5 px-3 font-bold text-center">TWK</th>
+                <th class="py-2.5 px-3 font-bold text-center">TIU</th>
+                <th class="py-2.5 px-3 font-bold text-center">TKP</th>
+                <th class="py-2.5 px-3 font-bold text-center">Kumulatif Min.</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">Formasi Umum</td>
+                <td class="py-2.5 px-3 text-center font-bold tabular-nums">≥ 65</td>
+                <td class="py-2.5 px-3 text-center font-bold tabular-nums">≥ 80</td>
+                <td class="py-2.5 px-3 text-center font-bold tabular-nums">≥ 166</td>
+                <td class="py-2.5 px-3 text-center font-extrabold text-blue-700 tabular-nums">≥ 311</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">Cumlaude &amp; Diaspora</td>
+                <td class="py-2.5 px-3 text-center text-slate-500">—</td>
+                <td class="py-2.5 px-3 text-center font-bold tabular-nums">≥ 85</td>
+                <td class="py-2.5 px-3 text-center text-slate-500">—</td>
+                <td class="py-2.5 px-3 text-center font-extrabold text-indigo-700 tabular-nums">≥ 311</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900">Disabilitas / Papua / Daerah Tertinggal</td>
+                <td class="py-2.5 px-3 text-center text-slate-500">—</td>
+                <td class="py-2.5 px-3 text-center font-bold tabular-nums">≥ 60</td>
+                <td class="py-2.5 px-3 text-center text-slate-500">—</td>
+                <td class="py-2.5 px-3 text-center font-extrabold text-emerald-700 tabular-nums">≥ 286</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pembobotan & Ketentuan Khusus -->
+        <div class="home-special-box rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1.5">
+          <div class="font-bold text-slate-800">Pembobotan Nilai &amp; Ketentuan Waktu Resmi</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-600">
+            <div>• <strong>TWK (30 soal) &amp; TIU (35 soal):</strong> Benar = <strong>+5</strong>, salah/kosong = <strong>0</strong>.</div>
+            <div>• <strong>TKP (45 soal):</strong> Skala bobot <strong>1–5</strong>, tidak dijawab = <strong>0</strong>.</div>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            <strong>Olahragawan Berprestasi</strong> mengikuti ketentuan khusus sesuai Kepmen/pengumuman instansi. Waktu SKD <strong>100 menit</strong> (<strong>130 menit</strong> khusus disabilitas sensorik netra pada formasi kebutuhan khusus disabilitas). Skor maksimal total: <strong>550 poin</strong>.
+          </p>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -2719,6 +2715,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-19"></script>
+  <script src="./app.js?v=20261201-20"></script>
 </body>
 </html>

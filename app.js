@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-19';
+const ASSET_VERSION = '20261201-20';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -1269,6 +1269,7 @@ function doSwitchView(viewName) {
     appState.expLimit = appState.expPageSize;
     renderExplorer();
   } else if (viewName === 'materials') {
+    renderKisiKisiBlock();
     setMaterialMode(appState.materialMode || 'path');
   } else if (viewName === 'calculator') {
     updateCalculator();
@@ -2987,7 +2988,6 @@ function renderDashboard() {
 
   renderHomeSubtestBars(catSessions);
   renderWeaknessDiagnostics();
-  renderKisiKisiBlock();
   renderHistorySection();
   renderDashboardChart(catSessions);
   if (window.lucide) lucide.createIcons();
@@ -6282,10 +6282,6 @@ function bindEvents() {
   if (homeEditTargetBtn) {
     homeEditTargetBtn.addEventListener('click', () => switchView('calculator'));
   }
-  const homeOpenCalcBtn = document.getElementById('homeOpenCalcBtn');
-  if (homeOpenCalcBtn) {
-    homeOpenCalcBtn.addEventListener('click', () => switchView('calculator'));
-  }
   const homeOpenPackagesBtn = document.getElementById('homeOpenPackagesBtn');
   if (homeOpenPackagesBtn) {
     homeOpenPackagesBtn.addEventListener('click', () => {
@@ -6294,28 +6290,6 @@ function bindEvents() {
       setPracticeSetupTab('tryout');
     });
   }
-
-  // Alur Belajar 2×2 cards
-  document.querySelectorAll('[data-home-flow]').forEach((card) => {
-    card.addEventListener('click', () => {
-      const flow = card.getAttribute('data-home-flow');
-      if (flow === 'materials') {
-        appState.materialMode = 'path';
-        appState.activeModuleId = null;
-        switchView('materials');
-      } else if (flow === 'custom') {
-        switchView('practice');
-        showPracticeSubView('setup');
-        setPracticeSetupTab('custom');
-      } else if (flow === 'tryout') {
-        switchView('practice');
-        showPracticeSubView('setup');
-        setPracticeSetupTab('tryout');
-      } else if (flow === 'explorer') {
-        switchView('explorer');
-      }
-    });
-  });
 
   // Peta Kelemahan Sub-Materi Tabs & Actions
   const weakTabsEl = document.getElementById('weaknessSubtestTabs');
@@ -8123,6 +8097,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   safeRunInitStep('populateTopicDropdown', () => populateTopicDropdown());
   safeRunInitStep('syncAllCustomSelects', () => syncAllCustomSelects());
   safeRunInitStep('renderCatPackageProgress', () => renderCatPackageProgress());
+  safeRunInitStep('renderKisiKisiBlock', () => renderKisiKisiBlock());
   safeRunInitStep('doSwitchView(dashboard)', () => doSwitchView('dashboard'));
   safeRunInitStep('lucide.createIcons', () => {
     if (window.lucide) lucide.createIcons();
