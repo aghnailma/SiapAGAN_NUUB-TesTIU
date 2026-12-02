@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-20';
+const ASSET_VERSION = '20261201-21';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -627,6 +627,9 @@ const appState = {
   expRevealedIds: {},
   // Materials & flashcards
   materialMode: 'path',
+  materialTab: 'modul',
+  modulSubMode: 'path',
+  tricksSubMode: 'cheat',
   activeModuleId: null,
   moduleQuizAnswers: persisted.moduleQuizAnswers || {},
   moduleQuizOrders: persisted.moduleQuizOrders || {},
@@ -807,6 +810,16 @@ function updateKeywordToggleUI() {
   const btn = document.getElementById('kwToggleBtn');
   if (!btn) return;
   btn.setAttribute('aria-checked', String(on));
+}
+
+function stopSpeechIfSpeaking() {
+  try {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+    }
+  } catch (e) {
+    // Ignore
+  }
 }
 
 function speakText(text) {
@@ -1225,6 +1238,7 @@ function switchView(viewName) {
 }
 
 function doSwitchView(viewName) {
+  stopSpeechIfSpeaking();
   appState.currentView = viewName;
   let activeEl = null;
   ['dashboard', 'practice', 'explorer', 'materials', 'calculator'].forEach((v) => {
@@ -1269,8 +1283,7 @@ function doSwitchView(viewName) {
     appState.expLimit = appState.expPageSize;
     renderExplorer();
   } else if (viewName === 'materials') {
-    renderKisiKisiBlock();
-    setMaterialMode(appState.materialMode || 'path');
+    setMaterialTab(appState.materialTab || 'modul');
   } else if (viewName === 'calculator') {
     updateCalculator();
   }
@@ -5007,7 +5020,11 @@ function renderMaterials() {
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">Catatan Pribadi Topik Ini:</label>
             <textarea rows="2" data-mat-note="${m.id}" placeholder="Tambahkan rangkuman atau poin hafalan Anda sendiri..." class="mat-note-input w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${escapeHtml(noteVal)}</textarea>
           </div>
-          <div class="flex items-center justify-end">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <button type="button" data-open-module="${m.id}" class="open-module-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold transition">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>Buka Modul &amp; Kuis</span>
+            </button>
             <button type="button" data-mat-drill-cat="${m.cat}" data-mat-drill-topic="${m.drillTopic}" class="mat-drill-btn inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline">
               <span>Latih Soal ${m.title}</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
@@ -5149,11 +5166,16 @@ function renderLearningPath() {
 }
 
 function openModuleReader(modId) {
+  stopSpeechIfSpeaking();
   appState.activeModuleId = modId;
   if (!appState.moduleQuizAnswers[modId]) {
     appState.moduleQuizAnswers[modId] = {};
   }
-  renderLearningPath();
+  if (appState.materialTab !== 'modul') {
+    setMaterialTab('modul');
+  } else {
+    syncModulPaneUI();
+  }
   triggerEnterAnim(document.getElementById('moduleReaderPane'), 'anim-view-enter');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -5669,33 +5691,144 @@ function renderCatPackageProgress() {
   if (window.lucide) lucide.createIcons();
 }
 
-function setMaterialMode(mode) {
-  appState.materialMode = mode;
-  document.getElementById('materials-path-pane')?.classList.toggle('hidden', mode !== 'path');
-  document.getElementById('materials-list-pane')?.classList.toggle('hidden', mode !== 'list');
-  document.getElementById('materials-flash-pane')?.classList.toggle('hidden', mode !== 'flash');
-  document.getElementById('materials-cheat-pane')?.classList.toggle('hidden', mode !== 'cheat');
-  document.getElementById('materials-video-pane')?.classList.toggle('hidden', mode !== 'video');
+const MATERIAL_TABS = ['modul', 'flash', 'tricks', 'kisi'];
 
-  const tabMap = [
-    ['matModePathBtn', 'path'],
-    ['matModeListBtn', 'list'],
-    ['matModeFlashBtn', 'flash'],
-    ['matModeCheatBtn', 'cheat'],
-    ['matModeVideoBtn', 'video']
-  ];
-  tabMap.forEach(([id, key]) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const isActive = mode === key;
-    el.classList.toggle('mat-underline-tab-active', isActive);
-    el.setAttribute('aria-selected', String(isActive));
+function syncModulPaneUI() {
+  const switcherEl = document.getElementById('modulModeSwitcher');
+  const pathPane = document.getElementById('materials-path-pane');
+  const listPane = document.getElementById('materials-list-pane');
+  const subMode = appState.modulSubMode === 'catalog' ? 'catalog' : 'path';
+
+  document.querySelectorAll('#modulModeSwitcher [data-modul-mode]').forEach((btn) => {
+    const isActive = btn.getAttribute('data-modul-mode') === subMode;
+    btn.classList.toggle('is-active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
   });
 
-  if (mode === 'path') renderLearningPath();
-  if (mode === 'list') renderMaterials();
-  if (mode === 'flash') renderFlashcard();
-  if (mode === 'video') renderYoutubeVideos();
+  if (appState.activeModuleId) {
+    switcherEl?.classList.add('hidden');
+    listPane?.classList.add('hidden');
+    pathPane?.classList.remove('hidden');
+    renderLearningPath();
+    return;
+  }
+
+  switcherEl?.classList.remove('hidden');
+  if (subMode === 'catalog') {
+    pathPane?.classList.add('hidden');
+    listPane?.classList.remove('hidden');
+    renderMaterials();
+  } else {
+    listPane?.classList.add('hidden');
+    pathPane?.classList.remove('hidden');
+    renderLearningPath();
+  }
+}
+
+function setModulSubMode(subMode) {
+  stopSpeechIfSpeaking();
+  appState.modulSubMode = subMode === 'catalog' ? 'catalog' : 'path';
+  appState.materialMode = appState.modulSubMode === 'catalog' ? 'list' : 'path';
+  appState.activeModuleId = null;
+  if (appState.materialTab !== 'modul') {
+    setMaterialTab('modul');
+    return;
+  }
+  syncModulPaneUI();
+}
+
+function syncTricksPaneUI() {
+  const cheatPane = document.getElementById('materials-cheat-pane');
+  const videoPane = document.getElementById('materials-video-pane');
+  const subMode = appState.tricksSubMode === 'ebook' ? 'ebook' : 'cheat';
+
+  document.querySelectorAll('#tricksModeSwitcher [data-tricks-mode]').forEach((btn) => {
+    const isActive = btn.getAttribute('data-tricks-mode') === subMode;
+    btn.classList.toggle('is-active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
+
+  if (subMode === 'ebook') {
+    cheatPane?.classList.add('hidden');
+    videoPane?.classList.remove('hidden');
+    renderYoutubeVideos();
+  } else {
+    videoPane?.classList.add('hidden');
+    cheatPane?.classList.remove('hidden');
+    renderGlossary(document.getElementById('glossarySearchInput')?.value || '');
+    if (window.lucide) lucide.createIcons();
+  }
+}
+
+function setTricksSubMode(subMode) {
+  stopSpeechIfSpeaking();
+  appState.tricksSubMode = subMode === 'ebook' ? 'ebook' : 'cheat';
+  appState.materialMode = appState.tricksSubMode === 'ebook' ? 'video' : 'cheat';
+  if (appState.materialTab !== 'tricks') {
+    setMaterialTab('tricks');
+    return;
+  }
+  syncTricksPaneUI();
+}
+
+function setMaterialTab(tab, { focusTab = false } = {}) {
+  stopSpeechIfSpeaking();
+  const target = MATERIAL_TABS.includes(tab) ? tab : 'modul';
+  appState.materialTab = target;
+
+  document.getElementById('materials-modul-pane')?.classList.toggle('hidden', target !== 'modul');
+  document.getElementById('materials-flash-pane')?.classList.toggle('hidden', target !== 'flash');
+  document.getElementById('materials-tricks-pane')?.classList.toggle('hidden', target !== 'tricks');
+  document.getElementById('materials-kisi-pane')?.classList.toggle('hidden', target !== 'kisi');
+
+  document.querySelectorAll('#materialsSubTabs [data-mat-tab]').forEach((btn) => {
+    const isActive = btn.getAttribute('data-mat-tab') === target;
+    btn.classList.toggle('mat-underline-tab-active', isActive);
+    btn.setAttribute('aria-selected', String(isActive));
+    btn.setAttribute('tabindex', isActive ? '0' : '-1');
+    if (isActive && focusTab) btn.focus();
+  });
+
+  if (target === 'modul') {
+    appState.materialMode = appState.modulSubMode === 'catalog' ? 'list' : 'path';
+    syncModulPaneUI();
+  } else if (target === 'flash') {
+    appState.materialMode = 'flash';
+    renderFlashcard();
+  } else if (target === 'tricks') {
+    appState.materialMode = appState.tricksSubMode === 'ebook' ? 'video' : 'cheat';
+    syncTricksPaneUI();
+  } else if (target === 'kisi') {
+    appState.materialMode = 'kisi';
+    renderKisiKisiBlock();
+    if (window.lucide) lucide.createIcons();
+  }
+}
+
+// Backward-compatible wrapper untuk seluruh pemanggil lama ('path','list','all','modules','flash','cheat','tricks','video','ebook','kisi')
+function setMaterialMode(mode) {
+  const m = String(mode || 'path').toLowerCase();
+  if (m === 'path' || m === 'modul' || m === 'modules') {
+    appState.modulSubMode = 'path';
+    setMaterialTab('modul');
+  } else if (m === 'list' || m === 'all' || m === 'catalog') {
+    appState.modulSubMode = 'catalog';
+    appState.activeModuleId = null;
+    setMaterialTab('modul');
+  } else if (m === 'flash') {
+    setMaterialTab('flash');
+  } else if (m === 'cheat' || m === 'tricks') {
+    appState.tricksSubMode = 'cheat';
+    setMaterialTab('tricks');
+  } else if (m === 'video' || m === 'ebook') {
+    appState.tricksSubMode = 'ebook';
+    setMaterialTab('tricks');
+  } else if (m === 'kisi') {
+    setMaterialTab('kisi');
+  } else {
+    appState.modulSubMode = 'path';
+    setMaterialTab('modul');
+  }
 }
 
 function setFlashCategory(cat) {
@@ -6273,6 +6406,8 @@ function bindEvents() {
   const heroOpenMaterialsBtn = document.getElementById('heroOpenMaterialsBtn');
   if (heroOpenMaterialsBtn) {
     heroOpenMaterialsBtn.addEventListener('click', () => {
+      appState.materialTab = 'modul';
+      appState.modulSubMode = 'path';
       appState.materialMode = 'path';
       appState.activeModuleId = null;
       switchView('materials');
@@ -6977,15 +7112,38 @@ function bindEvents() {
     savePersistedState();
   });
 
-  // Materials, Notes, TTS, Drill, Flashcards, Cheat Sheet
-  document.getElementById('matModePathBtn')?.addEventListener('click', () => {
-    appState.activeModuleId = null;
-    setMaterialMode('path');
-  });
-  document.getElementById('matModeListBtn')?.addEventListener('click', () => setMaterialMode('list'));
-  document.getElementById('matModeFlashBtn')?.addEventListener('click', () => setMaterialMode('flash'));
-  document.getElementById('matModeCheatBtn')?.addEventListener('click', () => setMaterialMode('cheat'));
-  document.getElementById('matModeVideoBtn')?.addEventListener('click', () => setMaterialMode('video'));
+  // Materials: 4 Sub-Tabs (Modul | Flashcard | Trik & E-Book | Kisi-Kisi) + Mode Switchers
+  const matSubTabsEl = document.getElementById('materialsSubTabs');
+  if (matSubTabsEl) {
+    matSubTabsEl.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('[data-mat-tab]');
+      if (!tabBtn) return;
+      const tab = tabBtn.getAttribute('data-mat-tab');
+      if (tab === 'modul') appState.activeModuleId = null;
+      setMaterialTab(tab);
+    });
+    matSubTabsEl.addEventListener('keydown', (e) => {
+      const currentIdx = MATERIAL_TABS.indexOf(appState.materialTab || 'modul');
+      if (currentIdx < 0) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setMaterialTab(MATERIAL_TABS[(currentIdx + 1) % MATERIAL_TABS.length], { focusTab: true });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setMaterialTab(MATERIAL_TABS[(currentIdx - 1 + MATERIAL_TABS.length) % MATERIAL_TABS.length], { focusTab: true });
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        setMaterialTab(MATERIAL_TABS[0], { focusTab: true });
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        setMaterialTab(MATERIAL_TABS[MATERIAL_TABS.length - 1], { focusTab: true });
+      }
+    });
+  }
+  document.getElementById('modulModePathBtn')?.addEventListener('click', () => setModulSubMode('path'));
+  document.getElementById('modulModeCatalogBtn')?.addEventListener('click', () => setModulSubMode('catalog'));
+  document.getElementById('tricksModeCheatBtn')?.addEventListener('click', () => setTricksSubMode('cheat'));
+  document.getElementById('tricksModeEbookBtn')?.addEventListener('click', () => setTricksSubMode('ebook'));
   document.getElementById('pomoToggleBtn')?.addEventListener('click', togglePomodoro);
   const pomoResetBtn = document.getElementById('pomoResetBtn');
   if (pomoResetBtn) {
@@ -7477,8 +7635,9 @@ function bindEvents() {
       return;
     }
     if (e.target.closest('#backToRoadmapBtn')) {
+      stopSpeechIfSpeaking();
       appState.activeModuleId = null;
-      renderLearningPath();
+      syncModulPaneUI();
       return;
     }
     if (e.target.closest('#readerSpeakBtn')) {
@@ -7589,6 +7748,11 @@ function bindEvents() {
   });
 
   document.getElementById('materialsGrid')?.addEventListener('click', (e) => {
+    const openBtn = e.target.closest('.open-module-btn');
+    if (openBtn) {
+      openModuleReader(openBtn.getAttribute('data-open-module'));
+      return;
+    }
     const toggleBtn = e.target.closest('.toggle-studied-btn');
     if (toggleBtn) {
       const id = toggleBtn.getAttribute('data-toggle-studied');

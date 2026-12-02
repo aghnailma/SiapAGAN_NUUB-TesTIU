@@ -1966,6 +1966,71 @@ body.zen-mode main {
   color: #1b3d8f;
 }
 
+/* Pusat Materi 4-Sub-Tab Grid (Mobile 2x2 <= 640px, Desktop 1-Row) & Segmented Mode Switcher */
+@media (max-width: 640px) {
+  #materialsSubTabs.underline-tab-bar {
+    border-bottom: 0;
+  }
+  .mat-tabs-grid .mat-underline-tab {
+    min-height: 44px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    background-color: var(--bg-surface);
+  }
+  .mat-tabs-grid .mat-underline-tab.mat-underline-tab-active {
+    border-color: var(--accent-primary);
+    border-bottom-width: 2px;
+    background-color: var(--accent-soft-bg);
+  }
+}
+
+.mat-mode-switcher {
+  padding: 0.25rem;
+  border-radius: 0.8rem;
+  background-color: var(--seg-track-bg);
+  border: 1px solid var(--border-subtle);
+  gap: 0.25rem;
+}
+.mat-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.42rem 0.85rem;
+  border-radius: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: transparent;
+  white-space: nowrap;
+  transition:
+    background-color 140ms var(--ease-snappy),
+    color 140ms var(--ease-snappy),
+    box-shadow 140ms var(--ease-snappy),
+    transform 120ms var(--ease-snappy);
+}
+.mat-mode-btn:hover {
+  color: var(--text-heading);
+  background-color: rgba(234, 237, 243, 0.6);
+}
+.mat-mode-btn:active {
+  transform: scale(0.98);
+}
+.mat-mode-btn.is-active {
+  background-color: var(--seg-active-bg);
+  color: var(--seg-active-text);
+  font-weight: 700;
+  box-shadow: var(--seg-active-shadow);
+}
+@media (max-width: 640px) {
+  .mat-mode-btn {
+    min-height: 40px;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.73rem;
+  }
+}
+
 /* ==================== 8B. BANK PEMBAHASAN QUICK CHIPS & PROGRESS BAR ==================== */
 .exp-quick-chip {
   display: inline-flex;
@@ -2561,25 +2626,19 @@ body.zen-mode main {
 }
 .anim-icon-pop { animation: iconMicroPop 200ms var(--ease-snappy); }
 
-.dashboard-accordion > summary,
-.materials-kisi-accordion > summary {
+.dashboard-accordion > summary {
   list-style: none;
   transition: background-color 150ms var(--ease-snappy);
 }
-.dashboard-accordion > summary::-webkit-details-marker,
-.materials-kisi-accordion > summary::-webkit-details-marker { display: none; }
-.dashboard-accordion > summary:focus-visible,
-.materials-kisi-accordion > summary:focus-visible {
+.dashboard-accordion > summary::-webkit-details-marker { display: none; }
+.dashboard-accordion > summary:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
   border-radius: 0.75rem;
 }
-.dashboard-accordion .accordion-chevron,
-.materials-kisi-accordion .accordion-chevron { transition: transform 180ms var(--ease-snappy); }
-.dashboard-accordion[open] .accordion-chevron,
-.materials-kisi-accordion[open] .accordion-chevron { transform: rotate(180deg); }
-.dashboard-accordion[open] > div,
-.materials-kisi-accordion[open] > div { animation: viewEnter 160ms var(--ease-snappy) both; }
+.dashboard-accordion .accordion-chevron { transition: transform 180ms var(--ease-snappy); }
+.dashboard-accordion[open] .accordion-chevron { transform: rotate(180deg); }
+.dashboard-accordion[open] > div { animation: viewEnter 160ms var(--ease-snappy) both; }
 
 /* Shared snappy interactive transitions (exam swaps stay instant) */
 .nav-btn,
@@ -2701,8 +2760,7 @@ body.zen-mode main {
   .mq-opt-btn:hover:not(:disabled) {
     box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.16);
   }
-  .dashboard-accordion > summary:hover,
-  .materials-kisi-accordion > summary:hover {
+  .dashboard-accordion > summary:hover {
     background-color: var(--bg-subtle);
   }
 }
@@ -3727,8 +3785,7 @@ body.dark-mode div.figural-visual span {
   body.dark-mode .mq-opt-btn:hover:not(:disabled) {
     box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.55);
   }
-  body.dark-mode .dashboard-accordion > summary:hover,
-  body.dark-mode .materials-kisi-accordion > summary:hover {
+  body.dark-mode .dashboard-accordion > summary:hover {
     background-color: #221e33;
   }
 }
@@ -3973,6 +4030,34 @@ body.dark-mode .footer-guide-link {
 }
 body.dark-mode .footer-guide-link:hover {
   color: #ede9fe !important;
+}
+
+/* Dark Mode: Pusat Materi 4-Sub-Tab Grid & Segmented Mode Switcher */
+@media (max-width: 640px) {
+  body.dark-mode .mat-tabs-grid .mat-underline-tab {
+    background-color: #13111c;
+    border-color: #2c2742;
+  }
+  body.dark-mode .mat-tabs-grid .mat-underline-tab.mat-underline-tab-active {
+    background-color: rgba(167, 139, 250, 0.16);
+    border-color: #a78bfa;
+  }
+}
+body.dark-mode .mat-mode-switcher {
+  background-color: #1a1726;
+  border-color: #2c2742;
+}
+body.dark-mode .mat-mode-btn {
+  color: #a8a3c2;
+}
+body.dark-mode .mat-mode-btn:hover {
+  color: #f5f4fa;
+  background-color: #221e33;
+}
+body.dark-mode .mat-mode-btn.is-active {
+  background-color: var(--lavender-pill-bg);
+  color: var(--lavender-pill-text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
 
 /* Print-Only Elements (Hidden on screen) */
@@ -4283,8 +4368,9 @@ body.dark-mode .footer-guide-link:hover {
   #glossaryGrid > div,
   #resultScoreCards > div,
   #materials-cheat-pane tr,
-  #materialsKisiAccordion,
+  #materialsKisiSection,
   #kisiKisiContent > div,
+  #materialsGlossaryCard,
   #calcPassingGradeRef,
   .home-pg-big-card,
   #calcPassingGradeRef tr {
