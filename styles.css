@@ -1723,6 +1723,136 @@ body.zen-mode main {
   z-index: 2;
 }
 
+/* Mobile Compact Layout (<= 640px) for Blok 2: Progres & Target Belajarmu */
+@media (max-width: 640px) {
+  .home-progress-section {
+    padding: 10px 12px !important;
+  }
+  .home-progress-section > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem !important;
+  }
+  .home-progress-header {
+    gap: 0.35rem !important;
+  }
+  #homeSubtestBasisNote {
+    font-size: 11px;
+    line-height: 1.3;
+    margin-top: 0.1rem;
+  }
+  .home-target-row {
+    width: 100%;
+    flex-wrap: nowrap !important;
+    justify-content: space-between;
+    gap: 0.45rem !important;
+  }
+  #homeTargetPill {
+    padding: 0.3rem 0.55rem;
+    font-size: 11px;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  #homeEditTargetBtn {
+    min-height: 36px;
+    padding: 0.3rem 0.6rem;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Subtest cards (TWK / TIU / TKP): 1 column, 2 compact rows */
+  .home-sub-prog-grid {
+    gap: 8px !important;
+  }
+  .home-sub-prog-card {
+    padding: 10px 12px !important;
+    display: grid !important;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    column-gap: 0.375rem;
+    row-gap: 0.375rem;
+  }
+  .home-sub-prog-card > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0 !important;
+  }
+  .home-sub-top,
+  .home-sub-score-row {
+    display: contents !important;
+  }
+  .home-sub-code {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  #homeTwkScore,
+  #homeTiuScore,
+  #homeTkpScore {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  #homeTwkScore span,
+  #homeTiuScore span,
+  #homeTkpScore span {
+    font-size: 11px;
+  }
+  .home-sub-pg {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 10.5px;
+    white-space: nowrap;
+    justify-self: end;
+  }
+  #homeTwkStatus,
+  #homeTiuStatus,
+  #homeTkpStatus {
+    grid-column: 4;
+    grid-row: 1;
+    font-size: 10.5px;
+    line-height: 1.2;
+    padding: 2px 7px;
+    white-space: nowrap;
+    justify-self: end;
+  }
+  .home-sub-prog-card .home-pg-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 8px;
+  }
+  .home-sub-scale-row {
+    display: none !important;
+  }
+
+  /* Activity strip: Target Harian & Progres Paket CAT */
+  .home-activity-grid {
+    gap: 8px !important;
+  }
+  .home-activity-card {
+    padding: 10px 12px !important;
+    gap: 6px !important;
+  }
+  #homeDailyCountText,
+  #homePkgCountText {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  #homeDailyChallengeBtn,
+  #homeOpenPackagesBtn {
+    min-height: 38px;
+    padding: 0.35rem 0.65rem;
+    white-space: nowrap;
+  }
+
+  /* Bottom 2x2 KPI grid: preserve readability, tighten top spacing */
+  .home-kpi-grid {
+    gap: 6px !important;
+    padding-top: 10px !important;
+    margin-top: 10px !important;
+  }
+}
+
 .home-pill-tabs {
   display: inline-flex;
   flex-wrap: wrap;
