@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-21';
+const ASSET_VERSION = '20261201-22';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -2914,7 +2914,7 @@ function renderHomeSubtestBars(catSessions) {
   if (basisNote) {
     basisNote.textContent = latestFull
       ? 'Menampilkan proyeksi Full Marathon terakhir terhadap ambang batas Formasi Umum (garis penanda vertikal).'
-      : 'Estimasi otomatis dari latihan yang sudah dikerjakan (atau selesaikan Full Marathon 110 soal untuk proyeksi penuh).';
+      : 'Estimasi otomatis dari latihan yang sudah dikerjakan; selesaikan Full Marathon 110 soal untuk proyeksi penuh.';
   }
 
   const subConfigs = [
@@ -3029,6 +3029,32 @@ function renderWeaknessDiagnostics() {
   });
 
   const mergedStats = getMergedAspectStats();
+
+  // Perbarui ringkasan header accordion (informative saat dilipat)
+  const summaryBadge = document.getElementById('weaknessSummaryBadge');
+  if (summaryBadge) {
+    const allOfficial = [
+      ...(OFFICIAL_ASPECTS_BY_SUBTEST.TWK || []),
+      ...(OFFICIAL_ASPECTS_BY_SUBTEST.TIU || []),
+      ...(OFFICIAL_ASPECTS_BY_SUBTEST.TKP || [])
+    ].filter((name) => !/\(Pengayaan\)/i.test(name));
+    let practicedTotal = 0;
+    let weakestAll = null;
+    allOfficial.forEach((name) => {
+      const st = mergedStats[name];
+      if (st && st.count > 0 && st.max > 0) {
+        practicedTotal += 1;
+        const p = Math.round((st.earned / st.max) * 100);
+        if (!weakestAll || p < weakestAll.pct) {
+          weakestAll = { name, pct: p };
+        }
+      }
+    });
+    summaryBadge.textContent = weakestAll
+      ? `Terlemah: ${weakestAll.name} (${weakestAll.pct}%)`
+      : `${practicedTotal}/${allOfficial.length} aspek dilatih`;
+  }
+
   const officialList = OFFICIAL_ASPECTS_BY_SUBTEST[activeSub] || [];
   const rows = officialList.map((aspectName) => {
     const st = mergedStats[aspectName];
@@ -3072,35 +3098,36 @@ function renderWeaknessDiagnostics() {
           ? 'bg-amber-500'
           : 'bg-emerald-500';
     const pctPill = !item.practiced
-      ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 tabular-nums shrink-0">Belum dilatih</span>'
-      : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums shrink-0 ${barPct < 60 ? 'bg-rose-100 text-rose-800' : barPct < 80 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${barPct}%</span>`;
+      ? '<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-slate-100 text-slate-600 tabular-nums shrink-0">Belum dilatih</span>'
+      : `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold tabular-nums shrink-0 ${barPct < 60 ? 'bg-rose-100 text-rose-800' : barPct < 80 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${barPct}%</span>`;
 
     const metaText = item.practiced
-      ? `${item.count} soal dijawab · ${item.bankCount} soal di bank${item.avgSec !== null ? ` · ~${item.avgSec} dtk` : ''}`
+      ? `${item.count} dijawab · ${item.bankCount} soal${item.avgSec !== null ? ` · ~${item.avgSec} dtk` : ''}`
       : `${item.bankCount} soal tersedia`;
 
     return `
-      <div class="home-weak-row rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-3 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
-        <div class="flex-1 min-w-0 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <span class="text-xs sm:text-sm font-bold text-slate-900 truncate">${safeDisplay}</span>
-              ${pengayaanTag}
-            </div>
+      <div class="home-weak-row rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 flex flex-col justify-between gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-xs sm:text-sm font-bold text-slate-900 truncate" title="${safeDisplay}">${safeDisplay}</span>
+            ${pengayaanTag}
             ${pctPill}
           </div>
-          <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-drill-subtest="${safeSub}" data-drill-topic="${safeKey}" class="drill-subtest-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] sm:text-xs font-bold transition whitespace-nowrap">
+              Latih →
+            </button>
+            <button type="button" data-exp-subtest="${safeSub}" data-exp-topic="${safeKey}" class="weak-explore-btn min-h-[36px] px-2 sm:px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-[11px] sm:text-xs font-semibold transition whitespace-nowrap" title="Buka di Bank Pembahasan">
+              <span class="hidden sm:inline">Pembahasan</span>
+              <span class="sm:hidden">Bahas</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="flex-1 bg-slate-200 rounded-full h-1.5 overflow-hidden">
             <div class="${barCol} h-1.5 rounded-full transition-all duration-300" style="width: ${barPct}%"></div>
           </div>
-          <div class="text-[11px] text-slate-500">${metaText}</div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" data-drill-subtest="${safeSub}" data-drill-topic="${safeKey}" class="drill-subtest-btn px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition whitespace-nowrap">
-            Latih →
-          </button>
-          <button type="button" data-exp-subtest="${safeSub}" data-exp-topic="${safeKey}" class="weak-explore-btn px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition whitespace-nowrap" title="Buka di Bank Pembahasan">
-            Pembahasan
-          </button>
+          <span class="text-[11px] text-slate-500 tabular-nums whitespace-nowrap shrink-0">${metaText}</span>
         </div>
       </div>
     `;
@@ -3184,6 +3211,27 @@ function renderDashboardChart(catSessions) {
   const isDark = document.body.classList.contains('dark-mode');
   const gridCol = isDark ? '#242038' : '#c5cfdd';
   const tickCol = isDark ? '#d4d1e2' : '#4b5b73';
+  const tooltipCfg = isDark
+    ? {
+        backgroundColor: 'rgba(20, 17, 32, 0.96)',
+        borderColor: '#4c4173',
+        borderWidth: 1.5,
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 10,
+        displayColors: true
+      }
+    : {
+        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+        borderColor: '#334155',
+        borderWidth: 1,
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 10,
+        displayColors: true
+      };
 
   const titleEl = document.getElementById('chartTitle');
   const subtitle = document.getElementById('chartSubtitle');
@@ -3193,7 +3241,7 @@ function renderDashboardChart(catSessions) {
   }
 
   if (appState.chartMode === 'trend') {
-    titleEl.textContent = 'Tren Perkembangan Skor Tryout Anda';
+    titleEl.textContent = 'Tren Perkembangan Skor Tryout Saya';
     const labels = catSessions.length > 0
       ? catSessions.map((_, i) => `Marathon #${i + 1}`)
       : ['Belum Ada Marathon'];
@@ -3204,7 +3252,7 @@ function renderDashboardChart(catSessions) {
 
     subtitle.textContent = catSessions.length > 0
       ? `Menampilkan perkembangan ${catSessions.length} sesi Full Marathon 110 Soal vs Ambang Kumulatif (311) & Target Pribadi (${targetVal}).`
-      : 'Selesaikan minimal 1 Full Marathon 110 Soal untuk mulai mencatat kurva tren skor pribadi Anda.';
+      : 'Selesaikan minimal 1 Full Marathon 110 Soal untuk mulai mencatat kurva tren skor.';
 
     appState.dashboardChart = new Chart(ctx, {
       type: 'line',
@@ -3243,7 +3291,8 @@ function renderDashboardChart(catSessions) {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { position: 'bottom', labels: { color: tickCol, usePointStyle: true, padding: 14, font: { family: 'Inter', size: 11 } } }
+          legend: { position: 'bottom', labels: { color: tickCol, usePointStyle: true, padding: 12, font: { family: 'Inter', size: 11 } } },
+          tooltip: tooltipCfg
         },
         scales: {
           y: { beginAtZero: true, max: 550, grid: { color: gridCol }, ticks: { color: tickCol, font: { family: 'Inter', size: 11 } } },
@@ -3259,7 +3308,7 @@ function renderDashboardChart(catSessions) {
   if (latestCat) {
     subtitle.textContent = `Menampilkan skor proyeksi ${latestCat.label} terakhir (${latestCat.dateLabel}) vs Ambang Batas Formasi Umum.`;
   } else {
-    subtitle.textContent = 'Grafik menampilkan Ambang Batas Formasi Umum & Skor Maksimal. Selesaikan Full Marathon 110 Soal untuk mengisi skor Anda.';
+    subtitle.textContent = 'Grafik menampilkan Ambang Batas Formasi Umum & Skor Maksimal. Selesaikan Full Marathon 110 Soal untuk menampilkan skor aktual.';
   }
 
   const datasets = [
@@ -3283,7 +3332,7 @@ function renderDashboardChart(catSessions) {
 
   if (latestCat) {
     datasets.unshift({
-      label: 'Skor Proyeksi Terakhir Anda',
+      label: 'Skor Proyeksi Terakhir Saya',
       data: [latestCat.projTwk, latestCat.projTiu, latestCat.projTkp],
       backgroundColor: isDark ? 'rgba(167, 139, 250, 0.88)' : 'rgba(37, 99, 235, 0.9)',
       borderColor: isDark ? '#c4b5fd' : '#1d4ed8',
@@ -3302,7 +3351,8 @@ function renderDashboardChart(catSessions) {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { position: 'bottom', labels: { color: tickCol, usePointStyle: true, padding: 14, font: { family: 'Inter', size: 11 } } }
+        legend: { position: 'bottom', labels: { color: tickCol, usePointStyle: true, padding: 12, font: { family: 'Inter', size: 11 } } },
+        tooltip: tooltipCfg
       },
       scales: {
         y: { beginAtZero: true, max: 240, grid: { color: gridCol }, ticks: { color: tickCol, font: { family: 'Inter', size: 11 } } },
@@ -5951,7 +6001,7 @@ function updateCalculator({ clampInput = false, formasiChanged = false } = {}) {
   const targetInput = document.getElementById('calcPersonalTarget');
   const targetLabel = document.getElementById('calcPersonalTargetLabel');
   if (targetInput) targetInput.min = String(minTarget);
-  if (targetLabel) targetLabel.textContent = `Target Pribadi (${minTarget}–550)`;
+  if (targetLabel) targetLabel.textContent = `Target Pribadi Saya (${minTarget}–550)`;
 
   const rawTarget = Number(targetInput.value);
   const baseTarget = Number.isFinite(rawTarget) && rawTarget > 0
@@ -6072,11 +6122,11 @@ function updateCalculator({ clampInput = false, formasiChanged = false } = {}) {
   const gapBox = document.getElementById('calcTargetGapBox');
   const gap = personalTarget - total;
   if (gap <= 0) {
-    gapBox.innerHTML = `<strong>Target Pribadi (${personalTarget}) Tercapai!</strong> Surplus <strong>+${Math.abs(gap)} poin</strong> di atas target pribadi Anda.`;
+    gapBox.innerHTML = `<strong>Target Pribadi Saya (${personalTarget}) Tercapai!</strong> Surplus <strong>+${Math.abs(gap)} poin</strong> di atas target.`;
   } else {
     const extraQuestions = Math.ceil(gap / 5);
     const extraTkpAvg = (gap / 45).toFixed(2);
-    gapBox.innerHTML = `<strong>Jarak ke Target Pribadi (${personalTarget}):</strong> Butuh <strong>+${gap} poin lagi</strong> ≈ tambah <strong>${extraQuestions} benar TWK/TIU</strong> atau naikkan rata-rata TKP sekitar <strong>+${extraTkpAvg}/soal</strong>.`;
+    gapBox.innerHTML = `<strong>Jarak ke Target Pribadi Saya (${personalTarget}):</strong> Butuh <strong>+${gap} poin lagi</strong> ≈ tambah <strong>${extraQuestions} benar TWK/TIU</strong> atau naikkan rata-rata TKP sekitar <strong>+${extraTkpAvg}/soal</strong>.`;
   }
 
   // Compact 2-Way Sync Bar & "Terapkan ke Target" button
@@ -6103,7 +6153,7 @@ function updateCalculator({ clampInput = false, formasiChanged = false } = {}) {
     const proj = getUserTryoutProjection();
     adaptiveBtn.textContent = proj.hasData ? 'Proyeksi Tryout Saya' : 'Kompetitif 3× Formasi (420)';
     adaptiveBtn.title = proj.hasData
-      ? `Isi slider dari proyeksi tryout terakhir Anda (${proj.projectedTotal} / 550)`
+      ? `Isi slider dari proyeksi tryout terakhir (${proj.projectedTotal} / 550)`
       : 'Isi kombinasi kompetitif realistis: TWK 100 (20 benar), TIU 130 (26 benar), TKP 190';
   }
 
@@ -6122,9 +6172,9 @@ function updateCalculator({ clampInput = false, formasiChanged = false } = {}) {
   if (!overallPass) {
     adviceBox.innerHTML = '<strong>Saran Strategi:</strong> Pastikan seluruh syarat ambang batas terpenuhi terlebih dahulu. Di formasi umum, gagal di satu subtes saja langsung menggugurkan meskipun skor total tinggi.';
   } else if (total < personalTarget) {
-    adviceBox.innerHTML = '<strong>Saran Strategi:</strong> Anda sudah memenuhi ambang batas. Namun, kelanjutan ke tahap SKB ditentukan peringkat 3× formasi dibanding peserta lain, sehingga tingkatkan latihan TIU & TKP untuk mengejar target pribadi Anda.';
+    adviceBox.innerHTML = '<strong>Saran Strategi:</strong> Ambang batas sudah terpenuhi. Namun, kelanjutan ke tahap SKB ditentukan peringkat 3× formasi dibanding peserta lain, sehingga tingkatkan latihan TIU & TKP untuk mengejar target pribadi.';
   } else {
-    adviceBox.innerHTML = '<strong>Saran Strategi:</strong> Skor simulasi Anda sudah melampaui target pribadi. Pertahankan konsistensi kecepatan ≤ 54 detik/soal di simulasi Full Marathon CAT!';
+    adviceBox.innerHTML = '<strong>Saran Strategi:</strong> Skor simulasi sudah melampaui target pribadi. Pertahankan konsistensi kecepatan ≤ 54 detik/soal di simulasi Full Marathon CAT!';
   }
 
   if (window.lucide) lucide.createIcons();
@@ -8216,10 +8266,24 @@ function initCustomSelects() {
 
 function initDashboardAccordions() {
   const isDesktop = window.innerWidth >= 1024;
-  document.querySelectorAll('.dashboard-accordion').forEach((el) => {
-    el.open = isDesktop;
-  });
+  const hasHistory = Array.isArray(appState.history) && appState.history.length > 0;
+
+  const weakAcc = document.getElementById('accWeaknessPanel');
   const chartAcc = document.getElementById('accChartPanel');
+  const histAcc = document.getElementById('accHistoryPanel');
+
+  if (weakAcc) weakAcc.open = true;
+  if (chartAcc) chartAcc.open = hasHistory;
+  if (histAcc) histAcc.open = isDesktop;
+
+  document.querySelectorAll('.dashboard-accordion').forEach((el) => {
+    const sum = el.querySelector(':scope > summary');
+    if (sum) sum.setAttribute('aria-expanded', String(Boolean(el.open)));
+    el.addEventListener('toggle', () => {
+      if (sum) sum.setAttribute('aria-expanded', String(Boolean(el.open)));
+    });
+  });
+
   if (chartAcc) {
     chartAcc.addEventListener('toggle', () => {
       if (chartAcc.open) {
