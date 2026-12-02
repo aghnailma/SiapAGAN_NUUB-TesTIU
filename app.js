@@ -13,46 +13,121 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-23';
+const ASSET_VERSION = '20261201-24';
+let appDataLoaded = false;
+let appDataLoadError = null;
+let appDataReloading = false;
 
-async function fetchJson(url) {
+async function fetchJson(url, { retries = 2, retryDelayMs = 350 } = {}) {
   const sep = url.includes('?') ? '&' : '?';
-  const res = await fetch(`${url}${sep}v=${ASSET_VERSION}`, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`Gagal memuat ${url} (HTTP ${res.status})`);
-  return res.json();
+  const targetUrl = `${url}${sep}v=${ASSET_VERSION}`;
+  let lastErr = null;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(targetUrl, { cache: 'no-cache' });
+      if (!res.ok) {
+        const httpErr = new Error(`Gagal memuat ${url} (HTTP ${res.status})`);
+        httpErr.status = res.status;
+        if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429) {
+          throw httpErr;
+        }
+        throw httpErr;
+      }
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+      const nonRetryableClientErr = err && typeof err.status === 'number' && err.status >= 400 && err.status < 500 && err.status !== 408 && err.status !== 429;
+      if (attempt >= retries || nonRetryableClientErr) break;
+      await new Promise((resolve) => setTimeout(resolve, retryDelayMs * (attempt + 1)));
+    }
+  }
+  throw lastErr || new Error(`Gagal memuat ${url}`);
 }
 
 async function loadAppData() {
   if (window.location && window.location.protocol === 'file:') {
     const err = new Error('Aplikasi dibuka langsung melalui protokol file:// sehingga browser memblokir pemuatan berkas JSON lokal.');
     err.isFileProtocol = true;
+    appDataLoaded = false;
+    appDataLoadError = err;
     throw err;
   }
-  const [questions, modules, flashcards] = await Promise.all([
-    fetchJson('./data/questions.json'),
-    fetchJson('./data/modules.json'),
-    fetchJson('./data/flashcards.json')
-  ]);
-  const arr = (v, name) => {
-    if (!Array.isArray(v)) throw new Error(`Format data tidak valid: ${name} harus berupa array`);
-    return v;
-  };
-  QUESTION_BANK = arr(questions, 'questions.json');
-  FLASHCARDS_DATA = arr(flashcards, 'flashcards.json');
-  YOUTUBE_VIDEOS = arr(modules.youtubeVideos, 'modules.youtubeVideos');
-  LEARNING_STAGES = arr(modules.learningStages, 'modules.learningStages');
-  MATERIALS_DATA = arr(modules.materials, 'modules.materials');
-  OFFLINE_EBOOK_CHAPTERS = arr(modules.ebookChapters, 'modules.ebookChapters');
-  GLOSSARY_TERMS = arr(modules.glossaryTerms, 'modules.glossaryTerms');
-  appState.flashDeck = [...FLASHCARDS_DATA];
+  try {
+    const [questions, modules, flashcards] = await Promise.all([
+      fetchJson('./data/questions.json'),
+      fetchJson('./data/modules.json'),
+      fetchJson('./data/flashcards.json')
+    ]);
+    const arr = (v, name) => {
+      if (!Array.isArray(v)) throw new Error(`Format data tidak valid: ${name} harus berupa array`);
+      return v;
+    };
+    QUESTION_BANK = arr(questions, 'questions.json');
+    FLASHCARDS_DATA = arr(flashcards, 'flashcards.json');
+    YOUTUBE_VIDEOS = arr(modules.youtubeVideos, 'modules.youtubeVideos');
+    LEARNING_STAGES = arr(modules.learningStages, 'modules.learningStages');
+    MATERIALS_DATA = arr(modules.materials, 'modules.materials');
+    OFFLINE_EBOOK_CHAPTERS = arr(modules.ebookChapters, 'modules.ebookChapters');
+    GLOSSARY_TERMS = arr(modules.glossaryTerms, 'modules.glossaryTerms');
+    appState.flashDeck = [...FLASHCARDS_DATA];
+    appDataLoaded = true;
+    appDataLoadError = null;
+    const oldBanner = document.getElementById('dataLoadErrorBanner');
+    if (oldBanner) oldBanner.remove();
+  } catch (err) {
+    appDataLoaded = false;
+    appDataLoadError = err;
+    throw err;
+  }
+}
+
+function renderDataLoadRetryFallback(container, label) {
+  if (!container) return;
+  container.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'rounded-xl border border-dashed border-rose-200 bg-rose-50/70 p-4 text-center text-xs text-rose-900 space-y-2.5';
+  const msg = document.createElement('p');
+  msg.className = 'font-medium';
+  msg.textContent = `Data ${label} belum berhasil dimuat. Periksa koneksi lalu coba muat ulang.`;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition';
+  btn.textContent = 'Muat Ulang Data';
+  btn.addEventListener('click', () => reloadAppDataAndRender());
+  wrap.append(msg, btn);
+  container.appendChild(wrap);
+}
+
+async function reloadAppDataAndRender() {
+  if (appDataReloading) return;
+  appDataReloading = true;
+  try {
+    await loadAppData();
+    safeRunInitStep('updateDynamicCounts', () => updateDynamicCounts());
+    safeRunInitStep('populateTopicDropdown', () => populateTopicDropdown());
+    safeRunInitStep('syncAllCustomSelects', () => syncAllCustomSelects());
+    safeRunInitStep('renderCatPackageProgress', () => renderCatPackageProgress());
+    safeRunInitStep('renderKisiKisiBlock', () => renderKisiKisiBlock());
+    safeRunInitStep('doSwitchView(dashboard)', () => doSwitchView('dashboard'));
+    safeRunInitStep('lucide.createIcons', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  } catch (err) {
+    showDataLoadError(err);
+  } finally {
+    appDataReloading = false;
+  }
 }
 
 function showDataLoadError(err) {
   const isFile = Boolean((err && err.isFileProtocol) || (window.location && window.location.protocol === 'file:'));
+  const existingBanner = document.getElementById('dataLoadErrorBanner');
+  if (existingBanner) existingBanner.remove();
+
   const box = document.createElement('div');
   box.id = 'dataLoadErrorBanner';
   box.setAttribute('role', 'alert');
-  box.className = 'max-w-3xl mx-auto my-6 p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-sm shadow-sm space-y-2';
+  box.className = 'max-w-3xl mx-auto my-6 p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 text-sm shadow-sm space-y-2.5';
 
   const heading = document.createElement('div');
   heading.className = 'font-extrabold text-base text-rose-900';
@@ -71,9 +146,21 @@ function showDataLoadError(err) {
   hint.textContent = 'Cara menjalankan: buka terminal di folder proyek lalu jalankan "npx serve ." atau "python -m http.server 8080", kemudian akses http://localhost:8080 — atau buka versi live di GitHub Pages.';
 
   box.append(heading, detail, hint);
+  if (!isFile) {
+    const retryBtn = document.createElement('button');
+    retryBtn.type = 'button';
+    retryBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition';
+    retryBtn.textContent = 'Muat Ulang Data';
+    retryBtn.addEventListener('click', () => reloadAppDataAndRender());
+    box.appendChild(retryBtn);
+  }
   const mainEl = document.querySelector('main');
   if (mainEl) mainEl.prepend(box);
   else document.body.prepend(box);
+
+  // Pastikan kontainer accordion Beranda menampilkan status + tombol muat ulang alih-alih kosong
+  renderDataLoadRetryFallback(document.getElementById('weaknessAnalysisBox'), 'Peta Kelemahan');
+  renderDataLoadRetryFallback(document.getElementById('historyList'), 'Riwayat Sesi');
 }
 
 // =========================================================================
@@ -1053,7 +1140,9 @@ function isFeatureGuideOpen() {
 function syncBodyScrollLock() {
   const lb = document.getElementById('svgLightbox');
   const lbOpen = Boolean(lb && !lb.classList.contains('hidden'));
-  document.body.style.overflow = (lbOpen || featureGuideOpen) ? 'hidden' : '';
+  const shouldLock = lbOpen || featureGuideOpen;
+  document.body.style.overflow = shouldLock ? 'hidden' : '';
+  document.body.style.paddingRight = '';
 }
 
 function setSettingsTab(tabName, { focusTab = false } = {}) {
@@ -2999,11 +3088,31 @@ function renderDashboard() {
   const kpiQEl = document.getElementById('kpiQuestions');
   if (kpiQEl) kpiQEl.textContent = `${appState.errorBank.length} / ${appState.bookmarks.length}`;
 
-  renderHomeSubtestBars(catSessions);
-  renderWeaknessDiagnostics();
-  renderHistorySection();
-  renderDashboardChart(catSessions);
-  if (window.lucide) lucide.createIcons();
+  try {
+    renderHomeSubtestBars(catSessions);
+  } catch (err) {
+    console.error('[SiapASN dashboard] Gagal merender progres subtes:', err);
+  }
+  try {
+    renderWeaknessDiagnostics();
+  } catch (err) {
+    console.error('[SiapASN dashboard] Gagal merender Peta Kelemahan:', err);
+  }
+  try {
+    renderHistorySection();
+  } catch (err) {
+    console.error('[SiapASN dashboard] Gagal merender Riwayat Sesi:', err);
+  }
+  try {
+    renderDashboardChart(catSessions);
+  } catch (err) {
+    console.error('[SiapASN dashboard] Gagal merender grafik skor:', err);
+  }
+  try {
+    if (window.lucide) lucide.createIcons();
+  } catch (err) {
+    console.error('[SiapASN dashboard] Gagal merender ikon Lucide:', err);
+  }
 }
 
 function renderWeaknessDiagnostics() {
@@ -3206,7 +3315,24 @@ function renderKisiKisiBlock() {
 
 function renderDashboardChart(catSessions) {
   const ctx = document.getElementById('dashboardChart');
-  if (!ctx || typeof Chart === 'undefined') return;
+  const wrap = document.getElementById('dashboardChartWrap');
+  if (!ctx) return;
+
+  const existingFallback = document.getElementById('dashboardChartFallback');
+  if (typeof Chart === 'undefined') {
+    ctx.classList.add('hidden');
+    if (wrap && !existingFallback) {
+      const fb = document.createElement('div');
+      fb.id = 'dashboardChartFallback';
+      fb.className = 'h-full w-full rounded-xl border border-dashed border-slate-200 bg-slate-50/70 flex flex-col items-center justify-center text-center px-4 py-6 text-xs text-slate-600 gap-1.5';
+      fb.innerHTML = '<div class="font-bold text-slate-800">Grafik sedang tidak tersedia</div><p class="max-w-md leading-relaxed">Pustaka visualisasi Chart.js belum termuat (koneksi terbatas/offline). Data progres, peta kelemahan, dan riwayat sesi tetap berfungsi normal.</p>';
+      wrap.appendChild(fb);
+    }
+    return;
+  }
+
+  ctx.classList.remove('hidden');
+  if (existingFallback) existingFallback.remove();
 
   const isDark = document.body.classList.contains('dark-mode');
   const gridCol = isDark ? '#242038' : '#c5cfdd';
@@ -8281,14 +8407,58 @@ function initDashboardAccordions() {
     });
   });
 
+  if (weakAcc) {
+    weakAcc.addEventListener('toggle', () => {
+      if (weakAcc.open) {
+        const box = document.getElementById('weaknessAnalysisBox');
+        if (!box || box.children.length === 0 || box.textContent.trim() === '') {
+          if (!appDataLoaded && appDataLoadError) {
+            renderDataLoadRetryFallback(box, 'Peta Kelemahan');
+          } else {
+            try {
+              renderWeaknessDiagnostics();
+              if (window.lucide) lucide.createIcons();
+            } catch (err) {
+              console.error('[SiapASN accordion] Gagal merender Peta Kelemahan saat dibuka:', err);
+            }
+          }
+        }
+      }
+    });
+  }
+
+  if (histAcc) {
+    histAcc.addEventListener('toggle', () => {
+      if (histAcc.open) {
+        const list = document.getElementById('historyList');
+        if (!list || list.children.length === 0 || list.textContent.trim() === '') {
+          if (!appDataLoaded && appDataLoadError) {
+            renderDataLoadRetryFallback(list, 'Riwayat Sesi');
+          } else {
+            try {
+              renderHistorySection();
+              if (window.lucide) lucide.createIcons();
+            } catch (err) {
+              console.error('[SiapASN accordion] Gagal merender Riwayat Sesi saat dibuka:', err);
+            }
+          }
+        }
+      }
+    });
+  }
+
   if (chartAcc) {
     chartAcc.addEventListener('toggle', () => {
       if (chartAcc.open) {
         requestAnimationFrame(() => {
-          const catSessions = appState.history.filter((h) => getSessionKind(h) === 'full');
-          renderDashboardChart(catSessions);
-          if (appState.dashboardChart && typeof appState.dashboardChart.resize === 'function') {
-            appState.dashboardChart.resize();
+          try {
+            const catSessions = appState.history.filter((h) => getSessionKind(h) === 'full');
+            renderDashboardChart(catSessions);
+            if (appState.dashboardChart && typeof appState.dashboardChart.resize === 'function') {
+              appState.dashboardChart.resize();
+            }
+          } catch (err) {
+            console.error('[SiapASN accordion] Gagal merender grafik saat dibuka:', err);
           }
         });
       }

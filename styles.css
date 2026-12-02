@@ -82,6 +82,9 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  background-color: var(--bg-canvas);
+  color-scheme: light;
 }
 
 body {
@@ -2790,6 +2793,12 @@ body.zen-mode main {
 /* =========================================================================
    12. MIDNIGHT OBSIDIAN & SOFT LAVENDER DARK MODE (STRICTLY BELOW LIGHT MODE)
    ========================================================================= */
+html.dark-mode {
+  --bg-canvas: #0b0a11;
+  background-color: #0b0a11;
+  color-scheme: dark;
+}
+
 body.dark-mode {
   --bg-canvas: #0b0a11;
   --bg-surface: #13111c;
@@ -4096,11 +4105,14 @@ body.dark-mode .mat-mode-btn.is-active {
 
 @media print {
   html,
+  html.dark-mode,
   body,
   body.dark-mode {
     background: #ffffff !important;
     background-color: #ffffff !important;
     color: #0f172a !important;
+    color-scheme: light !important;
+    scrollbar-gutter: auto !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     transition: none !important;
