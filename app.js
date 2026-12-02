@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-22';
+const ASSET_VERSION = '20261201-23';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -2740,7 +2740,7 @@ function renderHistorySection() {
     historyList.innerHTML = `
       <div class="rounded-xl border border-dashed border-slate-200 p-6 text-center text-slate-500">
         <p class="font-medium text-slate-700">Belum ada riwayat latihan atau simulasi.</p>
-        <p class="text-xs mt-1">Mulai Paket Tryout CAT atau Latihan per Topik untuk merekam perkembangan skor Anda.</p>
+        <p class="text-xs mt-1">Mulai Paket Tryout CAT atau Latihan per Topik untuk merekam perkembangan skor.</p>
       </div>
     `;
     return;
@@ -8265,16 +8265,13 @@ function initCustomSelects() {
 }
 
 function initDashboardAccordions() {
-  const isDesktop = window.innerWidth >= 1024;
-  const hasHistory = Array.isArray(appState.history) && appState.history.length > 0;
-
   const weakAcc = document.getElementById('accWeaknessPanel');
   const chartAcc = document.getElementById('accChartPanel');
   const histAcc = document.getElementById('accHistoryPanel');
 
-  if (weakAcc) weakAcc.open = true;
-  if (chartAcc) chartAcc.open = hasHistory;
-  if (histAcc) histAcc.open = isDesktop;
+  if (weakAcc) weakAcc.open = false;
+  if (chartAcc) chartAcc.open = false;
+  if (histAcc) histAcc.open = false;
 
   document.querySelectorAll('.dashboard-accordion').forEach((el) => {
     const sum = el.querySelector(':scope > summary');
@@ -8290,6 +8287,9 @@ function initDashboardAccordions() {
         requestAnimationFrame(() => {
           const catSessions = appState.history.filter((h) => getSessionKind(h) === 'full');
           renderDashboardChart(catSessions);
+          if (appState.dashboardChart && typeof appState.dashboardChart.resize === 'function') {
+            appState.dashboardChart.resize();
+          }
         });
       }
     });
