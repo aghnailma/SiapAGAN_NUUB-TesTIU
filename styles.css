@@ -2231,143 +2231,68 @@ body.zen-mode main {
   transform: scale(1) translateY(0);
 }
 
-/* ==================== 11B. PANDUAN PENGGUNA 2 LAPIS (QUICK-START & FEATURE GUIDE MODAL) ==================== */
-.qs-step-btn {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
-  width: 100%;
-  cursor: pointer;
-  transition:
-    background-color 140ms var(--ease-snappy),
-    border-color 140ms var(--ease-snappy),
-    transform 120ms var(--ease-snappy),
-    box-shadow 140ms var(--ease-snappy);
+/* ==================== 11B. POPUP ALUR BELAJAR & SETELAN 2 SUB-TAB ==================== */
+/* Settings 2 Sub-Tabs & Compact Rows */
+.settings-tablist {
+  padding: 0.22rem;
+  border-radius: 0.75rem;
+  background-color: var(--seg-track-bg);
+  border: 1px solid var(--border-subtle);
 }
-.qs-step-btn:hover {
-  border-color: var(--border-hover);
-}
-.qs-step-btn:active {
-  transform: scale(0.988);
-}
-.qs-step-indicator {
+.settings-tab-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.65rem;
-  height: 1.65rem;
-  border-radius: 9999px;
-  background-color: var(--accent-soft-bg);
-  color: var(--accent-soft-text);
-  border: 1px solid rgba(37, 99, 235, 0.22);
-  font-size: 0.72rem;
-  font-weight: 800;
-  flex-shrink: 0;
-  margin-top: 0.05rem;
-}
-.qs-step-btn.is-done {
-  background-color: rgba(211, 234, 221, 0.56);
-  border-color: #6ee7b7;
-}
-.qs-step-btn.is-done:hover {
-  background-color: rgba(211, 234, 221, 0.82);
-  border-color: #10b981;
-}
-.qs-step-btn.is-done .qs-step-indicator {
-  background-color: #047857;
-  border-color: #047857;
-  color: #ffffff;
-}
-.qs-step-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-.qs-step-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.38rem 0.6rem;
+  border-radius: 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background-color: transparent;
+  transition:
+    background-color 140ms var(--ease-snappy),
+    color 140ms var(--ease-snappy),
+    box-shadow 140ms var(--ease-snappy);
 }
-.qs-step-title {
-  font-size: 0.8rem;
-  font-weight: 800;
+.settings-tab-btn:hover {
   color: var(--text-heading);
-  line-height: 1.25;
+  background-color: rgba(234, 237, 243, 0.55);
 }
-.qs-step-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.08rem 0.42rem;
-  border-radius: 9999px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  font-size: 0.65rem;
+.settings-tab-btn.is-active {
+  background-color: var(--seg-active-bg);
+  color: var(--seg-active-text);
   font-weight: 700;
-  line-height: 1.2;
+  box-shadow: var(--seg-active-shadow);
 }
-.qs-step-desc {
-  font-size: 0.72rem;
-  color: var(--text-secondary);
-  line-height: 1.4;
+.settings-row-compact {
+  padding: 0.32rem 0;
+  min-height: 40px;
 }
-.qs-step-arrow {
-  margin-top: 0.15rem;
-  transition: transform 140ms var(--ease-snappy), color 140ms var(--ease-snappy);
+.settings-row-toggle {
+  padding: 0.25rem 0;
+  min-height: 40px;
 }
-.qs-step-btn:hover .qs-step-arrow {
-  transform: translateX(2px);
-  color: var(--accent-primary);
+.settings-guide-bar:active {
+  transform: scale(0.985);
 }
 
-/* Mobile (< 640px): compact list so Quick-Start never pushes dashboard stats down */
 @media (max-width: 639.98px) {
-  .qs-card {
-    padding: 0.75rem 0.8rem !important;
+  #settingsPopover {
+    padding: 0.75rem 0.85rem !important;
   }
-  .qs-steps-grid {
-    gap: 0.4rem !important;
+  .settings-tab-btn {
+    min-height: 40px;
   }
-  .qs-step-btn {
-    align-items: center;
-    padding: 0.5rem 0.65rem !important;
-    gap: 0.55rem;
-  }
-  .qs-step-indicator {
-    width: 1.45rem;
-    height: 1.45rem;
-    font-size: 0.68rem;
-    margin-top: 0;
-  }
-  .qs-step-body {
-    gap: 0.1rem;
-  }
-  .qs-step-title {
-    font-size: 0.76rem;
-  }
-  .qs-step-desc {
-    font-size: 0.69rem;
-    line-height: 1.3;
-  }
-  .qs-step-arrow {
-    margin-top: 0;
-  }
-  .qs-backup-strip {
-    padding: 0.5rem 0.65rem !important;
-    gap: 0.45rem !important;
+  .settings-row-compact,
+  .settings-row-toggle {
+    padding: 0.2rem 0;
+    min-height: 40px;
   }
 }
 
-/* Temporary highlight ring when jumping from Quick-Start -> Settings Backup */
-.settings-backup-highlight {
-  padding: 0.55rem;
-  margin-inline: -0.55rem;
-  background-color: rgba(37, 99, 235, 0.08);
-  box-shadow: 0 0 0 2px var(--accent-primary);
-}
-
-/* Layer B: Feature Guide Modal (#featureGuideModal) */
+/* Single-Screen Popup "Alur Belajar SiapASN 2026" (#featureGuideModal) */
 #featureGuideModal {
   opacity: 0;
   transition: opacity 180ms var(--ease-snappy);
@@ -2376,8 +2301,8 @@ body.zen-mode main {
   opacity: 1;
 }
 #featureGuidePanel {
-  max-height: 85vh;
-  max-height: 85dvh;
+  max-height: 88vh;
+  max-height: 88dvh;
   opacity: 0;
   transform: scale(0.96) translateY(6px);
   transition: opacity 180ms var(--ease-snappy), transform 180ms var(--ease-snappy);
@@ -2389,77 +2314,52 @@ body.zen-mode main {
   opacity: 1;
   transform: scale(1) translateY(0);
 }
-.fg-tablist {
-  padding: 0.25rem;
-  border-radius: 0.8rem;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
-}
-.fg-tab-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  padding: 0.48rem 0.55rem;
-  border-radius: 0.6rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background-color: transparent;
-  line-height: 1.2;
-  text-align: center;
+.fg-flow-step-btn {
+  cursor: pointer;
   transition:
     background-color 140ms var(--ease-snappy),
-    color 140ms var(--ease-snappy),
-    box-shadow 140ms var(--ease-snappy),
+    border-color 140ms var(--ease-snappy),
     transform 120ms var(--ease-snappy);
 }
-.fg-tab-btn:hover {
-  color: var(--text-heading);
-  background-color: var(--bg-hover);
+.fg-flow-step-btn:hover {
+  border-color: var(--border-hover);
 }
-.fg-tab-btn:active {
-  transform: scale(0.98);
+.fg-flow-step-btn:active {
+  transform: scale(0.988);
 }
-.fg-tab-btn.is-active {
-  background-image: var(--accent-cta-bg);
-  color: #ffffff;
-  font-weight: 700;
-  box-shadow: 0 2px 6px -2px rgba(37, 99, 235, 0.35);
-}
-.fg-step-pill {
+.fg-flow-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 0.45rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 0.55rem;
   background-color: var(--accent-soft-bg);
   color: var(--accent-soft-text);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  flex-shrink: 0;
-}
-.fg-icon-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.6rem;
-  background-color: var(--accent-soft-bg);
-  color: var(--accent-soft-text);
   flex-shrink: 0;
   margin-top: 0.05rem;
 }
-.fg-tip-card code {
-  padding: 0.06rem 0.32rem;
+.fg-flow-arrow {
+  transition: transform 140ms var(--ease-snappy), color 140ms var(--ease-snappy);
+}
+.fg-flow-step-btn:hover .fg-flow-arrow {
+  transform: translateX(2px);
+  color: var(--accent-primary);
+}
+.fg-flow-step-btn code,
+#settingsPanel-backup code {
+  padding: 0.04rem 0.3rem;
   border-radius: 0.3rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   font-size: 0.7rem;
   font-weight: 700;
   color: var(--text-heading);
+}
+.fg-always-checkbox {
+  accent-color: var(--accent-primary);
 }
 
 #mobileNav {
@@ -3851,59 +3751,32 @@ body.dark-mode #resumeCatHeaderBtn:hover {
   background-image: var(--accent-cta-bg-hover) !important;
 }
 
-/* Dark Mode: Panduan Pengguna 2 Lapis (Quick-Start & Feature Guide Modal) */
-body.dark-mode .qs-step-btn {
-  background-color: #1a1726 !important;
-  border-color: #2c2742 !important;
-}
-body.dark-mode .qs-step-btn:hover {
-  background-color: #221e33 !important;
-  border-color: #a78bfa !important;
-}
-body.dark-mode .qs-step-indicator {
-  background-color: rgba(167, 139, 250, 0.18);
-  border-color: rgba(196, 181, 253, 0.36);
-  color: #c4b5fd;
-}
-body.dark-mode .qs-step-btn.is-done {
-  background-color: rgba(16, 185, 129, 0.12) !important;
-  border-color: rgba(52, 211, 153, 0.38) !important;
-}
-body.dark-mode .qs-step-btn.is-done:hover {
-  background-color: rgba(16, 185, 129, 0.2) !important;
-  border-color: #34d399 !important;
-}
-body.dark-mode .qs-step-btn.is-done .qs-step-indicator {
-  background-color: #047857 !important;
-  border-color: #047857 !important;
-  color: #ffffff !important;
-}
-body.dark-mode .qs-step-tag {
-  background-color: #13111c;
+/* Dark Mode: Popup Alur Belajar & Setelan 2 Sub-Tab */
+body.dark-mode .settings-tablist {
+  background-color: #1a1726;
   border-color: #2c2742;
-  color: #b8b3cf;
 }
-body.dark-mode .qs-step-btn:hover .qs-step-arrow {
-  color: #c4b5fd;
+body.dark-mode .settings-tab-btn {
+  color: #a8a3c2;
 }
-body.dark-mode .qs-backup-strip {
-  background-color: #1a1726 !important;
-  border-color: #2c2742 !important;
-  color: #d4d1e2 !important;
+body.dark-mode .settings-tab-btn:hover {
+  color: #f5f4fa;
+  background-color: #221e33;
 }
-body.dark-mode .qs-backup-btn {
-  background-color: #13111c !important;
-  border-color: #342d50 !important;
-  color: #e9e6f7 !important;
+body.dark-mode .settings-tab-btn.is-active {
+  background-color: var(--lavender-pill-bg);
+  color: var(--lavender-pill-text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
 }
-body.dark-mode .qs-backup-btn:hover {
-  background-color: #221e33 !important;
-  border-color: #a78bfa !important;
+body.dark-mode .settings-guide-bar {
+  background-color: rgba(167, 139, 250, 0.14) !important;
+  border-color: rgba(196, 181, 253, 0.34) !important;
+  color: #ede9fe !important;
+}
+body.dark-mode .settings-guide-bar:hover {
+  background-color: rgba(167, 139, 250, 0.24) !important;
+  border-color: #c4b5fd !important;
   color: #ffffff !important;
-}
-body.dark-mode .settings-backup-highlight {
-  background-color: rgba(167, 139, 250, 0.14);
-  box-shadow: 0 0 0 2px #a78bfa;
 }
 body.dark-mode #featureGuidePanel {
   background-color: #13111c !important;
@@ -3916,46 +3789,46 @@ body.dark-mode .fg-modal-footer {
 body.dark-mode .fg-modal-footer {
   background-color: #171424 !important;
 }
-body.dark-mode .fg-tablist {
-  background-color: #1a1726;
-  border-color: #2c2742;
-}
-body.dark-mode .fg-tab-btn {
-  color: #a8a3c2;
-}
-body.dark-mode .fg-tab-btn:hover {
-  color: #f5f4fa;
-  background-color: #221e33;
-}
-body.dark-mode .fg-tab-btn.is-active {
-  background-image: none;
-  background-color: var(--lavender-pill-bg);
-  color: var(--lavender-pill-text);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-}
-body.dark-mode .fg-tip-card {
+body.dark-mode .fg-flow-step-btn {
   background-color: #1a1726 !important;
   border-color: #2c2742 !important;
 }
-body.dark-mode .fg-step-pill,
-body.dark-mode .fg-icon-box {
+body.dark-mode .fg-flow-step-btn:hover {
+  background-color: #221e33 !important;
+  border-color: #a78bfa !important;
+}
+body.dark-mode .fg-flow-num {
   background-color: rgba(167, 139, 250, 0.18);
   color: #c4b5fd;
 }
-body.dark-mode .fg-tip-card code {
+body.dark-mode .fg-flow-step-btn:hover .fg-flow-arrow {
+  color: #c4b5fd;
+}
+body.dark-mode .fg-flow-step-btn code,
+body.dark-mode #settingsPanel-backup code {
   background-color: #13111c;
   border-color: #342d50;
   color: #ede9fe;
 }
-body.dark-mode #fgOpenSettingsBtn {
+body.dark-mode .fg-backup-strip {
+  background-color: #1a1726 !important;
+  border-color: #2c2742 !important;
+  color: #d4d1e2 !important;
+}
+body.dark-mode .fg-backup-btn,
+body.dark-mode .fg-secondary-btn {
   background-color: #1a1726 !important;
   border-color: #342d50 !important;
   color: #e9e6f7 !important;
 }
-body.dark-mode #fgOpenSettingsBtn:hover {
+body.dark-mode .fg-backup-btn:hover,
+body.dark-mode .fg-secondary-btn:hover {
   background-color: #252038 !important;
   border-color: #a78bfa !important;
   color: #ffffff !important;
+}
+body.dark-mode .fg-always-checkbox {
+  accent-color: #a78bfa;
 }
 body.dark-mode .footer-guide-link {
   color: #c4b5fd !important;
@@ -4020,7 +3893,6 @@ body.dark-mode .footer-guide-link:hover {
   footer,
   #settingsPopover,
   #appModal,
-  #quickStartCard,
   #featureGuideModal,
   #toast,
   #backToTopBtn,

@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-17" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-18" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -78,196 +78,176 @@
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
 
-          <!-- Modern Productivity Settings Popover Panel -->
-          <div id="settingsPopover" class="hidden absolute right-0 top-12 w-[min(336px,calc(100vw-2rem))] max-h-[82vh] overflow-y-auto thin-scroll rounded-2xl border p-4 z-50 space-y-3.5">
-            <div class="flex items-center justify-between pb-2.5 border-b border-slate-200">
-              <div>
-                <div class="font-extrabold text-sm text-slate-900">Pengaturan Belajar</div>
-                <div class="text-[11px] text-slate-500">Sesuaikan kenyamanan belajar Anda</div>
+          <!-- Modern Productivity Settings Popover Panel (2 Sub-Tab: Preferensi | Data & Backup) -->
+          <div id="settingsPopover" class="hidden absolute right-0 top-12 w-[min(344px,calc(100vw-1.5rem))] max-h-[82vh] overflow-y-auto thin-scroll rounded-2xl border p-3.5 sm:p-4 z-50 space-y-2.5 sm:space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm text-slate-900 leading-tight">Pengaturan Belajar</div>
+                <div class="text-[11px] text-slate-500 leading-tight mt-0.5">Tampilan, latihan, &amp; cadangan data</div>
               </div>
-              <button id="closeSettingsBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition" aria-label="Tutup Pengaturan">
+              <button id="closeSettingsBtn" type="button" class="touch-target-40 inline-flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition shrink-0" aria-label="Tutup Pengaturan">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
 
-            <!-- Grup 1: Tampilan -->
-            <div class="space-y-1.5">
-              <div class="settings-group-label">Tampilan</div>
+            <!-- 2 Sub-Tab Bar (Preferensi | Data & Backup) -->
+            <div id="settingsTablist" class="settings-tablist grid grid-cols-2 gap-1" role="tablist" aria-label="Kategori Pengaturan">
+              <button id="settingsTabBtn-prefs" type="button" role="tab" aria-selected="true" aria-controls="settingsPanel-prefs" data-settings-tab="prefs" tabindex="0" class="settings-tab-btn is-active">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Preferensi</span>
+              </button>
+              <button id="settingsTabBtn-backup" type="button" role="tab" aria-selected="false" aria-controls="settingsPanel-backup" data-settings-tab="backup" tabindex="-1" class="settings-tab-btn">
+                <i data-lucide="hard-drive" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Data &amp; Backup</span>
+              </button>
+            </div>
 
-              <!-- Tema: Segmented Control (Terang | Gelap) -->
-              <div class="settings-row">
-                <div>
+            <!-- SUB-TAB 1: PREFERENSI (Ringkas & Padat, 0 Scroll untuk Panduan) -->
+            <div id="settingsPanel-prefs" role="tabpanel" aria-labelledby="settingsTabBtn-prefs" data-settings-panel="prefs" class="space-y-2">
+              <!-- Paling Atas (0 scroll di Mobile): Tombol Panduan Alur Belajar -->
+              <button id="settingsOpenGuideBtn" type="button" class="settings-guide-bar w-full min-h-[40px] px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-indigo-900 text-xs font-bold flex items-center justify-between gap-2 transition">
+                <span class="inline-flex items-center gap-2 min-w-0">
+                  <i data-lucide="compass" class="w-4 h-4 text-indigo-700 shrink-0"></i>
+                  <span class="truncate">Panduan Alur Belajar</span>
+                </span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>
+              </button>
+
+              <!-- Tampilan: Tema & Ukuran Teks -->
+              <div class="space-y-0.5">
+                <div class="settings-row settings-row-compact">
                   <div class="settings-row-title">Tema</div>
-                  <div class="settings-row-desc">Teduh atau Gelap</div>
+                  <div id="themeSegmentedGroup" class="seg-group" role="group" aria-label="Pilih Tema Tampilan">
+                    <button id="themeLightBtn" type="button" data-theme-opt="light" aria-pressed="true" class="seg-btn is-active">
+                      <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                      <span>Terang</span>
+                    </button>
+                    <button id="darkModeToggleBtn" type="button" data-theme-opt="dark" aria-pressed="false" class="seg-btn">
+                      <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                      <span>Gelap</span>
+                    </button>
+                  </div>
                 </div>
-                <div id="themeSegmentedGroup" class="seg-group" role="group" aria-label="Pilih Tema Tampilan">
-                  <button id="themeLightBtn" type="button" data-theme-opt="light" aria-pressed="true" class="seg-btn is-active">
-                    <i data-lucide="sun" class="w-3.5 h-3.5"></i>
-                    <span>Terang</span>
-                  </button>
-                  <button id="darkModeToggleBtn" type="button" data-theme-opt="dark" aria-pressed="false" class="seg-btn">
-                    <i data-lucide="moon" class="w-3.5 h-3.5"></i>
-                    <span>Gelap</span>
-                  </button>
-                </div>
-              </div>
 
-              <!-- Ukuran Teks: Segmented Control (A | A+ | A++) -->
-              <div class="settings-row">
-                <div>
+                <div class="settings-row settings-row-compact">
                   <div class="settings-row-title">Ukuran Teks</div>
-                  <div class="settings-row-desc">Soal &amp; pembahasan</div>
-                </div>
-                <div id="fontScaleGroup" class="seg-group" role="group" aria-label="Pilih Ukuran Teks">
-                  <button id="fontSizeToggleBtn" type="button" data-font-scale="0" aria-pressed="true" class="seg-btn is-active px-2.5">A</button>
-                  <button type="button" data-font-scale="1" aria-pressed="false" class="seg-btn px-2.5">A+</button>
-                  <button type="button" data-font-scale="2" aria-pressed="false" class="seg-btn px-2.5">A++</button>
+                  <div id="fontScaleGroup" class="seg-group" role="group" aria-label="Pilih Ukuran Teks">
+                    <button id="fontSizeToggleBtn" type="button" data-font-scale="0" aria-pressed="true" class="seg-btn is-active px-2.5">A</button>
+                    <button type="button" data-font-scale="1" aria-pressed="false" class="seg-btn px-2.5">A+</button>
+                    <button type="button" data-font-scale="2" aria-pressed="false" class="seg-btn px-2.5">A++</button>
+                  </div>
                 </div>
               </div>
 
-              <!-- Mode Fokus (Zen): Toggle Switch -->
-              <div class="settings-row">
-                <div>
-                  <div class="settings-row-title">Mode Fokus (Zen)</div>
-                  <div class="settings-row-desc">Sembunyikan menu atas</div>
+              <!-- Grid 2 Kolom Padat: Target Harian & Kecepatan Suara -->
+              <div class="settings-divider pt-2 grid grid-cols-2 gap-2">
+                <div class="min-w-0 space-y-1">
+                  <label for="dailyGoalSelect" class="settings-row-title block text-[11px]">Target Harian</label>
+                  <select id="dailyGoalSelect" class="settings-select">
+                    <option value="10">10 Soal/hari</option>
+                    <option value="15" selected>15 Soal/hari</option>
+                    <option value="25">25 Soal/hari</option>
+                    <option value="40">40 Soal/hari</option>
+                  </select>
                 </div>
-                <button id="zenToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Aktifkan Mode Fokus Zen" class="ui-switch">
-                  <span class="ui-switch-thumb" aria-hidden="true"></span>
-                </button>
+                <div class="min-w-0 space-y-1">
+                  <label for="ttsRateSelect" class="settings-row-title block text-[11px]">Suara (TTS)</label>
+                  <select id="ttsRateSelect" class="settings-select">
+                    <option value="0.85">0.85× Lambat</option>
+                    <option value="1" selected>1.0× Normal</option>
+                    <option value="1.2">1.2× Cepat</option>
+                  </select>
+                </div>
               </div>
 
-              <!-- Sorot Kata Kunci: Toggle Switch -->
-              <div class="settings-row">
-                <div>
-                  <div class="settings-row-title">Sorot Kata Kunci</div>
-                  <div class="settings-row-desc">Highlight otomatis pembahasan</div>
-                </div>
-                <button id="kwToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Sorot Kata Kunci" class="ui-switch">
-                  <span class="ui-switch-thumb" aria-hidden="true"></span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Grup 2: Latihan & CAT -->
-            <div class="settings-divider pt-3 space-y-2">
-              <div class="settings-group-label">Latihan &amp; CAT</div>
-
-              <!-- Target Harian -->
-              <div class="settings-row">
-                <div>
-                  <label for="dailyGoalSelect" class="settings-row-title block">Target Harian</label>
-                  <div class="settings-row-desc">Soal dijawab per hari</div>
-                </div>
-                <select id="dailyGoalSelect" class="settings-select !w-auto min-w-[7.5rem]">
-                  <option value="10">10 Soal/hari</option>
-                  <option value="15" selected>15 Soal/hari</option>
-                  <option value="25">25 Soal/hari</option>
-                  <option value="40">40 Soal/hari</option>
-                </select>
-              </div>
-
-              <!-- Sembunyikan Timer Saat Ujian (Default OFF) -->
-              <div class="settings-row">
-                <div>
-                  <div class="settings-row-title">Sembunyikan Timer Saat Ujian</div>
-                  <div class="settings-row-desc">Peringatan muncul saat sisa ≤ 5 mnt</div>
-                </div>
-                <button id="hideTimerToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Sembunyikan Timer Saat Ujian" class="ui-switch">
-                  <span class="ui-switch-thumb" aria-hidden="true"></span>
-                </button>
-              </div>
-
-              <!-- Acak Urutan Opsi Jawaban (Default ON) -->
-              <div class="settings-row">
-                <div>
-                  <div class="settings-row-title">Acak Urutan Opsi Jawaban</div>
-                  <div class="settings-row-desc">Matikan untuk urutan baku A–E</div>
-                </div>
-                <button id="shuffleOptionsToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Acak Urutan Opsi Jawaban" class="ui-switch">
-                  <span class="ui-switch-thumb" aria-hidden="true"></span>
-                </button>
-              </div>
-
-              <!-- Pintasan Keyboard A-E, R (Default ON) -->
-              <div class="settings-row">
-                <div>
-                  <div class="settings-row-title">Pintasan Keyboard (A–E, R)</div>
-                  <div class="settings-row-desc">Pilih opsi &amp; tandai ragu via papan ketik</div>
-                </div>
-                <button id="keyboardShortcutsToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Pintasan Keyboard A sampai E dan R" class="ui-switch">
-                  <span class="ui-switch-thumb" aria-hidden="true"></span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Grup 3: Fokus & Audio -->
-            <div class="settings-divider pt-3 space-y-2">
-              <div class="settings-group-label">Fokus &amp; Audio</div>
-
-              <!-- Timer Pomodoro: Compact Row -->
-              <div class="settings-row">
-                <div>
-                  <div class="settings-row-title">Timer Pomodoro</div>
-                  <div class="settings-row-desc">25 mnt fokus · 5 mnt jeda</div>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span id="pomoTimerLabel" class="text-xs font-extrabold tabular-nums text-slate-800 min-w-[3.1rem] text-right">25:00</span>
-                  <button id="pomoToggleBtn" type="button" class="settings-icon-btn" title="Mulai / Jeda Pomodoro" aria-label="Mulai atau Jeda Timer Pomodoro">
-                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <!-- Toggle 1-Baris Bersih -->
+              <div class="settings-divider pt-1.5 space-y-0.5">
+                <div class="settings-row settings-row-toggle">
+                  <span class="settings-row-title">Mode Fokus (Zen)</span>
+                  <button id="zenToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Aktifkan Mode Fokus Zen" class="ui-switch">
+                    <span class="ui-switch-thumb" aria-hidden="true"></span>
                   </button>
-                  <button id="pomoResetBtn" type="button" class="settings-icon-btn" title="Reset Pomodoro" aria-label="Reset Pomodoro">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </div>
+
+                <div class="settings-row settings-row-toggle">
+                  <span class="settings-row-title">Sorot Kata Kunci</span>
+                  <button id="kwToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Sorot Kata Kunci" class="ui-switch">
+                    <span class="ui-switch-thumb" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <div class="settings-row settings-row-toggle">
+                  <span class="settings-row-title">Sembunyikan Timer CAT</span>
+                  <button id="hideTimerToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Sembunyikan Timer Saat Ujian" class="ui-switch">
+                    <span class="ui-switch-thumb" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <div class="settings-row settings-row-toggle">
+                  <span class="settings-row-title">Acak Urutan Opsi</span>
+                  <button id="shuffleOptionsToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Acak Urutan Opsi Jawaban" class="ui-switch">
+                    <span class="ui-switch-thumb" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <div class="settings-row settings-row-toggle">
+                  <span class="settings-row-title">Pintasan Keyboard (A–E, R)</span>
+                  <button id="keyboardShortcutsToggleBtn" type="button" role="switch" aria-checked="true" aria-label="Pintasan Keyboard A sampai E dan R" class="ui-switch">
+                    <span class="ui-switch-thumb" aria-hidden="true"></span>
                   </button>
                 </div>
               </div>
 
-              <!-- Kecepatan Suara (TTS) -->
-              <div class="settings-row">
-                <div>
-                  <label for="ttsRateSelect" class="settings-row-title block">Kecepatan Suara</label>
-                  <div class="settings-row-desc">Pembacaan soal (TTS)</div>
+              <!-- Timer Pomodoro + Cetak Ringkas -->
+              <div class="settings-divider pt-2 space-y-2">
+                <div class="settings-row settings-row-compact">
+                  <span class="settings-row-title">Pomodoro (25/5 mnt)</span>
+                  <div class="flex items-center gap-1.5">
+                    <span id="pomoTimerLabel" class="text-xs font-extrabold tabular-nums text-slate-800 min-w-[3.1rem] text-right">25:00</span>
+                    <button id="pomoToggleBtn" type="button" class="settings-icon-btn" title="Mulai / Jeda Pomodoro" aria-label="Mulai atau Jeda Timer Pomodoro">
+                      <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button id="pomoResetBtn" type="button" class="settings-icon-btn" title="Reset Pomodoro" aria-label="Reset Pomodoro">
+                      <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
                 </div>
-                <select id="ttsRateSelect" class="settings-select !w-auto min-w-[7.5rem]">
-                  <option value="0.85">0.85× Lambat</option>
-                  <option value="1" selected>1.0× Normal</option>
-                  <option value="1.2">1.2× Cepat</option>
-                </select>
+
+                <button id="printCheatBtn" type="button" class="settings-ghost-btn min-h-[40px]">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                  <span>Cetak Halaman / Contekan</span>
+                </button>
               </div>
             </div>
 
-            <!-- Grup 4: Data & Cadangan -->
-            <div id="settingsBackupSection" class="settings-divider pt-3 space-y-2 rounded-xl transition-all duration-300">
-              <div class="settings-group-label">Data &amp; Cadangan</div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button id="settingsExportBackupBtn" type="button" class="settings-ghost-btn justify-center">
-                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                  <span>Ekspor</span>
+            <!-- SUB-TAB 2: DATA & BACKUP -->
+            <div id="settingsPanel-backup" role="tabpanel" aria-labelledby="settingsTabBtn-backup" data-settings-panel="backup" class="hidden space-y-3">
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-[11px] text-slate-600 leading-relaxed flex items-start gap-2">
+                <i data-lucide="info" class="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5"></i>
+                <span>
+                  Progres, riwayat CAT, dan catatan disimpan lokal di browser ini (<code>localStorage</code>). Ekspor rutin file backup hingga <strong>10 MiB / 1.500 butir</strong> sebelum pindah perangkat atau hapus cache.
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button id="settingsExportBackupBtn" type="button" class="settings-ghost-btn min-h-[44px] justify-center font-bold">
+                  <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                  <span>Ekspor (.json)</span>
                 </button>
-                <label class="settings-ghost-btn justify-center cursor-pointer">
-                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>Impor</span>
+                <label class="settings-ghost-btn min-h-[44px] justify-center cursor-pointer font-bold">
+                  <i data-lucide="upload" class="w-4 h-4 shrink-0"></i>
+                  <span>Impor (.json)</span>
                   <input id="settingsImportBackupInput" type="file" accept="application/json" class="hidden" />
                 </label>
               </div>
-              <button id="settingsResetProgressBtn" type="button" class="settings-ghost-btn settings-danger-btn justify-center">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                <span>Reset Semua Data</span>
-              </button>
-              <p class="text-[11px] text-slate-500 leading-relaxed">
-                Progres belajar, riwayat tryout, dan target skor disimpan pada browser perangkat ini.
-              </p>
-            </div>
 
-            <!-- Footer Panel (Panduan Fitur + Cetak / Simpan PDF) -->
-            <div class="settings-divider pt-2.5 space-y-1.5">
-              <button id="settingsOpenGuideBtn" type="button" class="settings-ghost-btn">
-                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
-                <span>Panduan Memaksimalkan Fitur</span>
-              </button>
-              <button id="printCheatBtn" type="button" class="settings-ghost-btn">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
-                <span>Cetak Halaman / Contekan</span>
-              </button>
+              <div class="settings-divider pt-3 space-y-1.5">
+                <div class="settings-group-label">Zona Hati-Hati</div>
+                <button id="settingsResetProgressBtn" type="button" class="settings-ghost-btn settings-danger-btn min-h-[44px] justify-center font-bold">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4 shrink-0"></i>
+                  <span>Reset Semua Data</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -398,94 +378,6 @@
           </span>
         </div>
       </div>
-
-      <!-- LAPIS A: KARTU QUICK-START SADAR PROGRES -->
-      <section id="quickStartCard" class="qs-card no-print bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-sm space-y-2.5 sm:space-y-3" aria-labelledby="quickStartHeading">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2 min-w-0">
-            <span id="quickStartHeading" class="qs-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-[11px] font-bold">
-              <i data-lucide="compass" class="w-3.5 h-3.5 shrink-0"></i>
-              <span>Panduan Mulai Cepat</span>
-            </span>
-            <span id="quickStartCounter" class="qs-counter text-xs font-extrabold text-slate-700 tabular-nums">0/3 Langkah</span>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="qsOpenGuideBtn" type="button" class="qs-guide-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold transition whitespace-nowrap">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
-              <span>Pelajari Semua Fitur</span>
-            </button>
-            <button id="qsDismissBtn" type="button" class="qs-dismiss-btn touch-target-40 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition shrink-0" aria-label="Tutup panduan mulai cepat" title="Tutup panduan mulai cepat">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Status Ringkas Saat 3/3 Selesai -->
-        <div id="quickStartCompleteBar" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-5 h-5 rounded-full bg-emerald-700 text-white inline-flex items-center justify-center shrink-0" aria-hidden="true">
-              <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-            </span>
-            <span class="font-semibold text-emerald-900 leading-snug">Alur dasar selesai — fokus kejar target skor Anda</span>
-          </div>
-          <button id="qsHideCompleteBtn" type="button" class="px-2.5 py-1 rounded-lg border border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-800 text-xs font-bold transition shrink-0">
-            Sembunyikan
-          </button>
-        </div>
-
-        <!-- 3 Langkah Otomatis (Desktop 3 Kolom · Mobile Compact List) -->
-        <div id="quickStartSteps" class="qs-steps-grid grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-2.5">
-          <button type="button" data-qs-step="1" data-qs-target="materials" class="qs-step-btn group text-left rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-slate-100 px-3 py-2.5 sm:p-3.5 transition">
-            <span class="qs-step-indicator" data-qs-ind="1" aria-hidden="true">1</span>
-            <span class="qs-step-body min-w-0 flex-1">
-              <span class="qs-step-title-row">
-                <span class="qs-step-title">Kuasai Pola 2026</span>
-                <span class="qs-step-tag">Materi</span>
-              </span>
-              <span class="qs-step-desc">30 modul + kuis, 100 flashcard, glosarium, &amp; 10 bab e-book.</span>
-            </span>
-            <i data-lucide="chevron-right" class="qs-step-arrow w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i>
-          </button>
-
-          <button type="button" data-qs-step="2" data-qs-target="practice" class="qs-step-btn group text-left rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-slate-100 px-3 py-2.5 sm:p-3.5 transition">
-            <span class="qs-step-indicator" data-qs-ind="2" aria-hidden="true">2</span>
-            <span class="qs-step-body min-w-0 flex-1">
-              <span class="qs-step-title-row">
-                <span class="qs-step-title">Uji Kecepatan</span>
-                <span class="qs-step-tag">Simulasi CAT</span>
-              </span>
-              <span class="qs-step-desc">Mulai Paket 1 (30 soal), lalu uji ketahanan di Full Marathon 110.</span>
-            </span>
-            <i data-lucide="chevron-right" class="qs-step-arrow w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i>
-          </button>
-
-          <button type="button" data-qs-step="3" data-qs-target="explorer" class="qs-step-btn group text-left rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-slate-100 px-3 py-2.5 sm:p-3.5 transition">
-            <span class="qs-step-indicator" data-qs-ind="3" aria-hidden="true">3</span>
-            <span class="qs-step-body min-w-0 flex-1">
-              <span class="qs-step-title-row">
-                <span class="qs-step-title">Bedah Kelemahan</span>
-                <span class="qs-step-tag">Bank Pembahasan</span>
-              </span>
-              <span class="qs-step-desc">Filter 21 indikator 2026 &amp; aktifkan Active Recall untuk latihan ulang.</span>
-            </span>
-            <i data-lucide="chevron-right" class="qs-step-arrow w-4 h-4 text-slate-400 shrink-0" aria-hidden="true"></i>
-          </button>
-        </div>
-
-        <!-- Strip Bawah 1 Baris: Info Penyimpanan Lokal + Tombol Buka Backup -->
-        <div class="qs-backup-strip rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-600">
-          <div class="flex items-start sm:items-center gap-2 min-w-0">
-            <i data-lucide="info" class="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5 sm:mt-0"></i>
-            <span class="leading-snug">
-              Data tersimpan lokal di browser ini (tanpa akun). Rutin lakukan <strong>Ekspor Backup (.json)</strong> di <strong>Setelan</strong> sebelum pindah perangkat atau hapus cache.
-            </span>
-          </div>
-          <button id="qsOpenBackupBtn" type="button" class="qs-backup-btn shrink-0 self-start sm:self-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-[11px] font-bold transition whitespace-nowrap">
-            <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>Buka Backup</span>
-          </button>
-        </div>
-      </section>
 
       <!-- BLOK 2: PROGRES & TARGET BELAJARMU -->
       <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5" aria-labelledby="homeProgressHeading">
@@ -2687,203 +2579,113 @@
     </div>
   </div>
 
-  <!-- LAPIS B: MODAL "CARA MEMAKSIMALKAN SIAPASN" (4 TAB SKENARIO) -->
-  <div id="featureGuideModal" class="hidden no-print fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="featureGuideTitle">
-    <div id="featureGuidePanel" tabindex="-1" class="fg-modal-panel bg-white rounded-2xl max-w-2xl w-full shadow-xl border border-slate-200 flex flex-col overflow-hidden focus:outline-none">
-      <!-- Header Modal -->
-      <div class="fg-modal-header px-4 sm:px-6 pt-4 pb-3 border-b border-slate-200 space-y-3 shrink-0">
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex items-start gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
-              <i data-lucide="compass" class="w-5 h-5"></i>
-            </div>
-            <div class="min-w-0">
-              <h2 id="featureGuideTitle" class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">Cara Memaksimalkan SiapASN</h2>
-              <p class="text-xs text-slate-500 mt-0.5 leading-snug">Pilih tab skenario di bawah untuk langsung melihat trik fitur terbaik.</p>
-            </div>
+  <!-- POPUP TUNGGAL: "ALUR BELAJAR SIAPASN 2026" (#featureGuideModal) -->
+  <div id="featureGuideModal" class="hidden no-print fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="featureGuideTitle" aria-describedby="featureGuideSubtitle">
+    <div id="featureGuidePanel" tabindex="-1" class="fg-modal-panel bg-white rounded-2xl max-w-xl w-full shadow-xl border border-slate-200 flex flex-col overflow-hidden focus:outline-none">
+      <!-- Header Popup -->
+      <div class="fg-modal-header px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-start justify-between gap-3 shrink-0">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="compass" class="w-5 h-5"></i>
           </div>
-          <button id="closeFeatureGuideBtn" type="button" class="touch-target-44 inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition shrink-0" aria-label="Tutup panduan fitur" title="Tutup panduan fitur (Esc)">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
+          <div class="min-w-0">
+            <h2 id="featureGuideTitle" class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">Alur Belajar SiapASN 2026</h2>
+            <p id="featureGuideSubtitle" class="text-xs text-slate-500 mt-0.5 leading-snug">Ikuti 4 tahap berurutan ini untuk persiapan SKD terarah.</p>
+          </div>
         </div>
-
-        <!-- 4 Tab Skenario (Grid 2×2 Mobile · 4 Kolom Desktop) -->
-        <div id="featureGuideTablist" class="fg-tablist grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist" aria-label="Kategori Panduan Fitur SiapASN">
-          <button id="fgTabBtn-materi" type="button" role="tab" aria-selected="true" aria-controls="fgPanel-materi" data-fg-tab="materi" tabindex="0" class="fg-tab-btn is-active">
-            <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>Alur &amp; Materi</span>
-          </button>
-          <button id="fgTabBtn-cat" type="button" role="tab" aria-selected="false" aria-controls="fgPanel-cat" data-fg-tab="cat" tabindex="-1" class="fg-tab-btn">
-            <i data-lucide="clipboard-check" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>Trik Simulasi CAT</span>
-          </button>
-          <button id="fgTabBtn-explorer" type="button" role="tab" aria-selected="false" aria-controls="fgPanel-explorer" data-fg-tab="explorer" tabindex="-1" class="fg-tab-btn">
-            <i data-lucide="file-search" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>Bank Pembahasan</span>
-          </button>
-          <button id="fgTabBtn-target" type="button" role="tab" aria-selected="false" aria-controls="fgPanel-target" data-fg-tab="target" tabindex="-1" class="fg-tab-btn">
-            <i data-lucide="target" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>Target &amp; Backup</span>
-          </button>
-        </div>
+        <button id="closeFeatureGuideBtn" type="button" class="touch-target-44 inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition shrink-0" aria-label="Tutup panduan alur belajar" title="Tutup panduan (Esc)">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
       </div>
 
-      <!-- Scrollable Tab Panels Body -->
-      <div class="fg-modal-body flex-1 min-h-0 overflow-y-auto thin-scroll px-4 sm:px-6 py-4 space-y-3">
-        <!-- TAB 1: ALUR & MATERI -->
-        <div id="fgPanel-materi" role="tabpanel" aria-labelledby="fgTabBtn-materi" data-fg-panel="materi" class="space-y-3">
-          <div class="fg-highlight-box rounded-xl border border-blue-200 bg-blue-50/70 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong class="text-slate-900">Pola Sesi 20–30 Menit:</strong> Bangun pondasi konsep tanpa kewalahan — ikuti urutan 4 langkah dari pemahaman pola hingga uji kecepatan CAT.
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3 space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="fg-step-pill">1</span>
-                <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Jalur Pemula (30 Modul + Kuis)</h3>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">Pelajari inti materi TWK, TIU, &amp; TKP berurutan, lalu langsung uji pemahaman lewat kuis singkat di akhir tiap modul.</p>
-            </div>
-            <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3 space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="fg-step-pill">2</span>
-                <h3 class="font-bold text-slate-900 text-xs sm:text-sm">100 Flashcard &amp; 30 Istilah Kunci</h3>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">Hafalkan cepat pasal, rumus, &amp; kata kunci TKP via <strong>100 Flashcard</strong>, lalu cari definisi cepat lewat <strong>Glosarium 30 Istilah</strong>.</p>
-            </div>
-            <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3 space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="fg-step-pill">3</span>
-                <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Pendalaman 10 Bab E-Book</h3>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">Baca ringkasan mendalam lintas subtes dan strategi seleksi, lengkap dengan fitur <strong>Baca Suara (TTS)</strong>.</p>
-            </div>
-            <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3 space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="fg-step-pill">4</span>
-                <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Lanjut Uji di Simulasi CAT</h3>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">Setelah konsep matang, langsung ukur kecepatan &amp; akurasi di Paket 1 (30 soal) sebelum naik ke Full Marathon 110.</p>
-            </div>
-          </div>
+      <!-- Isi Popup: 4 Langkah Berurutan + Catatan Backup + Info Buka Ulang -->
+      <div class="fg-modal-body flex-1 min-h-0 overflow-y-auto thin-scroll px-4 sm:px-5 py-3.5 space-y-3">
+        <div class="space-y-2">
+          <button type="button" data-fg-nav="materials" class="fg-flow-step-btn w-full text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 p-3 flex items-start gap-3 transition">
+            <span class="fg-flow-num" aria-hidden="true">1</span>
+            <span class="min-w-0 flex-1 space-y-0.5">
+              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">
+                <span>Materi</span>
+              </span>
+              <span class="block text-xs text-slate-600 leading-relaxed">
+                Pahami pola 2026 lewat Jalur Pemula (30 modul + kuis), 100 flashcard, glosarium, dan 10 bab e-book.
+              </span>
+            </span>
+            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" data-fg-nav="practice" class="fg-flow-step-btn w-full text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 p-3 flex items-start gap-3 transition">
+            <span class="fg-flow-num" aria-hidden="true">2</span>
+            <span class="min-w-0 flex-1 space-y-0.5">
+              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">
+                <span>Simulasi CAT</span>
+              </span>
+              <span class="block text-xs text-slate-600 leading-relaxed">
+                Biasakan ritme waktu dari Paket 1 (30 soal), lalu naik bertahap ke Full Marathon 110 Soal (100 menit).
+              </span>
+            </span>
+            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" data-fg-nav="explorer" class="fg-flow-step-btn w-full text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 p-3 flex items-start gap-3 transition">
+            <span class="fg-flow-num" aria-hidden="true">3</span>
+            <span class="min-w-0 flex-1 space-y-0.5">
+              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">
+                <span>Bank Pembahasan</span>
+              </span>
+              <span class="block text-xs text-slate-600 leading-relaxed">
+                Bedah soal <code>Pernah Salah</code> per 21 indikator 2026 dan uji ulang memakai <em>Active Recall</em> tanpa timer.
+              </span>
+            </span>
+            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" data-fg-nav="calculator" class="fg-flow-step-btn w-full text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 p-3 flex items-start gap-3 transition">
+            <span class="fg-flow-num" aria-hidden="true">4</span>
+            <span class="min-w-0 flex-1 space-y-0.5">
+              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">
+                <span>Target &amp; Skor</span>
+              </span>
+              <span class="block text-xs text-slate-600 leading-relaxed">
+                Sesuaikan formasi, atur Target Pribadi, dan pantau jarak skor terhadap ambang batas resmi.
+              </span>
+            </span>
+            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true"></i>
+          </button>
         </div>
 
-        <!-- TAB 2: TRIK SIMULASI CAT -->
-        <div id="fgPanel-cat" role="tabpanel" aria-labelledby="fgTabBtn-cat" data-fg-panel="cat" class="hidden space-y-2.5">
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="zoom-in" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Zoom Figural SVG</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Ketuk langsung gambar atau ikon pojok kanan atas untuk membuka <strong>Lightbox Zoom</strong> agar detail pola mudah dibaca di layar HP.</p>
-            </div>
+        <!-- Catatan 1 Baris Backup -->
+        <div class="fg-backup-strip rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-600">
+          <div class="flex items-start sm:items-center gap-2 min-w-0">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5 sm:mt-0"></i>
+            <span class="leading-snug">
+              Progres tersimpan lokal di browser ini (tanpa akun). Rutin lakukan <strong>Ekspor Backup (.json)</strong> di Setelan.
+            </span>
           </div>
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="keyboard" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Papan Coretan &amp; Pintasan</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Pakai <strong>Papan Coretan</strong> untuk hitung TIU; di laptop tekan <kbd class="kbd-cap">A</kbd>–<kbd class="kbd-cap">E</kbd> (jawab) &amp; <kbd class="kbd-cap">R</kbd> (ragu) — bisa dimatikan kapan saja di Setelan.</p>
-            </div>
-          </div>
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="timer" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Autosave &amp; Batas Waktu Real-Time</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Progres sesi tersimpan otomatis jika tab tertutup, tetapi waktu CAT tetap berjalan sesuai jam asli dan otomatis dinilai saat habis.</p>
-            </div>
-          </div>
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="flame" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Latihan Kustom vs Marathon 110</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Tambal 1 indikator lemah lewat <strong>Latihan Kustom</strong>; latih stamina standar BKN lewat <strong>Full Marathon 110 Soal (100 menit)</strong>.</p>
-            </div>
-          </div>
+          <button id="fgOpenBackupBtn" type="button" class="fg-backup-btn shrink-0 self-start sm:self-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-[11px] font-bold transition whitespace-nowrap">
+            <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>Buka Backup</span>
+          </button>
         </div>
 
-        <!-- TAB 3: BANK PEMBAHASAN -->
-        <div id="fgPanel-explorer" role="tabpanel" aria-labelledby="fgTabBtn-explorer" data-fg-panel="explorer" class="hidden space-y-2.5">
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="filter" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Filter 21 Indikator 2026</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Pilih tab <strong>TWK</strong>, <strong>TIU</strong>, atau <strong>TKP</strong> untuk memunculkan chip topik turunan (TIU memiliki 2 tingkat: Verbal/Numerik/Figural → sub-indikator).</p>
-            </div>
-          </div>
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="eye-off" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Mode <em>Active Recall</em></h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Sembunyikan kunci jawaban &amp; pembahasan untuk menguji ulang <strong>1.500 soal</strong> tanpa tekanan timer, lalu buka jawaban saat siap.</p>
-            </div>
-          </div>
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="repeat" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm"><code>Pernah Salah</code> vs <code>Perlu Diulang</code></h3>
-              <p class="text-xs text-slate-600 leading-relaxed"><strong>Pernah Salah</strong> fokus pada kesalahan murni (TWK/TIU salah &amp; TKP skor 1–3); <strong>Perlu Diulang</strong> mencakup tambahan soal terlewat, TKP skor 4, dan tanda ulang manual.</p>
-            </div>
-          </div>
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="volume-2" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Catatan, Sorot, &amp; Baca Suara</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Simpan trik pribadi per soal, aktifkan sorot kata kunci otomatis, atau dengarkan pembahasan lewat tombol <strong>Baca</strong> (TTS).</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 4: TARGET & BACKUP -->
-        <div id="fgPanel-target" role="tabpanel" aria-labelledby="fgTabBtn-target" data-fg-panel="target" class="hidden space-y-2.5">
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="target" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Target Dinamis</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Pilih Kategori Formasi &amp; <strong>Target Pribadi</strong> di <strong>Target &amp; Skor</strong> (otomatis jadi patokan Beranda &amp; kartu hasil tryout) + tombol <strong>Proyeksi Tryout Saya</strong>.</p>
-            </div>
-          </div>
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Personalisasi di Setelan</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Atur Tema Terang/Gelap, Target Harian, Acak Opsi, Kecepatan Suara, dan Pintasan Keyboard di panel <strong>Setelan</strong>.</p>
-            </div>
-          </div>
-          <div class="fg-tip-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex items-start gap-3">
-            <span class="fg-icon-box"><i data-lucide="hard-drive" class="w-4 h-4"></i></span>
-            <div class="space-y-0.5 min-w-0">
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm">Backup Data (<code>localStorage</code>)</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">Pindah perangkat atau hapus cache akan mengosongkan progres — rutin pakai <strong>Ekspor/Impor Backup (.json)</strong> (hingga 10 MiB &amp; 1.500 butir/snapshot).</p>
-            </div>
-          </div>
-        </div>
+        <!-- Keterangan Cara Membuka Kembali -->
+        <p class="text-[11px] text-slate-500 leading-relaxed px-0.5">
+          Panduan ini dapat dibuka kembali kapan saja melalui menu <strong>Setelan</strong> (atau tautan <strong>Panduan Alur</strong> di bagian bawah halaman).
+        </p>
       </div>
 
-      <!-- Footer Kontekstual (CTA Per Tab Tanpa Tombol Next Berulang) -->
-      <div class="fg-modal-footer px-4 sm:px-6 py-3 border-t border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <span class="text-[11px] text-slate-500 hidden sm:inline">Tekan <kbd class="kbd-cap">Esc</kbd> untuk menutup panduan</span>
-        <div class="flex flex-wrap items-center justify-end gap-2 ml-auto">
-          <!-- CTA Tab 1 -->
-          <button type="button" data-fg-cta-panel="materi" data-fg-nav="materials" class="fg-cta-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
-            <span>Buka Materi</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      <!-- Footer Popup: Checkbox Selalu Tampilkan + Aksi Tutup & Mulai dari Materi -->
+      <div class="fg-modal-footer px-4 sm:px-5 py-3 border-t border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
+        <label for="fgAlwaysShowCheck" class="fg-always-check-label inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none min-h-[36px] py-1">
+          <input id="fgAlwaysShowCheck" type="checkbox" class="fg-always-checkbox w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 shrink-0 cursor-pointer" />
+          <span>Selalu tampilkan saat membuka situs</span>
+        </label>
+        <div class="flex items-center justify-end gap-2 shrink-0">
+          <button id="fgCloseSecondaryBtn" type="button" class="fg-secondary-btn px-3.5 py-2 min-h-[40px] rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition">
+            Tutup
           </button>
-          <!-- CTA Tab 2 -->
-          <button type="button" data-fg-cta-panel="cat" data-fg-nav="practice" class="fg-cta-btn hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
-            <span>Buka Simulasi CAT</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-          <!-- CTA Tab 3 -->
-          <button type="button" data-fg-cta-panel="explorer" data-fg-nav="explorer" class="fg-cta-btn hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
-            <span>Buka Bank Pembahasan</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-          <!-- CTA Tab 4 (2 CTAs: Buka Setelan + Buka Target & Skor) -->
-          <button id="fgOpenSettingsBtn" type="button" data-fg-cta-panel="target" class="fg-cta-btn hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition">
-            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-            <span>Buka Setelan</span>
-          </button>
-          <button type="button" data-fg-cta-panel="target" data-fg-nav="calculator" class="fg-cta-btn hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
-            <span>Buka Target &amp; Skor</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          <button id="fgStartMaterialsBtn" type="button" data-fg-nav="materials" class="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">
+            <span>Mulai dari Materi →</span>
           </button>
         </div>
       </div>
@@ -2910,13 +2712,13 @@
       <div class="flex flex-wrap items-center gap-2">
         <span>Acuan: BKN, KemenPANRB &amp; Arsip Soal CPNS</span>
         <span class="text-slate-300">|</span>
-        <button id="footerOpenGuideBtn" type="button" class="footer-guide-link font-semibold text-slate-600 hover:text-blue-700 hover:underline transition">Panduan Fitur</button>
+        <button id="footerOpenGuideBtn" type="button" class="footer-guide-link font-semibold text-slate-600 hover:text-blue-700 hover:underline transition">Panduan Alur</button>
         <span class="text-slate-300">|</span>
         <span class="font-bold text-slate-700">Buatan AI</span>
       </div>
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-17"></script>
+  <script src="./app.js?v=20261201-18"></script>
 </body>
 </html>
