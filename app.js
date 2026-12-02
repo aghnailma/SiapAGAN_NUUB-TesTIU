@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-16';
+const ASSET_VERSION = '20261201-17';
 
 async function fetchJson(url) {
   const sep = url.includes('?') ? '&' : '?';
@@ -140,6 +140,9 @@ function loadPersistedState() {
     const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('siapasn_cpns_2026_v3') || localStorage.getItem('siapasn_cpns_2026_v2');
     if (raw) {
       const parsed = JSON.parse(raw);
+      const parsedPrefs = parsed.prefs && typeof parsed.prefs === 'object' && !Array.isArray(parsed.prefs)
+        ? { ...parsed.prefs, quickStartDismissed: Boolean(parsed.prefs.quickStartDismissed) }
+        : { darkMode: false, fontScale: 0, targetScore: 400, quickStartDismissed: false };
       return {
         history: Array.isArray(parsed.history) ? parsed.history : [],
         studiedMaterials: Array.isArray(parsed.studiedMaterials) ? parsed.studiedMaterials : [],
@@ -153,7 +156,7 @@ function loadPersistedState() {
         dailyLog: parsed.dailyLog && typeof parsed.dailyLog === 'object' && !Array.isArray(parsed.dailyLog) ? parsed.dailyLog : {},
         moduleQuizAnswers: parsed.moduleQuizAnswers && typeof parsed.moduleQuizAnswers === 'object' && !Array.isArray(parsed.moduleQuizAnswers) ? parsed.moduleQuizAnswers : {},
         moduleQuizOrders: parsed.moduleQuizOrders && typeof parsed.moduleQuizOrders === 'object' && !Array.isArray(parsed.moduleQuizOrders) ? parsed.moduleQuizOrders : {},
-        prefs: parsed.prefs && typeof parsed.prefs === 'object' ? parsed.prefs : { darkMode: false, fontScale: 0, targetScore: 400 }
+        prefs: parsedPrefs
       };
     }
   } catch (e) {
@@ -164,7 +167,7 @@ function loadPersistedState() {
     materialNotes: {}, questionNotes: {},
     errorBank: [], bookmarks: [], understoodQuestions: [], aspectStats: {}, dailyLog: {},
     moduleQuizAnswers: {}, moduleQuizOrders: {},
-    prefs: { darkMode: false, fontScale: 0, targetScore: 400, highlightKeywords: true, ttsRate: 1, dailyGoal: 15, hideTimer: false, shuffleOptions: true }
+    prefs: { darkMode: false, fontScale: 0, targetScore: 400, highlightKeywords: true, ttsRate: 1, dailyGoal: 15, hideTimer: false, shuffleOptions: true, quickStartDismissed: false }
   };
 }
 
@@ -958,6 +961,9 @@ function handleModalKeydown(e) {
 }
 
 function openModal({ title, body, confirmText = 'Ya, Lanjutkan', altText = '', cancelText = 'Batal', danger = false, onConfirm, onAlt = null, onCancel = null }) {
+  if (isFeatureGuideOpen()) {
+    closeFeatureGuideModal({ restoreFocus: false });
+  }
   const modal = document.getElementById('appModal');
   if (!isOverlayVisible(modal)) {
     appState.lastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -1004,6 +1010,190 @@ function closeModal() {
   if (trigger && trigger.isConnected && typeof trigger.focus === 'function') {
     trigger.focus();
   }
+}
+
+// =========================================================================
+// 5C. PANDUAN PENGGUNA 2 LAPIS (QUICK-START SADAR PROGRES & MODAL 4 TAB)
+// =========================================================================
+let toggleSettingsPopoverGlobal = null;
+let featureGuideOpen = false;
+let featureGuideLastFocus = null;
+let activeFeatureGuideTab = 'materi';
+const FEATURE_GUIDE_TABS = ['materi', 'cat', 'explorer', 'target'];
+
+function isFeatureGuideOpen() {
+  return Boolean(featureGuideOpen);
+}
+
+function syncBodyScrollLock() {
+  const lb = document.getElementById('svgLightbox');
+  const lbOpen = Boolean(lb && !lb.classList.contains('hidden'));
+  document.body.style.overflow = (lbOpen || featureGuideOpen) ? 'hidden' : '';
+}
+
+function setFeatureGuideTab(tabName, { focusTab = false } = {}) {
+  const target = FEATURE_GUIDE_TABS.includes(tabName) ? tabName : 'materi';
+  activeFeatureGuideTab = target;
+  document.querySelectorAll('#featureGuideTablist [data-fg-tab]').forEach((btn) => {
+    const isActive = btn.getAttribute('data-fg-tab') === target;
+    btn.classList.toggle('is-active', isActive);
+    btn.setAttribute('aria-selected', String(isActive));
+    btn.setAttribute('tabindex', isActive ? '0' : '-1');
+    if (isActive && focusTab) btn.focus();
+  });
+  document.querySelectorAll('#featureGuideModal [data-fg-panel]').forEach((panel) => {
+    panel.classList.toggle('hidden', panel.getAttribute('data-fg-panel') !== target);
+  });
+  document.querySelectorAll('#featureGuideModal [data-fg-cta-panel]').forEach((btn) => {
+    btn.classList.toggle('hidden', btn.getAttribute('data-fg-cta-panel') !== target);
+  });
+  const bodyEl = document.querySelector('#featureGuideModal .fg-modal-body');
+  if (bodyEl) bodyEl.scrollTop = 0;
+}
+
+function handleFeatureGuideKeydown(e) {
+  if (!featureGuideOpen) return;
+  const modal = document.getElementById('featureGuideModal');
+  if (!modal) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    e.stopPropagation();
+    closeFeatureGuideModal({ restoreFocus: true });
+    return;
+  }
+  if (e.key === 'Tab') {
+    const focusables = getModalFocusableElements(modal);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !modal.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+}
+
+function openFeatureGuideModal({ tab = null, triggerEl = null } = {}) {
+  const modal = document.getElementById('featureGuideModal');
+  if (!modal) return;
+  // Kebijakan Single Active Modal: tutup Setelan lebih dulu jika sedang terbuka
+  if (typeof toggleSettingsPopoverGlobal === 'function') {
+    toggleSettingsPopoverGlobal(false);
+  }
+  if (!featureGuideOpen) {
+    featureGuideLastFocus = triggerEl instanceof HTMLElement
+      ? triggerEl
+      : (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  }
+  setFeatureGuideTab(tab || activeFeatureGuideTab || 'materi');
+  featureGuideOpen = true;
+  animateOverlayOpen(modal);
+  syncBodyScrollLock();
+  document.addEventListener('keydown', handleFeatureGuideKeydown);
+  if (window.lucide) lucide.createIcons();
+  requestAnimationFrame(() => {
+    const activeTabBtn = document.querySelector(`#featureGuideTablist [data-fg-tab="${activeFeatureGuideTab}"]`);
+    const panel = document.getElementById('featureGuidePanel');
+    (activeTabBtn || panel)?.focus();
+  });
+}
+
+function closeFeatureGuideModal({ restoreFocus = true } = {}) {
+  const modal = document.getElementById('featureGuideModal');
+  const wasOpen = featureGuideOpen;
+  featureGuideOpen = false;
+  if (modal) animateOverlayClose(modal, 180);
+  document.removeEventListener('keydown', handleFeatureGuideKeydown);
+  syncBodyScrollLock();
+  const trigger = featureGuideLastFocus;
+  featureGuideLastFocus = null;
+  if (wasOpen && restoreFocus && trigger && trigger.isConnected && trigger.offsetParent !== null && typeof trigger.focus === 'function') {
+    trigger.focus();
+  }
+}
+
+function renderQuickStartCard() {
+  const card = document.getElementById('quickStartCard');
+  if (!card) return;
+  let dismissed = false;
+  try {
+    dismissed = Boolean(appState.prefs && appState.prefs.quickStartDismissed);
+  } catch (e) {
+    dismissed = false;
+  }
+  card.classList.toggle('hidden', dismissed);
+  if (dismissed) return;
+
+  const step1Done = Array.isArray(appState.studiedMaterials) && appState.studiedMaterials.length >= 1;
+  const step2Done = Array.isArray(appState.history) && appState.history.some(
+    (h) => h && (h.mode === 'cat' || h.kind === 'full' || h.kind === 'mini')
+  );
+  const hasUnderstood = (Array.isArray(appState.understoodQuestions) && appState.understoodQuestions.length >= 1) ||
+    Object.values(appState.questionMastery || {}).some((entry) => entry && entry.status === 'understood');
+  const hasBookmark = Array.isArray(appState.bookmarks) && appState.bookmarks.length >= 1;
+  const hasQuestionNote = Object.values(appState.questionNotes || {}).some(
+    (val) => typeof val === 'string' && val.trim().length > 0
+  );
+  const step3Done = hasUnderstood || hasBookmark || hasQuestionNote;
+
+  const states = { 1: step1Done, 2: step2Done, 3: step3Done };
+  const doneCount = Number(step1Done) + Number(step2Done) + Number(step3Done);
+
+  const counterEl = document.getElementById('quickStartCounter');
+  if (counterEl) counterEl.textContent = `${doneCount}/3 Langkah`;
+
+  const completeBar = document.getElementById('quickStartCompleteBar');
+  if (completeBar) completeBar.classList.toggle('hidden', doneCount < 3);
+
+  const checkSvg = '<svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>';
+  card.querySelectorAll('.qs-step-btn[data-qs-step]').forEach((btn) => {
+    const stepNum = Number(btn.getAttribute('data-qs-step'));
+    const isDone = Boolean(states[stepNum]);
+    btn.classList.toggle('is-done', isDone);
+    btn.setAttribute('data-done', String(isDone));
+    const ind = btn.querySelector('[data-qs-ind]');
+    if (ind) {
+      ind.innerHTML = isDone ? checkSvg : String(stepNum);
+    }
+  });
+}
+
+function dismissQuickStartCard() {
+  try {
+    if (!appState.prefs || typeof appState.prefs !== 'object') appState.prefs = {};
+    appState.prefs.quickStartDismissed = true;
+    savePersistedState();
+  } catch (e) {
+    // Aman di Incognito & iframe Google Sites
+  }
+  renderQuickStartCard();
+}
+
+function openSettingsBackupSection() {
+  if (isFeatureGuideOpen()) {
+    closeFeatureGuideModal({ restoreFocus: false });
+  }
+  if (typeof toggleSettingsPopoverGlobal === 'function') {
+    toggleSettingsPopoverGlobal(true);
+  }
+  requestAnimationFrame(() => {
+    const backupSec = document.getElementById('settingsBackupSection');
+    if (!backupSec) return;
+    backupSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    backupSec.classList.remove('settings-backup-highlight');
+    void backupSec.offsetWidth;
+    backupSec.classList.add('settings-backup-highlight');
+    if (backupSec._hlTimer) clearTimeout(backupSec._hlTimer);
+    backupSec._hlTimer = setTimeout(() => {
+      backupSec.classList.remove('settings-backup-highlight');
+      backupSec._hlTimer = null;
+    }, 1500);
+  });
 }
 
 function switchView(viewName) {
@@ -1991,6 +2181,7 @@ function validateBackupPayloadCore(raw, { defaultPrefs = {}, maxHistoryItems = 5
   }
 
   const cleanPrefs = { ...defaultPrefs };
+  cleanPrefs.quickStartDismissed = false;
   if (raw.prefs && typeof raw.prefs === 'object' && !Array.isArray(raw.prefs)) {
     if (typeof raw.prefs.darkMode === 'boolean') cleanPrefs.darkMode = raw.prefs.darkMode;
     if (Number.isInteger(Number(raw.prefs.fontScale))) {
@@ -2009,6 +2200,7 @@ function validateBackupPayloadCore(raw, { defaultPrefs = {}, maxHistoryItems = 5
     if (typeof raw.prefs.hideTimer === 'boolean') cleanPrefs.hideTimer = raw.prefs.hideTimer;
     if (typeof raw.prefs.shuffleOptions === 'boolean') cleanPrefs.shuffleOptions = raw.prefs.shuffleOptions;
     if (typeof raw.prefs.keyboardShortcuts === 'boolean') cleanPrefs.keyboardShortcuts = raw.prefs.keyboardShortcuts;
+    if (typeof raw.prefs.quickStartDismissed === 'boolean') cleanPrefs.quickStartDismissed = raw.prefs.quickStartDismissed;
   }
 
   const cleanDailyLog = {};
@@ -2784,6 +2976,7 @@ function renderDashboard() {
   const kpiQEl = document.getElementById('kpiQuestions');
   if (kpiQEl) kpiQEl.textContent = `${appState.errorBank.length} / ${appState.bookmarks.length}`;
 
+  renderQuickStartCard();
   renderHomeSubtestBars(catSessions);
   renderWeaknessDiagnostics();
   renderKisiKisiBlock();
@@ -3450,7 +3643,7 @@ function openSvgLightbox(svgHtml, triggerEl = null) {
   svgLightboxLastFocus = triggerEl || document.activeElement;
   stage.innerHTML = sanitizeSvg(svgHtml);
   lb.classList.remove('hidden');
-  document.body.style.overflow = 'hidden';
+  syncBodyScrollLock();
   if (window.lucide) lucide.createIcons();
   document.getElementById('closeSvgLightboxBtn')?.focus();
 }
@@ -3461,7 +3654,7 @@ function closeSvgLightbox() {
   if (!lb || lb.classList.contains('hidden')) return;
   lb.classList.add('hidden');
   if (stage) stage.innerHTML = '';
-  document.body.style.overflow = '';
+  syncBodyScrollLock();
   if (svgLightboxLastFocus && typeof svgLightboxLastFocus.focus === 'function') {
     svgLightboxLastFocus.focus();
   }
@@ -6274,6 +6467,7 @@ function bindEvents() {
         appState.moduleQuizAnswers = {};
         appState.moduleQuizOrders = {};
         appState.prefs.targetScore = 400;
+        appState.prefs.quickStartDismissed = false;
         const targetInp = document.getElementById('calcPersonalTarget');
         if (targetInp) targetInp.value = '400';
         Object.keys(moduleQuizShuffleCache).forEach((k) => delete moduleQuizShuffleCache[k]);
@@ -7072,10 +7266,96 @@ function bindEvents() {
   function toggleSettingsPopover(forceState) {
     if (!settingsPopover || !openSettingsBtn) return;
     const willOpen = forceState !== undefined ? forceState : !isOverlayVisible(settingsPopover);
+    if (willOpen && isFeatureGuideOpen()) {
+      closeFeatureGuideModal({ restoreFocus: false });
+    }
     if (willOpen) animateOverlayOpen(settingsPopover);
     else animateOverlayClose(settingsPopover, 160);
     openSettingsBtn.setAttribute('aria-expanded', String(willOpen));
   }
+  toggleSettingsPopoverGlobal = toggleSettingsPopover;
+
+  // Panduan Pengguna 2 Lapis: Event Bindings (Lapis A Quick-Start & Lapis B Modal 4 Tab)
+  document.getElementById('qsOpenGuideBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openFeatureGuideModal({ tab: 'materi', triggerEl: e.currentTarget });
+  });
+  document.getElementById('settingsOpenGuideBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openFeatureGuideModal({ tab: 'materi', triggerEl: openSettingsBtn || e.currentTarget });
+  });
+  document.getElementById('footerOpenGuideBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openFeatureGuideModal({ tab: 'materi', triggerEl: e.currentTarget });
+  });
+  document.getElementById('qsDismissBtn')?.addEventListener('click', () => {
+    dismissQuickStartCard();
+  });
+  document.getElementById('qsHideCompleteBtn')?.addEventListener('click', () => {
+    dismissQuickStartCard();
+  });
+  document.getElementById('qsOpenBackupBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openSettingsBackupSection();
+  });
+  document.getElementById('quickStartSteps')?.addEventListener('click', (e) => {
+    const stepBtn = e.target.closest('.qs-step-btn[data-qs-target]');
+    if (!stepBtn) return;
+    const targetView = stepBtn.getAttribute('data-qs-target');
+    if (targetView) switchView(targetView);
+  });
+
+  const featureGuideModalEl = document.getElementById('featureGuideModal');
+  if (featureGuideModalEl) {
+    featureGuideModalEl.addEventListener('click', (e) => {
+      if (e.target === featureGuideModalEl) {
+        closeFeatureGuideModal({ restoreFocus: true });
+      }
+    });
+  }
+  document.getElementById('closeFeatureGuideBtn')?.addEventListener('click', () => {
+    closeFeatureGuideModal({ restoreFocus: true });
+  });
+  const fgTablistEl = document.getElementById('featureGuideTablist');
+  if (fgTablistEl) {
+    fgTablistEl.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('[data-fg-tab]');
+      if (!tabBtn) return;
+      setFeatureGuideTab(tabBtn.getAttribute('data-fg-tab'));
+    });
+    fgTablistEl.addEventListener('keydown', (e) => {
+      const currentIdx = FEATURE_GUIDE_TABS.indexOf(activeFeatureGuideTab);
+      if (currentIdx < 0) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setFeatureGuideTab(FEATURE_GUIDE_TABS[(currentIdx + 1) % FEATURE_GUIDE_TABS.length], { focusTab: true });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setFeatureGuideTab(FEATURE_GUIDE_TABS[(currentIdx - 1 + FEATURE_GUIDE_TABS.length) % FEATURE_GUIDE_TABS.length], { focusTab: true });
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        setFeatureGuideTab(FEATURE_GUIDE_TABS[0], { focusTab: true });
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        setFeatureGuideTab(FEATURE_GUIDE_TABS[FEATURE_GUIDE_TABS.length - 1], { focusTab: true });
+      }
+    });
+  }
+  document.querySelectorAll('#featureGuideModal [data-fg-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetView = btn.getAttribute('data-fg-nav');
+      closeFeatureGuideModal({ restoreFocus: false });
+      if (targetView) switchView(targetView);
+    });
+  });
+  document.getElementById('fgOpenSettingsBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeFeatureGuideModal({ restoreFocus: false });
+    toggleSettingsPopover(true);
+    requestAnimationFrame(() => {
+      closeSettingsBtn?.focus();
+    });
+  });
   if (openSettingsBtn) {
     openSettingsBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -7147,7 +7427,7 @@ function bindEvents() {
     const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.ctrlKey || e.metaKey || e.altKey) return;
     const modal = document.getElementById('appModal');
-    if (modal && !modal.classList.contains('hidden')) return;
+    if ((modal && !modal.classList.contains('hidden')) || isFeatureGuideOpen()) return;
     if (e.key && e.key.toLowerCase() === 'z' && document.body.classList.contains('zen-mode')) {
       e.preventDefault();
       setZenMode(false);
@@ -7532,7 +7812,9 @@ function bindEvents() {
     const lightboxOpen = !document.getElementById('svgLightbox')?.classList.contains('hidden');
     const drawerOpen = !document.getElementById('mobileQuestionDrawer')?.classList.contains('hidden');
     const mobileNavOpen = !document.getElementById('mobileNav')?.classList.contains('hidden');
-    if (modalOpen || lightboxOpen || drawerOpen || mobileNavOpen) return;
+    const guideOpen = isFeatureGuideOpen();
+    const settingsOpen = isOverlayVisible(settingsPopover);
+    if (modalOpen || lightboxOpen || drawerOpen || mobileNavOpen || guideOpen || settingsOpen) return;
 
     const key = e.key.toLowerCase();
     const optMap = { a: 0, b: 1, c: 2, d: 3, e: 4 };
