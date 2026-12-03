@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-29';
+const ASSET_VERSION = '20261201-30';
 let appDataLoaded = false;
 let appDataLoadError = null;
 let appDataReloading = false;
@@ -264,7 +264,7 @@ function loadPersistedState() {
         : rawPrefs.quickStartDismissed === true;
       const mappedAlwaysShow = typeof rawPrefs.alwaysShowGuide === 'boolean'
         ? rawPrefs.alwaysShowGuide
-        : false;
+        : !mappedGuideSeen;
       delete rawPrefs.quickStartDismissed;
       const parsedPrefs = {
         ...rawPrefs,
@@ -295,7 +295,7 @@ function loadPersistedState() {
     materialNotes: {}, questionNotes: {},
     errorBank: [], bookmarks: [], understoodQuestions: [], aspectStats: {}, dailyLog: {},
     moduleQuizAnswers: {}, moduleQuizOrders: {},
-    prefs: { darkMode: false, fontScale: 0, targetScore: 400, highlightKeywords: true, ttsRate: 1, dailyGoal: 15, hideTimer: false, shuffleOptions: true, guideSeenOnce: false, alwaysShowGuide: false }
+    prefs: { darkMode: false, fontScale: 0, targetScore: 400, highlightKeywords: true, ttsRate: 1, dailyGoal: 15, hideTimer: false, shuffleOptions: true, guideSeenOnce: false, alwaysShowGuide: true }
   };
 }
 
@@ -1291,6 +1291,7 @@ function setAlwaysShowGuidePref(val) {
   try {
     if (!appState.prefs || typeof appState.prefs !== 'object') appState.prefs = {};
     appState.prefs.alwaysShowGuide = Boolean(val);
+    if (!val) appState.prefs.guideSeenOnce = true;
     savePersistedState();
   } catch (e) {
     // Aman di Incognito & iframe Google Sites
@@ -1339,11 +1340,13 @@ function openFeatureGuideModal({ triggerEl = null } = {}) {
   }
   const alwaysCheck = document.getElementById('fgAlwaysShowCheck');
   if (alwaysCheck) {
-    let checked = false;
+    let checked = true;
     try {
-      checked = Boolean(appState.prefs && appState.prefs.alwaysShowGuide);
+      checked = appState.prefs && typeof appState.prefs.alwaysShowGuide === 'boolean'
+        ? appState.prefs.alwaysShowGuide
+        : true;
     } catch (e) {
-      checked = false;
+      checked = true;
     }
     alwaysCheck.checked = checked;
   }
@@ -1382,13 +1385,15 @@ function closeFeatureGuideModal({ restoreFocus = true, markSeen = true } = {}) {
 function maybeAutoShowFeatureGuide() {
   if (appState.suppressAutoGuideOnInit) return;
   let seenOnce = false;
-  let alwaysShow = false;
+  let alwaysShow = true;
   try {
     seenOnce = Boolean(appState.prefs && appState.prefs.guideSeenOnce);
-    alwaysShow = Boolean(appState.prefs && appState.prefs.alwaysShowGuide);
+    alwaysShow = appState.prefs && typeof appState.prefs.alwaysShowGuide === 'boolean'
+      ? appState.prefs.alwaysShowGuide
+      : !seenOnce;
   } catch (e) {
     seenOnce = false;
-    alwaysShow = false;
+    alwaysShow = true;
   }
   if (seenOnce && !alwaysShow) return;
   // Jangan tampilkan bila ada sesi CAT aktif / dipulihkan atau modal lain terbuka
@@ -2402,7 +2407,9 @@ function validateBackupPayloadCore(raw, { defaultPrefs = {}, maxHistoryItems = 5
   const cleanPrefs = { ...defaultPrefs };
   delete cleanPrefs.quickStartDismissed;
   cleanPrefs.guideSeenOnce = false;
-  cleanPrefs.alwaysShowGuide = false;
+  cleanPrefs.alwaysShowGuide = defaultPrefs && typeof defaultPrefs.alwaysShowGuide === 'boolean'
+    ? defaultPrefs.alwaysShowGuide
+    : true;
   if (raw.prefs && typeof raw.prefs === 'object' && !Array.isArray(raw.prefs)) {
     if (typeof raw.prefs.darkMode === 'boolean') cleanPrefs.darkMode = raw.prefs.darkMode;
     if (Number.isInteger(Number(raw.prefs.fontScale))) {
@@ -2428,6 +2435,8 @@ function validateBackupPayloadCore(raw, { defaultPrefs = {}, maxHistoryItems = 5
     }
     if (typeof raw.prefs.alwaysShowGuide === 'boolean') {
       cleanPrefs.alwaysShowGuide = raw.prefs.alwaysShowGuide;
+    } else if (cleanPrefs.guideSeenOnce) {
+      cleanPrefs.alwaysShowGuide = false;
     }
   }
 
@@ -7124,7 +7133,7 @@ function bindEvents() {
         appState.moduleQuizOrders = {};
         appState.prefs.targetScore = 400;
         appState.prefs.guideSeenOnce = false;
-        appState.prefs.alwaysShowGuide = false;
+        appState.prefs.alwaysShowGuide = true;
         delete appState.prefs.quickStartDismissed;
         const targetInp = document.getElementById('calcPersonalTarget');
         if (targetInp) targetInp.value = '400';
