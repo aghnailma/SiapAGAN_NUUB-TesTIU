@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-27';
+const ASSET_VERSION = '20261201-28';
 let appDataLoaded = false;
 let appDataLoadError = null;
 let appDataReloading = false;
@@ -1155,12 +1155,13 @@ function handleModalKeydown(e) {
     if (!focusables.length) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
+    const inFocusables = focusables.includes(document.activeElement);
     if (e.shiftKey) {
-      if (document.activeElement === first || !modal.contains(document.activeElement)) {
+      if (!inFocusables || document.activeElement === first) {
         e.preventDefault();
         last.focus();
       }
-    } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+    } else if (!inFocusables || document.activeElement === last) {
       e.preventDefault();
       first.focus();
     }
@@ -1311,12 +1312,13 @@ function handleFeatureGuideKeydown(e) {
     if (!focusables.length) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
+    const inFocusables = focusables.includes(document.activeElement);
     if (e.shiftKey) {
-      if (document.activeElement === first || !modal.contains(document.activeElement)) {
+      if (!inFocusables || document.activeElement === first) {
         e.preventDefault();
         last.focus();
       }
-    } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+    } else if (!inFocusables || document.activeElement === last) {
       e.preventDefault();
       first.focus();
     }
@@ -3358,7 +3360,7 @@ function renderWeaknessDiagnostics() {
   }).join('');
 }
 
-function renderKisiKisiBlock() {
+function renderKisiKisiBlock({ focusTab = false } = {}) {
   const container = document.getElementById('kisiKisiContent');
   if (!container) return;
   const activeTab = appState.activeKisiTab || 'TWK';
@@ -3367,6 +3369,8 @@ function renderKisiKisiBlock() {
     const active = btn.getAttribute('data-kisi-tab') === activeTab;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-selected', String(active));
+    btn.setAttribute('tabindex', active ? '0' : '-1');
+    if (active && focusTab) btn.focus();
   });
 
   const renderCard = (item, subtest) => {
@@ -4013,6 +4017,43 @@ function renderZoomableVisualSvg(rawSvg) {
 }
 
 let svgLightboxLastFocus = null;
+function handleSvgLightboxKeydown(e) {
+  const lb = document.getElementById('svgLightbox');
+  if (!lb || lb.classList.contains('hidden')) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    e.stopPropagation();
+    closeSvgLightbox();
+    return;
+  }
+  if (e.key === 'Tab') {
+    const focusables = getModalFocusableElements(lb);
+    const closeBtn = document.getElementById('closeSvgLightboxBtn');
+    const targets = focusables.length ? focusables : (closeBtn ? [closeBtn] : []);
+    if (!targets.length) {
+      e.preventDefault();
+      return;
+    }
+    const first = targets[0];
+    const last = targets[targets.length - 1];
+    const inTargets = targets.includes(document.activeElement);
+    if (targets.length === 1) {
+      e.preventDefault();
+      first.focus();
+      return;
+    }
+    if (e.shiftKey) {
+      if (!inTargets || document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (!inTargets || document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+}
+
 function openSvgLightbox(svgHtml, triggerEl = null) {
   const lb = document.getElementById('svgLightbox');
   const stage = document.getElementById('svgLightboxStage');
@@ -4021,6 +4062,7 @@ function openSvgLightbox(svgHtml, triggerEl = null) {
   stage.innerHTML = sanitizeSvg(svgHtml);
   lb.classList.remove('hidden');
   syncBodyScrollLock();
+  document.addEventListener('keydown', handleSvgLightboxKeydown);
   if (window.lucide) lucide.createIcons();
   document.getElementById('closeSvgLightboxBtn')?.focus();
 }
@@ -4031,11 +4073,13 @@ function closeSvgLightbox() {
   if (!lb || lb.classList.contains('hidden')) return;
   lb.classList.add('hidden');
   if (stage) stage.innerHTML = '';
+  document.removeEventListener('keydown', handleSvgLightboxKeydown);
   syncBodyScrollLock();
-  if (svgLightboxLastFocus && typeof svgLightboxLastFocus.focus === 'function') {
-    svgLightboxLastFocus.focus();
-  }
+  const trigger = svgLightboxLastFocus;
   svgLightboxLastFocus = null;
+  if (trigger && trigger.isConnected !== false && typeof trigger.focus === 'function') {
+    trigger.focus();
+  }
 }
 
 function renderCurrentQuestion() {
@@ -4095,8 +4139,10 @@ function renderCurrentQuestion() {
   const showImmediate = s.mode === 'practice' && selectedIdx !== undefined;
   const isLocked = showImmediate;
 
+  const focusableOptIdx = selectedIdx !== undefined ? selectedIdx : 0;
   optionsContainer.innerHTML = q.options.map((optText, idx) => {
     const isSelected = selectedIdx === idx;
+    const tabIdx = idx === focusableOptIdx ? '0' : '-1';
     let cardClass = isLocked
       ? 'border-slate-200 bg-white text-slate-800'
       : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 text-slate-800';
@@ -4132,7 +4178,7 @@ function renderCurrentQuestion() {
     }
 
     return `
-      <button type="button" role="radio" aria-checked="${isSelected ? 'true' : 'false'}" data-option-idx="${idx}" ${isLocked ? 'disabled aria-disabled="true"' : ''} class="option-btn ${isLocked ? 'option-locked ' : ''}w-full text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${cardClass}">
+      <button type="button" role="radio" aria-checked="${isSelected ? 'true' : 'false'}" tabindex="${tabIdx}" data-option-idx="${idx}" ${isLocked ? 'disabled aria-disabled="true"' : ''} class="option-btn ${isLocked ? 'option-locked ' : ''}w-full text-left p-3.5 rounded-xl border transition flex items-start justify-between gap-3 ${cardClass}">
         <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeClass}">${letters[idx]}</span>
         <span class="text-sm leading-relaxed flex-1 min-w-0">${escapeHtml(optText)}</span>
         ${extraBadge}
@@ -4196,13 +4242,17 @@ function renderCurrentQuestion() {
   if (window.lucide) lucide.createIcons();
 }
 
-function toggleMobileQuestionDrawer(forceState) {
+function toggleMobileQuestionDrawer(forceState, { restoreFocus = false } = {}) {
   const drawer = document.getElementById('mobileQuestionDrawer');
   const trigger = document.getElementById('mobileQuestionDrawerBtn');
   if (!drawer || !trigger) return;
+  const wasOpen = !drawer.classList.contains('hidden');
   const shouldOpen = forceState !== undefined ? Boolean(forceState) : drawer.classList.contains('hidden');
   drawer.classList.toggle('hidden', !shouldOpen);
   trigger.setAttribute('aria-expanded', String(shouldOpen));
+  if (wasOpen && !shouldOpen && restoreFocus && typeof trigger.focus === 'function') {
+    trigger.focus();
+  }
 }
 
 function renderQuestionGrid() {
@@ -4476,6 +4526,7 @@ function finishSession({ reason = 'manual', forceShowResults = false } = {}) {
     renderResultsView(res);
     renderSaveFailureBanner(!savedOk);
     showPracticeSubView('results');
+    requestAnimationFrame(() => document.getElementById('resultTitle')?.focus({ preventScroll: true }));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else {
     renderResultsView(res);
@@ -4628,6 +4679,7 @@ function openHistoryResultView(origIdx) {
   switchView('practice');
   renderResultsView(reconstructed.res);
   showPracticeSubView('results');
+  requestAnimationFrame(() => document.getElementById('resultTitle')?.focus({ preventScroll: true }));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -4683,6 +4735,15 @@ function renderResultsView(res) {
     pill.textContent = `LATIHAN SELESAI · CAPAIAN ${pct}%`;
     title.textContent = `Skor Latihan: ${res.rawTotal} / ${res.rawMax} Poin`;
     subtitle.textContent = `${s.label} · ${s.questions.length} Soal · Waktu terpakai ${timeUsedStr} · Mode belajar`;
+  }
+
+  const liveRegion = document.getElementById('resultLiveRegion');
+  if (liveRegion) {
+    const subParts = [];
+    if (res.stats.TWK.count > 0) subParts.push(`TWK ${res.kind === 'full' ? res.projTwk : res.stats.TWK.raw}`);
+    if (res.stats.TIU.count > 0) subParts.push(`TIU ${res.kind === 'full' ? res.projTiu : res.stats.TIU.raw}`);
+    if (res.stats.TKP.count > 0) subParts.push(`TKP ${res.kind === 'full' ? res.projTkp : res.stats.TKP.raw}`);
+    liveRegion.textContent = `${pill.textContent}. ${title.textContent}.${subParts.length ? ` Rincian: ${subParts.join(', ')}.` : ''}`;
   }
 
   const cards = [];
@@ -5856,7 +5917,7 @@ function renderGlossary(query = '') {
   grid.innerHTML = list.map((g) => `
     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
       <div class="flex items-center justify-between gap-1">
-        <span class="font-bold text-xs text-slate-900">${escapeHtml(g.term)}</span>
+        <span class="glossary-term-title font-bold text-xs text-slate-900">${escapeHtml(g.term)}</span>
         <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-600">${escapeHtml(g.cat)}</span>
       </div>
       <p class="text-[11px] text-slate-600 leading-relaxed">${hl(g.def)}</p>
@@ -6936,12 +6997,27 @@ function bindEvents() {
 
   // Kisi-Kisi Resmi 2026 Tabs & Latih Topik Buttons
   const kisiTabsEl = document.getElementById('kisiSubtestTabs');
+  const KISI_TABS = ['TWK', 'TIU', 'TKP'];
   if (kisiTabsEl) {
     kisiTabsEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.kisi-tab-btn');
       if (!btn) return;
       appState.activeKisiTab = btn.getAttribute('data-kisi-tab') || 'TWK';
       renderKisiKisiBlock();
+    });
+    kisiTabsEl.addEventListener('keydown', (e) => {
+      const curIdx = KISI_TABS.indexOf(appState.activeKisiTab || 'TWK');
+      if (curIdx < 0) return;
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % KISI_TABS.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + KISI_TABS.length) % KISI_TABS.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = KISI_TABS.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        appState.activeKisiTab = KISI_TABS[nextIdx];
+        renderKisiKisiBlock({ focusTab: true });
+      }
     });
   }
   const kisiContentEl = document.getElementById('kisiKisiContent');
@@ -7211,7 +7287,8 @@ function bindEvents() {
     }
   });
 
-  document.getElementById('optionsContainer')?.addEventListener('click', (e) => {
+  const optionsContainerEl = document.getElementById('optionsContainer');
+  optionsContainerEl?.addEventListener('click', (e) => {
     const btn = e.target.closest('.option-btn');
     if (!btn || !appState.session || appState.session.finished) return;
     if (checkActiveCatDeadline()) return;
@@ -7229,6 +7306,49 @@ function bindEvents() {
     if (activeOptBtn && !activeOptBtn.disabled) activeOptBtn.focus({ preventScroll: true });
   });
 
+  // A11Y-03: Navigasi keyboard standar WAI-ARIA radiogroup (Arrow/Home/End) pada opsi jawaban CAT
+  optionsContainerEl?.addEventListener('keydown', (e) => {
+    const btn = e.target.closest('.option-btn[role="radio"]');
+    if (!btn || !appState.session || appState.session.finished) return;
+    const isNext = e.key === 'ArrowDown' || e.key === 'ArrowRight';
+    const isPrev = e.key === 'ArrowUp' || e.key === 'ArrowLeft';
+    const isHome = e.key === 'Home';
+    const isEnd = e.key === 'End';
+    if (!isNext && !isPrev && !isHome && !isEnd) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    const btns = Array.from(optionsContainerEl.querySelectorAll('.option-btn[role="radio"]'));
+    if (!btns.length) return;
+    const curIdx = btns.indexOf(btn);
+    if (curIdx < 0) return;
+
+    const nextIdx = isNext
+      ? (curIdx + 1) % btns.length
+      : isPrev
+        ? (curIdx - 1 + btns.length) % btns.length
+        : isHome
+          ? 0
+          : btns.length - 1;
+
+    const s = appState.session;
+    const q = s.questions[s.currentIndex];
+    const isLocked = s.mode === 'practice' && s.answers[q.id] !== undefined;
+    if (!isLocked) {
+      if (checkActiveCatDeadline()) return;
+      s.answers[q.id] = nextIdx;
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      saveActiveSession({ silent: true });
+      const activeOptBtn = optionsContainerEl.querySelector(`.option-btn[data-option-idx="${nextIdx}"]`);
+      if (activeOptBtn && !activeOptBtn.disabled) activeOptBtn.focus({ preventScroll: true });
+    } else {
+      btns.forEach((b, i) => b.setAttribute('tabindex', i === nextIdx ? '0' : '-1'));
+      if (!btns[nextIdx].disabled) btns[nextIdx].focus({ preventScroll: true });
+    }
+  });
+
   document.getElementById('questionGrid')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.q-jump-btn');
     if (!btn || !appState.session) return;
@@ -7239,7 +7359,7 @@ function bindEvents() {
     toggleMobileQuestionDrawer();
   });
   document.getElementById('closeMobileQDrawerBtn')?.addEventListener('click', () => {
-    toggleMobileQuestionDrawer(false);
+    toggleMobileQuestionDrawer(false, { restoreFocus: true });
   });
   document.getElementById('mobileQuestionGrid')?.addEventListener('click', (e) => {
     const btn = e.target.closest('.q-jump-btn');
@@ -7742,7 +7862,7 @@ function bindEvents() {
     syncAllPrintNotes();
     syncPrintPartialNotice();
     if (wasDarkBeforePrint && appState.currentView === 'dashboard') {
-      const catSessions = appState.history.filter((h) => h.kind === 'cat').reverse();
+      const catSessions = appState.history.filter((h) => getSessionKind(h) === 'full');
       renderDashboardChart(catSessions);
     }
   }
@@ -7759,7 +7879,7 @@ function bindEvents() {
     }
     wasDarkBeforePrint = false;
     if (appState.currentView === 'dashboard') {
-      const catSessions = appState.history.filter((h) => h.kind === 'cat').reverse();
+      const catSessions = appState.history.filter((h) => getSessionKind(h) === 'full');
       renderDashboardChart(catSessions);
     }
   }
@@ -7854,20 +7974,44 @@ function bindEvents() {
     });
   }
   // v10: Practice Setup 3-Tab Switcher (Full-Width Underline Tab Bar seragam dengan Materi)
-  function setPracticeSetupTab(tab) {
-    ['quick', 'tryout', 'custom'].forEach((t) => {
+  const SETUP_TABS = ['quick', 'tryout', 'custom'];
+  let activePracticeSetupTab = 'quick';
+  function setPracticeSetupTab(tab, { focusTab = false } = {}) {
+    const resolved = SETUP_TABS.includes(tab) ? tab : 'quick';
+    activePracticeSetupTab = resolved;
+    SETUP_TABS.forEach((t) => {
       const pane = document.getElementById(`setup-pane-${t}`);
-      if (pane) pane.classList.toggle('hidden', t !== tab);
+      if (pane) pane.classList.toggle('hidden', t !== resolved);
     });
     document.querySelectorAll('.setup-tab-btn').forEach((b) => {
-      const active = b.getAttribute('data-setup-tab') === tab;
+      const active = b.getAttribute('data-setup-tab') === resolved;
       b.classList.toggle('mat-underline-tab-active', active);
       b.setAttribute('aria-selected', String(active));
+      b.setAttribute('tabindex', active ? '0' : '-1');
+      if (active && focusTab) b.focus();
     });
   }
-  document.querySelectorAll('.setup-tab-btn').forEach((btn) => {
-    btn.addEventListener('click', () => setPracticeSetupTab(btn.getAttribute('data-setup-tab')));
-  });
+  const practiceSetupTabsEl = document.getElementById('practiceSetupTabs');
+  if (practiceSetupTabsEl) {
+    practiceSetupTabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.setup-tab-btn');
+      if (!btn) return;
+      setPracticeSetupTab(btn.getAttribute('data-setup-tab'));
+    });
+    practiceSetupTabsEl.addEventListener('keydown', (e) => {
+      const curIdx = SETUP_TABS.indexOf(activePracticeSetupTab);
+      if (curIdx < 0) return;
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % SETUP_TABS.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + SETUP_TABS.length) % SETUP_TABS.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = SETUP_TABS.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        setPracticeSetupTab(SETUP_TABS[nextIdx], { focusTab: true });
+      }
+    });
+  }
 
   const readinessBtn = document.getElementById('startReadinessBtn');
   if (readinessBtn) readinessBtn.addEventListener('click', () => startSession('cat', 'ALL', { pkg: 'readiness' }));
@@ -7888,9 +8032,10 @@ function bindEvents() {
   const closeSettingsBtn = document.getElementById('closeSettingsBtn');
   const pomoLivePill = document.getElementById('pomoHeaderLivePill');
 
-  function toggleSettingsPopover(forceState, { tab = 'prefs' } = {}) {
+  function toggleSettingsPopover(forceState, { tab = 'prefs', restoreFocus = false } = {}) {
     if (!settingsPopover || !openSettingsBtn) return;
-    const willOpen = forceState !== undefined ? forceState : !isOverlayVisible(settingsPopover);
+    const wasOpen = isOverlayVisible(settingsPopover);
+    const willOpen = forceState !== undefined ? forceState : !wasOpen;
     if (willOpen) {
       if (isFeatureGuideOpen()) {
         closeFeatureGuideModal({ restoreFocus: false, markSeen: true });
@@ -7899,6 +8044,9 @@ function bindEvents() {
       animateOverlayOpen(settingsPopover);
     } else {
       animateOverlayClose(settingsPopover, 160);
+      if (wasOpen && restoreFocus && !isFeatureGuideOpen() && typeof openSettingsBtn.focus === 'function') {
+        openSettingsBtn.focus();
+      }
     }
     openSettingsBtn.setAttribute('aria-expanded', String(willOpen));
   }
@@ -7979,7 +8127,7 @@ function bindEvents() {
     });
   }
   if (closeSettingsBtn) {
-    closeSettingsBtn.addEventListener('click', () => toggleSettingsPopover(false));
+    closeSettingsBtn.addEventListener('click', () => toggleSettingsPopover(false, { restoreFocus: true }));
   }
   if (pomoLivePill) {
     pomoLivePill.addEventListener('click', (e) => {
@@ -7995,7 +8143,8 @@ function bindEvents() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOverlayVisible(settingsPopover)) {
-      toggleSettingsPopover(false);
+      e.preventDefault();
+      toggleSettingsPopover(false, { restoreFocus: true });
     }
   });
 
@@ -8397,6 +8546,12 @@ function bindEvents() {
         closeSvgLightbox();
         return;
       }
+      const mobDrawer = document.getElementById('mobileQuestionDrawer');
+      if (mobDrawer && !mobDrawer.classList.contains('hidden')) {
+        e.preventDefault();
+        toggleMobileQuestionDrawer(false, { restoreFocus: true });
+        return;
+      }
     }
     if (appState.prefs.keyboardShortcuts === false) return;
     if (!appState.session || appState.session.finished || appState.currentView !== 'practice') return;
@@ -8414,12 +8569,12 @@ function bindEvents() {
     if (modalOpen || lightboxOpen || drawerOpen || mobileNavOpen || guideOpen || settingsOpen) return;
 
     const key = e.key.toLowerCase();
-    const optMap = { a: 0, b: 1, c: 2, d: 3, e: 4 };
+    const optMap = { a: 0, b: 1, c: 2, d: 3, e: 4, 1: 0, 2: 1, 3: 2, 4: 3, 5: 4 };
     if (key in optMap) {
       if (checkActiveCatDeadline()) return;
       const s = appState.session;
       const q = s.questions[s.currentIndex];
-      // Blokir shortcut A-E jika soal sudah dijawab di Mode Belajar (pembahasan instan)
+      // Blokir shortcut A-E/1-5 jika soal sudah dijawab di Mode Belajar (pembahasan instan)
       if (s.mode === 'practice' && s.answers[q.id] !== undefined) return;
       const optIdx = optMap[key];
       s.answers[q.id] = optIdx;
@@ -8429,10 +8584,12 @@ function bindEvents() {
       const activeOptBtn = document.querySelector(`#optionsContainer .option-btn[data-option-idx="${optIdx}"]`);
       if (activeOptBtn && !activeOptBtn.disabled) activeOptBtn.focus({ preventScroll: true });
     } else if (e.key === 'ArrowRight') {
+      if (e.target && e.target.closest && e.target.closest('#optionsContainer')) return;
       if (appState.session.currentIndex < appState.session.questions.length - 1) {
         navigateToQuestion(appState.session.currentIndex + 1);
       }
     } else if (e.key === 'ArrowLeft') {
+      if (e.target && e.target.closest && e.target.closest('#optionsContainer')) return;
       if (appState.session.currentIndex > 0) {
         navigateToQuestion(appState.session.currentIndex - 1);
       }

@@ -155,14 +155,26 @@ body .text-slate-600 { color: #3c4b62; }
 body .text-slate-500 { color: var(--text-secondary); }
 body .text-slate-400 { color: var(--text-muted); }
 
-/* Matte inputs & selects */
+/* Matte inputs & selects (A11Y-05: >= 3.0:1 border contrast over #e2e7f0 & #eaedf3) */
 body input[type="text"],
 body input[type="number"],
 body select,
 body textarea {
   background-color: var(--bg-input);
   color: var(--text-heading);
-  border-color: var(--border-strong);
+  border-color: #68778f;
+}
+body input[type="text"]:hover,
+body input[type="number"]:hover,
+body select:hover,
+body textarea:hover {
+  border-color: #475569;
+}
+body input[type="text"]:focus,
+body input[type="number"]:focus,
+body select:focus,
+body textarea:focus {
+  border-color: var(--accent-primary);
 }
 body input::placeholder,
 body textarea::placeholder {
@@ -237,17 +249,6 @@ body button.bg-emerald-600:hover {
 body button.bg-rose-600:hover {
   background-color: #be123c !important;
   color: #ffffff !important;
-}
-
-/* Hero Banner & CTA on Dark Gradient Banners (Light Mode) */
-#heroBeginnerBtn {
-  background-color: #eaedf3;
-  color: #1a2f6e;
-  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.28);
-}
-#heroBeginnerBtn:hover {
-  background-color: #dce3f0;
-  color: #132458;
 }
 
 /* Active navigation (Light Mode) */
@@ -398,8 +399,10 @@ body,
   white-space: nowrap;
 }
 .hist-del-btn {
-  width: 28px;
-  height: 28px;
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
   border-radius: 0.5rem;
   border: 1px solid transparent;
   background: transparent;
@@ -620,10 +623,9 @@ body.font-lg #materialsGrid li,
 body.font-lg #moduleReaderPane p,
 body.font-lg #moduleReaderPane li,
 body.font-lg #moduleReaderPane .mq-opt-btn,
-body.font-lg #flashcardFrontText,
-body.font-lg #flashcardBackText,
 body.font-lg #youtubeVideosGrid li,
 body.font-lg #glossaryGrid p,
+body.font-lg #kisiKisiContent p,
 body.font-lg #materials-cheat-pane li,
 body.font-lg #materials-cheat-pane td,
 body.font-xl #questionText,
@@ -638,14 +640,46 @@ body.font-xl #materialsGrid li,
 body.font-xl #moduleReaderPane p,
 body.font-xl #moduleReaderPane li,
 body.font-xl #moduleReaderPane .mq-opt-btn,
-body.font-xl #flashcardFrontText,
-body.font-xl #flashcardBackText,
 body.font-xl #youtubeVideosGrid li,
 body.font-xl #glossaryGrid p,
+body.font-xl #kisiKisiContent p,
 body.font-xl #materials-cheat-pane li,
 body.font-xl #materials-cheat-pane td {
   font-size: var(--read-fs) !important;
   line-height: var(--read-lh) !important;
+  overflow-wrap: anywhere;
+}
+body.font-lg #flashFrontText {
+  font-size: 1.3rem !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere;
+}
+body.font-xl #flashFrontText {
+  font-size: 1.45rem !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere;
+}
+body.font-lg #flashBackText {
+  font-size: 1.08rem !important;
+  line-height: 1.72 !important;
+  overflow-wrap: anywhere;
+}
+body.font-xl #flashBackText {
+  font-size: 1.2rem !important;
+  line-height: 1.78 !important;
+  overflow-wrap: anywhere;
+}
+body.font-lg #glossaryGrid .glossary-term-title,
+body.font-lg #materialsGlossaryCard .glossary-term-title {
+  font-size: 0.95rem !important;
+  line-height: 1.45 !important;
+  overflow-wrap: anywhere;
+}
+body.font-xl #glossaryGrid .glossary-term-title,
+body.font-xl #materialsGlossaryCard .glossary-term-title {
+  font-size: 1.08rem !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere;
 }
 body.font-lg #instantExplanation .trick-box,
 body.font-lg #reviewList .exp-box,
@@ -691,8 +725,10 @@ body.font-xl #moduleReaderPane .exp-box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border-radius: 0.5rem;
   border: 1px solid #cbd5e1;
@@ -726,8 +762,10 @@ body.dark-mode .figural-zoom-btn:hover {
   .figural-zoom-btn {
     top: 6px;
     right: 6px;
-    width: 34px;
-    height: 34px;
+    min-width: 40px;
+    min-height: 40px;
+    width: 40px;
+    height: 40px;
   }
 }
 .svg-lightbox-scroll {
@@ -1435,18 +1473,6 @@ body.zen-mode main {
   color: #14327a;
 }
 
-.exp-master-err-btn {
-  background-color: #ecc6cf;
-  border-color: #df8fa2;
-  color: #881337;
-  font-weight: 700;
-}
-.exp-master-err-btn:hover {
-  background-color: #e4b4c0;
-  border-color: #e11d48;
-  color: #6b0c29;
-}
-
 /* ==================== 6. CUSTOM PRACTICE SEMANTIC FILTER CHIPS ==================== */
 .filter-chip {
   background-color: var(--bg-surface);
@@ -1681,22 +1707,6 @@ body.zen-mode main {
 .underline-tab-bar {
   border-bottom: 1px solid var(--border-subtle);
 }
-.underline-tab-scroll-wrap {
-  position: relative;
-}
-@media (max-width: 767px) {
-  .underline-tab-scroll-wrap::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 1px;
-    width: 2.25rem;
-    pointer-events: none;
-    background: linear-gradient(to right, rgba(226, 232, 240, 0), var(--bg-canvas) 88%);
-  }
-}
-
 /* ==================== 8A. BERANDA OVERHAUL (KEPMENPANRB 674/2026) ==================== */
 .home-pg-track {
   position: relative;
@@ -1917,28 +1927,6 @@ body.zen-mode main {
   border: 1px solid #a5b4fc;
 }
 
-.home-flow-card {
-  transition:
-    transform 150ms var(--ease-snappy),
-    border-color 150ms var(--ease-snappy),
-    background-color 150ms var(--ease-snappy),
-    box-shadow 150ms var(--ease-snappy);
-}
-.home-flow-card:active {
-  transform: scale(0.98);
-}
-.home-flow-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.65rem;
-  height: 1.65rem;
-  border-radius: 0.5rem;
-  background-color: var(--accent-soft-bg);
-  color: var(--accent-soft-text);
-  font-size: 0.75rem;
-  font-weight: 800;
-}
 .home-weak-row {
   transition:
     border-color 140ms var(--ease-snappy),
@@ -2113,20 +2101,6 @@ body.zen-mode main {
   gap: 0.4rem;
 }
 
-/* Figural Split Pill (120 SVG · 30 Teks) */
-.figural-split-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.125rem 0.5rem;
-  border-radius: 9999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  background-color: #e0e7ff;
-  color: #3730a3;
-  border: 1px solid #c7d2fe;
-  margin-right: 0.25rem;
-}
-
 .exp-progress-track {
   height: 10px;
   min-height: 10px;
@@ -2248,11 +2222,6 @@ body.zen-mode main {
   color: var(--text-heading);
   line-height: 1.25;
 }
-.settings-row-desc {
-  font-size: 11px;
-  color: var(--text-secondary);
-  line-height: 1.3;
-}
 
 .seg-group {
   display: inline-flex;
@@ -2332,7 +2301,9 @@ body.zen-mode main {
   align-items: center;
   justify-content: center;
   gap: 0.3rem;
-  height: 2rem;
+  min-width: 38px;
+  min-height: 38px;
+  height: 38px;
   padding: 0 0.55rem;
   border-radius: 0.5rem;
   border: 1px solid var(--border-strong);
@@ -2639,11 +2610,7 @@ body.zen-mode main {
   to { opacity: 1; transform: translateY(0); }
 }
 .anim-view-enter { animation: viewEnter 150ms var(--ease-snappy) both; }
-@keyframes feedbackReveal {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.anim-feedback-reveal { animation: feedbackReveal 180ms var(--ease-snappy) both; }
+.anim-feedback-reveal { animation: viewEnter 180ms var(--ease-snappy) both; }
 @keyframes iconMicroPop {
   0% { transform: scale(1); }
   45% { transform: scale(1.26); }
@@ -2682,7 +2649,6 @@ body.zen-mode main {
 .cat-pkg-btn,
 .open-module-btn,
 .quick-sub-btn,
-#heroBeginnerBtn,
 #heroTryoutBtn,
 #homeDailyChallengeBtn,
 #homeOpenAllPathBtn,
@@ -2730,7 +2696,6 @@ body.zen-mode main {
 .cat-pkg-btn:active:not(:disabled),
 .open-module-btn:active:not(:disabled),
 .quick-sub-btn:active:not(:disabled),
-#heroBeginnerBtn:active:not(:disabled),
 #heroTryoutBtn:active:not(:disabled),
 #homeDailyChallengeBtn:active:not(:disabled),
 #homeOpenAllPathBtn:active:not(:disabled),
@@ -3077,14 +3042,26 @@ body.dark-mode .text-slate-500,
 body.dark-mode .text-slate-400 { color: #8e8aa8 !important; }
 body.dark-mode .text-white { color: #ffffff !important; }
 
-/* Dark Mode: Inputs, Selects, Textareas (UX-07: >= 3:1 border contrast over #1a1726) */
+/* Dark Mode: Inputs, Selects, Textareas (A11Y-05: >= 3.0:1 border contrast over #1a1726 & #13111c) */
 body.dark-mode input[type="text"],
 body.dark-mode input[type="number"],
 body.dark-mode select,
 body.dark-mode textarea {
   background-color: #1a1726 !important;
   color: #f5f4fa !important;
-  border-color: #60588a !important;
+  border-color: #746ca0 !important;
+}
+body.dark-mode input[type="text"]:hover,
+body.dark-mode input[type="number"]:hover,
+body.dark-mode select:hover,
+body.dark-mode textarea:hover {
+  border-color: #958bc4 !important;
+}
+body.dark-mode input[type="text"]:focus,
+body.dark-mode input[type="number"]:focus,
+body.dark-mode select:focus,
+body.dark-mode textarea:focus {
+  border-color: #a78bfa !important;
 }
 body.dark-mode .bg-emerald-700 {
   background-color: #047857 !important;
@@ -3287,18 +3264,6 @@ body.dark-mode button.bg-rose-600:hover {
   color: #ffffff !important;
 }
 
-/* Hero Primary CTA on Obsidian-Lavender Banner: Solid Soft Lavender + Dark Text */
-body.dark-mode #heroBeginnerBtn {
-  background-color: #c4b5fd !important;
-  background-image: none !important;
-  color: #0e0c18 !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-}
-body.dark-mode #heroBeginnerBtn:hover {
-  background-color: #d3c6fe !important;
-  color: #0e0c18 !important;
-}
-
 /* Segmented mini buttons (chart mode / review filter) in Dark Mode */
 body.dark-mode .chart-mode-btn.bg-white,
 body.dark-mode .review-filter-btn.bg-white {
@@ -3397,17 +3362,6 @@ body.dark-mode .exp-bm-btn.is-bookmarked:hover {
   border-color: #c4b5fd !important;
   color: #f5f4fa !important;
 }
-body.dark-mode .exp-master-err-btn {
-  background-color: rgba(244, 63, 94, 0.16) !important;
-  border-color: rgba(251, 113, 133, 0.4) !important;
-  color: #fda4af !important;
-}
-body.dark-mode .exp-master-err-btn:hover {
-  background-color: rgba(244, 63, 94, 0.28) !important;
-  border-color: #fb7185 !important;
-  color: #ffffff !important;
-}
-
 /* Dark Mode: Custom Practice Filter Chips (Solid Lavender Active + Dark Text) */
 body.dark-mode .filter-chip {
   background-color: #1a1726 !important;
@@ -3520,7 +3474,7 @@ body.dark-mode .mat-underline-tab:hover {
 body.dark-mode .mat-underline-tab.mat-underline-tab-active {
   color: #c4b5fd !important;
   border-bottom-color: #a78bfa !important;
-  background-color: rgba(167, 139, 250, 0.14) !important;
+  background-color: rgba(167, 139, 250, 0.16) !important;
 }
 body.dark-mode .mat-underline-tab.mat-underline-tab-active:hover {
   color: #ede9fe !important;
@@ -3563,11 +3517,6 @@ body.dark-mode .exp-quick-chip-count {
 body.dark-mode .exp-quick-chip.is-active .exp-quick-chip-count {
   background-color: rgba(14, 12, 24, 0.16) !important;
   color: #0e0c18 !important;
-}
-body.dark-mode .figural-split-pill {
-  background-color: #272240 !important;
-  color: #ddd6fe !important;
-  border-color: #433a66 !important;
 }
 body.dark-mode #modalAltBtn {
   background-color: #272240 !important;
@@ -3853,9 +3802,6 @@ body.dark-mode div.figural-visual span {
 }
 
 /* Dark Mode: Beranda Overhaul (Midnight Obsidian & Soft Lavender) */
-body.dark-mode .underline-tab-scroll-wrap::after {
-  background: linear-gradient(to right, rgba(11, 10, 17, 0), var(--bg-canvas) 88%);
-}
 body.dark-mode #heroStartCatBtn {
   background-color: #c4b5fd !important;
   color: #0e0c18 !important;
@@ -3918,18 +3864,6 @@ body.dark-mode .kisi-update-badge {
   background-color: rgba(167, 139, 250, 0.2) !important;
   color: #ddd6fe !important;
   border-color: rgba(196, 181, 253, 0.4) !important;
-}
-body.dark-mode .home-flow-card {
-  background-color: #1a1726 !important;
-  border-color: #2c2742 !important;
-}
-body.dark-mode .home-flow-card:hover {
-  background-color: #221e33 !important;
-  border-color: #a78bfa !important;
-}
-body.dark-mode .home-flow-num {
-  background-color: rgba(167, 139, 250, 0.2);
-  color: #c4b5fd;
 }
 body.dark-mode .home-weak-row {
   background-color: #1a1726 !important;
@@ -4071,7 +4005,6 @@ body.dark-mode .footer-guide-link:hover {
     border-color: #2c2742;
   }
   body.dark-mode .mat-tabs-grid .mat-underline-tab.mat-underline-tab-active {
-    background-color: rgba(167, 139, 250, 0.16);
     border-color: #a78bfa;
   }
 }
@@ -4152,6 +4085,7 @@ body.dark-mode .mat-mode-btn.is-active {
   #settingsPopover,
   #appModal,
   #featureGuideModal,
+  #svgLightbox,
   #toast,
   #backToTopBtn,
   #mobileNav,
