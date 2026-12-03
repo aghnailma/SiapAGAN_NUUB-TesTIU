@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-25';
+const ASSET_VERSION = '20261201-26';
 let appDataLoaded = false;
 let appDataLoadError = null;
 let appDataReloading = false;
@@ -389,15 +389,13 @@ function resumeActiveSessionDirectly() {
     const s = appState.session;
     if (enforceCatDeadlineIfExpired(s, {
       onTimeout: (opts) => {
-        doSwitchView('practice');
-        finishSession(opts);
-        showToast('Waktu simulasi CAT telah habis. Sesi diselesaikan otomatis.');
+        finishSession({ ...opts, forceShowResults: true });
       }
     })) {
       return;
     }
     doSwitchView('practice');
-    s.questionEnteredAt = Date.now();
+    beginQuestionTiming();
     const badge = document.getElementById('runnerModeBadge');
     if (badge) badge.textContent = s.label;
     startCatTimer();
@@ -417,12 +415,9 @@ function resumeActiveSessionDirectly() {
     showToast('Tidak ada sesi CAT aktif yang dapat dilanjutkan.');
     return;
   }
-  const questions = saved.questionSpecs.map(reconstructQuestionFromSpec).filter(Boolean);
-  if (!questions.length) {
-    clearActiveSession();
-    updateResumeCatHeaderBtn();
-    return;
-  }
+  const questions = reconstructSavedQuestions(saved);
+  if (!questions) return;
+  if (recoverAlreadySavedResult(saved)) return;
   const validIds = new Set(questions.map((q) => q.id));
   const cleanAnswers = {};
   if (saved.answers && typeof saved.answers === 'object') {
@@ -458,6 +453,7 @@ function resumeActiveSessionDirectly() {
   const currentIndex = Math.min(questions.length - 1, Math.max(0, Number(saved.currentIndex) || 0));
 
   appState.session = {
+    sessionId: savedSessionId(saved),
     mode,
     subtest: typeof saved.subtest === 'string' ? saved.subtest : 'ALL',
     customOptions: saved.customOptions && typeof saved.customOptions === 'object' ? saved.customOptions : {},
@@ -466,7 +462,7 @@ function resumeActiveSessionDirectly() {
     currentIndex,
     answers: cleanAnswers,
     flagged: cleanFlagged,
-    questionTimes: cleanTimes,
+    questionTimes: mode === 'cat' ? clampQuestionTimes(cleanTimes, durationSec) : cleanTimes,
     questionEnteredAt: resumeNow,
     durationSec,
     startedAt: resumeNow - restoredElapsed * 1000,
@@ -475,10 +471,11 @@ function resumeActiveSessionDirectly() {
     elapsedSeconds: restoredElapsed,
     finished: false
   };
+  restoreScratchpad(saved);
   doSwitchView('practice');
+  beginQuestionTiming();
   if (mode === 'cat' && liveRemaining <= 0) {
     finishSession();
-    showToast('Waktu simulasi CAT habis. Sesi diselesaikan otomatis.');
     return;
   }
   const badge = document.getElementById('runnerModeBadge');
@@ -512,6 +509,8 @@ function saveActiveSession({ silent = false } = {}) {
     : (s.elapsedSeconds || 0);
   const payload = {
     version: 1,
+    sessionId: s.sessionId,
+    scratchpad: (document.getElementById('scratchpadInput')?.value || '').slice(0, 5000),
     savedAt: now,
     mode: s.mode,
     subtest: s.subtest,
@@ -547,12 +546,46 @@ function reconstructQuestionFromSpec(spec) {
   const validOrder = Array.isArray(spec.order) &&
     spec.order.length === n &&
     [...spec.order].sort((a, b) => a - b).every((v, idx) => v === idx);
-  if (!validOrder) return prepareQuestion(base);
+  if (!validOrder) return null;
   const order = spec.order;
   const copy = { ...base, options: order.map((i) => base.options[i]), _order: order };
   if (Array.isArray(base.weights)) copy.weights = order.map((i) => base.weights[i]);
   if (typeof base.correctIndex === 'number') copy.correctIndex = order.indexOf(base.correctIndex);
   return copy;
+}
+
+function savedSessionId(saved) {
+  if (typeof saved.sessionId === 'string' && saved.sessionId) return saved.sessionId;
+  const text = saved.questionSpecs.map((q) => q.id).join('|');
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+  return `legacy-${saved.startedAt || saved.savedAt || 0}-${hash >>> 0}`;
+}
+
+function reconstructSavedQuestions(saved) {
+  const questions = saved.questionSpecs.map(reconstructQuestionFromSpec);
+  if (questions.some((q, i) => !q || q.id !== saved.questionSpecs[i].id) || new Set(questions.map((q) => q.id)).size !== questions.length) {
+    openModal({ title: 'Autosave Sesi Rusak', body: 'Urutan pilihan atau ID soal tidak valid. Sesi tidak dapat dinilai dengan aman. Hapus autosave yang rusak?', confirmText: 'Hapus Autosave', cancelText: 'Simpan untuk Pemeriksaan', danger: true, onConfirm: () => { clearActiveSession(); showToast('Autosave rusak dihapus.'); } });
+    return null;
+  }
+  return questions;
+}
+
+function recoverAlreadySavedResult(saved) {
+  const id = savedSessionId(saved);
+  const index = appState.history.findIndex((entry) => entry.sessionId === id);
+  if (index < 0) return false;
+  appState.suppressAutoGuideOnInit = true;
+  if (!clearActiveSession()) showToast('Hasil sudah tersimpan, tetapi autosave lama gagal dihapus.');
+  else showToast('Hasil sesi sudah tersimpan dan dipulihkan dari riwayat.');
+  restoreScratchpad();
+  openHistoryResultView(index);
+  return true;
+}
+
+function restoreScratchpad(saved = {}) {
+  const input = document.getElementById('scratchpadInput');
+  if (input) input.value = typeof saved.scratchpad === 'string' ? saved.scratchpad.slice(0, 5000) : '';
 }
 
 function tryResumeSavedSession() {
@@ -570,11 +603,9 @@ function tryResumeSavedSession() {
     return;
   }
 
-  const questions = saved.questionSpecs.map(reconstructQuestionFromSpec).filter(Boolean);
-  if (!questions.length) {
-    clearActiveSession();
-    return;
-  }
+  const questions = reconstructSavedQuestions(saved);
+  if (!questions) return;
+  if (recoverAlreadySavedResult(saved)) return;
 
   const validIds = new Set(questions.map((q) => q.id));
   const cleanAnswers = {};
@@ -611,8 +642,10 @@ function tryResumeSavedSession() {
   const currentIndex = Math.min(questions.length - 1, Math.max(0, Number(saved.currentIndex) || 0));
 
   if (expiredWhileAway) {
+    appState.suppressAutoGuideOnInit = true;
     const expiredElapsed = durationSec > 0 ? durationSec : Math.max(0, Number(saved.elapsedSeconds) || 0);
     appState.session = {
+      sessionId: savedSessionId(saved),
       mode,
       subtest: typeof saved.subtest === 'string' ? saved.subtest : 'ALL',
       customOptions: saved.customOptions && typeof saved.customOptions === 'object' ? saved.customOptions : {},
@@ -621,7 +654,7 @@ function tryResumeSavedSession() {
       currentIndex,
       answers: cleanAnswers,
       flagged: cleanFlagged,
-      questionTimes: cleanTimes,
+      questionTimes: mode === 'cat' ? clampQuestionTimes(cleanTimes, durationSec) : cleanTimes,
       questionEnteredAt: now,
       durationSec,
       startedAt: now - expiredElapsed * 1000,
@@ -632,7 +665,6 @@ function tryResumeSavedSession() {
     };
     doSwitchView('practice');
     finishSession();
-    showToast('Waktu simulasi CAT telah habis saat tab ditinggalkan. Sesi diselesaikan otomatis berdasarkan jawaban tersimpan.');
     return;
   }
 
@@ -653,6 +685,7 @@ function tryResumeSavedSession() {
         : 0;
       const restoredElapsed = Math.max(0, Number(saved.elapsedSeconds) || 0);
       appState.session = {
+        sessionId: savedSessionId(saved),
         mode,
         subtest: typeof saved.subtest === 'string' ? saved.subtest : 'ALL',
         customOptions: saved.customOptions && typeof saved.customOptions === 'object' ? saved.customOptions : {},
@@ -661,7 +694,7 @@ function tryResumeSavedSession() {
         currentIndex,
         answers: cleanAnswers,
         flagged: cleanFlagged,
-        questionTimes: cleanTimes,
+        questionTimes: mode === 'cat' ? clampQuestionTimes(cleanTimes, durationSec) : cleanTimes,
         questionEnteredAt: resumeNow,
         durationSec,
         startedAt: resumeNow - restoredElapsed * 1000,
@@ -670,10 +703,11 @@ function tryResumeSavedSession() {
         elapsedSeconds: restoredElapsed,
         finished: false
       };
+      restoreScratchpad(saved);
       doSwitchView('practice');
+      beginQuestionTiming();
       if (mode === 'cat' && liveRemaining <= 0) {
         finishSession();
-        showToast('Waktu simulasi CAT habis. Sesi diselesaikan otomatis.');
         return;
       }
       document.getElementById('runnerModeBadge').textContent = safeLabel;
@@ -1098,7 +1132,7 @@ function handleModalKeydown(e) {
   }
 }
 
-function openModal({ title, body, confirmText = 'Ya, Lanjutkan', altText = '', cancelText = 'Batal', danger = false, onConfirm, onAlt = null, onCancel = null }) {
+function openModal({ title, body, confirmText = 'Ya, Lanjutkan', altText = '', cancelText = 'Batal', danger = false, onConfirm, onAlt = null, onCancel = null, sessionId = null }) {
   if (isFeatureGuideOpen()) {
     closeFeatureGuideModal({ restoreFocus: false });
   }
@@ -1125,9 +1159,15 @@ function openModal({ title, body, confirmText = 'Ya, Lanjutkan', altText = '', c
   confirmBtn.className = danger
     ? 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold'
     : 'px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold';
-  appState.modalConfirmAction = onConfirm;
-  appState.modalAltAction = onAlt;
-  appState.modalCancelAction = onCancel;
+  const guarded = (fn) => !sessionId || typeof fn !== 'function' ? fn : () => {
+    if (!appState.session || appState.session.finished || appState.session.sessionId !== sessionId) return;
+    if (checkActiveCatDeadline()) return;
+    fn();
+  };
+  appState.modalSessionId = sessionId;
+  appState.modalConfirmAction = guarded(onConfirm);
+  appState.modalAltAction = guarded(onAlt);
+  appState.modalCancelAction = guarded(onCancel);
   animateOverlayOpen(modal);
   document.addEventListener('keydown', handleModalKeydown);
   const focusTarget = confirmBtn || document.getElementById('modalDialogPanel');
@@ -1143,6 +1183,7 @@ function closeModal() {
   appState.modalConfirmAction = null;
   appState.modalAltAction = null;
   appState.modalCancelAction = null;
+  appState.modalSessionId = null;
   const trigger = appState.lastModalTrigger;
   appState.lastModalTrigger = null;
   if (trigger && trigger.isConnected && typeof trigger.focus === 'function') {
@@ -1302,6 +1343,7 @@ function closeFeatureGuideModal({ restoreFocus = true, markSeen = true } = {}) {
 }
 
 function maybeAutoShowFeatureGuide() {
+  if (appState.suppressAutoGuideOnInit) return;
   let seenOnce = false;
   let alwaysShow = false;
   try {
@@ -1327,14 +1369,17 @@ function maybeAutoShowFeatureGuide() {
 function switchView(viewName) {
   if (appState.session && !appState.session.finished && appState.currentView === 'practice' && viewName !== 'practice') {
     openModal({
+      sessionId: appState.session.sessionId,
       title: 'Tinggalkan Layar Sesi?',
       body: 'Sesi latihan atau simulasi CAT Anda masih berlangsung. Anda dapat meninggalkannya sementara (lanjutkan kapan saja lewat tombol "Lanjutkan CAT" di header) atau membatalkan sesi sepenuhnya.',
       altText: 'Tinggalkan Sementara',
       onAlt: () => {
         recordCurrentQuestionTime();
+        pauseQuestionTiming();
         stopTimer();
         saveActiveSession({ silent: true });
         doSwitchView(viewName);
+        scheduleCatDeadlineWatch();
         updateResumeCatHeaderBtn();
       },
       confirmText: 'Batalkan Sesi',
@@ -1343,6 +1388,7 @@ function switchView(viewName) {
         stopTimer();
         clearActiveSession();
         appState.session = null;
+        restoreScratchpad();
         doSwitchView(viewName);
         updateResumeCatHeaderBtn();
       }
@@ -1393,6 +1439,7 @@ function doSwitchView(viewName) {
       if (appState.session.mode === 'cat') {
         startCatTimer();
       }
+      if (!appState.session.finished && !appState.session.questionEnteredAt) beginQuestionTiming();
     }
   } else if (viewName === 'explorer') {
     appState.expLimit = appState.expPageSize;
@@ -2132,15 +2179,16 @@ function enforceCatDeadlineIfExpired(session, { nowTs = Date.now(), onTimeout = 
 // --- T-04: Urutan Penyimpanan Aman saat finishSession ---
 function finalizeSessionSave({ saveState, clearActive } = {}) {
   let savedOk = false;
+  let activeCleared = false;
   try {
     savedOk = Boolean(typeof saveState === 'function' ? saveState() : false);
   } catch (e) {
     savedOk = false;
   }
   if (savedOk && typeof clearActive === 'function') {
-    clearActive();
+    try { activeCleared = Boolean(clearActive()); } catch (e) { activeCleared = false; }
   }
-  return { savedOk, activeCleared: savedOk };
+  return { savedOk, activeCleared };
 }
 
 // --- T-09: Sanitasi Map Catatan Pribadi ---
@@ -2234,6 +2282,7 @@ function validateBackupPayloadCore(raw, { defaultPrefs = {}, maxHistoryItems = 5
         ? h.kind
         : (mode === 'cat' ? (totalQuestions === 110 ? 'full' : 'mini') : 'practice');
       const histEntry = {
+        sessionId: boundStr(h.sessionId, 100) || '',
         isoDate: boundStr(h.isoDate, 40) || new Date().toISOString(),
         dateLabel: boundStr(h.dateLabel, 40) || '-',
         mode,
@@ -3528,11 +3577,47 @@ function showPracticeSubView(sub) {
   updateResumeCatHeaderBtn();
 }
 
+let catDeadlineTimeout = null;
 function stopTimer() {
   if (appState.timerInterval) {
     clearInterval(appState.timerInterval);
     appState.timerInterval = null;
   }
+  if (catDeadlineTimeout !== null) clearTimeout(catDeadlineTimeout);
+  catDeadlineTimeout = null;
+}
+
+function scheduleCatDeadlineWatch() {
+  const s = appState.session;
+  if (!s || s.finished || s.mode !== 'cat' || !s.endTime) return;
+  const id = s.sessionId;
+  const delay = Math.max(0, Math.min(2147483647, s.endTime - Date.now()));
+  catDeadlineTimeout = setTimeout(() => {
+    if (!appState.session || appState.session.sessionId !== id || appState.session.finished) return;
+    if (!checkActiveCatDeadline()) scheduleCatDeadlineWatch();
+  }, delay);
+}
+
+function beginQuestionTiming() {
+  const s = appState.session;
+  if (!s || s.finished) return;
+  s.questionEnteredAt = Date.now();
+  s.questionEnteredMono = typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : null;
+}
+
+function pauseQuestionTiming() {
+  if (appState.session) { appState.session.questionEnteredAt = null; appState.session.questionEnteredMono = null; }
+}
+
+function clampQuestionTimes(times, durationSec) {
+  let remaining = Number.isFinite(durationSec) ? Math.max(0, durationSec) : 0;
+  const result = {};
+  for (const [id, time] of Object.entries(times || {})) {
+    const value = Math.min(remaining, Number.isFinite(time) ? Math.max(0, time) : 0);
+    result[id] = value;
+    remaining -= value;
+  }
+  return result;
 }
 
 function recordCurrentQuestionTime() {
@@ -3540,9 +3625,19 @@ function recordCurrentQuestionTime() {
   if (!s || s.finished || !s.questionEnteredAt) return;
   const q = s.questions[s.currentIndex];
   if (!q) return;
-  const deltaSec = Math.max(0, (Date.now() - s.questionEnteredAt) / 1000);
-  s.questionTimes[q.id] = (s.questionTimes[q.id] || 0) + deltaSec;
-  s.questionEnteredAt = Date.now();
+  if (s.mode === 'cat') s.questionTimes = clampQuestionTimes(s.questionTimes, s.durationSec);
+  const now = Date.now();
+  const mono = typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : null;
+  let deltaSec = mono !== null && Number.isFinite(s.questionEnteredMono) ? (mono - s.questionEnteredMono) / 1000 : (now - s.questionEnteredAt) / 1000;
+  deltaSec = Number.isFinite(deltaSec) ? Math.max(0, deltaSec) : 0;
+  const current = Number.isFinite(s.questionTimes[q.id]) ? Math.max(0, s.questionTimes[q.id]) : 0;
+  if (s.mode === 'cat' && s.endTime) {
+    deltaSec = Math.min(deltaSec, Math.max(0, (s.endTime - s.questionEnteredAt) / 1000));
+    const other = Object.entries(s.questionTimes).reduce((sum, [id, t]) => sum + (id !== q.id && Number.isFinite(t) ? Math.max(0, t) : 0), 0);
+    deltaSec = Math.min(deltaSec, Math.max(0, s.durationSec - other - current));
+  }
+  s.questionTimes[q.id] = current + deltaSec;
+  beginQuestionTiming();
 }
 
 function formatTime(seconds) {
@@ -3553,6 +3648,18 @@ function formatTime(seconds) {
 }
 
 function startSession(mode, subtest = 'ALL', customOptions = {}) {
+  const active = appState.session;
+  if (active && !active.finished) {
+    if (active.mode === 'cat' && active.endTime && Date.now() >= active.endTime) {
+      finishSession({ reason: 'timeout', forceShowResults: true });
+      return;
+    }
+    openModal({ sessionId: active.sessionId, title: 'Sesi Masih Berlangsung', body: 'Lanjutkan sesi sebelumnya atau batalkan sesi tersebut untuk memulai sesi baru?', confirmText: 'Batalkan dan Mulai Baru', altText: 'Lanjutkan Sesi', danger: true,
+      onAlt: () => resumeActiveSessionDirectly(),
+      onConfirm: () => { stopTimer(); if (!clearActiveSession()) { showToast('Autosave lama gagal dihapus. Sesi baru tidak dimulai.'); return; } appState.session = null; restoreScratchpad(); startSession(mode, subtest, customOptions); }
+    });
+    return;
+  }
   stopTimer();
   let questions = [];
   let sessionLabel = '';
@@ -3718,6 +3825,7 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
   toggleMobileQuestionDrawer(false);
 
   appState.session = {
+    sessionId: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
     mode,
     pkg: mode === 'cat' ? (customOptions.pkg || appState.selectedCatPackage || 'marathon') : '',
     subtest,
@@ -3738,6 +3846,10 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
     fromHistory: false,
     finished: false
   };
+
+  restoreScratchpad();
+  if (appState.currentView !== 'practice') doSwitchView('practice');
+  beginQuestionTiming();
 
   document.getElementById('runnerModeBadge').textContent = sessionLabel;
   startCatTimer();
@@ -3826,7 +3938,7 @@ function navigateToQuestion(newIdx) {
   if (!s || newIdx < 0 || newIdx >= s.questions.length) return;
   recordCurrentQuestionTime();
   s.currentIndex = newIdx;
-  s.questionEnteredAt = Date.now();
+  beginQuestionTiming();
   renderCurrentQuestion();
   renderQuestionGrid();
   saveActiveSession({ silent: true });
@@ -4219,9 +4331,13 @@ function renderSaveFailureBanner(show) {
   if (show && window.lucide) lucide.createIcons();
 }
 
-function finishSession({ reason = 'manual' } = {}) {
+function finishSession({ reason = 'manual', forceShowResults = false } = {}) {
   const s = appState.session;
   if (!s || s.finished) return;
+  const showResults = forceShowResults || appState.currentView === 'practice';
+  if (appState.modalSessionId === s.sessionId) closeModal();
+  closeSvgLightbox();
+  syncBodyScrollLock();
   recordCurrentQuestionTime();
   stopTimer();
   if (s.startedAt) {
@@ -4230,6 +4346,14 @@ function finishSession({ reason = 'manual' } = {}) {
   }
   s.finished = true;
   s.finishReason = reason;
+  restoreScratchpad();
+  const existingIndex = s.sessionId ? appState.history.findIndex((entry) => entry.sessionId === s.sessionId) : -1;
+  if (existingIndex >= 0) {
+    if (!clearActiveSession()) showToast('Hasil sudah tersimpan, tetapi autosave lama gagal dihapus.');
+    if (showResults) openHistoryResultView(existingIndex);
+    else { renderDashboard(); showToast('Waktu CAT habis. Hasil sesi sudah tersimpan di riwayat.'); }
+    return;
+  }
 
   const res = evaluateSession();
   const now = new Date();
@@ -4271,6 +4395,7 @@ function finishSession({ reason = 'manual' } = {}) {
   };
 
   appState.history.push({
+    sessionId: s.sessionId,
     isoDate: new Date().toISOString(),
     dateLabel,
     mode: s.mode,
@@ -4297,19 +4422,29 @@ function finishSession({ reason = 'manual' } = {}) {
   recordDailyProgress(answeredCount);
 
   // T-04: Simpan & verifikasi hasil terlebih dahulu; hanya hapus autosave aktif jika berhasil
-  const { savedOk } = finalizeSessionSave({
+  const { savedOk, activeCleared } = finalizeSessionSave({
     saveState: () => savePersistedState(),
     clearActive: () => clearActiveSession()
   });
   appState.lastSaveFailed = !savedOk;
+  if (savedOk && !activeCleared) showToast('Hasil tersimpan, tetapi autosave lama gagal dihapus.');
 
   updateSmartBankBadges();
   renderCatPackageProgress();
 
-  renderResultsView(res);
-  renderSaveFailureBanner(!savedOk);
-  showPracticeSubView('results');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (showResults) {
+    if (appState.currentView !== 'practice') doSwitchView('practice');
+    renderResultsView(res);
+    renderSaveFailureBanner(!savedOk);
+    showPracticeSubView('results');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    renderResultsView(res);
+    renderSaveFailureBanner(!savedOk);
+    showPracticeSubView('results');
+    renderDashboard();
+    showToast(!savedOk ? 'Waktu CAT habis, tetapi hasil gagal disimpan. Buka sesi untuk mencoba lagi.' : !activeCleared ? 'Waktu CAT habis. Hasil tersimpan, tetapi autosave lama gagal dihapus.' : 'Waktu CAT habis. Hasil tersimpan di riwayat.');
+  }
 }
 
 function findBestModuleForAspect(subtest, aspect) {
@@ -6658,7 +6793,6 @@ function bindEvents() {
       if (drillBtn) {
         const sub = drillBtn.getAttribute('data-drill-subtest');
         const topic = drillBtn.getAttribute('data-drill-topic');
-        switchView('practice');
         startSession('practice', sub, { topic, level: 'ALL', count: 'ALL' });
         return;
       }
@@ -6690,7 +6824,6 @@ function bindEvents() {
   const drillErrorsQuickBtn = document.getElementById('drillErrorsQuickBtn');
   if (drillErrorsQuickBtn) {
     drillErrorsQuickBtn.addEventListener('click', () => {
-      switchView('practice');
       startSession('practice', 'ALL', { special: 'errors' });
     });
   }
@@ -6712,7 +6845,6 @@ function bindEvents() {
       if (!btn) return;
       const sub = btn.getAttribute('data-kisi-sub') || 'ALL';
       const topic = btn.getAttribute('data-kisi-topic') || 'ALL';
-      switchView('practice');
       startSession('practice', sub, { topic, level: 'ALL', count: 'ALL' });
     });
   }
@@ -7234,7 +7366,6 @@ function bindEvents() {
   if (expBanner) {
     expBanner.addEventListener('click', (e) => {
       if (e.target.closest('#expBannerDrillErrorsBtn')) {
-        switchView('practice');
         startSession('practice', 'ALL', { special: 'errors' });
       }
     });
@@ -7587,8 +7718,12 @@ function bindEvents() {
     });
   }
   if (clearScratch && scratchInput) {
-    clearScratch.addEventListener('click', () => { scratchInput.value = ''; });
+    clearScratch.addEventListener('click', () => { scratchInput.value = ''; if (appState.session && !appState.session.finished) saveActiveSession({ silent: true }); });
   }
+  if (scratchInput) scratchInput.addEventListener('input', () => {
+    scratchInput.value = scratchInput.value.slice(0, 5000);
+    if (appState.session && !appState.session.finished) saveActiveSession({ silent: true });
+  });
   const kwBtn = document.getElementById('kwToggleBtn');
   if (kwBtn) {
     kwBtn.addEventListener('click', () => {
@@ -7798,9 +7933,7 @@ function bindEvents() {
   const dailyBtn = document.getElementById('homeDailyChallengeBtn');
   if (dailyBtn) {
     dailyBtn.addEventListener('click', () => {
-      switchView('practice');
       startSession('practice', 'ALL', { topic: 'ALL', level: 'ALL', count: '5' });
-      showToast('Tantangan Harian 5 Soal dimulai! Pembahasan langsung tampil tiap soal.');
     });
   }
   const ebGrid = document.getElementById('youtubeVideosGrid');
@@ -7832,28 +7965,7 @@ function bindEvents() {
       openModuleReader(openBtn.getAttribute('data-open-module'));
       return;
     }
-    const launchPathCat = (catOptions, targetLabel) => {
-      const go = () => {
-        doSwitchView('practice');
-        startSession('cat', 'ALL', catOptions);
-      };
-      if (appState.session && !appState.session.finished) {
-        openModal({
-          title: 'Ganti Sesi Simulasi Aktif?',
-          body: `Anda masih memiliki sesi simulasi yang sedang berlangsung. Mulai ${targetLabel} sekarang dan batalkan sesi sebelumnya?`,
-          confirmText: 'Ya, Mulai Sesi Baru',
-          danger: true,
-          onConfirm: () => {
-            stopTimer();
-            clearActiveSession();
-            appState.session = null;
-            go();
-          }
-        });
-        return;
-      }
-      go();
-    };
+    const launchPathCat = (catOptions) => startSession('cat', 'ALL', catOptions);
     if (e.target.closest('#pathStartPkg1Btn')) {
       launchPathCat({ pkg: 'paket1' }, 'Tryout Paket 1 (30 Soal)');
       return;
@@ -7909,7 +8021,6 @@ function bindEvents() {
     if (moreDrill) {
       const cat = moreDrill.getAttribute('data-mat-drill-cat');
       const topic = moreDrill.getAttribute('data-mat-drill-topic');
-      switchView('practice');
       startSession('practice', cat, { topic, level: 'ALL', count: 'ALL' });
       return;
     }
@@ -8005,7 +8116,6 @@ function bindEvents() {
     if (drillBtn) {
       const cat = drillBtn.getAttribute('data-mat-drill-cat');
       const topic = drillBtn.getAttribute('data-mat-drill-topic');
-      switchView('practice');
       startSession('practice', cat, { topic, level: 'ALL', count: 'ALL' });
     }
   });
@@ -8224,12 +8334,15 @@ function bindEvents() {
     if (!appState.session || appState.session.finished) return;
     if (document.hidden) {
       recordCurrentQuestionTime();
+      pauseQuestionTiming();
       saveActiveSession({ silent: true });
-    } else if (appState.session.mode === 'cat') {
-      appState.session.questionEnteredAt = Date.now();
-      syncSessionTimer();
+    } else {
+      if (checkActiveCatDeadline()) return;
+      if (appState.currentView === 'practice') beginQuestionTiming();
+      if (appState.session.mode === 'cat' && appState.currentView === 'practice') syncSessionTimer();
     }
   });
+  window.addEventListener('focus', () => { checkActiveCatDeadline(); });
 
   window.addEventListener('beforeunload', () => {
     if (appState.session && !appState.session.finished) {
@@ -8249,6 +8362,7 @@ function confirmFinishExam() {
     : 'Seluruh soal sudah terjawab. Siap menyelesaikan sesi dan melihat analisis skor, waktu, serta pembahasan?';
 
   openModal({
+    sessionId: s.sessionId,
     title: 'Selesaikan & Hitung Nilai?',
     body,
     confirmText: 'Selesaikan Sekarang',
