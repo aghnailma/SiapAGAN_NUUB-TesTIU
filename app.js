@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-28';
+const ASSET_VERSION = '20261201-29';
 let appDataLoaded = false;
 let appDataLoadError = null;
 let appDataReloading = false;

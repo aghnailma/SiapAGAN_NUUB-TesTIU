@@ -2492,8 +2492,9 @@ body.zen-mode main {
   opacity: 1;
 }
 #featureGuidePanel {
-  max-height: 88vh;
-  max-height: 88dvh;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
   opacity: 0;
   transform: scale(0.96) translateY(6px);
   transition: opacity 180ms var(--ease-snappy), transform 180ms var(--ease-snappy);
@@ -3971,18 +3972,35 @@ body.dark-mode #settingsPanel-backup code {
   border-color: #342d50;
   color: #ede9fe;
 }
+body.dark-mode .fg-subtitle,
+body.dark-mode .fg-step-desc,
+body.dark-mode .fg-reopen-note {
+  color: #d4d1e2 !important;
+}
 body.dark-mode .fg-backup-strip {
   background-color: #1a1726 !important;
   border-color: #2c2742 !important;
   color: #d4d1e2 !important;
 }
-body.dark-mode .fg-backup-btn,
+body.dark-mode .fg-backup-strip i,
+body.dark-mode .fg-backup-strip svg {
+  color: #c4b5fd !important;
+}
+body.dark-mode .fg-backup-btn {
+  background-color: transparent !important;
+  border-color: rgba(167, 139, 250, 0.28) !important;
+  color: #c4b5fd !important;
+}
+body.dark-mode .fg-backup-btn:hover {
+  background-color: rgba(167, 139, 250, 0.14) !important;
+  border-color: rgba(196, 181, 253, 0.5) !important;
+  color: #f5f4fa !important;
+}
 body.dark-mode .fg-secondary-btn {
   background-color: #1a1726 !important;
   border-color: #342d50 !important;
   color: #e9e6f7 !important;
 }
-body.dark-mode .fg-backup-btn:hover,
 body.dark-mode .fg-secondary-btn:hover {
   background-color: #252038 !important;
   border-color: #a78bfa !important;

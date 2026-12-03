@@ -39,7 +39,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="./styles.css?v=20261201-28" />
+  <link rel="stylesheet" href="./styles.css?v=20261201-29" />
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
   <!-- Header / Navigation -->
@@ -2615,7 +2615,7 @@
 
   <!-- POPUP TUNGGAL: "ALUR BELAJAR SIAPASN 2026" (#featureGuideModal) -->
   <div id="featureGuideModal" class="hidden no-print fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="featureGuideTitle" aria-describedby="featureGuideSubtitle">
-    <div id="featureGuidePanel" tabindex="-1" class="fg-modal-panel bg-white rounded-2xl max-w-xl w-full shadow-xl border border-slate-200 flex flex-col overflow-hidden focus:outline-none">
+    <div id="featureGuidePanel" tabindex="-1" class="fg-modal-panel bg-white rounded-2xl max-w-xl w-full max-h-[90dvh] overflow-y-auto shadow-xl border border-slate-200 flex flex-col focus:outline-none">
       <!-- Header Popup -->
       <div class="fg-modal-header px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-start justify-between gap-3 shrink-0">
         <div class="flex items-start gap-2.5 min-w-0">
@@ -2624,10 +2624,10 @@
           </div>
           <div class="min-w-0">
             <h2 id="featureGuideTitle" class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">Alur Belajar SiapASN 2026</h2>
-            <p id="featureGuideSubtitle" class="text-xs text-slate-500 mt-0.5 leading-snug">Ikuti 4 tahap berurutan ini untuk persiapan SKD terarah.</p>
+            <p id="featureGuideSubtitle" class="fg-subtitle text-xs sm:text-sm text-slate-700 mt-0.5 leading-snug">Ikuti 4 tahap berurutan ini untuk persiapan SKD yang terarah.</p>
           </div>
         </div>
-        <button id="closeFeatureGuideBtn" type="button" class="touch-target-44 inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition shrink-0" aria-label="Tutup panduan alur belajar" title="Tutup panduan (Esc)">
+        <button id="closeFeatureGuideBtn" type="button" class="touch-target-44 inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition shrink-0" aria-label="Tutup panduan alur belajar" title="Tutup panduan (Esc)">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -2638,79 +2638,79 @@
           <button type="button" data-fg-nav="materials" class="fg-flow-step-btn w-full text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 p-3 flex items-start gap-3 transition">
             <span class="fg-flow-num" aria-hidden="true">1</span>
             <span class="min-w-0 flex-1 space-y-0.5">
-              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">
+              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-sm leading-snug">
                 <span>Materi</span>
               </span>
-              <span class="block text-xs text-slate-600 leading-relaxed">
-                Pahami pola 2026 lewat Modul (1–30 + kuis), 100 Flashcard, Trik &amp; E-Book (10 bab + glosarium), serta Kisi-Kisi 21 indikator.
+              <span class="fg-step-desc block text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                Pelajari 30 modul berkuis, 100 flashcard hafalan, trik e-book, dan kisi-kisi resmi 2026.
               </span>
             </span>
-            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true"></i>
+            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-500 shrink-0 mt-1" aria-hidden="true"></i>
           </button>
 
           <button type="button" data-fg-nav="practice" class="fg-flow-step-btn w-full text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 p-3 flex items-start gap-3 transition">
             <span class="fg-flow-num" aria-hidden="true">2</span>
             <span class="min-w-0 flex-1 space-y-0.5">
-              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">
+              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-sm leading-snug">
                 <span>Simulasi CAT</span>
               </span>
-              <span class="block text-xs text-slate-600 leading-relaxed">
-                Biasakan ritme waktu dari Paket 1 (30 soal), lalu naik bertahap ke Full Marathon 110 Soal (100 menit).
+              <span class="fg-step-desc block text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                Latih ritme pengerjaan mulai dari Tes Cepat, 50 Paket Tryout, hingga Full Marathon 110 soal.
               </span>
             </span>
-            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true"></i>
+            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-500 shrink-0 mt-1" aria-hidden="true"></i>
           </button>
 
           <button type="button" data-fg-nav="explorer" class="fg-flow-step-btn w-full text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 p-3 flex items-start gap-3 transition">
             <span class="fg-flow-num" aria-hidden="true">3</span>
             <span class="min-w-0 flex-1 space-y-0.5">
-              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">
+              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-sm leading-snug">
                 <span>Bank Pembahasan</span>
               </span>
-              <span class="block text-xs text-slate-600 leading-relaxed">
-                Bedah soal <code>Pernah Salah</code> per 21 indikator 2026 dan uji ulang memakai <em>Active Recall</em> tanpa timer.
+              <span class="fg-step-desc block text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                Evaluasi soal yang pernah salah per indikator dan uji ulang pemahaman lewat mode <em>Active Recall</em>.
               </span>
             </span>
-            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true"></i>
+            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-500 shrink-0 mt-1" aria-hidden="true"></i>
           </button>
 
           <button type="button" data-fg-nav="calculator" class="fg-flow-step-btn w-full text-left rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-100 p-3 flex items-start gap-3 transition">
             <span class="fg-flow-num" aria-hidden="true">4</span>
             <span class="min-w-0 flex-1 space-y-0.5">
-              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-xs sm:text-sm leading-snug">
+              <span class="flex items-center gap-1.5 font-extrabold text-slate-900 text-sm leading-snug">
                 <span>Target &amp; Skor</span>
               </span>
-              <span class="block text-xs text-slate-600 leading-relaxed">
-                Sesuaikan formasi, atur Target Pribadi, dan pantau jarak skor terhadap ambang batas resmi.
+              <span class="fg-step-desc block text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                Simulasikan target skor pribadi, pilih kategori formasi, dan pantau ambang batas resmi.
               </span>
             </span>
-            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-400 shrink-0 mt-1" aria-hidden="true"></i>
+            <i data-lucide="chevron-right" class="fg-flow-arrow w-4 h-4 text-slate-500 shrink-0 mt-1" aria-hidden="true"></i>
           </button>
         </div>
 
-        <!-- Catatan 1 Baris Backup -->
-        <div class="fg-backup-strip rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-600">
+        <!-- Catatan Backup Lokal -->
+        <div class="fg-backup-strip rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-[13px] text-slate-700">
           <div class="flex items-start sm:items-center gap-2 min-w-0">
-            <i data-lucide="info" class="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5 sm:mt-0"></i>
-            <span class="leading-snug">
-              Progres tersimpan lokal di browser ini (tanpa akun). Rutin lakukan <strong>Ekspor Backup (.json)</strong> di Setelan.
+            <i data-lucide="info" class="w-4 h-4 text-slate-600 shrink-0 mt-0.5 sm:mt-0"></i>
+            <span class="leading-relaxed">
+              Progres tersimpan lokal di browser ini (tanpa akun); rutin lakukan <strong>Ekspor Backup (.json)</strong> di Setelan.
             </span>
           </div>
-          <button id="fgOpenBackupBtn" type="button" class="fg-backup-btn shrink-0 self-start sm:self-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-[11px] font-bold transition whitespace-nowrap">
+          <button id="fgOpenBackupBtn" type="button" class="fg-backup-btn shrink-0 self-start sm:self-auto inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg border border-transparent text-blue-700 hover:bg-blue-50/80 hover:border-blue-200 text-xs font-semibold transition whitespace-nowrap">
             <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
             <span>Buka Backup</span>
           </button>
         </div>
 
         <!-- Keterangan Cara Membuka Kembali -->
-        <p class="text-[11px] text-slate-500 leading-relaxed px-0.5">
-          Panduan ini dapat dibuka kembali kapan saja melalui menu <strong>Setelan</strong> (atau tautan <strong>Panduan Alur</strong> di bagian bawah halaman).
+        <p class="fg-reopen-note text-xs sm:text-[13px] text-slate-700 leading-relaxed px-0.5">
+          Panduan ini dapat dibuka kembali kapan saja melalui menu <strong>Setelan</strong> atau tautan <strong>Panduan Alur</strong> di bagian bawah halaman.
         </p>
       </div>
 
       <!-- Footer Popup: Checkbox Selalu Tampilkan + Aksi Tutup & Mulai dari Materi -->
       <div class="fg-modal-footer px-4 sm:px-5 py-3 border-t border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
-        <label for="fgAlwaysShowCheck" class="fg-always-check-label inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none min-h-[36px] py-1">
+        <label for="fgAlwaysShowCheck" class="fg-always-check-label inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-slate-700 cursor-pointer select-none min-h-[36px] py-1">
           <input id="fgAlwaysShowCheck" type="checkbox" class="fg-always-checkbox w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 shrink-0 cursor-pointer" />
           <span>Selalu tampilkan saat membuka situs</span>
         </label>
@@ -2753,6 +2753,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=20261201-28"></script>
+  <script src="./app.js?v=20261201-29"></script>
 </body>
 </html>
