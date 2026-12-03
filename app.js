@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-26';
+const ASSET_VERSION = '20261201-27';
 let appDataLoaded = false;
 let appDataLoadError = null;
 let appDataReloading = false;
@@ -959,9 +959,14 @@ function updateKeywordToggleUI() {
   btn.setAttribute('aria-checked', String(on));
 }
 
+let activeSpeechSourceId = null;
+let currentSpeechRunId = 0;
+
 function stopSpeechIfSpeaking() {
+  currentSpeechRunId += 1;
+  activeSpeechSourceId = null;
   try {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis.speaking) {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis) {
       window.speechSynthesis.cancel();
     }
   } catch (e) {
@@ -969,24 +974,39 @@ function stopSpeechIfSpeaking() {
   }
 }
 
-function speakText(text) {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+function speakText(text, sourceId = null) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) {
     showToast('Fitur baca suara tidak didukung oleh browser ini.');
     return;
   }
   try {
-    if (window.speechSynthesis.speaking) {
-      window.speechSynthesis.cancel();
+    const synth = window.speechSynthesis;
+    const isBusy = Boolean(synth.speaking || synth.pending || synth.paused);
+    const resolvedSource = sourceId != null ? String(sourceId) : `text:${String(text || '').slice(0, 64)}`;
+    if (isBusy && activeSpeechSourceId !== null && activeSpeechSourceId === resolvedSource) {
+      stopSpeechIfSpeaking();
       showToast('Pembacaan suara dihentikan.');
       return;
     }
+    currentSpeechRunId += 1;
+    const runId = currentSpeechRunId;
+    activeSpeechSourceId = resolvedSource;
+    synth.cancel();
+
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'id-ID';
     const savedRate = Number(appState.prefs && appState.prefs.ttsRate) || 1.0;
     utter.rate = Math.max(0.5, Math.min(2.0, savedRate));
-    window.speechSynthesis.speak(utter);
+    const handleDone = () => {
+      if (runId !== currentSpeechRunId) return;
+      activeSpeechSourceId = null;
+    };
+    utter.onend = handleDone;
+    utter.onerror = handleDone;
+    synth.speak(utter);
     showToast(`Membacakan teks (${utter.rate}×)... (klik lagi untuk berhenti)`);
   } catch (e) {
+    activeSpeechSourceId = null;
     showToast('Gagal memutar suara pada perangkat ini.');
   }
 }
@@ -1068,22 +1088,37 @@ function isOverlayVisible(el) {
   return Boolean(el && !el.classList.contains('hidden') && el.classList.contains('overlay-open'));
 }
 
+const activeAnimHandlers = new WeakMap();
+
 function triggerEnterAnim(el, animClass = 'anim-view-enter') {
   if (!el || prefersReducedMotion()) return;
+  const prev = activeAnimHandlers.get(el);
+  if (prev) {
+    el.removeEventListener('animationend', prev.handler);
+    el.removeEventListener('animationcancel', prev.handler);
+    if (prev.animClass) el.classList.remove(prev.animClass);
+    activeAnimHandlers.delete(el);
+  }
   el.classList.remove(animClass);
   void el.offsetWidth;
   el.classList.add(animClass);
-  const cleanup = () => el.classList.remove(animClass);
-  el.addEventListener('animationend', cleanup, { once: true });
+  const cleanup = () => {
+    el.classList.remove(animClass);
+    el.removeEventListener('animationend', cleanup);
+    el.removeEventListener('animationcancel', cleanup);
+    if (activeAnimHandlers.get(el)?.handler === cleanup) {
+      activeAnimHandlers.delete(el);
+    }
+  };
+  activeAnimHandlers.set(el, { handler: cleanup, animClass });
+  el.addEventListener('animationend', cleanup);
+  el.addEventListener('animationcancel', cleanup);
 }
 
 function pulseButtonIcon(btn) {
   if (!btn || prefersReducedMotion()) return;
   const target = btn.querySelector('svg, i') || btn;
-  target.classList.remove('anim-icon-pop');
-  void target.offsetWidth;
-  target.classList.add('anim-icon-pop');
-  target.addEventListener('animationend', () => target.classList.remove('anim-icon-pop'), { once: true });
+  triggerEnterAnim(target, 'anim-icon-pop');
 }
 
 let toastTimeout = null;
@@ -1400,6 +1435,7 @@ function switchView(viewName) {
 
 function doSwitchView(viewName) {
   stopSpeechIfSpeaking();
+  if (viewName !== 'explorer') cancelExplorerBatchLoading();
   appState.currentView = viewName;
   let activeEl = null;
   ['dashboard', 'practice', 'explorer', 'materials', 'calculator'].forEach((v) => {
@@ -3661,6 +3697,7 @@ function startSession(mode, subtest = 'ALL', customOptions = {}) {
     return;
   }
   stopTimer();
+  stopSpeechIfSpeaking();
   let questions = [];
   let sessionLabel = '';
 
@@ -3936,6 +3973,7 @@ function startCatTimer() {
 function navigateToQuestion(newIdx) {
   const s = appState.session;
   if (!s || newIdx < 0 || newIdx >= s.questions.length) return;
+  stopSpeechIfSpeaking();
   recordCurrentQuestionTime();
   s.currentIndex = newIdx;
   beginQuestionTiming();
@@ -4121,10 +4159,10 @@ function renderCurrentQuestion() {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="font-bold text-xs uppercase tracking-wide">${headerText}</div>
         <div class="flex items-center gap-1.5 no-print">
-          <button type="button" data-speak-exp="${q.id}" class="inline-speak-exp-btn inline-exp-btn">
+          <button type="button" data-speak-exp="${escapeHtml(q.id)}" class="inline-speak-exp-btn inline-exp-btn">
             <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Baca
           </button>
-          <button type="button" data-copy-q="${q.id}" class="inline-copy-q-btn inline-exp-btn">
+          <button type="button" data-copy-q="${escapeHtml(q.id)}" class="inline-copy-q-btn inline-exp-btn">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
           </button>
         </div>
@@ -4336,6 +4374,7 @@ function finishSession({ reason = 'manual', forceShowResults = false } = {}) {
   if (!s || s.finished) return;
   const showResults = forceShowResults || appState.currentView === 'practice';
   if (appState.modalSessionId === s.sessionId) closeModal();
+  stopSpeechIfSpeaking();
   closeSvgLightbox();
   syncBodyScrollLock();
   recordCurrentQuestionTime();
@@ -4813,9 +4852,9 @@ function renderReviewList() {
           </div>
           <div class="flex items-center gap-1.5">
             ${badge}
-            <button type="button" data-q-bm="${q.id}" class="q-bm-btn no-print inline-exp-btn ${isBm ? 'exp-bm-btn is-bookmarked' : ''}" title="Simpan Bookmark"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i></button>
-            <button type="button" data-q-speak="${q.id}" class="q-speak-btn no-print inline-exp-btn" title="Baca Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Baca</button>
-            <button type="button" data-q-copy="${q.id}" class="q-copy-btn no-print inline-exp-btn" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin</button>
+            <button type="button" data-q-bm="${escapeHtml(q.id)}" class="q-bm-btn no-print inline-exp-btn ${isBm ? 'exp-bm-btn is-bookmarked' : ''}" title="Simpan Bookmark"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i></button>
+            <button type="button" data-q-speak="${escapeHtml(q.id)}" class="q-speak-btn no-print inline-exp-btn" title="Baca Pembahasan"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Baca</button>
+            <button type="button" data-q-copy="${escapeHtml(q.id)}" class="q-copy-btn no-print inline-exp-btn" title="Salin Soal & Pembahasan"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin</button>
           </div>
         </div>
         <p class="text-sm font-medium text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(q.text)}</p>
@@ -4828,7 +4867,7 @@ function renderReviewList() {
         </div>
         <div class="q-note-wrap ${hasNote ? 'has-note' : ''}">
           <label class="no-print block text-[11px] font-semibold text-slate-500 mb-1">Catatan Pribadi Anda untuk Soal Ini:</label>
-          <input type="text" maxlength="5000" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Tulis pengingat, rumus, atau trik pribadi..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input type="text" maxlength="5000" data-q-note="${escapeHtml(q.id)}" value="${escapeHtml(noteVal)}" placeholder="Tulis pengingat, rumus, atau trik pribadi..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <div class="q-note-print text-xs text-slate-700"><strong>Catatan Pribadi:</strong> <span class="q-note-print-text">${escapeHtml(noteVal)}</span></div>
         </div>
       </div>
@@ -4930,7 +4969,7 @@ function getExplorerFilteredQuestions() {
   ));
 }
 
-function renderExplorerTopicBar() {
+function renderExplorerTopicBar(precomputedBasePool = null) {
   const bar = document.getElementById('explorerTopicBar');
   if (!bar) return;
   const sub = appState.expSub || 'ALL';
@@ -4939,7 +4978,9 @@ function renderExplorerTopicBar() {
     bar.innerHTML = '';
     return;
   }
-  const basePool = QUESTION_BANK.filter(matchesExplorerBaseFilters);
+  const basePool = Array.isArray(precomputedBasePool)
+    ? precomputedBasePool
+    : QUESTION_BANK.filter(matchesExplorerBaseFilters);
   const chipHtml = (attrName, id, label, count, active) => `
     <button type="button" ${attrName}="${escapeHtml(id)}" aria-pressed="${String(active)}" class="exp-topic-chip ${active ? 'is-active' : ''}">
       <span>${escapeHtml(label)}</span>
@@ -5038,8 +5079,8 @@ function updateExplorerProgressAndCounts() {
   if (trackEl) trackEl.setAttribute('aria-valuenow', String(pct));
 }
 
-function renderExplorerContextBanner() {
-  renderExplorerTopicBar();
+function renderExplorerContextBanner(precomputedBasePool = null) {
+  renderExplorerTopicBar(precomputedBasePool);
   const banner = document.getElementById('explorerContextBanner');
   if (!banner) return;
 
@@ -5099,8 +5140,9 @@ function buildExplorerCardHtml(q, idx, animate = false) {
   const cardStateCls = isUnderstood ? 'is-understood-card ' : isReview ? 'is-review-card ' : '';
 
   const hasNote = Boolean(noteVal.trim());
+  const safeQid = escapeHtml(q.id);
   return `
-    <article data-exp-qid="${q.id}" class="${animate ? 'anim-feedback-reveal ' : ''}explorer-q-card ${cardStateCls}bg-white rounded-2xl border ${cardBorderCls} p-4 sm:p-5 shadow-sm space-y-3 print-avoid-break">
+    <article data-exp-qid="${safeQid}" class="${animate ? 'anim-feedback-reveal ' : ''}explorer-q-card ${cardStateCls}bg-white rounded-2xl border ${cardBorderCls} p-4 sm:p-5 shadow-sm space-y-3 print-avoid-break">
       <!-- Header Kartu: Metadata Soal & Badge Status Penguasaan -->
       <div class="exp-card-meta flex flex-wrap items-center gap-1.5">
         <span class="font-extrabold text-xs text-slate-500">#${idx + 1}</span>
@@ -5122,7 +5164,7 @@ function buildExplorerCardHtml(q, idx, animate = false) {
           ${renderTkpRankStrip(q)}
         </div>
       ` : `
-        <button type="button" data-reveal-id="${q.id}" class="reveal-single-btn no-print w-full py-2.5 rounded-xl border border-dashed border-blue-300 bg-blue-50/40 hover:bg-blue-50 text-blue-700 text-xs font-bold transition">
+        <button type="button" data-reveal-id="${safeQid}" class="reveal-single-btn no-print w-full py-2.5 rounded-xl border border-dashed border-blue-300 bg-blue-50/40 hover:bg-blue-50 text-blue-700 text-xs font-bold transition">
           Tampilkan Kunci Jawaban & Pembahasan
         </button>
       `}
@@ -5130,23 +5172,23 @@ function buildExplorerCardHtml(q, idx, animate = false) {
       <!-- Footer Kartu Responsif: Catatan Pribadi + 4 Tombol Aksi -->
       <div class="pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center gap-2.5 md:gap-3">
         <div class="q-note-wrap flex-1 min-w-0 ${hasNote ? 'has-note' : ''}">
-          <input type="text" maxlength="5000" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input type="text" maxlength="5000" data-q-note="${safeQid}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <div class="q-note-print text-xs text-slate-700"><strong>Catatan Pribadi:</strong> <span class="q-note-print-text">${escapeHtml(noteVal)}</span></div>
         </div>
         <div class="flex items-center justify-between md:justify-end gap-1.5 shrink-0 no-print">
-          <button type="button" data-q-understood="${q.id}" class="${understoodBtnCls}" aria-pressed="${isUnderstood}">
+          <button type="button" data-q-understood="${safeQid}" class="${understoodBtnCls}" aria-pressed="${isUnderstood}">
             <i data-lucide="${isUnderstood ? 'rotate-cw' : 'check-circle-2'}" class="w-3.5 h-3.5 shrink-0"></i>
             <span>${isUnderstood ? 'Tandai Perlu Diulang' : 'Tandai Sudah Dipahami'}</span>
           </button>
-          <button type="button" data-q-bm="${q.id}" class="q-bm-btn exp-action-btn exp-bm-btn px-2.5 py-1.5 ${isBm ? 'is-bookmarked' : ''}">
+          <button type="button" data-q-bm="${safeQid}" class="q-bm-btn exp-action-btn exp-bm-btn px-2.5 py-1.5 ${isBm ? 'is-bookmarked' : ''}">
             <i data-lucide="bookmark" class="w-3.5 h-3.5 shrink-0"></i>
             <span>${isBm ? 'Tersimpan' : 'Simpan'}</span>
           </button>
-          <button type="button" data-q-speak="${q.id}" class="q-speak-btn exp-action-btn px-2 py-1.5" title="Baca Soal & Pembahasan" aria-label="Baca Soal dan Pembahasan">
+          <button type="button" data-q-speak="${safeQid}" class="q-speak-btn exp-action-btn px-2 py-1.5" title="Baca Soal & Pembahasan" aria-label="Baca Soal dan Pembahasan">
             <i data-lucide="volume-2" class="w-3.5 h-3.5 shrink-0"></i>
             <span class="hidden min-[400px]:inline">Suara</span>
           </button>
-          <button type="button" data-q-copy="${q.id}" class="q-copy-btn exp-action-btn px-2 py-1.5" title="Salin Soal & Pembahasan" aria-label="Salin Soal dan Pembahasan">
+          <button type="button" data-q-copy="${safeQid}" class="q-copy-btn exp-action-btn px-2 py-1.5" title="Salin Soal & Pembahasan" aria-label="Salin Soal dan Pembahasan">
             <i data-lucide="copy" class="w-3.5 h-3.5 shrink-0"></i>
             <span class="hidden min-[400px]:inline">Salin</span>
           </button>
@@ -5189,7 +5231,32 @@ function setupExplorerObserver() {
   appState.expObserver.observe(sentinel);
 }
 
+let expSearchDebounceTimer = null;
+
+function cancelExplorerBatchLoading() {
+  if (appState.expBatchTimer) {
+    clearTimeout(appState.expBatchTimer);
+    appState.expBatchTimer = null;
+  }
+  if (expSearchDebounceTimer) {
+    clearTimeout(expSearchDebounceTimer);
+    expSearchDebounceTimer = null;
+  }
+  appState.expLoadingMore = false;
+  appState.expRenderGen = (appState.expRenderGen || 0) + 1;
+  if (appState.expObserver) {
+    appState.expObserver.disconnect();
+    appState.expObserver = null;
+  }
+  const loaderRow = document.getElementById('explorerLoaderRow');
+  if (loaderRow) {
+    loaderRow.classList.add('hidden');
+    loaderRow.classList.remove('flex');
+  }
+}
+
 function loadMoreExplorerBatch() {
+  if (appState.currentView !== 'explorer') return;
   const filtered = appState.expFilteredCache || [];
   if (appState.expLoadingMore || appState.expLimit >= filtered.length) return;
   appState.expLoadingMore = true;
@@ -5211,7 +5278,10 @@ function loadMoreExplorerBatch() {
   const delayMs = prefersReducedMotion() ? 0 : 240;
   appState.expBatchTimer = setTimeout(() => {
     appState.expBatchTimer = null;
-    if (myGen !== appState.expRenderGen) return;
+    if (appState.currentView !== 'explorer' || myGen !== appState.expRenderGen) {
+      appState.expLoadingMore = false;
+      return;
+    }
 
     const listEl = document.getElementById('explorerList');
     const latestFiltered = appState.expFilteredCache || [];
@@ -5242,10 +5312,13 @@ function renderExplorer() {
   }
   appState.expRenderGen = (appState.expRenderGen || 0) + 1;
   appState.expLoadingMore = false;
-  const filtered = getExplorerFilteredQuestions();
+  const basePool = QUESTION_BANK.filter(matchesExplorerBaseFilters);
+  const filtered = basePool.filter((q) => (
+    matchesExplorerTopicFilter(q, appState.expSub, appState.expTiuGroup, appState.expTopic)
+  ));
   appState.expFilteredCache = filtered;
   updateExplorerProgressAndCounts();
-  renderExplorerContextBanner();
+  renderExplorerContextBanner(basePool);
 
   const visible = filtered.slice(0, appState.expLimit);
   document.getElementById('explorerRevealAllLabel').textContent = appState.expActiveRecall
@@ -5330,25 +5403,30 @@ function renderMaterials() {
         ? 'bg-indigo-100 text-indigo-800'
         : 'bg-emerald-100 text-emerald-800';
 
+    const safeId = escapeHtml(m.id);
+    const safeCat = escapeHtml(m.cat);
+    const safeTitle = escapeHtml(m.title);
+    const safeSummary = escapeHtml(m.summary);
+    const safeDrillTopic = escapeHtml(m.drillTopic);
     return `
       <article class="bg-white rounded-2xl border ${studied ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-5 shadow-sm flex flex-col justify-between space-y-4">
         <div class="space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div class="space-y-1">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${catColor}">${m.cat}</span>
-              <h3 class="font-bold text-slate-900 text-base">${m.title}</h3>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${catColor}">${safeCat}</span>
+              <h3 class="font-bold text-slate-900 text-base">${safeTitle}</h3>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-speak-mat="${m.id}" class="speak-mat-btn p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition" title="Baca Ringkasan Materi">
+              <button type="button" data-speak-mat="${safeId}" class="speak-mat-btn p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition" title="Baca Ringkasan Materi">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
               </button>
-              <button type="button" data-toggle-studied="${m.id}" class="toggle-studied-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${studied ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+              <button type="button" data-toggle-studied="${safeId}" class="toggle-studied-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${studied ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
                 <i data-lucide="${studied ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
                 <span>${studied ? 'Sudah Dipelajari' : 'Tandai Selesai'}</span>
               </button>
             </div>
           </div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${m.summary}</p>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${safeSummary}</p>
           <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
             ${m.points.map((p) => `<li>${hl(p)}</li>`).join('')}
           </ul>
@@ -5359,15 +5437,15 @@ function renderMaterials() {
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">Catatan Pribadi Topik Ini:</label>
-            <textarea rows="2" maxlength="5000" data-mat-note="${m.id}" placeholder="Tambahkan rangkuman atau poin hafalan Anda sendiri..." class="mat-note-input w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${escapeHtml(noteVal)}</textarea>
+            <textarea rows="2" maxlength="5000" data-mat-note="${safeId}" placeholder="Tambahkan rangkuman atau poin hafalan Anda sendiri..." class="mat-note-input w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${escapeHtml(noteVal)}</textarea>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-            <button type="button" data-open-module="${m.id}" class="open-module-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold transition">
+            <button type="button" data-open-module="${safeId}" class="open-module-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold transition">
               <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
               <span>Buka Modul &amp; Kuis</span>
             </button>
-            <button type="button" data-mat-drill-cat="${m.cat}" data-mat-drill-topic="${m.drillTopic}" class="mat-drill-btn inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline">
-              <span>Latih Soal ${m.title}</span>
+            <button type="button" data-mat-drill-cat="${safeCat}" data-mat-drill-topic="${safeDrillTopic}" class="mat-drill-btn inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline">
+              <span>Latih Soal ${safeTitle}</span>
               <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -5430,7 +5508,7 @@ function renderLearningPath() {
         </div>
       </div>
       ${nextMod ? `
-      <button type="button" data-open-module="${nextMod.id}" class="open-module-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+      <button type="button" data-open-module="${escapeHtml(nextMod.id)}" class="open-module-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
         <i data-lucide="play-circle" class="w-4 h-4"></i>
         <span>${doneCount === 0 ? 'Mulai dari Modul 01' : `Lanjut Modul ${String(nextMod.order).padStart(2, '0')}`}</span>
       </button>` : ''}
@@ -5451,10 +5529,10 @@ function renderLearningPath() {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeCls}">${stage.badge}</span>
-              <h2 class="font-extrabold text-slate-900 text-base">${stage.title}</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeCls}">${escapeHtml(stage.badge)}</span>
+              <h2 class="font-extrabold text-slate-900 text-base">${escapeHtml(stage.title)}</h2>
             </div>
-            <p class="text-xs text-slate-500 mt-1">${stage.desc}</p>
+            <p class="text-xs text-slate-500 mt-1">${escapeHtml(stage.desc)}</p>
           </div>
           <span class="text-xs font-bold text-slate-600 shrink-0">${stageDone} / ${mods.length} Selesai</span>
         </div>
@@ -5465,18 +5543,18 @@ function renderLearningPath() {
             const qCount = getModuleQuizQuestions(m).length;
             const stepNum = String(m.order).padStart(2, '0');
             return `
-              <button type="button" data-open-module="${m.id}" class="open-module-btn text-left p-4 rounded-xl border transition flex items-start gap-3.5 ${isDone ? 'border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50/70' : isRecommended ? 'border-2 border-blue-500 bg-blue-50/40 hover:bg-blue-50/70 shadow-xs' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'}">
+              <button type="button" data-open-module="${escapeHtml(m.id)}" class="open-module-btn text-left p-4 rounded-xl border transition flex items-start gap-3.5 ${isDone ? 'border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50/70' : isRecommended ? 'border-2 border-blue-500 bg-blue-50/40 hover:bg-blue-50/70 shadow-xs' : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'}">
                 <div class="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center font-extrabold text-sm ${isDone ? 'bg-emerald-600 text-white' : isRecommended ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}">
                   ${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : stepNum}
                 </div>
                 <div class="min-w-0 flex-1 space-y-1">
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${m.cat}</span>
-                    <span class="text-[11px] text-slate-500">${m.duration} · ${qCount} soal kuis</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${escapeHtml(m.cat)}</span>
+                    <span class="text-[11px] text-slate-500">${escapeHtml(m.duration)} · ${qCount} soal kuis</span>
                     ${isRecommended ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-600 text-white">Langkah Berikutnya</span>' : ''}
                   </div>
-                  <div class="font-bold text-sm text-slate-900 leading-snug">${m.title}</div>
-                  <p class="text-xs text-slate-600 line-clamp-2">${m.summary}</p>
+                  <div class="font-bold text-sm text-slate-900 leading-snug">${escapeHtml(m.title)}</div>
+                  <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(m.summary)}</p>
                 </div>
                 <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 shrink-0 mt-1"></i>
               </button>
@@ -5585,10 +5663,10 @@ function renderModuleReader(modId) {
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-xs font-bold">Langkah 1 · Pelajari Materi</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">${mod.cat} · ${mod.duration}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">${escapeHtml(mod.cat)} · ${escapeHtml(mod.duration)}</span>
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${mod.order}. ${mod.title}</h2>
-          <p class="text-sm text-slate-600 leading-relaxed">${mod.summary}</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${escapeHtml(mod.order)}. ${escapeHtml(mod.title)}</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(mod.summary)}</p>
         </div>
         <button type="button" id="readerSpeakBtn" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
@@ -5640,7 +5718,7 @@ function renderModuleReader(modId) {
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="resetModuleQuizBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition">Ulangi Kuis</button>
-          <button type="button" data-mat-drill-cat="${mod.cat === 'DASAR' ? 'ALL' : mod.cat}" data-mat-drill-topic="${mod.cat === 'DASAR' ? 'ALL' : mod.drillTopic}" id="readerMoreDrillBtn" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold transition">Latih Semua Soal Topik Ini →</button>
+          <button type="button" data-mat-drill-cat="${escapeHtml(mod.cat === 'DASAR' ? 'ALL' : mod.cat)}" data-mat-drill-topic="${escapeHtml(mod.cat === 'DASAR' ? 'ALL' : mod.drillTopic)}" id="readerMoreDrillBtn" class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold transition">Latih Semua Soal Topik Ini →</button>
         </div>
       </div>
 
@@ -5690,7 +5768,7 @@ function renderModuleReader(modId) {
                     }
                   }
                   return `
-                    <button type="button" data-mq-qid="${q.id}" data-mq-opt="${optIdx}" ${isAnswered ? 'disabled aria-disabled="true"' : ''} class="mq-opt-btn ${isAnswered ? 'option-locked ' : ''}w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start justify-between gap-2.5 ${btnCls}">
+                    <button type="button" data-mq-qid="${escapeHtml(q.id)}" data-mq-opt="${optIdx}" ${isAnswered ? 'disabled aria-disabled="true"' : ''} class="mq-opt-btn ${isAnswered ? 'option-locked ' : ''}w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start justify-between gap-2.5 ${btnCls}">
                       <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[optIdx]}</span>
                       <span class="flex-1 min-w-0 leading-relaxed">${escapeHtml(opt)}</span>
                       ${badgeExtra}
@@ -5702,7 +5780,7 @@ function renderModuleReader(modId) {
                 <div class="mq-explanation-box exp-box anim-feedback-reveal rounded-xl bg-blue-50 border border-blue-200 p-3.5 text-xs sm:text-sm text-blue-950 space-y-2">
                   <div class="flex items-center justify-between gap-2">
                     <strong class="text-blue-900">Pembahasan Lengkap:</strong>
-                    <button type="button" data-mq-speak="${q.id}" class="mq-speak-btn inline-exp-btn no-print">
+                    <button type="button" data-mq-speak="${escapeHtml(q.id)}" class="mq-speak-btn inline-exp-btn no-print">
                       <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                       <span>Baca</span>
                     </button>
@@ -5734,9 +5812,9 @@ function renderModuleReader(modId) {
     <div id="readerStep3" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
       <div class="flex items-center gap-2">
         ${prevMod ? `
-          <button type="button" data-open-module="${prevMod.id}" class="open-module-btn px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 transition">
+          <button type="button" data-open-module="${escapeHtml(prevMod.id)}" class="open-module-btn px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 inline-flex items-center gap-1.5 transition">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span>Modul ${prevMod.order}</span>
+            <span>Modul ${escapeHtml(prevMod.order)}</span>
           </button>` : ''}
         <button type="button" id="readerToggleDoneBtn" class="px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition ${isDone ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}">
           <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
@@ -5744,8 +5822,8 @@ function renderModuleReader(modId) {
         </button>
       </div>
       ${nextMod ? `
-        <button type="button" id="readerCompleteAndNextBtn" data-next-module="${nextMod.id}" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm inline-flex items-center justify-center gap-2 transition">
-          <span>Selesai &amp; Lanjut ke Modul ${nextMod.order}: ${nextMod.title.split(':')[0]}</span>
+        <button type="button" id="readerCompleteAndNextBtn" data-next-module="${escapeHtml(nextMod.id)}" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm inline-flex items-center justify-center gap-2 transition">
+          <span>Selesai &amp; Lanjut ke Modul ${escapeHtml(nextMod.order)}: ${escapeHtml(String(nextMod.title || '').split(':')[0])}</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>` : `
         <button type="button" id="readerFinishAllBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm inline-flex items-center justify-center gap-2 transition">
@@ -5778,8 +5856,8 @@ function renderGlossary(query = '') {
   grid.innerHTML = list.map((g) => `
     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
       <div class="flex items-center justify-between gap-1">
-        <span class="font-bold text-xs text-slate-900">${g.term}</span>
-        <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-600">${g.cat}</span>
+        <span class="font-bold text-xs text-slate-900">${escapeHtml(g.term)}</span>
+        <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] font-bold text-slate-600">${escapeHtml(g.cat)}</span>
       </div>
       <p class="text-[11px] text-slate-600 leading-relaxed">${hl(g.def)}</p>
     </div>
@@ -5804,13 +5882,13 @@ function renderYoutubeVideos() {
       <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-3">
         <div class="space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${c.badge}</span>
-            <button type="button" data-speak-eb="${c.id}" class="speak-eb-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-[11px] font-bold transition">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${escapeHtml(c.badge)}</span>
+            <button type="button" data-speak-eb="${escapeHtml(c.id)}" class="speak-eb-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 text-[11px] font-bold transition">
               <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
               <span>Baca Suara</span>
             </button>
           </div>
-          <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">${c.title}</h3>
+          <h3 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">${escapeHtml(c.title)}</h3>
           <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
             ${c.bullets.map((b) => `<li>${hl(b)}</li>`).join('')}
           </ul>
@@ -5823,10 +5901,28 @@ function renderYoutubeVideos() {
 }
 
 // Pomodoro Focus Timer (25m Focus / 5m Break) berbasis timestamp absolut agar akurat saat tab di latar belakang
-const pomoState = { running: false, isBreak: false, seconds: 25 * 60, endTime: null, interval: null };
+const pomoState = {
+  running: false,
+  isBreak: false,
+  seconds: 25 * 60,
+  endTime: null,
+  interval: null,
+  lastDisplayText: null,
+  lastRunningState: null,
+  lastBreakState: null
+};
 function resetPomodoro() {
   clearInterval(pomoState.interval);
-  Object.assign(pomoState, { interval: null, endTime: null, running: false, isBreak: false, seconds: 25 * 60 });
+  Object.assign(pomoState, {
+    interval: null,
+    endTime: null,
+    running: false,
+    isBreak: false,
+    seconds: 25 * 60,
+    lastDisplayText: null,
+    lastRunningState: null,
+    lastBreakState: null
+  });
   updatePomoUI();
 }
 function updatePomoUI() {
@@ -5836,24 +5932,34 @@ function updatePomoUI() {
   const safeSec = Math.max(0, Math.ceil(pomoState.seconds));
   const m = String(Math.floor(safeSec / 60)).padStart(2, '0');
   const s = String(safeSec % 60).padStart(2, '0');
-  lbl.textContent = `${pomoState.isBreak ? 'Ist ' : ''}${m}:${s}`;
-  btn.classList.toggle('is-pomo-focus', pomoState.running && !pomoState.isBreak);
-  btn.classList.toggle('is-pomo-break', pomoState.running && pomoState.isBreak);
-  btn.innerHTML = `<i data-lucide="${pomoState.running ? 'pause' : 'play'}" class="w-3.5 h-3.5"></i>`;
-  btn.setAttribute('aria-label', pomoState.running ? 'Jeda Timer Pomodoro' : 'Mulai Timer Pomodoro');
+  const displayText = `${pomoState.isBreak ? 'Ist ' : ''}${m}:${s}`;
   const livePill = document.getElementById('pomoHeaderLivePill');
   const liveTxt = document.getElementById('pomoHeaderLiveText');
-  if (livePill && liveTxt) {
-    livePill.classList.toggle('hidden', !pomoState.running);
-    liveTxt.textContent = lbl.textContent;
-  }
   const zenPomoBadge = document.getElementById('zenPomoBadge');
   const zenPomoText = document.getElementById('zenPomoText');
-  if (zenPomoBadge && zenPomoText) {
-    zenPomoBadge.classList.toggle('hidden', !pomoState.running);
-    zenPomoText.textContent = lbl.textContent;
+
+  if (displayText !== pomoState.lastDisplayText) {
+    pomoState.lastDisplayText = displayText;
+    lbl.textContent = displayText;
+    if (liveTxt) liveTxt.textContent = displayText;
+    if (zenPomoText) zenPomoText.textContent = displayText;
   }
-  if (window.lucide) lucide.createIcons();
+
+  if (pomoState.running !== pomoState.lastRunningState || pomoState.isBreak !== pomoState.lastBreakState) {
+    pomoState.lastRunningState = pomoState.running;
+    pomoState.lastBreakState = pomoState.isBreak;
+    btn.classList.toggle('is-pomo-focus', pomoState.running && !pomoState.isBreak);
+    btn.classList.toggle('is-pomo-break', pomoState.running && pomoState.isBreak);
+    btn.setAttribute('aria-label', pomoState.running ? 'Jeda Timer Pomodoro' : 'Mulai Timer Pomodoro');
+    const playIcon = btn.querySelector('.pomo-icon-play');
+    const pauseIcon = btn.querySelector('.pomo-icon-pause');
+    if (playIcon && pauseIcon) {
+      playIcon.classList.toggle('hidden', pomoState.running);
+      pauseIcon.classList.toggle('hidden', !pomoState.running);
+    }
+    if (livePill) livePill.classList.toggle('hidden', !pomoState.running);
+    if (zenPomoBadge) zenPomoBadge.classList.toggle('hidden', !pomoState.running);
+  }
 }
 function syncPomodoroTimer() {
   if (!pomoState.running || !pomoState.endTime) return;
@@ -6501,7 +6607,7 @@ function handleSharedQuestionClick(e, reRenderCallback) {
   if (speakBtn) {
     const id = speakBtn.getAttribute('data-q-speak');
     const q = QUESTION_BANK.find((item) => item.id === id);
-    if (q) speakText(`${q.text}. Pembahasan: ${q.explanation}`);
+    if (q) speakText(`${q.text}. Pembahasan: ${q.explanation}`, `question:${q.id}`);
     return;
   }
 
@@ -6916,6 +7022,7 @@ function bindEvents() {
       danger: true,
       onConfirm: () => {
         stopTimer();
+        stopSpeechIfSpeaking();
         appState.session = null;
         resetPomodoro();
         const scratch = document.getElementById('scratchpadInput');
@@ -7084,14 +7191,14 @@ function bindEvents() {
   document.getElementById('speakQuestionBtn')?.addEventListener('click', () => {
     if (!appState.session) return;
     const q = appState.session.questions[appState.session.currentIndex];
-    if (q) speakText(q.text);
+    if (q) speakText(q.text, `exam-q:${q.id}`);
   });
 
   document.getElementById('instantExplanation')?.addEventListener('click', (e) => {
     const sp = e.target.closest('.inline-speak-exp-btn');
     if (sp) {
       const q = QUESTION_BANK.find((item) => item.id === sp.getAttribute('data-speak-exp'));
-      if (q) speakText(q.explanation);
+      if (q) speakText(q.explanation, `exam-exp:${q.id}`);
       return;
     }
     const cp = e.target.closest('.inline-copy-q-btn');
@@ -7201,6 +7308,7 @@ function bindEvents() {
       danger: true,
       onConfirm: () => {
         stopTimer();
+        stopSpeechIfSpeaking();
         clearActiveSession();
         appState.session = null;
         showPracticeSubView('setup');
@@ -7210,6 +7318,7 @@ function bindEvents() {
 
   // Results actions + Diagnosis Personal CTAs + Consistent Top Back Bar
   document.getElementById('backToDashboardFromResultBtn')?.addEventListener('click', () => {
+    stopSpeechIfSpeaking();
     const fromHist = Boolean(appState.session && appState.session.fromHistory);
     appState.session = null;
     updateSmartBankBadges();
@@ -7360,7 +7469,18 @@ function bindEvents() {
   document.getElementById('explorerSearchInput')?.addEventListener('input', (e) => {
     appState.expQuery = e.target.value;
     appState.expLimit = appState.expPageSize;
-    renderExplorer();
+    if (expSearchDebounceTimer) {
+      clearTimeout(expSearchDebounceTimer);
+      expSearchDebounceTimer = null;
+    }
+    if (!appState.expQuery.trim()) {
+      renderExplorer();
+      return;
+    }
+    expSearchDebounceTimer = setTimeout(() => {
+      expSearchDebounceTimer = null;
+      renderExplorer();
+    }, 180);
   });
   const expBanner = document.getElementById('explorerContextBanner');
   if (expBanner) {
@@ -7942,7 +8062,7 @@ function bindEvents() {
       const btn = e.target.closest('.speak-eb-btn');
       if (!btn) return;
       const ch = OFFLINE_EBOOK_CHAPTERS.find((x) => x.id === btn.getAttribute('data-speak-eb'));
-      if (ch) speakText(`${ch.title}. ${ch.bullets.join('. ')}`);
+      if (ch) speakText(`${ch.title}. ${ch.bullets.join('. ')}`, `ebook:${ch.id}`);
     });
   }
   document.querySelectorAll('.vid-cat-btn').forEach((btn) => {
@@ -7982,7 +8102,7 @@ function bindEvents() {
     }
     if (e.target.closest('#readerSpeakBtn')) {
       const m = MATERIALS_DATA.find((item) => item.id === appState.activeModuleId);
-      if (m) speakText(`${m.title}. ${m.summary}. ${m.points.join('. ')}. Trik anti jebakan: ${m.tip}`);
+      if (m) speakText(`${m.title}. ${m.summary}. ${m.points.join('. ')}. Trik anti jebakan: ${m.tip}`, `module-reader:${m.id}`);
       return;
     }
     const optBtn = e.target.closest('.mq-opt-btn');
@@ -8006,7 +8126,7 @@ function bindEvents() {
     const mqSpeak = e.target.closest('.mq-speak-btn');
     if (mqSpeak) {
       const q = QUESTION_BANK.find((item) => item.id === mqSpeak.getAttribute('data-mq-speak'));
-      if (q) speakText(`Pembahasan. ${q.explanation}`);
+      if (q) speakText(`Pembahasan. ${q.explanation}`, `module-quiz:${q.id}`);
       return;
     }
     if ((e.target.closest('#resetModuleQuizBtn') || e.target.closest('#resetModuleQuizBottomBtn')) && appState.activeModuleId) {
@@ -8109,7 +8229,7 @@ function bindEvents() {
     const speakBtn = e.target.closest('.speak-mat-btn');
     if (speakBtn) {
       const m = MATERIALS_DATA.find((item) => item.id === speakBtn.getAttribute('data-speak-mat'));
-      if (m) speakText(`${m.title}. ${m.summary}. ${m.points.join('. ')}. Trik cepat: ${m.tip}`);
+      if (m) speakText(`${m.title}. ${m.summary}. ${m.points.join('. ')}. Trik cepat: ${m.tip}`, `module:${m.id}`);
       return;
     }
     const drillBtn = e.target.closest('.mat-drill-btn');
@@ -8343,6 +8463,10 @@ function bindEvents() {
     }
   });
   window.addEventListener('focus', () => { checkActiveCatDeadline(); });
+
+  window.addEventListener('pagehide', () => {
+    stopSpeechIfSpeaking();
+  });
 
   window.addEventListener('beforeunload', () => {
     if (appState.session && !appState.session.finished) {
