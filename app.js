@@ -13,7 +13,7 @@ let FLASHCARDS_DATA = [];
 let OFFLINE_EBOOK_CHAPTERS = [];
 let GLOSSARY_TERMS = [];
 
-const ASSET_VERSION = '20261201-24';
+const ASSET_VERSION = '20261201-25';
 let appDataLoaded = false;
 let appDataLoadError = null;
 let appDataReloading = false;
@@ -173,8 +173,27 @@ const MAX_BACKUP_BYTES = 10 * 1024 * 1024; // 10 MiB
 const MAX_HISTORY_ITEMS = 500;
 let lastStorageWarnAt = 0;
 let autosaveWarnedOnce = false;
+let storageLoadIssue = null;
+
+function recordStorageLoadIssue(key, error) {
+  const type = error instanceof SyntaxError || error instanceof TypeError ? 'data korup' : 'akses penyimpanan diblokir';
+  storageLoadIssue = { key, type };
+}
+
+function safeStorageRemove(key) {
+  try { localStorage.removeItem(key); return true; } catch (e) { return false; }
+}
+
+function updateStorageIssueNotice() {
+  const notice = document.getElementById('storageIssueNotice');
+  if (notice) {
+    notice.classList.toggle('hidden', !storageLoadIssue);
+    if (storageLoadIssue) notice.textContent = `Penyimpanan bermasalah (${storageLoadIssue.type}). Progres lama dilindungi dari penimpaan otomatis. Buka Setelan untuk Impor Backup atau Reset Semua Data.`;
+  }
+}
 
 function safeStorageSet(key, value, { silent = false } = {}) {
+  if (storageLoadIssue && (key === STORAGE_KEY || key === QUESTION_MASTERY_KEY)) return false;
   try {
     localStorage.setItem(key, value);
     return true;
@@ -192,10 +211,13 @@ function loadQuestionMastery(legacyUnderstood = []) {
   let migrated = false;
   try {
     const raw = localStorage.getItem(QUESTION_MASTERY_KEY);
-    if (raw) {
-      map = sanitizeQuestionMasteryMap(JSON.parse(raw));
+    if (raw !== null) {
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new TypeError('Mastery tidak valid');
+      map = sanitizeQuestionMasteryMap(parsed);
     }
   } catch (e) {
+    recordStorageLoadIssue(QUESTION_MASTERY_KEY, e);
     map = {};
   }
   if (Array.isArray(legacyUnderstood) && legacyUnderstood.length) {
@@ -224,9 +246,16 @@ function syncUnderstoodArrayFromMastery() {
 
 function loadPersistedState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('siapasn_cpns_2026_v3') || localStorage.getItem('siapasn_cpns_2026_v2');
-    if (raw) {
+    const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem('siapasn_cpns_2026_v3') ?? localStorage.getItem('siapasn_cpns_2026_v2');
+    if (raw !== null) {
       const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new TypeError('State tidak valid');
+      const arrayFields = ['history', 'studiedMaterials', 'masteredFlashcards', 'errorBank', 'bookmarks', 'understoodQuestions'];
+      const objectFields = ['materialNotes', 'questionNotes', 'aspectStats', 'dailyLog', 'moduleQuizAnswers', 'moduleQuizOrders', 'prefs'];
+      if (arrayFields.some((key) => key in parsed && !Array.isArray(parsed[key])) ||
+          objectFields.some((key) => key in parsed && (!parsed[key] || typeof parsed[key] !== 'object' || Array.isArray(parsed[key])))) {
+        throw new TypeError('Struktur state tidak valid');
+      }
       const rawPrefs = parsed.prefs && typeof parsed.prefs === 'object' && !Array.isArray(parsed.prefs)
         ? { ...parsed.prefs }
         : { darkMode: false, fontScale: 0, targetScore: 400 };
@@ -246,8 +275,8 @@ function loadPersistedState() {
         history: Array.isArray(parsed.history) ? parsed.history : [],
         studiedMaterials: Array.isArray(parsed.studiedMaterials) ? parsed.studiedMaterials : [],
         masteredFlashcards: Array.isArray(parsed.masteredFlashcards) ? parsed.masteredFlashcards : [],
-        materialNotes: sanitizeNotesMap(parsed.materialNotes),
-        questionNotes: sanitizeNotesMap(parsed.questionNotes),
+        materialNotes: sanitizeNotesMap(parsed.materialNotes, 2500, Infinity),
+        questionNotes: sanitizeNotesMap(parsed.questionNotes, 2500, Infinity),
         errorBank: Array.isArray(parsed.errorBank) ? parsed.errorBank : [],
         bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
         understoodQuestions: Array.isArray(parsed.understoodQuestions) ? parsed.understoodQuestions : [],
@@ -259,7 +288,7 @@ function loadPersistedState() {
       };
     }
   } catch (e) {
-    // Fallback in-memory only
+    recordStorageLoadIssue(STORAGE_KEY, e);
   }
   return {
     history: [], studiedMaterials: [], masteredFlashcards: [],
@@ -463,12 +492,9 @@ function resumeActiveSessionDirectly() {
 }
 
 function clearActiveSession() {
-  try {
-    localStorage.removeItem(ACTIVE_SESSION_KEY);
-  } catch (e) {
-    // Ignore
-  }
+  const removed = safeStorageRemove(ACTIVE_SESSION_KEY);
   updateResumeCatHeaderBtn();
+  return removed;
 }
 
 function saveActiveSession({ silent = false } = {}) {
@@ -2173,10 +2199,13 @@ function validateBackupPayloadCore(raw, { defaultPrefs = {}, maxHistoryItems = 5
   };
 
   let notesSkipped = 0;
+  let notesTrimmed = 0;
+  let noteCharsTrimmed = 0;
   const cleanNotesChecked = (obj) => {
     if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
       for (const [, v] of Object.entries(obj)) {
         if (typeof v !== 'string') notesSkipped += 1;
+        else if (v.length > 5000) { notesTrimmed += 1; noteCharsTrimmed += v.length - 5000; }
       }
     }
     return sanitizeNotesMap(obj);
@@ -2368,6 +2397,7 @@ function validateBackupPayloadCore(raw, { defaultPrefs = {}, maxHistoryItems = 5
   const cleanMaterialNotes = cleanNotesChecked(raw.materialNotes);
   const cleanQuestionNotes = cleanNotesChecked(raw.questionNotes);
   if (notesSkipped > 0) adjustments.push(`${notesSkipped} catatan bukan teks dilewati`);
+  if (notesTrimmed > 0) adjustments.push(`${notesTrimmed} catatan dipotong sebanyak ${noteCharsTrimmed} karakter (maks. 5000 per catatan)`);
 
   const cleanUnderstood = cleanStringArray(raw.understoodQuestions);
   const cleanQuestionMastery = sanitizeQuestionMasteryMap(raw.questionMastery);
@@ -4663,7 +4693,7 @@ function renderReviewList() {
         </div>
         <div class="q-note-wrap ${hasNote ? 'has-note' : ''}">
           <label class="no-print block text-[11px] font-semibold text-slate-500 mb-1">Catatan Pribadi Anda untuk Soal Ini:</label>
-          <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Tulis pengingat, rumus, atau trik pribadi..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input type="text" maxlength="5000" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Tulis pengingat, rumus, atau trik pribadi..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <div class="q-note-print text-xs text-slate-700"><strong>Catatan Pribadi:</strong> <span class="q-note-print-text">${escapeHtml(noteVal)}</span></div>
         </div>
       </div>
@@ -4965,7 +4995,7 @@ function buildExplorerCardHtml(q, idx, animate = false) {
       <!-- Footer Kartu Responsif: Catatan Pribadi + 4 Tombol Aksi -->
       <div class="pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center gap-2.5 md:gap-3">
         <div class="q-note-wrap flex-1 min-w-0 ${hasNote ? 'has-note' : ''}">
-          <input type="text" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input type="text" maxlength="5000" data-q-note="${q.id}" value="${escapeHtml(noteVal)}" placeholder="Catatan pribadi Anda untuk soal ini..." class="q-note-input no-print w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <div class="q-note-print text-xs text-slate-700"><strong>Catatan Pribadi:</strong> <span class="q-note-print-text">${escapeHtml(noteVal)}</span></div>
         </div>
         <div class="flex items-center justify-between md:justify-end gap-1.5 shrink-0 no-print">
@@ -5194,7 +5224,7 @@ function renderMaterials() {
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">Catatan Pribadi Topik Ini:</label>
-            <textarea rows="2" data-mat-note="${m.id}" placeholder="Tambahkan rangkuman atau poin hafalan Anda sendiri..." class="mat-note-input w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${escapeHtml(noteVal)}</textarea>
+            <textarea rows="2" maxlength="5000" data-mat-note="${m.id}" placeholder="Tambahkan rangkuman atau poin hafalan Anda sendiri..." class="mat-note-input w-full px-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${escapeHtml(noteVal)}</textarea>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <button type="button" data-open-module="${m.id}" class="open-module-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold transition">
@@ -5458,7 +5488,7 @@ function renderModuleReader(modId) {
 
       <div>
         <label for="readerNoteInput" class="block text-xs font-bold text-slate-600 mb-1.5">Catatan Pribadi Anda untuk Modul Ini:</label>
-        <textarea id="readerNoteInput" rows="2" placeholder="Tulis kata kunci hafalan atau rangkuman versi Anda sendiri..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${escapeHtml(noteVal)}</textarea>
+        <textarea id="readerNoteInput" rows="2" maxlength="5000" placeholder="Tulis kata kunci hafalan atau rangkuman versi Anda sendiri..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y">${escapeHtml(noteVal)}</textarea>
       </div>
     </article>
 
@@ -5659,6 +5689,11 @@ function renderYoutubeVideos() {
 
 // Pomodoro Focus Timer (25m Focus / 5m Break) berbasis timestamp absolut agar akurat saat tab di latar belakang
 const pomoState = { running: false, isBreak: false, seconds: 25 * 60, endTime: null, interval: null };
+function resetPomodoro() {
+  clearInterval(pomoState.interval);
+  Object.assign(pomoState, { interval: null, endTime: null, running: false, isBreak: false, seconds: 25 * 60 });
+  updatePomoUI();
+}
 function updatePomoUI() {
   const lbl = document.getElementById('pomoTimerLabel');
   const btn = document.getElementById('pomoToggleBtn');
@@ -6482,6 +6517,8 @@ function bindEvents() {
           body: previewText,
           confirmText: 'Pulihkan Backup',
           onConfirm: () => {
+            const previousLoadIssue = storageLoadIssue;
+            storageLoadIssue = null; // Pemulihan disetujui secara eksplisit.
             appState.history = validated.history;
             appState.studiedMaterials = validated.studiedMaterials;
             appState.masteredFlashcards = validated.masteredFlashcards;
@@ -6498,6 +6535,8 @@ function bindEvents() {
             Object.keys(moduleQuizShuffleCache).forEach((k) => delete moduleQuizShuffleCache[k]);
             appState.prefs = validated.prefs;
             const savedOk = savePersistedState();
+            if (!savedOk) storageLoadIssue = previousLoadIssue || { key: STORAGE_KEY, type: 'gagal menyimpan hasil impor' };
+            updateStorageIssueNotice();
             applyPreferences();
             renderDashboard();
             updateSmartBankBadges();
@@ -6744,6 +6783,15 @@ function bindEvents() {
       },
       danger: true,
       onConfirm: () => {
+        stopTimer();
+        appState.session = null;
+        resetPomodoro();
+        const scratch = document.getElementById('scratchpadInput');
+        if (scratch) scratch.value = '';
+        document.getElementById('scratchpadBox')?.classList.add('hidden');
+        document.getElementById('questionVisual')?.replaceChildren();
+        document.getElementById('optionsContainer')?.replaceChildren();
+        showPracticeSubView('setup');
         appState.history = [];
         appState.historyFilter = 'ALL';
         appState.historyLimit = 5;
@@ -6766,9 +6814,16 @@ function bindEvents() {
         const targetInp = document.getElementById('calcPersonalTarget');
         if (targetInp) targetInp.value = '400';
         Object.keys(moduleQuizShuffleCache).forEach((k) => delete moduleQuizShuffleCache[k]);
-        clearActiveSession();
-        try { localStorage.removeItem(QUESTION_MASTERY_KEY); } catch (e) {}
-        savePersistedState();
+        const previousLoadIssue = storageLoadIssue;
+        const removedActive = clearActiveSession();
+        const removedMastery = safeStorageRemove(QUESTION_MASTERY_KEY);
+        const removedV2 = safeStorageRemove('siapasn_cpns_2026_v2');
+        const removedV3 = safeStorageRemove('siapasn_cpns_2026_v3');
+        storageLoadIssue = null; // Reset disetujui secara eksplisit.
+        const savedOk = savePersistedState();
+        const resetOk = removedActive && removedMastery && removedV2 && removedV3 && savedOk;
+        if (!resetOk) storageLoadIssue = previousLoadIssue || { key: STORAGE_KEY, type: 'reset penyimpanan gagal' };
+        updateStorageIssueNotice();
         applyPreferences();
         renderDashboard();
         updateSmartBankBadges();
@@ -6781,7 +6836,7 @@ function bindEvents() {
           renderMaterials();
           renderLearningPath();
         }
-        showToast('Seluruh progres belajar berhasil direset.');
+        showToast(resetOk ? 'Seluruh progres belajar berhasil direset.' : 'Reset penyimpanan gagal. Data lama mungkin masih ada; periksa akses penyimpanan dan coba lagi.');
       }
     });
   }
@@ -7093,7 +7148,7 @@ function bindEvents() {
   document.getElementById('reviewList')?.addEventListener('input', (e) => {
     const inp = e.target.closest('.q-note-input');
     if (!inp) return;
-    appState.questionNotes[inp.getAttribute('data-q-note')] = inp.value;
+    appState.questionNotes[inp.getAttribute('data-q-note')] = inp.value.slice(0, 5000);
     syncSingleNotePrint(inp);
     savePersistedState();
   });
@@ -7283,7 +7338,7 @@ function bindEvents() {
   document.getElementById('explorerList')?.addEventListener('input', (e) => {
     const inp = e.target.closest('.q-note-input');
     if (!inp) return;
-    appState.questionNotes[inp.getAttribute('data-q-note')] = inp.value;
+    appState.questionNotes[inp.getAttribute('data-q-note')] = inp.value.slice(0, 5000);
     syncSingleNotePrint(inp);
     savePersistedState();
   });
@@ -7324,13 +7379,7 @@ function bindEvents() {
   const pomoResetBtn = document.getElementById('pomoResetBtn');
   if (pomoResetBtn) {
     pomoResetBtn.addEventListener('click', () => {
-      clearInterval(pomoState.interval);
-      pomoState.interval = null;
-      pomoState.endTime = null;
-      pomoState.running = false;
-      pomoState.isBreak = false;
-      pomoState.seconds = 25 * 60;
-      updatePomoUI();
+      resetPomodoro();
       showToast('Timer Pomodoro direset ke 25:00.');
     });
   }
@@ -7435,6 +7484,7 @@ function bindEvents() {
     isPrintModeActive = true;
     wasDarkBeforePrint = document.body.classList.contains('dark-mode');
     if (wasDarkBeforePrint) {
+      document.documentElement.classList.remove('dark-mode');
       document.body.classList.remove('dark-mode');
     }
     document.body.classList.add('is-printing');
@@ -7451,6 +7501,8 @@ function bindEvents() {
     isPrintModeActive = false;
     document.body.classList.remove('is-printing');
     const shouldRestoreDark = wasDarkBeforePrint || Boolean(appState.prefs.darkMode);
+    document.documentElement.classList.toggle('dark-mode', shouldRestoreDark);
+    document.body.classList.toggle('dark-mode', shouldRestoreDark);
     if (shouldRestoreDark) {
       document.body.classList.add('dark-mode');
     }
@@ -7900,7 +7952,7 @@ function bindEvents() {
 
   document.getElementById('materials-path-pane')?.addEventListener('input', (e) => {
     if (e.target && e.target.id === 'readerNoteInput' && appState.activeModuleId) {
-      appState.materialNotes[appState.activeModuleId] = e.target.value;
+      appState.materialNotes[appState.activeModuleId] = e.target.value.slice(0, 5000);
       savePersistedState();
     }
   });
@@ -7961,7 +8013,7 @@ function bindEvents() {
   document.getElementById('materialsGrid')?.addEventListener('input', (e) => {
     const ta = e.target.closest('.mat-note-input');
     if (!ta) return;
-    appState.materialNotes[ta.getAttribute('data-mat-note')] = ta.value;
+    appState.materialNotes[ta.getAttribute('data-mat-note')] = ta.value.slice(0, 5000);
     savePersistedState();
   });
 
@@ -8475,6 +8527,7 @@ function safeRunInitStep(name, fn) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  updateStorageIssueNotice();
   // Pasang kontrol utama (navigasi, tema, pengaturan) dan ikon sejak awal agar UI tidak pernah mati
   safeRunInitStep('applyPreferences', () => applyPreferences());
   safeRunInitStep('bindEvents', () => bindEvents());
